@@ -1,0 +1,26 @@
+[
+  {
+    "id": "polimi:11311/1333986",
+    "ieee_id": "11773907",
+    "doi": "10.1109/SOCC71045.2026.11773907",
+    "title": "System-Level Modeling of Digital In-Memory Computing Accelerators in gem5 for Edge SoC",
+    "authors": [
+      "Tiya Jreige",
+      "Tommaso Spagnolo",
+      "Cristina Silvano"
+    ],
+    "scope": "methods_supplement_not_main_73",
+    "status": "verified_pdf",
+    "version": "institution_repository_author_preprint",
+    "path": "library/04_Methods_Supplement/2026/polimi_1333986_gem5_dcim_author.pdf",
+    "source_url": "https://re.public.polimi.it/bitstream/11311/1333986/3/Preprint_System-Level_Modeling_of_Digital_In-Memory_Computing_Accelerators_in_gem5_for_Edge_SoC.pdf",
+    "record_url": "https://re.public.polimi.it/handle/11311/1333986",
+    "downloaded_date": "2026-12-02",
+    "pages": 6,
+    "bytes": 797124,
+    "sha256": "bab19476013cd75fc49199ed298ae8a5c0b05eb445f38c56d54e98dcb6dcd6f0",
+    "identity_verification": "首PDF页题名、三位作者及Politecnico di Milano DEIB身份一致；机构库标2026 SOCC，PDF逐页PRE_PRINT，metadata含IEEE11773907和所列DOI；不标IEEE正式出版版。",
+    "acquisition": "首次.venv urllib因本地issuer CA验证失败；root明确允许换一次PowerShell Invoke-WebRequest，使用正常Windows TLS验证成功；未跳过证书校验。",
+    "extracted_text": "research/extracted_fulltext/polimi_1333986_gem5_dcim_author.txt"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-12-02",
+  "method": "Sub-agent attempted to create a hidden in-app browser tab through CUA; no browser state or credentials accessed.",
+  "papers": [],
+  "planned_ieee_ids": ["10226612", "10555118", "10904573", "10454387", "11074939", "11509467"],
+  "attempts": [
+    {
+      "ieee_id": "10226612",
+      "source_url": "https://ieeexplore.ieee.org/document/10226612/",
+      "action": "create hidden iab tab",
+      "status": "browser_unavailable",
+      "observation": "The sub-agent did not have access to the root's in-app browser session. No page loaded, no full-text reading or PDF download occurred.",
+      "handling": "Stopped browser work without changing browsers or signing in; root notified to continue in its authorized existing session."
+    }
+  ],
+  "fulltext_review_count": 0,
+  "pdf_download_count": 0
+}

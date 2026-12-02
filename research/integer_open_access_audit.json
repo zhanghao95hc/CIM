@@ -1,0 +1,915 @@
+[
+  {
+    "ieee_id": "9365766",
+    "doi": "10.1109/isscc42613.2021.9365766",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42613.2021.9365766",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42613.2021.9365766",
+        "doi": "https://doi.org/10.1109/isscc42613.2021.9365766",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42613.2021.9365766",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2021 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9373949",
+    "doi": "10.1109/jssc.2021.3061508",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2021.3061508",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2021.3061508",
+        "doi": "https://doi.org/10.1109/jssc.2021.3061508",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2021.3061508",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:dr.ntu.edu.sg:10356/222543",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "https://hdl.handle.net/10356/222543",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306402609",
+          "display_name": "DR-NTU (Nanyang Technological University)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I172675005",
+          "host_organization_name": "Nanyang Technological University",
+          "host_organization_lineage": [
+            "https://openalex.org/I172675005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Journal Article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9731754",
+    "doi": "10.1109/isscc42614.2022.9731754",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731754",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42614.2022.9731754",
+        "doi": "https://doi.org/10.1109/isscc42614.2022.9731754",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42614.2022.9731754",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2022 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9731545",
+    "doi": "10.1109/isscc42614.2022.9731545",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731545",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42614.2022.9731545",
+        "doi": "https://doi.org/10.1109/isscc42614.2022.9731545",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42614.2022.9731545",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2022 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9731659",
+    "doi": "10.1109/isscc42614.2022.9731659",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731659",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42614.2022.9731659",
+        "doi": "https://doi.org/10.1109/isscc42614.2022.9731659",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42614.2022.9731659",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2022 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9830438",
+    "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/vlsitechnologyandcir46769.2022.9830438",
+        "doi": "https://doi.org/10.1109/vlsitechnologyandcir46769.2022.9830438",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/vlsitechnologyandcir46769.2022.9830438",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363605407",
+          "display_name": "IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2022 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10067305",
+    "doi": "10.1109/isscc42615.2023.10067305",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42615.2023.10067305",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42615.2023.10067305",
+        "doi": "https://doi.org/10.1109/isscc42615.2023.10067305",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42615.2023.10067305",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2023 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10067555",
+    "doi": "10.1109/isscc42615.2023.10067555",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42615.2023.10067555",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42615.2023.10067555",
+        "doi": "https://doi.org/10.1109/isscc42615.2023.10067555",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42615.2023.10067555",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2023 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10454556",
+    "doi": "10.1109/isscc49657.2024.10454556",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc49657.2024.10454556",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc49657.2024.10454556",
+        "doi": "https://doi.org/10.1109/isscc49657.2024.10454556",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc49657.2024.10454556",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2024 IEEE International Solid-State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10266328",
+    "doi": "10.1109/jssc.2023.3313519",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2023.3313519",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2023.3313519",
+        "doi": "https://doi.org/10.1109/jssc.2023.3313519",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2023.3313519",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10622078",
+    "doi": "10.1109/jssc.2024.3433417",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2024.3433417",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2024.3433417",
+        "doi": "https://doi.org/10.1109/jssc.2024.3433417",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2024.3433417",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11074897",
+    "doi": "10.23919/vlsitechnologyandcir65189.2025.11074897",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.23919/vlsitechnologyandcir65189.2025.11074897",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.23919/vlsitechnologyandcir65189.2025.11074897",
+        "doi": "https://doi.org/10.23919/vlsitechnologyandcir65189.2025.11074897",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.23919/vlsitechnologyandcir65189.2025.11074897",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363605407",
+          "display_name": "IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2025 Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11409250",
+    "doi": "10.1109/isscc49663.2026.11409250",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc49663.2026.11409250",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc49663.2026.11409250",
+        "doi": "https://doi.org/10.1109/isscc49663.2026.11409250",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc49663.2026.11409250",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2026 IEEE International Solid-State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11409207",
+    "doi": "10.1109/isscc49663.2026.11409207",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc49663.2026.11409207",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc49663.2026.11409207",
+        "doi": "https://doi.org/10.1109/isscc49663.2026.11409207",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc49663.2026.11409207",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2026 IEEE International Solid-State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11316899",
+    "doi": "10.1109/jssc.2025.3646072",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2025.3646072",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2025.3646072",
+        "doi": "https://doi.org/10.1109/jssc.2025.3646072",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2025.3646072",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11641834",
+    "doi": "10.1109/jssc.2026.3718075",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2026.3718075",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2026.3718075",
+        "doi": "https://doi.org/10.1109/jssc.2026.3718075",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2026.3718075",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11577204",
+    "doi": "10.1109/vlsitechnologyandcir65830.2026.11577204",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/vlsitechnologyandcir65830.2026.11577204",
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/vlsitechnologyandcir65830.2026.11577204",
+        "doi": "https://doi.org/10.1109/vlsitechnologyandcir65830.2026.11577204",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/vlsitechnologyandcir65830.2026.11577204",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363605407",
+          "display_name": "IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2026 IEEE/JSAP Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  }
+]

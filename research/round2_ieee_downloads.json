@@ -1,0 +1,62 @@
+[
+  {
+    "ieee_id": "11316899",
+    "version": "ieee",
+    "path": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11316899",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser",
+    "downloaded_date": "2026-12-02",
+    "bytes": 2497023,
+    "pages": 11,
+    "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344"
+  },
+  {
+    "ieee_id": "9731754",
+    "version": "ieee",
+    "path": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9731754",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser",
+    "downloaded_date": "2026-12-02",
+    "bytes": 755384,
+    "pages": 3,
+    "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae"
+  },
+  {
+    "ieee_id": "10555118",
+    "version": "ieee",
+    "path": "library/02_JSSC/2025/03_系统与应用加速/2025_10555118_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10555118",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser",
+    "downloaded_date": "2026-12-02",
+    "bytes": 4108713,
+    "pages": 14,
+    "sha256": "f9409e1e656a466f2b17e94876fb59e0d9bda494358bd73591daac5a4a95a8a0"
+  },
+  {
+    "ieee_id": "9968289",
+    "version": "ieee",
+    "path": "library/02_JSSC/2023/03_系统与应用加速/2023_9968289_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9968289",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser",
+    "downloaded_date": "2026-12-02",
+    "bytes": 5041058,
+    "pages": 13,
+    "sha256": "598d1dd587b86b6878cb57ec649f2a35fb12dbd691281c03623f20d88af60290"
+  },
+  {
+    "ieee_id": "10477933",
+    "version": "ieee",
+    "path": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10477933",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser",
+    "downloaded_date": "2026-12-02",
+    "bytes": 3024066,
+    "pages": 13,
+    "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0"
+  }
+]

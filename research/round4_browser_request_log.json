@@ -1,0 +1,24 @@
+{
+  "observed_date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source": "Root agent used the user-authorized, reauthenticated IEEE in-app browser. Every article URL came from the existing main catalogue. A matching PDF link was opened and the observed iframe was downloaded through the browser tool.",
+  "confirmed_download_ids": ["11577204", "11577409", "11495425", "11456066", "10829928", "10454387", "10529063", "10529079", "11475654", "11641834", "11577503", "9062938", "9365766", "9731645", "10067842", "10067360", "10067285", "10454482", "10454308", "10454397", "10454556", "10622078", "10067260", "10067305", "10454567", "10529048", "10631459", "10528985", "10904702", "10904659", "10982878", "11409281", "11409207", "11074897", "10904805", "10904573", "10631443", "10529046", "11016687", "10982870", "11655557", "11509467", "11113258"],
+  "unconfirmed_download_ids_to_check_locally": ["11509500", "10873364", "9731762", "11409100", "11409034"],
+  "confirmation_basis": "For the 43 unique confirmed IDs, locator.downloadMedia explicitly returned a local PDF path. For the other five IDs it timed out; only independently parsed and identified local files may establish successful archiving, with recovered-current provenance rather than confirmed download provenance. DOI/title/publisher-version/pages/hash validation is separate from these UI outcomes.",
+  "transient_events_resolved": [
+    {"ieee_id": "11016687", "event": "Initial PDF downloads timed out at 20/25 seconds; after reauthentication and reopening the normal PDF link, a 45-second request explicitly returned the (2).pdf path after 31.14 seconds."},
+    {"ieee_id": "11495425", "event": "Navigation timed out; the subsequent visible page confirmed the expected title and URL, and the already loaded page's PDF request then succeeded."},
+    {"ieee_id": "11113258", "event": "Initial navigation and stamp-state checks were not confirmed. A subsequent visible stamp iframe was downloaded successfully, returning the POSIT-Approximate paper path."},
+    {"ieee_id": "9731762", "event": "Navigation initially timed out, then the loaded page was visibly confirmed. The actual PDF request timed out at 20 seconds and requires local recovery validation."}
+  ],
+  "unavailable": [
+    {
+      "ieee_id": "10318181",
+      "source_url": "https://ieeexplore.ieee.org/document/10318181/",
+      "status": "current_signed_in_member_session_no_pdf_access",
+      "visible_evidence": ["Welcome hao zhang", "PDF href javascript:void()", "PDF title: You do not have access to this PDF", "Sign in to Continue Reading"],
+      "scope": "This article only. No purchase, credential extraction, access bypass or inference about other articles was performed. Public author/repository routes are recorded separately."
+    }
+  ],
+  "reading_scope": "A downloaded PDF is not counted as read. Explicit round4 reading notes establish full-text reading independently."
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "ieee_id": "10904573",
+    "doi": "10.1109/ISSCC49661.2025.10904573",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv",
+    "path": null,
+    "version": null,
+    "reason": "本轮公开检索及实验室网站源仓库核查只找到出版目录/Scholar链接，无论文PDF附件；OpenAlex该DOI无公开PDF位置。未使用会员会话或付费渠道。",
+    "evidence_urls": [
+      "https://api.openalex.org/works/https://doi.org/10.1109/ISSCC49661.2025.10904573",
+      "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv"
+    ],
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "11655557",
+    "doi": "10.1109/JSSC.2026.3718715",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv",
+    "path": null,
+    "version": null,
+    "reason": "MTDiff在作者实验室目录中仅给DOI；本轮检索未取得作者/机构完整稿。OpenAlex标记closed且无公开PDF位置，这只描述当前索引，不证明所有公开副本均不存在。",
+    "evidence_urls": [
+      "https://api.openalex.org/works/https://doi.org/10.1109/JSSC.2026.3718715",
+      "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv"
+    ],
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "11074939",
+    "doi": "10.23919/VLSITechnologyandCir65189.2025.11074939",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://ieeexplore.ieee.org/document/11074939/",
+    "path": null,
+    "version": null,
+    "reason": "本轮只获得IEEE索引/部分网页片段与机构索引，未取到正规公开论文PDF。xplorestaging页面直接打开失败；不把搜索引擎的Introduction片段视为全文。排除同名iCAS-Lab模拟CPU-CiM软件仓库，因其作者、架构与本VLSI论文不一致。",
+    "evidence_urls": [
+      "https://api.openalex.org/works/https://doi.org/10.23919/VLSITechnologyandCir65189.2025.11074939",
+      "https://xplorestaging.ieee.org/document/11074939",
+      "https://ir.specialsci.cn/qhdx/scholar/result?page=3&scholar=f48bf936ac9e9377%3AHuang+Y."
+    ],
+    "excluded_identity_mismatch": "https://github.com/iCAS-Lab/llm-cim",
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "11509467",
+    "doi": "10.1109/CICC65509.2026.11509467",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://computer-arch-dev.hkust.edu.hk/publication/cicc26-d2cim/",
+    "path": null,
+    "version": null,
+    "reason": "发现并核对D2CIM的HKUST作者机构记录，作者Chen/Xuan/Li/Tu等与目标一致，但公开索引未提供可取得完整PDF；OpenAlex记录仅有DOI及HKUST存储库元数据位置，无公开PDF。未重复访问上一轮已确认没有附件的相同作者出版目录。",
+    "evidence_urls": [
+      "https://computer-arch-dev.hkust.edu.hk/publication/cicc26-d2cim/",
+      "https://api.openalex.org/works/https://doi.org/10.1109/CICC65509.2026.11509467"
+    ],
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "10529063",
+    "doi": "10.1109/CICC60959.2024.10529063",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://ic.pku.edu.cn/xwdt/b184db5cb57b4d2e9ebd1190e31b6e70.htm",
+    "path": null,
+    "version": null,
+    "reason": "本轮找到PKU官方研究介绍、作者目录和会议议程，均不能代替2页会议原文。OpenAlex无公开PDF位置；作者实验室网站源仓库没有论文PDF附件。",
+    "evidence_urls": [
+      "https://ic.pku.edu.cn/xwdt/b184db5cb57b4d2e9ebd1190e31b6e70.htm",
+      "https://api.openalex.org/works/https://doi.org/10.1109/CICC60959.2024.10529063",
+      "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv"
+    ],
+    "related_unacquired_candidate": {
+      "doi": "10.1109/TCSI.2025.3598287",
+      "title": "Quartet: A Digital Compute-in-Memory Versatile AI Accelerator With Heterogeneous Tensor Engines and Off-Chip-Less Dataflow",
+      "status": "potential_journal_followup_only; not downloaded or read; relationship and added content require original comparison"
+    },
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "10529079",
+    "doi": "10.1109/CICC60959.2024.10529079",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://pure.konkuk.ac.kr/en/publications/a-1-tflopsw-28-nm-deep-neural-network-accelerator-featuring-onlin/",
+    "path": null,
+    "version": null,
+    "reason": "新增核查合作者Konkuk机构记录：题名、Bo Zhang/Seunghyun Moon/Mingoo Seok、DOI一致，Access to Document仅列DOI而无稿件附件。Columbia公开CV只是论文目录；NSF公开检索没有找到目标完整稿；未把CV、议程或相关压缩论文下载为本论文。",
+    "evidence_urls": [
+      "https://pure.konkuk.ac.kr/en/publications/a-1-tflopsw-28-nm-deep-neural-network-accelerator-featuring-onlin/",
+      "https://api.openalex.org/works/https://doi.org/10.1109/CICC60959.2024.10529079"
+    ],
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "10318181",
+    "doi": "10.1109/TCAD.2023.3333290",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://ieeexplore.ieee.org/abstract/document/10318181",
+    "path": null,
+    "version": null,
+    "reason": "IEEE为摘要记录，OpenAlex无公开PDF位置。额外发现OpenReview条目MmEqV8FHZv，但其页面要求浏览器验证、公开API返回403，未取得任何论文文件，也未继续尝试绕过验证。第三方Read Paper标签不能视为PDF存在证据。",
+    "evidence_urls": [
+      "https://ieeexplore.ieee.org/abstract/document/10318181",
+      "https://api.openalex.org/works/https://doi.org/10.1109/TCAD.2023.3333290",
+      "https://openreview.net/forum?id=MmEqV8FHZv",
+      "https://api2.openreview.net/notes?id=MmEqV8FHZv"
+    ],
+    "as_of": "2026-12-02"
+  },
+  {
+    "ieee_id": "10555118",
+    "doi": "10.1109/JSSC.2024.3406569",
+    "status": "not_found_public_fulltext",
+    "source_url": "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+    "path": null,
+    "version": null,
+    "reason": "未重复读取上一轮已确认PDF按钮回到IEEE的作者目录。本轮精确题名检索仍只找到该机构记录、正式索引与第三方带批注副本；后者不是作者/机构正规存档，未下载、未计入新原文阅读。",
+    "evidence_urls": [
+      "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+      "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+    ],
+    "excluded_non_author_annotated_copy": "https://invoker-pray.github.io/files/grad-rec/TensorCIM-annotate.pdf",
+    "as_of": "2026-12-02"
+  }
+]

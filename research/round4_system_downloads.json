@@ -1,0 +1,132 @@
+[
+  {
+    "ieee_id": "10121221",
+    "title": "iMCU: A 102-μJ, 61-ms Digital In-Memory Computing-based Microcontroller Unit for Edge TinyML",
+    "doi": "10.1109/cicc57935.2023.10121221",
+    "source_url": "https://par.nsf.gov/servlets/purl/10435540",
+    "checked_date": "2026-12-03",
+    "version": "repository",
+    "status": "verified_pdf",
+    "source_type": "public_funder_repository",
+    "path": "library/03_其他会议期刊/2023/03_系统与应用加速/2023_10121221_repository.pdf",
+    "pages": 2,
+    "bytes": 387867,
+    "sha256": "083bf6b62bd8da7a0be75ccaf5e6dbdd1b43ece7fca01dcc91e9a555a6b50c1b",
+    "extracted_text": "research/extracted_fulltext/10121221.txt",
+    "http_status": 200,
+    "identity_verification": "Article DOI and title in first two PDF pages match CICC2023 record; source is NSF repository, not a new logged-in IEEE download.",
+    "document_version": "IEEE CICC2023 publisher-formatted two-page paper deposited in NSF public repository; repository acquisition label retained",
+    "provenance": "New normal public HTTP GET of the NSF single-paper URL during round4; not a recovered browser download and not a new logged-in IEEE download.",
+    "new_ieee_browser_download": false
+  },
+  {
+    "ieee_id": "10318181",
+    "title": "Efficient Processing of MLPerf Mobile Workloads Using Digital Compute-In-Memory Macros",
+    "doi": "10.1109/TCAD.2023.3333290",
+    "checked_date": "2026-12-03",
+    "status": "no_public_paper_pdf_found",
+    "source_url": "https://sites.google.com/view/chalvescao/publications",
+    "source_type": "author_publication_page_audit",
+    "new_route_evidence": [
+      "Coauthor Weidong Cao C-lab at GW publication page J8 matches the target title, authors and TCAD43(4):1191-1205,2024, but supplies only an IEEE document link; nearby older works have separate PDF links, this item does not.",
+      "The author-linked GitHub homepage repository chalvescao/chalvescao.github.io reports its latest push as 2022-07-30, predating the target; no guessed target PDF URL was requested.",
+      "New author/institution searches did not identify a specific author-deposited single-paper PDF. Earlier OpenReview verification/403 path was not retried."
+    ],
+    "full_text_read_this_round": false,
+    "network_pdf_attempted": false,
+    "authenticated_access_observation": {
+      "reported_by": "root",
+      "checked_date": "2026-12-03",
+      "scope": "This exact IEEE document10318181 only",
+      "page_title": "You do not have access to this PDF",
+      "visible_actions": [
+        "Sign in",
+        "Continue Reading"
+      ],
+      "result": "No access to this specific formal PDF in the current logged-in IEEE session; no claim about all account entitlements."
+    }
+  },
+  {
+    "ieee_id": "10454387",
+    "title": "30.6 Vecim: A 289.13GOPS/W RISC-V Vector Co-Processor with Compute-in-Memory Vector Register File for Efficient High-Performance Computing",
+    "doi": "10.1109/ISSCC49657.2024.10454387",
+    "checked_date": "2026-12-03",
+    "status": "supporting_slides_only_not_paper",
+    "source_url": "https://sites.utexas.edu/CRL/pub/",
+    "source_type": "author_lab_publication_page_audit",
+    "candidate_url": "https://sites.utexas.edu/CRL/wp-content/uploads/sites/4417/2024/02/0221ISSCC2024_30.6_Vecim.pdf",
+    "candidate_kind": "42-page presentation slide deck, not ISSCC digest paper",
+    "new_route_evidence": [
+      "UT Austin Circuit Research Lab publications, 2024 item14, explicitly labels its only Vecim file link Slides.",
+      "Opened public PDF presentation contains numbered 1-of-36 slides plus supplemental material; identity as a talk does not satisfy the three-page digest paper.",
+      "Author/personal-repository searches did not yield a separate identifiable single-paper original; deck was not copied to the paper library."
+    ],
+    "full_text_read_this_round": false,
+    "network_pdf_attempted": false,
+    "audit_scope": "Earlier round4 public-author/institution-source search only; not the current global availability after subsequent authenticated acquisition.",
+    "subsequent_acquisition": {
+      "reported_by": "report_audit",
+      "manifest": "research/round4_reuse_downloads.json",
+      "status": "verified_pdf",
+      "note": "Later formal IEEE PDF has been archived by another agent; do not treat this earlier public-route audit as current download failure."
+    }
+  },
+  {
+    "ieee_id": "10529063",
+    "title": "Quartet: A 22nm 0.09mJ/Inference Digital Compute-in-Memory Versatile AI Accelerator with Heterogeneous Tensor Engines and Off-Chip-Less Dataflow",
+    "doi": "10.1109/CICC60959.2024.10529063",
+    "checked_date": "2026-12-03",
+    "status": "no_public_paper_pdf_found",
+    "source_url": "https://ieeexplore.ieee.org/document/10529063/",
+    "source_type": "new_author_institution_search_audit",
+    "new_route_evidence": [
+      "New searches for exact heterogeneous-tensor-engine title, author Yikan Qiu and Peking University scholar pages found metadata, conference programs and a later TCSI journal item, no explicit author/institution single-paper PDF.",
+      "Related TCSI DOI10.1109/TCSI.2025.3598287 has a distinct publication identity and was not substituted for CICC10529063.",
+      "Previously checked PKU news/author CSV URLs were not re-downloaded. No proceedings volume, conference program or table-of-contents file was treated as paper full text."
+    ],
+    "full_text_read_this_round": false,
+    "network_pdf_attempted": false,
+    "audit_scope": "Earlier round4 public-author/institution-source search only; not the current global availability after subsequent authenticated acquisition.",
+    "subsequent_acquisition": {
+      "reported_by": "report_audit",
+      "manifest": "research/round4_reuse_downloads.json",
+      "status": "verified_pdf",
+      "note": "Later formal IEEE PDF has been archived by another agent; do not treat this earlier public-route audit as current download failure."
+    }
+  },
+  {
+    "ieee_id": "11074897",
+    "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+    "doi": "10.23919/VLSITechnologyandCir65189.2025.11074897",
+    "checked_date": "2026-12-03",
+    "status": "new_route_metadata_only_version_not_original",
+    "source_url": "https://ken.ieice.org/ken/paper/202604109cue/eng/",
+    "source_type": "official_later_invited_talk_page_audit",
+    "new_route_evidence": [
+      "Official IEICE page lists the same technical title for a 2026-04-10 invited lecture; it is a different event/version from the VLSI2025 original.",
+      "Page contains a plain Download PDF label but no PDF hyperlink, paper number, page count, issue date or English abstract; no direct paper file was available on that page.",
+      "Previously read JSSC11316899 formal PDF remains a related publication, not evidence that conference11074897 was read. Prior failed anonymous IEEE/OpenAlex paths were not retried."
+    ],
+    "full_text_read_this_round": false,
+    "network_pdf_attempted": false
+  },
+  {
+    "ieee_id": "10529079",
+    "doi": "10.1109/CICC60959.2024.10529079",
+    "title": "A 1-TFLOPS/W, 28-nm Deep Neural Network Accelerator Featuring Online Compression and Decompression and BF16 Digital In-Memory-Computing Hardware",
+    "source_url": "https://ieeexplore.ieee.org/document/10529079/",
+    "status": "verified_pdf",
+    "version": "ieee",
+    "source_type": "ieee_authenticated_browser_download",
+    "path": "library/03_其他会议期刊/2024/03_系统与应用加速/2024_10529079_ieee.pdf",
+    "pages": 2,
+    "bytes": 541916,
+    "sha256": "4172a0d6a425f4fa5220c24821c334f51f2dbeee354c46c6cd76a345f8a1a8d2",
+    "extracted_text": "research/extracted_fulltext/10529079.txt",
+    "checked_date": "2026-12-03",
+    "source_file": "D:\\Download\\A_1-TFLOPS_W_28-nm_Deep_Neural_Network_Accelerator_Featuring_Online_Compression_and_Decompression_and_BF16_Digital_In-Memory-Computing_Hardware.pdf",
+    "mtime": "2026-12-03T00:48:14.989473+08:00",
+    "provenance": "Root explicitly confirmed successful new authenticated IEEE browser PDF download in round4; normal local copy after verification, not delayed recovery. Original retained.",
+    "identity_verification": "PDF header/title/first-page DOI, Subject DOI and IEEE ArticleID10529079 match. Actual original contains2pages, not the3pages initially anticipated."
+  }
+]

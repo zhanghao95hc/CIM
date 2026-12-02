@@ -1,0 +1,50 @@
+{
+  "report_update_date": "2026-12-03",
+  "source_reading_date": "2026-12-02",
+  "scope": "教学代数与原表数值复算；不是原RTL、原工艺或样片复现实验",
+  "source_records": [
+    "research/round3_root_reading_notes.json",
+    "research/round3_browser_reading_notes.json"
+  ],
+  "computed": {
+    "int8_minus1": -1,
+    "int12_minus1": -1,
+    "int12_wrong_middle_signed": -257,
+    "product_cache_Kib": 144.0,
+    "booth_odd_lut_Kib": 22.0,
+    "cache_and_lut_over_raw_weight_bits": 41.5,
+    "full_product_lut_Mib": 2.0,
+    "any_miss_if_independent_p001": 0.2750196640421466,
+    "controller_amortization_gain": 1.8957345971563981,
+    "controller_model_ee": 131.56398104265404,
+    "domino_n16_counts": [
+      136,
+      256
+    ],
+    "domino_ideal_clock_reduction": 0.46875,
+    "burst_Tbps": 1.1872463768115942,
+    "d2_overall_sum_ratios": [
+      2.772787318361955,
+      2.672391017173051,
+      2.7886393659180975,
+      1.8903566710700135,
+      2.763980625275209,
+      1.9260237780713343
+    ],
+    "d2_conditional_decode_prefill_threshold": 0.06905710491367863
+  },
+  "peer_review_fixes": [
+    "20b sign extension to36b copies sign into16 newly added bits; original20b high16 are not identical.",
+    "pE is fixed-p local context error; full attention adds (p-p0)C0. Row scaling must remain beforeSoftMax."
+  ],
+  "figure_evidence": [
+    {
+      "figure": "D2CIM Fig9",
+      "path": "research/primary_browser/11509467_fig9.gif",
+      "bytes": 136317,
+      "sha256": "b0c63bc72eb4796375883b6a38890e5aac4f8cf655d77b53795aa97317075160",
+      "actually_viewed": true,
+      "source_url": "https://ieeexplore.ieee.org/mediastore/IEEE/content/media/11509458/11509459/11509467/chen9-p4-chen-large.gif"
+    }
+  ]
+}

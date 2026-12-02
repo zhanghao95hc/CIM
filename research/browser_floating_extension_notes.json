@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-02",
+  "method": "子代理浏览器会话能力检查；iab不可用，未尝试Chrome/另行登录，未读取新增HTML或下载PDF。",
+  "papers": [
+    {
+      "ieee_id": "9968289",
+      "full_text_read": false,
+      "reviewed": false,
+      "reading_level": "本次子代理无法访问已登录iab会话，未执行HTML原文阅读；不据此判断用户论文权限",
+      "source_url": "https://ieeexplore.ieee.org/document/9968289/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [],
+      "caveats": [
+        "Browser not available: iab；浏览器库存仅见Chrome扩展；按root要求未操作其他浏览器。此状态只表示本分工未读取，不覆盖主代理随后独立取得的证据。"
+      ]
+    },
+    {
+      "ieee_id": "10477933",
+      "full_text_read": false,
+      "reviewed": false,
+      "reading_level": "本次子代理无法访问已登录iab会话，未执行HTML原文阅读；不据此判断用户论文权限",
+      "source_url": "https://ieeexplore.ieee.org/document/10477933/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [],
+      "caveats": [
+        "Browser not available: iab；浏览器库存仅见Chrome扩展；按root要求未操作其他浏览器。此状态只表示本分工未读取，不覆盖主代理随后独立取得的证据。"
+      ]
+    },
+    {
+      "ieee_id": "10873364",
+      "full_text_read": false,
+      "reviewed": false,
+      "reading_level": "本次子代理无法访问已登录iab会话，未执行HTML原文阅读；不据此判断用户论文权限",
+      "source_url": "https://ieeexplore.ieee.org/document/10873364/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [],
+      "caveats": [
+        "Browser not available: iab；浏览器库存仅见Chrome扩展；按root要求未操作其他浏览器。此状态只表示本分工未读取，不覆盖主代理随后独立取得的证据。"
+      ]
+    },
+    {
+      "ieee_id": "11475654",
+      "full_text_read": false,
+      "reviewed": false,
+      "reading_level": "本次子代理无法访问已登录iab会话，未执行HTML原文阅读；不据此判断用户论文权限",
+      "source_url": "https://ieeexplore.ieee.org/document/11475654/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [],
+      "caveats": [
+        "Browser not available: iab；浏览器库存仅见Chrome扩展；按root要求未操作其他浏览器。此状态只表示本分工未读取，不覆盖主代理随后独立取得的证据。"
+      ]
+    },
+    {
+      "ieee_id": "11316899",
+      "full_text_read": false,
+      "reviewed": false,
+      "reading_level": "本次子代理无法访问已登录iab会话，未执行HTML原文阅读；不据此判断用户论文权限",
+      "source_url": "https://ieeexplore.ieee.org/document/11316899/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [],
+      "caveats": [
+        "Browser not available: iab；浏览器库存仅见Chrome扩展；按root要求未操作其他浏览器。此状态只表示本分工未读取，不覆盖主代理随后独立取得的证据。"
+      ]
+    },
+    {
+      "ieee_id": "11577503",
+      "full_text_read": false,
+      "reviewed": false,
+      "reading_level": "本次子代理无法访问已登录iab会话，未执行HTML原文阅读；不据此判断用户论文权限",
+      "source_url": "https://ieeexplore.ieee.org/document/11577503/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [],
+      "caveats": [
+        "Browser not available: iab；浏览器库存仅见Chrome扩展；按root要求未操作其他浏览器。此状态只表示本分工未读取，不覆盖主代理随后独立取得的证据。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "ieee_id": "11577503",
+    "doi": "10.1109/vlsitechnologyandcir65830.2026.11577503",
+    "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11577503/",
+    "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+    "pages": 3,
+    "bytes": 5748290,
+    "sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+    "recovered_date": "2026-12-02",
+    "checked_date": "2026-12-03",
+    "checked_date_timezone": "Asia/Shanghai",
+    "mtime": "2026-12-02T16:54:29.899136+00:00",
+    "source_path": "D:\\Download\\A_40nm_24.85-to-80.59_TFLOPS_W_FP8_Computing-in-Memory_Macro_with_Outlier-Aware_Hierarchical-Alignment_for_Edge_Transformers.pdf",
+    "extracted_text": "research/extracted_fulltext/11577503.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/vlsitechnologyandcir65830.2026.11577503",
+      "article_doi_verified_in_pdf_metadata_subject": "10.1109/vlsitechnologyandcir65830.2026.11577503",
+      "ieee_article_id_in_pdf_metadata": "11577503",
+      "first_page_or_metadata_title_overlap": 1.0,
+      "ieee_download_banner": true,
+      "ieee_original_version_verified": true,
+      "version_verification_basis": "IEEE download banner"
+    },
+    "provenance": {
+      "acquisition": "Recovered an existing local file after a user-authorized IEEE browser request. This archive script initiated no network request. source_url is the matching publisher record; mtime does not establish the original request time or round.",
+      "original_file_preserved": true,
+      "verified_variants": [
+        {
+          "source_path": "D:\\Download\\A_40nm_24.85-to-80.59_TFLOPS_W_FP8_Computing-in-Memory_Macro_with_Outlier-Aware_Hierarchical-Alignment_for_Edge_Transformers.pdf",
+          "sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+          "pages": 3,
+          "bytes": 5748290
+        }
+      ]
+    }
+  },
+  {
+    "ieee_id": "11641834",
+    "doi": "10.1109/jssc.2026.3718075",
+    "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11641834/",
+    "path": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+    "pages": 14,
+    "bytes": 4340113,
+    "sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+    "recovered_date": "2026-12-02",
+    "checked_date": "2026-12-03",
+    "checked_date_timezone": "Asia/Shanghai",
+    "mtime": "2026-12-02T16:54:03.423872+00:00",
+    "source_path": "D:\\Download\\A_28-nm_Sign-Bit-Embedded_Bit-Parallel_SRAM_Compute-in-Memory_Macro_With_Stage-Wise-Enabled_Transition-Counting-Lines_and_Accumulators_for_Edge-AI_Devices.pdf",
+    "extracted_text": "research/extracted_fulltext/11641834.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/jssc.2026.3718075",
+      "article_doi_verified_in_pdf_metadata_subject": "10.1109/jssc.2026.3718075",
+      "ieee_article_id_in_pdf_metadata": "11641834",
+      "first_page_or_metadata_title_overlap": 1.0,
+      "ieee_download_banner": true,
+      "ieee_original_version_verified": true,
+      "version_verification_basis": "IEEE download banner"
+    },
+    "provenance": {
+      "acquisition": "Recovered an existing local file after a user-authorized IEEE browser request. This archive script initiated no network request. source_url is the matching publisher record; mtime does not establish the original request time or round.",
+      "original_file_preserved": true,
+      "verified_variants": [
+        {
+          "source_path": "D:\\Download\\A_28-nm_Sign-Bit-Embedded_Bit-Parallel_SRAM_Compute-in-Memory_Macro_With_Stage-Wise-Enabled_Transition-Counting-Lines_and_Accumulators_for_Edge-AI_Devices.pdf",
+          "sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+          "pages": 14,
+          "bytes": 4340113
+        }
+      ]
+    }
+  }
+]

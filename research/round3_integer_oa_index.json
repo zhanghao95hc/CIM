@@ -1,0 +1,11 @@
+{
+  "query_url": "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,openAccessPdf,url",
+  "error": "HTTP Error 429: ",
+  "requested_ids": [
+    "9373949",
+    "9731545",
+    "9830438",
+    "10684274",
+    "10983358"
+  ]
+}

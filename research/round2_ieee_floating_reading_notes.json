@@ -1,0 +1,216 @@
+{
+  "as_of": "2026-12-02",
+  "method": "本次直接阅读IEEE正式原版PDF：11316899共11页，9968289和10477933各13页；阅读全文并渲染视觉核对关键计算路径、电路、结果表和测量图。facts为原文核实，analysis为本项目工程推导；区分综合后模拟、宏硅测与任务评估，不把算法适配称为硬件纠错。",
+  "papers": [
+    {
+      "ieee_id": "11316899",
+      "doi": "10.1109/JSSC.2025.3646072",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文IEEE正式原版PDF并视觉核对关键电路、SQNR、更新带宽、工作点和比较表；前轮HTML阅读已升级为正式PDF证据",
+      "source_url": "https://ieeexplore.ieee.org/document/11316899/",
+      "path": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+      "locators": [
+        "PDF p2 / 印刷p1503 / Fig4 AF与MF数据路径、TableI推理准确率",
+        "PDF p3 / 印刷p1504 / Fig5平均SQNR与16b对齐位宽、TableII编译器范围",
+        "PDF p4 / 印刷p1505 / Fig6-8 INT8/FP16流水与LV12T bitcell",
+        "PDF p5 / 印刷p1506 / Fig9-10 EMAX与STA、Fig11-12权重更新与Llama2带宽模型",
+        "PDF p6 / 印刷p1507 / Fig13-15全加器、leaf-cell tiling与芯片配置",
+        "PDF p7 / 印刷p1508 / Fig16-19 VMIN、fMAX、输入活动及RSW能效",
+        "PDF p8 / 印刷p1509 / TableIII脚注、Fig20配置PPA权衡"
+      ],
+      "architectures": [
+        "芯片含独立的INT8 DCIM编译器宏族和可切INT8/FP16的FP16 DCIM宏族。两者范围相同：输入16至64通道、步长16；输出2至8通道、步长1；权重存储2至18行、步长2。最大配置64in×8out×18rows。不能把两个宏族不同模式的最优值拼成一个宏。",
+        "FP16采用multiply-first：11b含隐藏位尾数乘为22b乘积；64个输入通道的6b exponent sum进入EMAX树；局部差值/移位后把乘积尾数截为16b，再转换为1符号+16数据的17b二补码；GIO用18至23b归约，23b PSUM和6b EMAX封装FP32输出。",
+        "FP16在接口恢复隐藏位并额外存一位，权重物理表示17b；最大配置32bank，每bank18×272bit，物理位数包括隐藏位。INT8最大32bank、每bank18×128bit。两种容量分别标153Kb和72Kb。",
+        "Fig8和TableIII明确采用LV12T SRAM cell，单元面积0.055um2；用于低压和并发MAC+write。它是SRAM位单元，区别于Intel18A的标准单元latch，也区别于该团队2024年的foundry6T宏。",
+        "三级流水包含SRAM访问与两个MAC阶段；权重可驻留复用。多权重更新把每cycle更新1个输入通道向量扩到2个，独立读写选择支持计算当前权重集时装载后续权重集。",
+        "编译器靠物理leaf-cell tiling扩展行、输出和输入维度；减小输入数时用tie-low leaf cell保持global adder布线，减小输出数时外围驱动/控制占比上升。不是任意尺寸线性无损缩放。"
+      ],
+      "metrics": [
+        "Fig15/TableIII最大配置：INT8宏0.01749mm2（表中四舍五入0.0175），FP16宏0.04274mm2（表中0.0427）；容量72Kb与153Kb。TableIII的(*)均明确指64in×8out×18rows最大宏配置。",
+        "Fig18/TableIII：0.5V、weight-one ratio50%、输入toggle10%、w/o RSW条件下，INT8专宏124.6TOPS/W，FP16宏FP16模式28.6TFLOPS/W。toggle25%时分别70.4TOPS/W与21.6TFLOPS/W。能效显著依赖数据活动，不是dense无条件常数。",
+        "Fig19/TableIII：FP16宏切INT8模式时，0.5V、weight-one50%、w/o RSW下，输入toggle10%为53.2TOPS/W，25%为40.2TOPS/W。124.6不能用作该FP16宏的INT8模式能效。",
+        "Fig17：-40C、1.1V时，INT8专宏fMAX1.54GHz，FP16宏FP16模式0.72GHz；正文另列FP16宏INT8模式0.84GHz。TableIII对应最大配置密度为90.2TOPS/mm2、17.4TFLOPS/mm2和20.3TOPS/mm2。这些1.1V密度点不同于0.5V最高能效点。",
+        "Fig16：-40C、95%测量yield、160MHz条件，INT8与FP16 VMIN分别0.37V和0.41V；频率降到5MHz后两者0.30V。0.30V不能与GHz级工作点组合。图中区分TT/SS wafer，并非证明所有温度和量产批次均保证同一VMIN。",
+        "Fig5：以FP32软件输出为参考，平均MobileNet-v2、Inception-v1、EfficientNet-B1、MobileViT-v2在ImageNet的输出SQNR。图中MF16b约49dB、FP16 software reference约45dB、AF22b约38dB（均为图读近似值）。作者据此选16b post-alignment mantissa，不能据这组平均值声称逐位精确。",
+        "Fig11正文：2-weight更新时，一套完整IN_CH×OUT_CH权重需IN_CH/2cycle；N套全部填满需N×IN_CH/2cycle。矩阵(M,IN_CH)乘(IN_CH,OUT_CH)在流水建立后计算Mcycle；一套权重写完即可开始，不需等待全部N套。",
+        "Fig12明确标INT8 16×8 DCIM@1.54GHz、Llama2-7B decode评估。1/2/4/8weight更新对应12.32/24.64/49.28/98.56GB/s理想等效写带宽。8weight更新的宏面积开销正文报5%，主要为额外DFF；例示LPDDR5带宽51.2GB/s会限制高更新率收益。不能把这幅模型评估当作整芯片硅实测LLM tokens/s。",
+        "Fig15所列SQNR与inference accuracy：MobileViT-v2-0.5为51.0dB、71.4%；Inception-v1为53.2dB、71.3%。该表不能替代完整应用系统能耗或异常浮点数一致性测试。"
+      ],
+      "analysis": [
+        "MF把两次输入截断造成的误差推迟到乘积形成之后，并把参考指数从两个独立最大值之和改为乘积指数和的最大值。这样改善有限保留窗口的有效信息，代价是每通道更宽乘积、指数最大搜索和移位网络。",
+        "FP16输入和FP32输出中间仍有16b尾数截断、23b定点部分和；SQNR接近或超过某软件基线是数据集/路径下的质量结果，不构成通用IEEE754 FMA逐位契约，也不能说此MF全程不截断。",
+        "w/o RSW是固定选择已驻留权重集、无存储行切换的测量边界。宏仍保存权重并执行MAC，不能把no memory access误译成宏没有存储开销；Fig18/19另给每4cycle换行曲线，功率/能效会改变。完整应用还要包含权重加载和外围搬移。",
+        "多行权重缓冲降低启动等待，读写并发可以重叠下一套装载；是否完全隐藏更新取决于同一套权重被复用Mcycle是否覆盖装载IN_CH/Ucycle。decode常M很小，装载与片外带宽仍可能主导。这个判据为本项目由原文时序推导，并非额外硅测结果。",
+        "Fig12的98.56GB/s来自INT8、8输出、8套/cycle与1.54GHz组合，不能套用FP16宏的0.72GHz/17b表示，更不能认为有该写口带宽就必然获得对应DRAM可用带宽。",
+        "编译器配置需要同时比较宏能效、真实矩阵利用率、权重容量和外围占比。Fig20从18row降2row提高计算密度的同时失去9倍存储深度；不能只取2row密度再配18row容量。",
+        "Fig10是device-level STA和管线平衡；Fig13是局部全加器方案对比；Fig16-19才是明确芯片测量。Fig13给基于同一positive-adder归一化的power94%/86%、performance87.7%/93.6%，不应把局部FA约8%功率改善称成完整系统实测节能。",
+        "Fig2的跨节点性能演进明确normalized to INT4，结合不同宏架构/位单元/精度。应作为同团队演进线索，不用它单独证明工艺缩放的纯因果增益。"
+      ],
+      "caveats": [
+        "本次正式PDF的Fig16-20、TableIII及相关正文未见某辅助电源rail固定在特定值的标注。不能把其他会议稿或其他芯片的fixed-rails条件移植到本稿；也不能反向宣称已证明所有片上/片外供电rail同步降至0.30V。已确认的仅为文中VDD工作点和测试条件。",
+        "TableI中FP16软件准确率并非每网络与FP32数值完全相同：EfficientNet-B1为78.71%对78.86%，MobileViT-v2为71.40%对71.30%；正文概括no loss应理解为任务层接近，不宜逐字推广为零变化。该表不是MAC逐位误差表。",
+        "SQNR公式图只给输出平方与误差平方之比，正文说明四模型输出SQNR平均；未完整描述所有样本/通道的聚合细节。复现时需补清先求比再平均还是先求总信号/总误差。不要把dB数写成accuracy百分比。",
+        "作者说宏支持simultaneous MAC+write，并未证明任意同地址冲突、任意跨域异步访问都可成立；并发时序、读写选择和合法组合应按macro规范处理。",
+        "BIST的>99%为gate-level fault simulation覆盖率；<2ms为每macro测试时长，不等于所有故障100%覆盖，也不等于整片或整模型验证总时间。",
+        "此稿没有给出完整subnormal/NaN/Inf、所有舍入和溢出边界的可执行规范；MF16b精度论证不替代这些核验。",
+        "只有原版PDF和本次阅读检查成功；未在本项目复现芯片RTL、编译器版图或硅测平台。"
+      ],
+      "corrections_or_upgrades": [
+        "已从仅HTML阅读升级为11页IEEE正式原版PDF已读，图表与脚注可精确定位。",
+        "原题125TOPS/W与29TFLOPS/W为标题近似值，正文与TableIII采用124.6和28.6。",
+        "LV12T SRAM分类已原图确认，不能沿用同系2024年的6T标记。",
+        "FP16宏的INT8模式能效为53.2/40.2（10%/25%toggle），不是INT8专宏124.6/70.4。",
+        "16b是乘后对齐保留尾数，不是FP16总格式位数或最终PSUM位数。",
+        "权重带宽/TPS曲线是给定宏与模型的系统评估；最高能效实测排除RSW，与持续重载decode能量不等价。"
+      ],
+      "file_verification": {
+        "bytes": 2497023,
+        "pages": 11,
+        "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+        "pdf_signature_valid": true
+      }
+    },
+    {
+      "ieee_id": "9968289",
+      "doi": "10.1109/JSSC.2022.3222059",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文IEEE正式原版PDF共13页（正文p1-12），渲染并视觉核对Fig4-14、Table I-II及Fig18；此前摘要状态升级为正式PDF精读",
+      "source_url": "https://ieeexplore.ieee.org/document/9968289/",
+      "path": "library/02_JSSC/2023/03_系统与应用加速/2023_9968289_ieee.pdf",
+      "locators": [
+        "PDF p3-4 / 印刷p245-246 / Fig4整体架构与FP/INT模式、Fig5 Mantissa+和预对齐",
+        "PDF p5 / 印刷p247 / Fig6三阶段数据流、默认9×8/25×24尾数位宽、Fig7综合后比较",
+        "PDF p6-7 / 印刷p248-249 / Eq1-2、Fig8-10 Radix-4 Booth电路、补偿及SPICE评估",
+        "PDF p7-8 / 印刷p249-250 / Fig11-13可重构加法/融合、统一FP/INT成本和分母",
+        "PDF p8 / 印刷p250 / Fig14芯片汇总，已高分辨率裁图核对macro/system脚注",
+        "PDF p9 / 印刷p251 / Fig15测试平台、Table I应用结果及排除片外存储脚注",
+        "PDF p9-10 / 印刷p251-252 / VII-C：训练仅GPU baseline最后10 epochs，硬件非线性近似",
+        "PDF p10-11 / 印刷p252-253 / Fig17层利用率、Table II、Fig18综合后技术拆解"
+      ],
+      "architectures": [
+        "16个core各含2kB IEMEM、4kB IMMEM、IAU、BM2 controller及4个32×48 BM2-CIM macro；另有32kB global buffer、SIMD和top control。共64个macro、12kB CIM、128kB buffer。",
+        "FP输入Mantissa+是{sign,hidden1,mantissa}的二补码。每32输入由IAU比较树求EImax、算指数差并右移；每列权重EWmax及Mantissa+离线生成。阵列执行定点尾数MAC，组参考指数EImax+EWmax−127，SIMD规格化、舍入和激活。",
+        "预对齐后默认BF16为9b输入×8b权重，FP32为25b输入×24b权重。增加输入位宽要更多串行周期，BF16权重可配置16/24b并减少并行度。FP32模式不保证对齐前所有尾数低位保留。",
+        "INT旁路IAU，合并IEMEM/IMMEM存输入，复用Booth和数字SRAM MAC，不再建独立完整INT引擎。",
+        "Radix-4 BM2每cycle处理两个新位，部分积0、±W、±2W。存储旁4T XOR反相、2T支持左移；ZERO在子阵列加法端置零；负部分积所需+1/+2汇总成每8行5b补偿，属于精确二补码恒等修正。",
+        "每宏4个8×48子阵列、六组8b加法；macro层执行子阵列归约、Booth移位累加及精度融合。8/16/24b模式分别6/3/2输出。Fig11局部32b寄存器不等于逐次IEEE FP32浮点加法。"
+      ],
+      "metrics": [
+        "Fig14：28nm，die3.28×2.04=6.6912mm2；单CIM macro0.0147mm2共64个；0.6-1.0V、50-220MHz、12.47-69.35mW。最高能效0.65V/95MHz，最高吞吐1.0V/220MHz。",
+        "Fig14 dense-mode system峰值INT8 36.5TOPS/W、INT16 9.1TOPS/W、BF16 29.2TFLOPS/W、FP32 3.7TFLOPS/W；对应macro峰值57.8/14.4TOPS/W和46.2/5.9TFLOPS/W。system包含所有片上部件，macro仅CIM。",
+        "1.0V/220MHz峰值吞吐INT8 1.35TOPS、INT16 .34TOPS、BF16 1.08TFLOPS、FP32 .14TFLOPS。",
+        "Table I 1.0V/220MHz：ResNet50 INT8 Top1 75.87%对76.13%（−.26pp），macro/system30.4/21.7TOPS/W；EfficientNetB0 BF16 76.23%对76.42%（−.19pp），macro/system23.2/14.0TFLOPS/W；FP32训练76.28%对76.42%（−.14pp），macro/system3.0/1.8TFLOPS/W。",
+        "Table I时间6.85ms/INT8 image、.94ms/BF16 image、20.8ms/FP32 image一轮前向+反向+梯度更新。脚注排除片外memory，正文排除chip-FPGA通信延时。训练精度只评GPU baseline最后10epochs。",
+        "BF16推理每32项指数差0-4b占输入82.9%、权重88.3%；FP32训练79.8%/82.6%。均为指定EfficientNetB0分布。",
+        "Fig7为28nm1.0V220MHz综合后768BF16 MAC+0.75kB权重基线；预对齐面积/功率减56.7%/44.1%，加CIM总减71.9%/78.3%。分母包括MAC和权重存储。",
+        "Fig10 SPICE：BM2相对相同预对齐基线无输入/权重稀疏时加速1.60-2.00倍、能量节省因子1.47-1.84倍；6.40%面积和3.06%功率是架构开销，非独立硅测A/B。",
+        "Fig13综合后统一引擎评估IAU面积6.93%、24b融合1.09%；统一后面积/功率减66.1%/60.3%，再CIM总减78.1%/84.8%。各架构buffers排除，且该图+CIM关闭BM2。"
+      ],
+      "analysis": [
+        "alignment-free仅阵列内部不再逐项浮点对齐，全芯片仍比较、移位、舍入并有前置量化；共同整数位格用周期和通道融合换取精度。",
+        "两个操作数分别预对齐的通用误差是w·dx+x·dw+dx·dw。小指数差统计不保证逐位正确，也不保证抵消点积的相对误差。",
+        "Booth+1/+2补偿恢复二补码负号，不恢复对齐裁掉的位，也不是ECC。",
+        "16/24b融合减少输出并行度；FP32早层利用率较高可来自更少硬件并行单元匹配小通道，不等于更高绝对吞吐。",
+        "芯片参与训练三阶段及任务结果，但仅最后10epochs和指定网络，不能称从零完整训练所有模型/优化器。",
+        "离线权重预处理依赖已知权重和复用；推理0.66%预处理开销不能直接用于动态训练权重/LLM中间张量。",
+        "统一面积收益的分母是同时存在两个专用引擎且MAC数配平的综合后基线；局部78.1%不代表整片面积同降。"
+      ],
+      "caveats": [
+        "system仍排除片外DDR3/FPGA/主机；29.2/36.5为system非macro，不能与macro面积交叉拼指标。",
+        "Fig7/13/18基线和变体为综合后评估，Fig10 SPICE，原型芯片和任务为测量；不能称所有收益均来自两个硅片对照。",
+        "非线性函数有hardware-friendly近似，batch normalization用linear normalization，不是完全原样软件算子。",
+        "无完整NaN/Inf/subnormal/舍入契约；FP32名字不证明完整IEEE一致性。",
+        "正文24b融合有每32列合并字样；48列/六8b组和Fig11结构是每3组24列融合，应按结构理解，不据该句改变阵列尺寸。",
+        "同一芯片ISSCC2022与JSSC2023版本不作为两块独立样片累计。本项目未复现RTL/硅测。"
+      ],
+      "corrections_or_upgrades": [
+        "升级为13页正式PDF全文精读。",
+        "29.2TFLOPS/W/36.5TOPS/W归属system峰值；macro46.2/57.8。",
+        "默认Mantissa+ BF16 9×8b、FP32 25×24b；预对齐损失与Booth精确补偿分开。",
+        "训练仅最后10epochs；应用能耗排除片外存储，延迟排除chip-FPGA通信。"
+      ],
+      "file_verification": {
+        "bytes": 5041058,
+        "pages": 13,
+        "sha256": "598d1dd587b86b6878cb57ec649f2a35fb12dbd691281c03623f20d88af60290",
+        "pdf_signature_valid": true
+      }
+    },
+    {
+      "ieee_id": "10477933",
+      "doi": "10.1109/JSSC.2024.3375359",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文IEEE正式原版PDF共13页（正文p1-11），渲染并视觉核对Fig3-9、12-22及Table I-II；原摘要/作者页面状态升级为正式PDF精读",
+      "source_url": "https://ieeexplore.ieee.org/document/10477933/",
+      "path": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+      "locators": [
+        "PDF p3 / 印刷p3034 / Fig3宏结构、512×128阵列、8WMAU和DBcell",
+        "PDF p4-5 / 印刷p3035-3036 / Fig4-6存储/计算时序、HFMC/LAMC真值表、CAT/WAT/FAT",
+        "PDF p5-6 / 印刷p3036-3037 / Fig7 ShareFloatv2、Fig8 FP/INT signed/unsigned周期",
+        "PDF p6-7 / 印刷p3037-3038 / Fig9 FPQ和离线/片上预处理、Fig10 LUT Tensorflow训练",
+        "PDF p7-8 / 印刷p3038-3039 / Fig11-15模拟比较、11×11分布、Fig16准确率图例",
+        "PDF p8-9 / 印刷p3039-3040 / Fig17-20实测翻转/稀疏、功耗/面积拆分",
+        "PDF p9 / 印刷p3040 / Table I及软件基线脚注（高分辨率原图核对）",
+        "PDF p10-11 / 印刷p3041-3042 / Table II Digital分类、Fig22 shmoo及0.6V未画访问时间"
+      ],
+      "architectures": [
+        "Table II明确MAC domain=Digital。DBcell由两个compact split-WL6T构成，非2b模拟多电平存储。相邻两个权重位分别使用正常/反相极性，不是同bit两份的ECC冗余。",
+        "512×128b=64Kb拆8WMAU，每WMAU4DBWMU；每DBWMU为8×128 DBcell、128FCU及CAT。HFMC处理W7/W6，LAMC处理W5至W0。",
+        "write时HWL连LBL和GBL、预充后WL/RWL选择写入；compute时HWL断开，LBL提供权重、GBL提供输入，用NOR等数字门生成部分积，没有ADC/电流求和算术读出。",
+        "HFMC高位局部乘法精确；LAMC无符号2b×2b把11×11即3×3的9改7，其他15组合保留乘积。均匀独立组合触发率1/16，是主动近似非器件故障概率。",
+        "CAT七层归约128通道，产生两路9b full-precision及三路10b approximate PSUM；WAT按权重位格合为18b并恢复权重符号；FAT按feature串行归约，图6/文字示25b通路。Fig8输出量化另标unsigned FP23b、signed FP24b及INT23，需分容器和有效位。",
+        "ShareFloatv2每cluster取最大指数为8b共享EXP，尾数+hidden转二补码、算术右移、裁8b窗口。权重离线处理，feature离线二补码加片上比较/移位；FPQ恢复符号、规格化、截断成BF16。",
+        "FP/INT共用cell array和HA，INT关闭e-comparator/FPQ。unsigned四cycle每次2b，signed FP=1+2+2+2+2共9b/5cycle，signed INT=1+1+2+2+2共8b/5cycle。FP100%/INT96.3%是此位片映射利用率。",
+        "LUT Tensorflow用真实固定点近似真值表替换Conv2d forward/backward，并用alignment layer模拟ShareFloatv2。属于误差感知训练，不是宏内完整训练引擎或ECC。"
+      ],
+      "metrics": [
+        "Table I/II：28nm、64Kb、.146mm2=706.96×206.76um，128累加通道，.6-.9V；INT8×INT8→INT23、BF16×BF16→BF16；438.35Kb/mm2。",
+        "Fig20/Table I：BF16 31.6TFLOPS/W、INT8 44TOPS/W在.6V；面积效率2.05TFLOPS/mm2、2.57TOPS/mm2在.9V。能效继承0%weight sparsity、50%feature sparsity、30%feature toggle。",
+        "Fig22及正文：.9V BF16/INT8 access6.8/5.5ns，.8V8.6/7.3ns，.7V12.3/10.3ns，.6V22.8/18.2ns（版面未标）。不能把.6V能效配.9V访问。",
+        "Table I：ResNet18 CIFAR100 BF16 75.94%对软件76.11%（−.17pp），INT8 74.51%；Yolov3 COCO mAP52.40%对53.91%（−1.51pp）；U-Net VOC2012 mIoU56.49%对59.01%（−2.52pp）。Fig16最大.41%损失仅classification。",
+        "Fig16区分软件FP、FP转换+近似、LUT训练后；Table I summary数字未明确声明逐项等于绿色LUT训练曲线，不能自动标成LUT训练后。",
+        "Fig15触发11×11占U-Net1.52%、VGG16 1.37%、Yolov3 3.74%；不等于网络精度损失。",
+        "Fig12图示internal-bandwidth1.23×、throughput2×、peripheral-overhead1.73×相对因子；正文23%/73%节约与图柱比例不是同一分母。Fig13局部HFMC/LAMC面积比1.48×、功率比1.40×，非整个宏同幅变化。",
+        "Fig17/18用所有权重固定1的设计模式：固定feature sparsity50%扫toggle，固定toggle20%扫sparsity；极低toggle相对100%最多8.07×不是网络通用收益。",
+        "Fig19在输入50%稀疏/30%toggle、weight0%稀疏下，Addertree+Indrv占71.6%功耗，CIM array+Addertree占62.8%面积。",
+        "128features片上二补码转换只仿真，100MHz需.007mm2/.66mW；改权重预充glitch损失5.2%伴至少5次复用条件，非高频更新无开销。"
+      ],
+      "analysis": [
+        "局部无符号算子a⊗b=ab−2·1[a=3,b=3]：9需4b，7只需3b；能量/布线收益来自有偏数值替代和缩窄归约。",
+        "局部−2误差按位片位置放大；完整带符号点积可能抵消，不能把无符号低估直接推广整个点积偏置，也不应假设独立零均值噪声。",
+        "预对齐裁剪、LAMC近似、FPQ截断应分别注入模型；LUT训练可降低任务损失，不能恢复任意乘法逐位正确。",
+        "全文未给存储bit翻转检测/更正、ECC冗余、故障注入或SEU测量。HFMC高位精确、二补码符号修正、LUT适配都不是硬件ECC。",
+        "原生FP/INT都共享LAMC，未报告运行时全精确旁路模式；不能把31.6峰值配假想全精度路径。",
+        "部分feature转换位于宏外，训练在Tensorflow；系统估算需另算转换、外部搬移与训练成本。",
+        "较大cluster提高共享但极值挤压保留窗口；原文32附近才明显改善是指定实验，不是普遍最优group size。"
+      ],
+      "caveats": [
+        "Fig7写Sn=en−es，右移距离例子却标正2/3；实现需区分有符号指数差与非负Delta=es−en，不直接照图写反方向。",
+        "Fig7称8b二补码MAN而Fig8 signed-FP处理9b输入；需核验小数点、hidden/符号扩展及实际信号，不能称全阶段8b。",
+        "FPQ正文写8b mantissa及hidden但图9为1.xxx+7个显式fraction，BF16接口7b fraction；保留内部计数歧义，不称BF16有8b显式fraction。",
+        "正文一处INT8 OUT，与Table I/II及Fig22 INT23 OUT不符，以表和实测图为准。",
+        "FPQ不溢出概括不保证任意BF16乘积/累加指数不溢出；无完整NaN/Inf/subnormal/rounding契约，+0/−0合并为0。",
+        "Fig11/14为simulation，LUT训练是Tensorflow算法；Fig16作者标measured、Fig17-22有宏实测，不代表从零完整片上训练。",
+        "Fig18文字的sparsity定义含混；保留原图标签及all-weights-one条件，不自行改为位1比例。",
+        "JSSC为ISSCC2023扩展，不作为两块独立样片累计；本项目未复现RTL或测试平台。"
+      ],
+      "corrections_or_upgrades": [
+        "升级为合法登录IEEE取得的13页正式PDF全文精读。",
+        "确认数字域、两个split-WL6T构成DBcell；无ECC/SEU纠错证据。",
+        "LAMC9→7为原生近似，LUT算法适配不等于全精度数学乘法。",
+        ".41pp限classification；检测/分割Table I差1.51/2.52pp。",
+        "Fig12按相对因子表达，避免1.73×误写73%整体面积节约。"
+      ],
+      "file_verification": {
+        "bytes": 3024066,
+        "pages": 13,
+        "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+        "pdf_signature_valid": true
+      }
+    }
+  ]
+}

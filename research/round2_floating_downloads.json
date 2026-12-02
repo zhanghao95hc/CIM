@@ -1,0 +1,28 @@
+[
+  {
+    "id": "arxiv:2606.08430",
+    "ieee_id": null,
+    "status": "verified_pdf",
+    "version": "author_preprint",
+    "scope": "methods_supplement_not_main_71",
+    "path": "library/04_Methods_Supplement/2026/2026_arxiv2606.08430_author.pdf",
+    "source_url": "https://arxiv.org/pdf/2606.08430",
+    "bytes": 902261,
+    "pages": 6,
+    "sha256": "9264692a7fcefb6d405171edcf9f697b643af4b48c85904e7fb0bf58cfed9715",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "id": "arxiv:2601.11292",
+    "ieee_id": null,
+    "status": "verified_pdf",
+    "version": "author_preprint",
+    "scope": "methods_supplement_not_main_71",
+    "path": "library/04_Methods_Supplement/2026/2026_arxiv2601.11292_author.pdf",
+    "source_url": "https://arxiv.org/pdf/2601.11292",
+    "bytes": 1895314,
+    "pages": 7,
+    "sha256": "e33f37ae9b65df5e16be741c08da2da23fe581a8f26e16f4034fdc73e1bc7e3b",
+    "downloaded_date": "2026-12-02"
+  }
+]

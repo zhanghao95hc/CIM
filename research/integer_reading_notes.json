@@ -1,0 +1,723 @@
+{
+  "as_of": "2026-12-02",
+  "scope": "本次恢复的整数/近似整数/可综合相关全文；附iMCU与新增公开D6CIM、SEGA-DCIM参考。未修改原报告或总台账。",
+  "method": "匿名公开HTTP读取；不使用浏览器会话或凭证。每份PDF校验%PDF头、pypdf页数及SHA256。文本阅读结合Poppler关键页视觉核验。技术评读不等同逐字校勘，也不是独立电路复现。",
+  "technical_fulltext_review_count": 5,
+  "papers": [
+    {
+      "ieee_id": "9731659",
+      "title": "DIMC: 2219TOPS/W 2569F2/b Digital In-Memory Computing Macro in 28nm Based on Approximate Arithmetic Hardware",
+      "full_text_read": true,
+      "reading_level": "阅读全文技术与测量段落，视觉核对图16.1.1至16.1.6；非逐字校勘",
+      "principle": "256×64 bitcells保存16kb二值权重；列内XNOR位乘积经过16个近似压缩器、16输入加法树和11b移位累加器。交替AND/OR替代部分全加器产生可训练补偿的确定性误差；DIMC-D使用双重近似，DIMC-S使用单重近似。",
+      "implementation_tradeoffs": [
+        "双重/单重近似压缩器比精确压缩器减少55%/40%晶体管，最坏RMSE为6.76%/4.03%；这些RMSE/PVT比较来自仿真。",
+        "12T pass-gate全加器与输入反相版本减少面积，用反相器恢复信号摆幅；必须处理阈值损失及逻辑极性。",
+        "近似感知训练前向路径模拟实际近似逻辑，反向梯度保持精确。未经相应训练，双重/单重近似的CIFAR-10精度仅25.2%/50.9%，精确对照89.6%。",
+        "MB-XNOR用每位±1的加权表示改善多位输入，但不能表示0；原文明确不支持直接使用ReLU，采用tanh/leaky ReLU。DIMC-D最终适合1b输入/1b权重；DIMC-S支持4b输入/1b权重。"
+      ],
+      "metrics_conditions": [
+        {
+          "metric": "DIMC-D energy efficiency",
+          "value": "2219 TOPS/W",
+          "conditions": "0.5 V，25°C，25% input toggle rate，1b activation/1b weight；16kb，0.033mm²",
+          "evidence": "PDF p1与p2图16.1.5/16.1.6"
+        },
+        {
+          "metric": "DIMC-S energy efficiency",
+          "value": "990 TOPS/W normalized to 1b/1b; 248 TOPS/W at 4b/1b",
+          "conditions": "0.5 V，25°C，25% input toggle；实际4b输入/1b权重，0.049mm²",
+          "evidence": "PDF p2图16.1.6"
+        },
+        {
+          "metric": "CIFAR-10 accuracy",
+          "value": "86.96% DIMC-D / 90.41% DIMC-S",
+          "conditions": "指定VGG-like模型，近似感知训练；分别1b/1b与4b/1b",
+          "evidence": "PDF p1；p2图16.1.4/16.1.6"
+        },
+        {
+          "metric": "weight update",
+          "value": "340 ns for 16kb",
+          "conditions": "0.9 V，256 cycles at752MHz",
+          "evidence": "PDF p1"
+        }
+      ],
+      "limitations": [
+        "2219 TOPS/W的二值计数不可直接对比INT8；DIMC-S归一化后峰值必须同时列实际4b/1b口径。",
+        "本会议稿实测电压扫描在25°C；五芯片分布在0.9V。不能把仿真的PVT误差比较写成所有PVT实测。",
+        "精度依赖训练与数制，不能原样替代任意预训练的精确整数模型。"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 1,
+          "location": "正文架构、训练、测量段落",
+          "finding": "实际阅读原理与测试条件"
+        },
+        {
+          "pdf_page": 2,
+          "location": "图16.1.1-16.1.6",
+          "finding": "核对压缩器、训练补偿、25%/50%TR曲线及实际/归一化口径",
+          "rendered_page": "tmp/pdfs/recovery/9731659_2.png"
+        }
+      ],
+      "source_url": "https://par.nsf.gov/servlets/purl/10342205",
+      "local_pdf": "library/01_ISSCC/2022/01B_近似数字计算/2022_9731659_author.pdf",
+      "extracted_text": "research/extracted_fulltext/9731659.txt",
+      "pdf_pages": 3
+    },
+    {
+      "ieee_id": "10266328",
+      "title": "DIMCA: An Area-Efficient Digital In-Memory Computing Macro Featuring Approximate Arithmetic Hardware in 28 nm",
+      "full_text_read": true,
+      "reading_level": "阅读技术正文PDF p1-10，核对参考文献及关键图表；非作者简历逐字精读",
+      "principle": "延伸ISSCC2022 DIMC为DIMCA1（单重近似，1-4b激活/1b权重）及DIMCA2（双重近似，1b/1b）。6T SRAM加2个pass transistors形成XNOR，近似压缩器、低晶体管数FA及MB-XNOR/训练联合优化面积、功耗与误差。新增参数化模型分析阵列规模、位宽、时分复用和近似程度。",
+      "implementation_tradeoffs": [
+        "每列256 bitcells；4b 256维输入与1b 256×64权重矩阵乘积需4个计算周期。",
+        "12T FA使用互补输入版本减少额外反相器；原文仿真在0.9V显示加法树静态/动态功耗28.9/111.9µW，数字实现仍有静态功耗。",
+        "DIMCA1算术能耗中adder tree占43.03%，compressor占38.05%，bitcell仅1.2%；存储单元密度不能代表整宏代价。",
+        "建模把256×64宏拼接并用额外加法器合并，支持degree-of-multiplexing；复用减面积而降吞吐。该设计空间部分是模型预测。"
+      ],
+      "metrics_conditions": [
+        {
+          "metric": "DIMCA2",
+          "value": "932-2219 TOPS/W; 14.4-607 TOPS/mm²; 485kb/mm²",
+          "conditions": "28nm，16kb，0.033mm²；0.5-1.1V扫描；2219 TOPS/W在0.5V、25°C、25%TR，1b/1b",
+          "evidence": "PDF p6-p7，图15、表II"
+        },
+        {
+          "metric": "DIMCA1",
+          "value": "458-990 TOPS/W and8.27-392 TOPS/mm² normalized to1b/1b",
+          "conditions": "实际4b/1b；0.049mm²，327kb/mm²；表II在0.5V给248 TOPS/W（4b/1b），实际峰值compute density98 TOPS/mm²（4b/1b）",
+          "evidence": "PDF p1,p6-p7，表II"
+        },
+        {
+          "metric": "accuracy",
+          "value": "90.41% DIMCA1 /86.96% DIMCA2",
+          "conditions": "CIFAR-10，指定VGG-like模型、MB-XNOR与近似感知训练；非通用INT8网络精度保证",
+          "evidence": "PDF p3-p6；图10-13、表II"
+        },
+        {
+          "metric": "temperature and multichip evidence",
+          "value": "5 chips at0.9V; temperature sweep roughly-15 to75°C",
+          "conditions": "期刊图16新增DIMCA2温度、泄漏测量，不能把会议稿25°C限制原封不动套到期刊稿",
+          "evidence": "PDF p6-p7图15(b)、图16(a)(b)"
+        }
+      ],
+      "limitations": [
+        "MB-XNOR不能表示0；DIMCA2在4b激活模型的精度仅78.6%，故本文限定其用于1b/1b。8/16b精确算术不是该芯片已验证能力。",
+        "DSE的独立高斯列误差、近似零均值、工艺缩放及额外加法器能耗可忽略等是假设，不能外推为实测。",
+        "有确定性近似误差；数字PVT鲁棒性不等于算术无误差，也不免除时序/漏电约束。"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "location": "II-B/II-C",
+          "finding": "FA静态功耗、近似误差、训练恢复",
+          "rendered_page": "tmp/pdfs/recovery/10266328_3.png"
+        },
+        {
+          "pdf_page": 6,
+          "location": "II-D/III",
+          "finding": "MB-XNOR边界及温度测试正文",
+          "rendered_page": "tmp/pdfs/recovery/10266328_6.png"
+        },
+        {
+          "pdf_page": 7,
+          "location": "图15/图16/表II",
+          "finding": "视觉核对归一化与实际4b/1b指标，确认温度实测",
+          "rendered_page": "tmp/pdfs/recovery/10266328_7.png"
+        },
+        {
+          "pdf_page": 8,
+          "location": "式5-13",
+          "finding": "时分复用、能效、误差模型假设"
+        },
+        {
+          "pdf_page": 9,
+          "location": "式14-17与图18-20",
+          "finding": "模型预测与实测标定区分"
+        },
+        {
+          "pdf_page": 10,
+          "location": "图21-22和V",
+          "finding": "位宽、面积与NRMSE的模型探索"
+        }
+      ],
+      "source_url": "https://par.nsf.gov/servlets/purl/10526027",
+      "local_pdf": "library/02_JSSC/2024/01B_近似数字计算/2024_10266328_repository.pdf",
+      "extracted_text": "research/extracted_fulltext/10266328.txt",
+      "pdf_pages": 12
+    },
+    {
+      "ieee_id": "10436137",
+      "title": "iMCU: A 28-nm Digital In-Memory Computing-Based Microcontroller Unit for TinyML",
+      "full_text_read": true,
+      "reading_level": "阅读全部技术正文PDF p1-9，视觉核对架构、测量和比较表；非作者简历逐字精读",
+      "principle": "32b RISC-V主机与精确数字D6CIM集群共同构成TinyML MCU，TFLite-micro软件流负责量化及部署。只加速卷积与加法，权重按层由密集DMEM加载，48KB scratchpad保留层间激活，INVEC/IMC/QUAN各64周期流水。",
+      "implementation_tradeoffs": [
+        "32KB IMC只保存一层权重，256KB DMEM保存模型；文中评估IMC面积减5倍而cycle count增加23%，体现加载开销与存储密度取舍。",
+        "宏128×128 6T bitcells；每16单元共享2个NOR乘法器，每128×8单元共享压缩器与加法树；8b 128×16维VMM需64周期，输出23b。",
+        "软件编译后预转置权重，使连续DMA顺序匹配column-major宏，避免增设能转置寻址的DMA硬件。",
+        "32b总线节能但加载成为主要延迟；图18卷积数据传输占总延迟76.01%，算术计算6.12%。",
+        "未用宏时钟门控给ResNetv1降低37%能耗；文中选25MHz host/200MHz accelerator，双时钟切换依赖host停钟。"
+      ],
+      "metrics_conditions": [
+        {
+          "metric": "end-to-end ResNetv1",
+          "value": "60.9ms /102.18µJ per inference",
+          "conditions": "0.7V；CIFAR-10，模型精度86.96%；8b激活和权重",
+          "evidence": "PDF p2,p8表II和V"
+        },
+        {
+          "metric": "macro energy efficiency",
+          "value": "43.24 TOPS/W",
+          "conditions": "0.6V、8b×8b、50%人工input sparsity；表II脚注1明确为Simulated",
+          "evidence": "PDF p5-p6和p8表II"
+        },
+        {
+          "metric": "accelerator energy efficiency",
+          "value": "8.86 TOPS/W",
+          "conditions": "0.6V、8b×8b，包含加速器；不能与宏43.24混写",
+          "evidence": "PDF p7图17(c)、p8表II"
+        },
+        {
+          "metric": "multichip",
+          "value": "15 dies at0.7V room temperature",
+          "conditions": "吞吐、能效、漏电分布；另测-15至75°C端到端能耗与延迟",
+          "evidence": "PDF p7图17(b)、p8图19"
+        }
+      ],
+      "limitations": [
+        "50%输入稀疏用于宏能效基准，作者明确指出实际模型不具有该稀疏率。43.24TOPS/W在表II标为仿真。",
+        "不能把宏级TOPS/W当整机能效；端到端还包含RISC-V、DMEM、DMA、量化和不加速算子。",
+        "本公开early-access PDF面积存在内部不一致：p8正文2.73mm²，图16标1.545×1.764mm（约2.73）；p8表II Total area却写2.03mm²。需后续正式版/作者确认，不能直接消去差异。",
+        "权重较少的层利用率低；更大网络超过32KB IMC或48KB scratchpad将增加分块与数据搬运代价。"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 3,
+          "location": "图4-6与III-B/C",
+          "finding": "只加速卷积/加法与按层加载取舍"
+        },
+        {
+          "pdf_page": 5,
+          "location": "IV-A/B",
+          "finding": "三阶段流水、64周期宏VMM与量化"
+        },
+        {
+          "pdf_page": 6,
+          "location": "图12-16",
+          "finding": "视觉核对三阶段、精确宏及die尺寸",
+          "rendered_page": "tmp/pdfs/recovery/10436137_6.png"
+        },
+        {
+          "pdf_page": 7,
+          "location": "图17-18、IV-C",
+          "finding": "视觉核对测量、DMA延迟、时钟取舍",
+          "rendered_page": "tmp/pdfs/recovery/10436137_7.png"
+        },
+        {
+          "pdf_page": 8,
+          "location": "表II脚注1、图19、V",
+          "finding": "宏能效为仿真，整机结果与15芯片统计",
+          "rendered_page": "tmp/pdfs/recovery/10436137_8.png"
+        }
+      ],
+      "source_url": "https://par.nsf.gov/servlets/purl/10526028",
+      "local_pdf": "library/02_JSSC/2024/03_系统与应用加速/2024_10436137_repository.pdf",
+      "extracted_text": "research/extracted_fulltext/10436137.txt",
+      "pdf_pages": 10
+    },
+    {
+      "ieee_id": "10268725",
+      "doi": "10.1109/ESSCIRC59616.2023.10268725",
+      "title": "D6CIM: 60.4-TOPS/W, 1.46-TOPS/mm2, 1005-Kb/mm2 Digital 6T-SRAM-Based Compute-in-Memory Macro Supporting1-to-8b Fixed-Point Arithmetic in28-nm CMOS",
+      "catalogue_status": "additional_reference_not_in_original_catalogue",
+      "full_text_read": true,
+      "reading_level": "阅读4页全文并视觉核对图2、图3、图9-11与表I",
+      "principle": "通过算术时间共享提高6T SRAM数字宏权重密度，以静态双字线、hybrid compressor adder tree和bit-first accumulation减少读出与算术切换。128×128存储阵列实现8b权重，16个HCA/BFA产生23b输出。",
+      "implementation_tradeoffs": [
+        "静态双字线无预充电并降低LBL摆幅；短16单元LBL及单端访问缓解read-upset，乘法NOR使用HVT/LVT与PN比配合低摆幅。",
+        "八个15:4压缩器处理16个8b部分乘积，额外位利用后续RCA/BFA的carry-in；HCA加TG FA共减52%晶体管，保持精确算术。",
+        "先遍历同一组权重的输入位再切换输入组，WL/LBL切换约减8倍；双向bit-serial次序减少可变位宽移位器。",
+        "时间共享需64周期完成8b 128×16维VMM；高存储密度伴随较低计算密度。"
+      ],
+      "metrics_conditions": [
+        {
+          "metric": "energy efficiency",
+          "value": "60.4 TOPS/W",
+          "conditions": "28nm，0.6V，10% input sparsity，8b multiplication/addition定义；精确输出，16kb",
+          "evidence": "PDF p3-p4图10(c)及表I"
+        },
+        {
+          "metric": "compute density",
+          "value": "1.46 TOPS/mm²",
+          "conditions": "1.1V，约360MHz；对应能效22.4 TOPS/W，不能与0.6V峰值合并为同点",
+          "evidence": "PDF p1,p4图10"
+        },
+        {
+          "metric": "macro size/weight density",
+          "value": "0.0159mm² /1005Kb/mm²",
+          "conditions": "逻辑规则绘制6T单元0.379µm²，非高密度foundry SRAM面积",
+          "evidence": "PDF p3及p4图9"
+        }
+      ],
+      "limitations": [
+        "12σ read-upset margin与100k Monte-Carlo延迟/正确性是仿真，不是百万芯片量产失效率实测。",
+        "题名写1-to-8b fixed-point；表I显示input1-8b、weight8b，应按该具体能力记录，避免误写输入与权重都可任意1-8b。",
+        "FoM对面积做28nm二次归一化并统一8b运算口径，存在模型假设；单一FoM乘积不能替代应用需求判断。",
+        "表I宏面积行单位标作µm²但数值0.0159，正文和图9明确为mm²，引用应跟随正文/图示。"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 1,
+          "location": "I/II-A与图1",
+          "finding": "架构、格式和64周期"
+        },
+        {
+          "pdf_page": 2,
+          "location": "图2-3",
+          "finding": "静态读出及精确压缩器carry-in方案",
+          "rendered_page": "tmp/pdfs/recovery/10268725_2.png"
+        },
+        {
+          "pdf_page": 3,
+          "location": "II-D/E及III",
+          "finding": "BFA、TG FA、布局与实测"
+        },
+        {
+          "pdf_page": 4,
+          "location": "图9-11与表I",
+          "finding": "视觉核对8b口径、峰值不同电压点、归一化",
+          "rendered_page": "tmp/pdfs/recovery/10268725_4.png"
+        }
+      ],
+      "source_url": "https://par.nsf.gov/servlets/purl/10526026",
+      "local_pdf": "downloads/D6CIM_ESSCIRC2023_public_nsf.pdf",
+      "extracted_text": "research/extracted_fulltext/D6CIM_ESSCIRC2023.txt",
+      "pdf_pages": 4
+    },
+    {
+      "ieee_id": "10993192",
+      "doi": "10.23919/DATE64628.2025.10993192",
+      "title": "SEGA-DCIM: Design Space Exploration-Guided Automatic Digital CIM Compiler with Multiple Precision Support",
+      "catalogue_status": "additional_reference_not_in_original_catalogue",
+      "full_text_read": true,
+      "reading_level": "阅读全文技术正文PDF p1-6与参考文献p7，视觉核对模型表、式2-3与结果图6-8；版本为arXiv作者稿",
+      "principle": "用INT乘法和预对齐FP两类模板、单元级面积/时延/能量模型及NSGA-II多目标设计空间搜索，确定列数N、并行高度H、权重共享L、每周期输入位数k；再生成网表与版图并连接商业EDA流程。",
+      "implementation_tradeoffs": [
+        "L个权重共享compute unit提高密度但降低并发；k增大缩短bit-serial周期数但增逻辑面积。",
+        "FP模板先离线对齐权重指数，运行时找输入最大指数并移位对齐尾数，再执行整数MAC和INT-to-FP转换。",
+        "需要用户提供custom basic computing unit版图/网表、PDK、标准单元与DRC/LVS规则，非零配置通用SRAM编译器。",
+        "模型把SRAM读取时延、功耗近似为0，并用NOR归一化单元成本；迁移工艺需重新标定。"
+      ],
+      "metrics_conditions": [
+        {
+          "metric": "generated layout area",
+          "value": "INT8 0.079mm²; BF16 0.085mm²",
+          "conditions": "TSMC28，8K weights，N32/L16/H128；BF16预对齐电路0.006mm²",
+          "evidence": "PDF p6图6"
+        },
+        {
+          "metric": "comparison points",
+          "value": "INT8 design A22TOPS/W/1.9TOPS/mm²; BF16 design B20.2TOPS/W/1.8TOPS/mm² (units as written)",
+          "conditions": "64K weights，0.9V，10% sparsity；设计评估，不是流片实测",
+          "evidence": "PDF p6图8与正文"
+        },
+        {
+          "metric": "generation runtime",
+          "value": "DSE30min; selected DCIM generation within1h",
+          "conditions": "Intel Xeon Gold6248 3GHz Linux，所述规格范围4K-128K weights、INT2至FP32",
+          "evidence": "PDF p6 IV"
+        }
+      ],
+      "limitations": [
+        "作者稿展示生成布局和建模/EDA结果，未给该编译器生成芯片的实测；不能把其TOPS/W写成量测芯片结果。",
+        "预对齐FP涉及尾数移位，全文未给任意IEEE逐操作舍入或exception等价性证明，不能仅凭FP16/BF16名称声称无损。",
+        "PDF p5式2、3写k-Bx≥0/k-BM≥0，但p4正文写1≤k≤Bx，p5文字又说k不能大于输入位宽，存在符号内部矛盾；复现前须核对作者代码或正式版。",
+        "p6比较引用的ISSCC2023 7.2被写为22nm/64K weights，p7参考标题明确28nm64kb；其基准口径需复核，不能据此宣布跨工艺严格优越。",
+        "能效和能量模型忽略SRAM泄漏/读出与部分连接代价；实际布线、工艺角、面积/能耗与准确率需独立验证。"
+      ],
+      "evidence": [
+        {
+          "pdf_page": 2,
+          "location": "III-A/表I",
+          "finding": "模板与生成流程输入"
+        },
+        {
+          "pdf_page": 3,
+          "location": "图3-5",
+          "finding": "位宽与共享结构、FP预对齐"
+        },
+        {
+          "pdf_page": 4,
+          "location": "表II-III与III-B",
+          "finding": "单元成本、SRAM近似零功耗/延迟"
+        },
+        {
+          "pdf_page": 5,
+          "location": "表IV-VI、式2-3、III-C",
+          "finding": "视觉核对模型及约束符号",
+          "rendered_page": "tmp/pdfs/recovery/10993192_5.png"
+        },
+        {
+          "pdf_page": 6,
+          "location": "IV与图6-8",
+          "finding": "视觉核对版图、结果口径及比较基准描述",
+          "rendered_page": "tmp/pdfs/recovery/10993192_6.png"
+        }
+      ],
+      "source_url": "https://arxiv.org/pdf/2505.09451",
+      "local_pdf": "downloads/SEGA_DCIM_2505.09451_author.pdf",
+      "extracted_text": "research/extracted_fulltext/SEGA_DCIM_DATE2025.txt",
+      "pdf_pages": 7
+    },
+    {
+      "ieee_id": "9365766",
+      "title": "An 89TOPS/W and 16.3TOPS/mm2 All-Digital SRAM-Based Full-Precision Compute-In Memory Macro in 22nm for Machine-Learning Edge Applications",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9365766/",
+        "https://ieeexplore.ieee.org/document/9365766",
+        "https://research.tsmc.com/english/collaborations/events/event/conferences-5.html",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/616c79ed5a30e36825f47818/1634499069232/isscc2021.press_kit_110620.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "failed",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "9373949",
+      "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9373949/",
+        "https://pure.kaist.ac.kr/en/publications/colonnade-a-reconfigurable-sram-based-digital-bit-serial-compute-/",
+        "https://sites.google.com/view/mslab/publications"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "9731754",
+      "title": "A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing-in-Memory Macro Supporting Wide-Range Dynamic-Voltage-Frequency Scaling and Simultaneous MAC and Write Operations",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731754/",
+        "https://ieeexplore.ieee.org/document/9731754",
+        "https://www.isscc.org/s/ISSCC2022PressKit.pdf",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/66db0f34cefda9125669e357/1725632309244/ISSCC2022AdvanceProgram%2B2-3-2022.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "failed",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "9731545",
+      "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731545/",
+        "https://ieeexplore.ieee.org/document/9731545",
+        "https://www.ai.pku.edu.cn/en/info/1191/1371.htm",
+        "https://bonany.cc/",
+        "https://www.isscc.org/s/ISSCC2022PressKit.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "9830438",
+      "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9830438/",
+        "https://www.vlsisymposium.org/wp-content/uploads/2022/04/22-program-rev6.pdf",
+        "https://ieeexplore.ieee.org/document/9830438"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "10067305",
+      "title": "A 28nm 38-to-102-TOPS/W 8b Multiply-Less Approximate Digital SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067305/",
+        "https://ieeexplore.ieee.org/abstract/document/10067305/",
+        "https://ieeexplore.ieee.org/abstract/document/10622078/authors",
+        "https://doi.org/10.1109/JSSC.2024.3433417"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "10067555",
+      "title": "A 4nm 6163-TOPS/W/b 4790-TOPS/mm2/b SRAM Based Digital-Computing-in-Memory Macro Supporting Bit-Width Flexibility and Simultaneous MAC and Weight Update",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067555/",
+        "https://ieeexplore.ieee.org/document/10067555",
+        "https://research.tsmc.com/chinese/collaborations/events/event/conferences-9.html"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "10454556",
+      "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10454556/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "10904738",
+      "title": "14.3 A 28nm 17.83-to-62.84TFLOPS/W Broadcast-Alignment Floating-Point CIM Macro with Non-Two's-Complement MAC for CNNs and Transformers",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10904738/",
+        "https://mn.cs.tsinghua.edu.cn/xinwang/PDF/papers/2025_A%2028-nm%2017.83-62.84%20TFLOPSW%20Broadcast-Alignment%20Floating-Point%20CIM%20Macro%20with%20Non-2s-Complement%20MAC%20for%20CNNs%20and%20Transformers.pdf"
+      ],
+      "local_pdf": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904738_author.pdf",
+      "extracted_text": "research/extracted_fulltext/10904738.txt",
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "downloaded",
+      "acquisition_note": "广播对齐FP作者稿已恢复，交由浮点代理阅读。"
+    },
+    {
+      "ieee_id": "10622078",
+      "title": "A Multiply-Less Approximate SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10622078/",
+        "https://nics-aim.ee.tsinghua.edu.cn/research/publications"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "11074897",
+      "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11074897/",
+        "https://www.vlsisymposium.org/wp-content/uploads/VLSI2025_Advanceprogram0422.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "11409250",
+      "title": "A 16nm, 1Mb, 1-to-8b-Configurable 444.21TOPS/W Fully Digital SRAM Compute-in-Memory Macro for Hybrid SNN-CNN Edge Computing",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11409250/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "failed",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "11409207",
+      "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11409207/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "11316899",
+      "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11316899/",
+        "https://www.vlsisymposium.org/wp-content/uploads/VLSI2025_Advanceprogram0422.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "11641834",
+      "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11641834/"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    },
+    {
+      "ieee_id": "11577204",
+      "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+      "full_text_read": false,
+      "reading_level": "本次未阅读全文；不得继承旧台账的已读标签作为本次阅读证据",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11577204/",
+        "https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf"
+      ],
+      "local_pdf": null,
+      "extracted_text": null,
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "evidence": [],
+      "limitations": [
+        "本次仅检查已有元数据、作者/机构网页及开放全文索引；没有取得/阅读全文时，不新增原理细节、图号或指标条件。"
+      ],
+      "acquisition_status": "no_open_author_copy_identified_in_this_search",
+      "acquisition_note": "OpenAlex闭源标签只表示索引状态，不证明网上不存在作者稿；本次恢复的NSF稿即不在其OA索引。"
+    }
+  ]
+}

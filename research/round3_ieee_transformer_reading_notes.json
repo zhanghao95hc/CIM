@@ -1,0 +1,187 @@
+{
+  "as_of": "2026-12-02",
+  "method": "本轮从会员浏览器已授权IEEE请求超时后延迟落盘的规范副本恢复，按DOI或PDF metadata/页数/SHA核验，提取全文并真实阅读，Poppler关键图表复核；不伪装新的网络下载，不把会议期刊重复条目计为新芯片。",
+  "papers": [
+    {
+      "ieee_id": "9931922",
+      "doi": "10.1109/JSSC.2022.3213542",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已读IEEE正式PDF技术正文、实验、结论及附表；参考文献/作者简介浏览，非逐字校勘；12页原版，关键图表实际渲染核对",
+      "source_url": "https://ieeexplore.ieee.org/document/9931922/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/02_JSSC/2023/03_系统与应用加速/2023_9931922_ieee.pdf",
+      "pdf_sha256": "4117a354f60d915fed5115461817a8513d54af4f5a3850f796a9e01b562df11a",
+      "pdf_page_count": 12,
+      "extracted_text_path": "research/extracted_fulltext/9931922.txt",
+      "locators": [
+        "PDF p1-3 / Sections I-II / Figs1-5: attention dataflow, CIM rationale, sparse patterns and system architecture",
+        "PDF p3-5 / Sections III-IV / Figs5-9: 2 SEngines + 1 DEngine, parallel/pipeline modes, block cycle = b*p clocks and pipeline evaluation",
+        "PDF p5-6 / Section V / Figs10-12: bitline transpose, 6T SRAM plus 4T NOR, 4-stage macro accumulator and local baseline",
+        "PDF p6-7 / Section VI / Figs13-14: predefined sparse mask, lifetime tracking, dynamic matching, backpressure and offchip-excluded SAS evaluation",
+        "PDF p7-8 / Section VII-A/B / Figs15-18: fabricated chip, operating points, component breakdown and FPGA/DDR3 test platform",
+        "PDF p8 / Section VII-C1 / Table I: DDR3 included for execution/speedup/energy saving, explicitly excluded for energy/token",
+        "PDF p9 / Section VII-C2/3 / Table II and Fig19: layerwise DRAM-inclusive result and cumulative technique breakdown",
+        "PDF p9 / Section VII-C4 / Fig20: simulated 1-to-8 chip scaling with a shared 12.8GB/s DDR3",
+        "PDF p9-10 / Section VII-D / Table III: normalized comparisons, projections and die-area discrepancy; Section VIII conclusion",
+        "PDF p11-12: references and author biographies browsed; ISSCC2022 conference precursor identified in reference19"
+      ],
+      "architectures": [
+        "两个SEngine和一个DEngine，每引擎16个16×256bit BLT-CIM宏，总24KB CIM；64KB input buffer、128KB global buffer、可重构流网络RSN、SAS和SIMD。FC层三个引擎并行独立输出；动态注意力使用两级流水。",
+        "QK^T阶段SEngine0生成K、SEngine1生成Q，RSN把K直接作为DEngine权重写入、Q作输入；DEngine宏可独立输出而不强制全宏归约。PV阶段SEngines合并生成V，但P=softmax(A/sqrt(dk))由global buffer载入，不是所有注意力中间值都被消除。",
+        "BLT-CIM把输入经水平bitline送入，使K块产生方向与宏的权重写入/运算方向匹配，消除基线额外transpose buffer。6T SRAM配4T NOR利用BL/BLB和存储互补关系实现数字AND；无ADC。",
+        "每16列累加器四阶段：两路16输入8b部分积相加、两路位串行shift-accumulate、INT8两输出/INT16融合一输出、最终量化。INT8/16融合额外0.77%面积/0.40%功率；BLT配置控制额外0.40%面积/0.71%功率，均按原文局部上下文使用。",
+        "SAS依据训练前确定的块稀疏mask，维护宏当前Input ID、Weight ID、Lifetime，对新Q/K块匹配驻留数据，选择输入或权重写入，使用后递减lifetime。全部DEngine宏繁忙时可能阻塞，SEngine本地buffer作为64-depth queue；不是所有mask无停顿。"
+      ],
+      "metrics": [
+        "SectionVII-A/Fig15-16：28nm，0.6-1.0V、80-240MHz、27.04-118.21mW。峰值INT8 1.48TOPS/INT16 0.37TOPS在1V240MHz；最佳INT8 20.5TOPS/W/INT16 5.1TOPS/W在0.65V125MHz。",
+        "Fig9：INT16 QK^T、N1024/dmodel256/dk16/b16，1V240MHz，含DDR3，pipeline比同设计parallel模式减少2.25×片外访问和2.14×能量。",
+        "Fig12：基线DEngine含8KB conventional CIM和8KB transpose buffer；BLT方案DEngine面积/功率改善1.26×/1.07×，每CIM写入的SRAM访问能量改善3.67×，不是整机收益。",
+        "Fig14：1V240MHz，INT16、dmodel256/dk16/b16，N1024/2048/4096，排除片外访问；SAS相对pipeline+full attention加速4.92/8.93/16.93×，能量改善3.51/6.09/11.25×。",
+        "TableI：Natural Questions，注意力INT16/FC INT8。BERT-base/large LA/SA分数0.736/0.544与0.765/0.570；相对FP32绝对差-0.012/-0.008与-0.014/-0.011，分数小数不能当相对百分比。",
+        "TableI execution/speedup/energy-saving在1V240MHz且包括DDR3。BERT-base1684ms，注意力5.22×speed/7.99×energy，整模型2.63×/2.39×；BERT-large6646ms，注意力4.27×/6.58×、整模型2.12×/1.87×。基线为同设计parallel+full attention。",
+        "TableI Energy/Token是0.65V125MHz芯片级且明确排除DDR3：BERT-base15.59µJ/输入token、large55.10µJ/输入token。TableII逐层latency/energy另为1V240MHz且含DDR3。",
+        "Fig19：BERT-base N4096，注意力基线能量比例66.41%；Sparse与Sparse+Pipeline累计注意力节能2.36/7.99×，整模型图示1.63/2.39×。",
+        "Fig20：模拟多芯片共享12.8GB/s DDR3，单节点按1V240MHz，BERT-base N4096/global+local；1→8节点时1.68→0.28s、6.06→1.09J。",
+        "TableIII规范化同28nm/1V240MHz/INT8有效MAC数，部分基线加buffer、INT16投影；最后两行区分chip-level energy和end-to-end latency，不是把各基线系统全部重新流片实测。"
+      ],
+      "analysis": [
+        "独立推导（非论文实验）：b16/p16时一个block cycle=256普通时钟，240MHz约1.0667µs；不能把Fig8块周期当作一拍。",
+        "独立复算：f=.6641时1/(f/7.99+1-f)=2.38654≈2.39；按印出f与s2.36计算1.61996≈1.62，而原图/正文标1.63，保留轻微源内不一致，不擅自改表。7.99/2.36=3.38559是流水在已稀疏基础的增益，不能把累计倍数相乘。",
+        "源内面积不一致：Fig15/正文2.14×3.19mm²算6.8266，而TableIII填6.69；0.221TOPS/mm²对应1.48/6.69。报告应保留各自来源并避免混用，未获得版图证据不判定哪个正确。",
+        "独立一般性分析：全序列QK^T+PV约2N²d MAC，单查询decode约2Nd MAC；MHA缓存2Nd元素。N1024/d512/H8/16b时score16MiB、prefill动态MM1,073,741,824MAC、decode1,048,576MAC、KV2MiB。这些是教学容量例，不是TranCIM测量。"
+      ],
+      "caveats": [
+        "BERT双向全序列实验不能当LLM自回归decode实测；µJ/输入token不是µJ/新生成token，本文无TTFT/逐步KV-cache/token-sweep实测。",
+        "global+local块稀疏改变模型注意力模式，需要精度证据；任意稀疏矩阵不自动O(N)，应限定每token窗口与global数。",
+        "Fig9与Fig14外存边界不同；TableI同表不同条目的工作点/外存边界也不同，不能按论文或表格整体打一个标签。",
+        "Fig20为模拟，不能写成实测MCM或八芯片封装；无限扩展的带宽、同步、负载不平衡未由此图证明。",
+        "去除K转置buffer不代表去除所有attention中间存储；A'/P仍使用global buffer、SIMD缩放/softmax。",
+        "JSSC扩展和ISSCC2022会议版属于同研究血缘，不能视作新增独立芯片；GPU比较还涉及FP16/INT8/16、系统边界和工作点差异。"
+      ],
+      "visual_review": {
+        "dpi": 140,
+        "pages_actually_viewed": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round3_trancim/page-01.png",
+          "tmp/pdfs/round3_trancim/page-03.png",
+          "tmp/pdfs/round3_trancim/page-04.png",
+          "tmp/pdfs/round3_trancim/page-05.png",
+          "tmp/pdfs/round3_trancim/page-06.png",
+          "tmp/pdfs/round3_trancim/page-07.png",
+          "tmp/pdfs/round3_trancim/page-08.png",
+          "tmp/pdfs/round3_trancim/page-09.png",
+          "tmp/pdfs/round3_trancim/page-10.png"
+        ],
+        "scope": "完整技术正文按提取文本阅读；实际看列示页面的原图、表格与脚注，非全12页逐字视觉校勘"
+      },
+      "new_independent_chip": false,
+      "evidence_upgrade_from": "本项前轮公开来源仅索引/无附件，本轮正式IEEE PDF恢复并读；不否定历史失败记录"
+    },
+    {
+      "ieee_id": "11074939",
+      "doi": "10.23919/VLSITechnologyandCir65189.2025.11074939",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已读IEEE正式3页会议PDF全部技术正文、Figs1-10、TableI及脚注；逐页Poppler140dpi查看，p3另240dpi核对模型表与比较边界",
+      "source_url": "https://ieeexplore.ieee.org/document/11074939/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_11074939_ieee.pdf",
+      "pdf_sha256": "8f3969094ea3961ce2ea5a56e34b198c360dc803d2a4c4cf911574b410649eae",
+      "pdf_page_count": 3,
+      "extracted_text_path": "research/extracted_fulltext/11074939.txt",
+      "identity_note": "正文各页未印DOI；规范归档已按PDF metadata ArticleID11074939、Subject正确DOI、title与首页作者核验，详见round3_recovered_browser_downloads.json。",
+      "locators": [
+        "PDF p1: abstract/introduction/overall architecture and measurement text",
+        "PDF p2 / Figs1-2: FLA overhead, outlier bitwidth imbalance and MM/NL workload ratio",
+        "PDF p2 / Figs3-5: 16-core organization, MRIL input-LUT, shift-add logic and compute-logic comparisons",
+        "PDF p2-3 / Figs6-7: collaborative input/weight reordering, normal/outlier FIFOs, baseline and OARU area/power overhead",
+        "PDF p3 / Fig8: normalized-domain reciprocal/sqrt/exponential interpolation, segment and accuracy comparison, coefficient label inconsistency",
+        "PDF p3 / Fig9: dual-mode interpolation, split 8bit K/B through INT4 MAC, resource-utilization workload sweep",
+        "PDF p3 / Fig10: actual die/mode summary, operating points, model evaluation and explicit offchip-memory exclusion",
+        "PDF p3 / Table I: macro/system distinction, INT4/INT8 vs hybrid workload, nonlinear OP definition and baseline augmentation"
+      ],
+      "architectures": [
+        "16 CIM cores、24KB global buffer、12KB CIM和OCN；每core4个MRIL CIM宏，MM模式选择4个OARU，NL模式选择NDCC。宏由4个8×48b子阵列和adder/shift/fusion构成。",
+        "MRIL按weight bit拆点积，先计算共享输入对的I0+I1，与0/I0/I1组成input LUT；同一输入对跨output channels广播，由相邻两权重bit选择LUT项。图示6输出×4bit权重重用24次，对比每weight-LUT按4bit输入重用4次，避免每输出都配置一个FLA。",
+        "OARU离线校准outlier通道bitmap，初始化重排权重，在线同步重排输入；普通INT4与outlier INT8分别FIFO聚合，最后对齐处理outlier。重排本身保持输入/权重通道配对，不删除token，量化仍非无误差。",
+        "NDCC把倒数/倒平方根归一化到mantissa[1,2)、指数归一化到fraction[0,1)，CIM分段插值Kt+B，再恢复尺度；8bit K/B拆为高低4bit两路MAC并按16位权融合。双模式CIM按MM/NL工作负载比例空间分配资源。"
+      ],
+      "metrics": [
+        "28nm，die1.30×1.20mm²=1.56，0.6-1V、85-410MHz，4.2mW@0.6V85MHz/29.8mW@1V410MHz。峰值INT4 2.52TOPS/INT8 0.63TOPS在1V410MHz；最佳能效0.65V150MHz。",
+        "Fig5计算逻辑相对traditional DCIM面积/功率降低40.7%/37.9%；相对weight-LUT方案13.3%/12.4%，不是整芯片相同比例。",
+        "Fig7 OARU：BERT-large/LLaMA2-7B speed1.72/1.68×，energy1.67/1.63×；OARU额外3.1%面积/2.2%功率；基线相同宏无OARU、输入/权重按原顺序。",
+        "Fig8 BERT-large/MNLI：原范围64段86.47分、16段36.39；归一化16段86.71、8段86.52。NDCC方案比原范围NL单元面积少74.2%，不是整片面积少74.2%。",
+        "Fig9长度512/1024/2048/4096时平均利用率baseline68.2/77.8/82.7/87.5%，dual-mode97.8/95.9/95.6/98.7%。未证明逐token decode或任意batch利用率。",
+        "Fig10最佳能效：纯INT4 macro/system186.4/145.0TOPS/W，纯INT8 macro/system46.6/36.3；NL macro/system3.79/3.06TOPS/W。面积效率纯INT4 macro/system9.88/1.62TOPS/mm²，INT8 2.47/0.41。",
+        "Fig10模型评估全部0.65V150MHz、token length4096、明确排除offchip memory；输入outlier INT8/普通INT4、weight INT4。BERT-large/MNLI top1=86.52%、较FP32下降0.27百分点，5.76s、36.7mJ、MM128.1TOPS/W、speed2.83×/energy3.97×。",
+        "同图LLaMA2-7B/WikiText2 perplexity6.16，较FP32增加0.48（越低越好），79.4s、512.8mJ≈0.51J、MM126.7TOPS/W，speed3.33×/energy3.27×。不是逐token decode能量。",
+        "Fig10累计energy improvement LLaMA2-7B MRIL1.48×、+OARU2.40×、+NDCC3.27×；BERT-large1.48/2.47/3.97×，各值相对同一baseline，不可相乘。",
+        "TableI的3.96×/5.36×模型能耗改善对应指定先前LUT/transformer CIM；给其他架构加配NL单元；与3nm表列纯INT效率及模型混合精度比较有不同适用条件。NL一个OP定义为一个非线性操作，与MM乘加的OP定义不能无说明合并。"
+      ],
+      "analysis": [
+        "独立无符号LUT例（非论文实验）：I0=3/I1=5、W0=6/W1=9，weight bit-plane选值MSB→LSB5/3/3/5，5*8+3*4+3*2+5=63。补码最高bit必须负位权，I0+I1需guard bit。",
+        "独立同步例：4个子阵列各8次行激活，outlier分散4时隙使8+4=12拍，聚合一时隙为7+2=9拍，理想1.33×；仅说明同步损失，不冒充1.68×原实验复现。",
+        "独立归一化公式：x=m*2^E，1/x=(1/m)*2^-E，1/sqrt(x)=(1/sqrt(m))*2^(-E/2)；奇指数不可简单整数截断。x12对应m1.5/E3，正确约.288675，截断E/2会给.408248。",
+        "源内Fig8指数框标1.433、同图公式约1.443，局部标签疑似印刷不一致。准确换底为log2(e)=1.442695...；归一化恒等式不消除有限段插值、参数量化、指数恢复及舍入误差。",
+        "独立8b系数融合：K35/B18/t7，高路2*7+1=15，低路3*7+2=23，16*15+23=263。低路必须保留进位，高半字须按符号解释，不能把每路输出提前截4bit。",
+        "512.8mJ/4096=125.1953125µJ/输入位置仅算术归一化，不能称新生成token能量；12KB CIM也不意味着7B权重和KV全驻留，完整外存系统能量仍需补测。"
+      ],
+      "caveats": [
+        "3页原版有芯片测量与工作负载映射指标，但未提供完整代码/外存能量账本、TTFT、steady-state decode token/s、KV-cache及batch扫描。不能将模型映射数字扩张为完整端到端LLM服务实测。",
+        "芯片、宏、纯INT4、纯INT8、混合INT4/8 MM、NL和整体模型是不同指标；126.7不是不加限定的所有精度宏峰值。",
+        "offchip memory在Fig10模型脚注明确排除；片上network/buffer不能替代片外模型权重与KV访存成本。",
+        "OARU不是无校准动态任意异常值识别，也不是token pruning；校准分布变化、FIFO开销和溢出须另测。",
+        "NDCC归一化是数学变换，线性插值仍近似；Fig8任务分数不是逐点误差上界，Fig9利用率也不是无条件始终满载。",
+        "TableI跨工艺/电压/精度/实现边界，加入NL的基线为建模比较，不等价全部比较芯片同台全系统重新实测。",
+        "Poppler240dpi渲染报告Symbol/ArialUnicode显示字体提示；所用关键数字、公式与脚注在实际PNG可读，仍不声称排除原PDF所有字体问题。"
+      ],
+      "visual_review": {
+        "dpi": 140,
+        "pages_actually_viewed": [
+          1,
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round3_llmcim/page-1.png",
+          "tmp/pdfs/round3_llmcim/page-2.png",
+          "tmp/pdfs/round3_llmcim/page-3.png"
+        ],
+        "high_resolution_review": {
+          "dpi": 240,
+          "pages_actually_viewed": [
+            3
+          ],
+          "images_actually_viewed": [
+            "tmp/pdfs/round3_llmcim/hi-3.png"
+          ]
+        },
+        "scope": "三页均实际查看，p3再240dpi核对图表与脚注；非保证所有原版文字均无印刷或渲染缺陷"
+      },
+      "new_independent_chip": false,
+      "evidence_upgrade_from": "前轮无原文证据，本轮从浏览器超时请求后正式延迟落盘PDF恢复并阅读；项目既有条目不重复计独立芯片"
+    }
+  ],
+  "pending_pdf_not_received": [
+    {
+      "ieee_id": "11509467",
+      "title": "D2CIM",
+      "status": "pdf_unavailable_html_read",
+      "reason": "正式PDF未取得，不计本文件已读PDF数量；root本轮已真实读IEEE HTML Sections I-V并保存/查看Fig9，独立证据见round3_browser_reading_notes.json，不得继续表述为完全未读原文。",
+      "html_evidence_path": "research/round3_browser_reading_notes.json",
+      "derived_report_path": "reports/D2CIM解码路径与缩放机制分析.md"
+    }
+  ],
+  "derived_report_path": "reports/Transformer预填充与解码机制分析.md"
+}

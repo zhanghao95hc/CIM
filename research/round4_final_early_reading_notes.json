@@ -1,0 +1,570 @@
+{
+  "as_of": "2026-12-03",
+  "method": "仅使用已归档9篇正式原版，不新增下载。完整读技术/测量正文及原图/脚注，并将同族会议与期刊的证据定位分别保存；非MAC算法指标不转换成MAC OP排名。3页论文p3大多仅续页die/summary，已实际查看有内容的上部；参考文献浏览而非逐字校勘。",
+  "paper_count": 9,
+  "pdf_pages_total": 27,
+  "papers": [
+    {
+      "ieee_id": "9062938",
+      "related_publication_ids": [],
+      "locators": [
+        "PDF p1 complete technical/measurement text; p2 Figs31.2.1–2: mapping, Ising local field, coefficient columns, register-spin update and random RV/RH inversion",
+        "PDF p2 Figs31.2.3–4: eight-neighbor King graph, 7bit signed serial addition, 20×24 array and coefficient/readout organization",
+        "PDF p2 Figs31.2.5–6 and footnotesA/B/C: max-cut KPI trajectory, voltage/frequency energy sweep, power comparison and normalization; comparison table separately enlarged",
+        "PDF p3 Fig31.2.7: actual65nm test-chip die and0.63×0.64mm² array"
+      ],
+      "architectures": [
+        "480个register-based spin构成20×24 King图，每点最多8邻居。系数J和局部场h预先写入SRAM；每spin9个4bit系数列（8邻居+场），共480×36=17280bit=16.875Kib。4bit系数使用−7至+7的15级，spin0/1分别代表−1/+1。",
+        "每列4个SRAM位直接接传输门XNOR和7bit加法链；九列形成局部场ΣJσ+h，其符号决定下一spin，时钟边沿写寄存器并立即广播邻居。迭代不经普通SRAM读spin/读系数/写spin三段I/O，但仍有一次系数编程和末态读出；480spin需24读出cycle。",
+        "RV和RH都为1时反转前一spin，否则采用局部场的更新结果；随机流中1的比例逐步降低代表退火温度。随机驱动来自外围水平/垂直移位流，不是量子隧穿，也未给出标准Metropolis按能差接受概率。"
+      ],
+      "metrics": [
+        "65nm、480spin、0.5–1.2V、表列核心0.5–200MHz；spin面积832µm²。能量/功率最低展示值2.85fJ/spin/update、0.18µW/spin测于0.6V/64MHz；表中1cycle/10ns更新另在100MHz，不可拼为同一工作点。",
+        "Fig31.2.6b的90.9%功耗削减是65nm、100MHz、1.1V、36bit系数的spin级读写/运算比较，不是整题解能耗下降90.9%。表的面积归一化包含spin数、系数位数和工艺尺寸平方。",
+        "Fig31.2.5给一个max-cut图案的实测KPI/退火轨迹，约数十次更新后清晰IEEE图案；未给跨实例分布、重复运行成功率、99%目标置信TTS或全图嵌入成本。"
+      ],
+      "analysis": [
+        "每spin的局部ΣJσ+h有9项，系数绝对值≤7，局部场范围≤63；7bit补码足以容纳该范围。这是结构位宽核算，不是新增故障/最优解保证。",
+        "用2.85fJ×480可得一次全阵列同步更新约1.368pJ；这里只换算原分母，未加入外围、映射/编程/读出或收敛步数。即便一次更新只需1cycle，也不能认定一个优化问题只需1cycle。",
+        "同步局部更新与随机反转并不提供每轮全局能量必降的通用证明。图示达到ground state是特定映射实例的结果；一般图需映射/嵌入到有度数和4bit范围限制的King图，不能把480spin解释为任意480变量全连接实例。"
+      ],
+      "caveats": [
+        "2.85fJ不是一次MAC OP能量，也不是一次成功最优解能量；应以问题映射、目标能量、运行预算与成功概率定义求解成本。",
+        "原稿没有给随机流独立性、种子及全部温度调度，不能将Pr(RV=RH=1)擅自改成两个边际概率之积，也不能据一条轨迹认证所有实例全局最优。",
+        "图31.2.1的No SRAM Read/Write仅指spin迭代时规避普通读写外设；系数SRAM、初始化写入和spin读出并未消失。"
+      ],
+      "title": "CIM-Spin: A 0.5-to-1.2V Scalable Annealing Processor Using Digital Compute-In-Memory Spin Operators and Register-Based Spins for Combinatorial Optimization Problems",
+      "doi": "10.1109/isscc19947.2020.9062938",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/9062938/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2020/07_非MAC与边界应用/2020_9062938_ieee.pdf",
+      "pdf_sha256": "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1453354,
+      "extracted_text_path": "research/extracted_fulltext/9062938.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_9062938/view-2.png",
+          "tmp/pdfs/final_early_9062938/view-3.png",
+          "tmp/pdfs/final_early_9062938/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "9365766",
+      "related_publication_ids": [],
+      "locators": [
+        "PDF p1 complete technical/measurement text; p2 Figs16.4.1–2: 6T+4T bit multiplier, 256×64×4bit weights, MSB-first timing and signed accumulator",
+        "PDF p2 Fig16.4.3: DVS and14T/28T FA simulation; Fig16.4.4: input-activation-zero conditional weight update and signed/unsigned column fusion",
+        "PDF p2 Figs16.4.5–6: measured toggle/voltage sweep and8b estimation stars; table enlarged to verify18ns/917GOPS/24.7TOPS/W all estimated",
+        "PDF p3 Fig16.4.7: feature summary and die photograph"
+      ],
+      "architectures": [
+        "64列，每列256个4bit权重，6T0.379µm²非push-rule存储+4T NOR位乘法。输入1–8bit MSB-first bit-serial，256路并行树归约；4bit输入4计算cycle再1累加输出cycle。",
+        "有符号权重通过首级额外FA做符号扩展；输入符号位的部分和在累加器中反相加1。4bit输入×4bit权重输出16bit，8bit输入×4bit权重20bit；4/8/12/16bit权重由多个4bit列按signed高片与unsigned低片融合。",
+        "Fig16.4.4明确input activation=0时weight update、非零时MAC；其并发是局部零输入使能条件，不是后来独立1R1W端口的任意异地址同时读写。NCHW输入/输出一致减轻层间转换，但片上层外算子/调度并未由此免费。"
+      ],
+      "metrics": [
+        "22nm、64Kib、宏0.202mm²。0.72V/25°C实测4b×4b89TOPS/W对应18%输入toggle/50%权重1；50%输入toggle时52TOPS/W。3.3TOPS及16.3TOPS/mm²同为0.72V条件。",
+        "97TOPS/W@0.68V、256×64权重0.4µs更新@0.8V、混用14T/28T FA能效提升30%、5nm能效2.8×/面积效率19×均由正文标为simulation或design assessment，不是这些条件下另测硅片。",
+        "Fig16.4.6的8b×8b18ns、917GOPS、24.7TOPS/W均带estimation星号；该表8b×8b输出24bit，与正文8b×4b20bit是不同配置，不能误报为矛盾。"
+      ],
+      "analysis": [
+        "4bit×4bit256项无符号点积最大256×15×15=57600，16bit足够；8bit×4bit最大979200需20bit；8bit×8bit最大16646400需24bit。此为表示范围核算，不含任意外部累加的自动无溢出保证。",
+        "256×64个乘加每任务按2OP/MAC为32768OP；表中4b完整任务10ns得3.2768TOPS，与打印3.3一致。该10ns对应图示五阶段时序的完整任务，不能把5cycle再额外乘一次重复降低吞吐。",
+        "89/52≈1.712倍差异来自输入活动条件，不可称稀疏率无关的原生能效。比单纯位宽或工艺排名，更需要输入toggle、权重1比例、写入条件和signed融合共同匹配。"
+      ],
+      "caveats": [
+        "完整MAC精度描述有限输入/输出范围下数字乘累加，不是任意神经网络没有量化损失或整网络完全无需外部处理。",
+        "无条件并发、5nm实测以及8b峰值实测均不能由本稿推导；新PDF补齐图16.4.4与星号脚注，不再沿用历史HTML缺图状态。"
+      ],
+      "title": "An 89TOPS/W and 16.3TOPS/mm2 All-Digital SRAM-Based Full-Precision Compute-In Memory Macro in 22nm for Machine-Learning Edge Applications",
+      "doi": "10.1109/isscc42613.2021.9365766",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/9365766/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+      "pdf_sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+      "pdf_page_count": 3,
+      "pdf_bytes": 398093,
+      "extracted_text_path": "research/extracted_fulltext/9365766.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_9365766/view-2.png",
+          "tmp/pdfs/final_early_9365766/view-3.png",
+          "tmp/pdfs/final_early_9365766/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "9731762",
+      "related_publication_ids": [
+        "9968289"
+      ],
+      "locators": [
+        "PDF p1 full text; p2 Figs15.5.1–3: conference nameReCIM,16core architecture, Mantissa+,32-input prealignment and SIMD normalization",
+        "PDF p2 Figs15.5.4–5: NEG/TWO/ZERO recoding, negative-product compensation, six8b adder groups and8/16/24bit fusion",
+        "PDF p2 Fig15.5.6 and footnotes: dense mode, system/on-chip bounds, per-image FP32 training iteration and reconstructed digital baseline; table enlarged",
+        "PDF p3 Fig15.5.7 and footnotes1–3: macro versus system energy efficiency and different high-performance/high-efficiency points"
+      ],
+      "architectures": [
+        "会议原文称ReCIM，后续JSSC为ReDCIM同族。16core各含2KB exponent、4KB mantissa缓存、IAU、BM2控制器和4宏；全局缓存32KB。IAU在32输入局部最大指数下预对齐，权重按列离线预对齐，只将Mantissa+补码有效数写入CIM；输出由SIMD正规化/舍入。",
+        "BM2以NEG/TWO/ZERO生成0/±W/±2W；4T XOR负责逐位取反、移位开关负责2W，取反后−W与−2W分别还需+1/+2补偿。六8bit列组经subarray、macro、shift-accumulate后按8/16/24bit融合，FP32高8片signed、其余unsigned。"
+      ],
+      "metrics": [
+        "28nm、64宏、12KB CIM、128KB总buffer、die3.28×2.04≈6.69mm²。0.6–1.0V/50–220MHz；最高性能1V220MHz：INT8/BF16/FP32为1.35TOPS/1.08TFLOPS/.14TFLOPS。",
+        "Fig15.5.7最佳能效0.65V95MHz：INT8宏57.8/system36.5TOPS/W，BF16宏46.2/system29.2TFLOPS/W，FP32宏5.9/system3.7TFLOPS/W；系统包含片上组件，不含外存。",
+        "Fig15.5.6在1V220MHz任务表：ResNet50 INT8 6.85ms、75.87%top1、损失−0.26%；EfficientNetB0 BF16 .94ms、76.23%、−0.05%；FP32训练20.8ms脚注特指一图一次前向、反向和梯度更新，非完整训练时间。数字基线为作者重建28nm架构，不是原7nm实物按同节点测量。"
+      ],
+      "analysis": [
+        "会议29.2/36.5标题是系统能效，和JSSC同族宏46.2/57.8不可互换；同族实物不能因会议、期刊或名称变化算两颗。期刊详解见既有浮点专题，本轮新增的是会议版本脚注证据。",
+        "预对齐使CIM只执行整数MAC，不能证明丢失的小项可被SIMD恢复。文中的value locality和低准确率损失来自目标网络，不能替代完整IEEE浮点特殊值/舍入契约。",
+        "BM2所省是编码周期与部分积数；负数补偿和跨片位权必须保留。把取反结果直接当−W会每个负编码漏1，取反2W直接当−2W会漏2。"
+      ],
+      "caveats": [
+        "一次图像训练迭代、最后若干epoch模型训练与完整云训练系统是不同范围；不因支持FP32就声称训练全流程/外存/优化器通信均实测。",
+        "56.7%/44.1%预对齐收益、71.9%/78.3% CIM替代及78.1%/84.8%共享收益为特定模块/基线比较，不可相乘成完整系统节能。"
+      ],
+      "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+      "doi": "10.1109/isscc42614.2022.9731762",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/9731762/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf",
+      "pdf_sha256": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1793589,
+      "extracted_text_path": "research/extracted_fulltext/9731762.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_9731762/view-2.png",
+          "tmp/pdfs/final_early_9731762/view-3.png",
+          "tmp/pdfs/final_early_9731762/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "9731645",
+      "related_publication_ids": [
+        "9931922"
+      ],
+      "locators": [
+        "PDF p1 full text; p2 Figs29.3.1–3: dynamic attention problem, twoSEngines+DEngine,RSN and block-cycle=b×p pipeline",
+        "PDF p2 Fig29.3.4: horizontal bitline feeding, same-direction K write,6T+4T NOR, accumulator and transpose-buffer baseline",
+        "PDF p2 Fig29.3.5: predefined pattern/lifetime, matching and configuration states; QK sparse computation comparison excludes offchip",
+        "PDF p2 Fig29.3.6 and p3 Fig29.3.7: DDR3 included for high-performance execution/speedup/energy comparisons but excluded for15.59µJ/token, dense-equivalent boundaries and clock points; table enlarged"
+      ],
+      "architectures": [
+        "三引擎各16个16×256bit宏，静态引擎生成Q/K/V，动态引擎接Q为输入、K为临时权重；RSN在注意力流水/FC并行模式重构。块周期=b×p时钟，例如b16、p16为256clock，不是一硬件周期。",
+        "BLT用水平bitline作输入，使运行时K的生成方向与写入方向对齐，省去同容量转置buffer；不是数学上免做K转置，也不是任意同宏读写无冲突。6T+4T NOR后接部分积、串行累加、INT8/16融合及量化。",
+        "SAS以预先训练的block attention mask和weight lifetime为状态，匹配新块决定输入馈送、写权重或gate；仅发出必要稠密块。O(N)来自固定global/local稀疏结构，任意密集attention不会自动线性化。"
+      ],
+      "metrics": [
+        "28nm、24KB CIM、192KB buffer、die2.14×3.19≈6.83mm²，0.6–1.0V/80–240MHz；INT8/INT16峰值1.48/.37TOPS@1V240MHz；20.5/5.1TOPS/W@0.65V125MHz。",
+        "BERT-base/large NaturalQuestions、N4096、attentionINT16/FCINT8：1V240MHz DDR3包含的时间1684/6646ms，whole-model加速2.63/2.12×、节能2.39/1.87×。15.59/55.10µJ/token另在0.65V125MHz并明确排除DDR3，为片上能量。",
+        "Fig29.3.3的2.25×外存访问减少/2.14×节能基于QK INT16、N1024、dmodel256、dk16、b16且包含DDR3；Fig29.3.5 SAS 4.92–16.93×加速/3.51–11.25×节能为N1024–4096且排除外存的计算比较。"
+      ],
+      "analysis": [
+        "15.59µJ/token乘4096可得约63.85664mJ片上BERT-base序列能量，不能除以另一个DDR3包含、不同电压的1684ms后冒充同点功率。",
+        "与已读JSSC9931922的原文边界一致：任务/系统比较和energy/token有不同外存分母。会议资料已足够定位此区别，不需要从期刊倒推会议脚注。",
+        "横向bitline与流式调度分别消除布局转置缓冲和中间结果往返；两种收益基线不同，不直接将1.26×、2.14×、16.93×相乘成整模型收益。"
+      ],
+      "caveats": [
+        "表中F1 LA/SA与AccuracyLoss以原始显示分值记录，不把小数差误作硬件算术RMSE；量化、稀疏mask和模型质量须共同评估。",
+        "这是BERT双向全序列attention，不是逐token生成式decode；µJ/token不能直接转换成含KV缓存的解码token/s或整LLM能耗。"
+      ],
+      "title": "A 28nm 15.59μJ/Token Full-Digital Bitline-Transpose CIM-Based Sparse Transformer Accelerator with Pipeline/Parallel Reconfigurable Modes",
+      "doi": "10.1109/isscc42614.2022.9731645",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/9731645/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731645_ieee.pdf",
+      "pdf_sha256": "0d969394f44feca3193cacb0d05c8135e1bd4de896359ebb00b73f8b2feba518",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1247269,
+      "extracted_text_path": "research/extracted_fulltext/9731645.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_9731645/view-2.png",
+          "tmp/pdfs/final_early_9731645/view-3.png",
+          "tmp/pdfs/final_early_9731645/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "10067842",
+      "related_publication_ids": [
+        "10226612"
+      ],
+      "locators": [
+        "PDF p1 full text; p2 Figs16.1.1–3: attention/token/bit taxonomy,LRES pattern reordering and utilization example",
+        "PDF p2 Fig16.1.4: previous-layerCLS top-n pruning,modal weight distribution,phase overlap and time-sharing4:1 array",
+        "PDF p2 Fig16.1.5: eight-element EB example,bit positions/weight left shifts and4bit shift limit",
+        "PDF p2 Fig16.1.6/p3 Fig16.1.7 and footnotes: ViLBERTVQA scores/token lengths,offchip exclusion,bit-only low versus hybrid-sparse high efficiency; table enlarged"
+      ],
+      "architectures": [
+        "16core各8个EBB宏、64KB IB与128KB GB。LRES存已训练attention pattern，按行/列相似与差异重排Q/K顺序，缩短复用距离，不是自动删除任意attention依赖。",
+        "RTP用前层CLS score选当前层top-n token，MACN按两模态长度/维度动态分配StageS/StageD，在同宏4:1存储结构保存多组模态权重并时分切换，重叠QY与KX。剪枝/分配有模型与共存容量条件。",
+        "EBB检测8输入有效位，借短输入空槽传送长输入位，cross-shift选择原权重并移正确位权，限制4bit内移位；INT16融合两路INT8。它压缩调度空槽，不是近似删除长输入高位。"
+      ],
+      "metrics": [
+        "28nm、128KB CIM、192KB buffer、14.36mm²，0.6–1.0V/85–275MHz。峰吞吐3.55INT8/.89INT16TOPS@1V275MHz；最高EE101.1/60.3TOPS/W@0.7V160MHz依赖ViLBERT-base attention-token-bit混合稀疏。",
+        "表列能效低点48.4/12.1TOPS/W脚注为仅bit稀疏，高点为hybrid sparse；该范围不是仅扫VDD形成的dense电路曲线。1OP为一乘或一加，5nm对照INT16数字由其他精度投影，不是原稿直接测得。",
+        "ViLBERT-base/large VQAv2.0，NX4096、NY1024，attentionINT16/FCINT8；scores70.23/71.48、相对FP32损失−.17/−.23，2.24/7.72µJ/token与268/925ms均在.7V160MHz并排除片外存储。整模型节能5.61/6.49×相对本芯片不启用所提特征基线。",
+        "LRES局部例utilization4.16×/total speed2.39×，token单模态2.13×、跨模态含overlap2.67×，EBB对softmax/GELU-MM为2.38/2.20×，整encoder1.58×；不同例子不能相乘为整模型收益。"
+      ],
+      "analysis": [
+        "片上2.24µJ/token不能与TranCIM BERT15.59直接声称同任务6.96×提升；本表对TranCIM重映射到ViLBERT的对照为12.55µJ/token，才对应5.61×。",
+        "本会议Fig16.1.5采用8元素例，后读期刊Fig13采用另一个4元素位均衡例；实现测试应固定各自位表，不能把不同例子的图号/位移混为同一实验。",
+        "位均衡自身可保持原整数点积，但token/attention选择和INT量化仍改变模型；“不引入额外位均衡误差”不等于整个混合稀疏模型无精度代价。"
+      ],
+      "caveats": [
+        "0.7V最佳能效与1V峰吞吐分开；48.4到101.1还改变稀疏级别，不可全解释成电压或工艺收益。",
+        "同族JSSC10226612已详细精读，本次会议核对不增加独立芯片。跨模态权重能共存不代表所有模型容量无限，端口与共享调度仍需合法。"
+      ],
+      "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+      "doi": "10.1109/isscc42615.2023.10067842",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/10067842/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2023/03_系统与应用加速/2023_10067842_ieee.pdf",
+      "pdf_sha256": "e8c21415ec68d64754b712498c2d9b3132754c36a2f0d21b41e7d9d050d892d2",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1891494,
+      "extracted_text_path": "research/extracted_fulltext/10067842.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_10067842/view-2.png",
+          "tmp/pdfs/final_early_10067842/view-3.png",
+          "tmp/pdfs/final_early_10067842/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "10067285",
+      "related_publication_ids": [
+        "10555118"
+      ],
+      "locators": [
+        "PDF p1 full text; p2 Figs16.4.1–3: fourchipletSpG/SpA andREGM eviction/reduction reuse",
+        "PDF p2 Figs16.4.4–5: nonzero-ID intersection,OP-based assignment,inputFIFOlookahead,BoothFP32 andoutput row merge",
+        "PDF p2 Fig16.4.6 and footnotes:3.7/2.3nJ gather,offchip-excluded energy,simulated prior MCM comparison,dense low/sparse high; table enlarged",
+        "PDF p3 Fig16.4.7: actual MCM and singlechip package,die3.88×3.20mm²,macro capacity and clock footnotes; native die/table crop additionally viewed"
+      ],
+      "architectures": [
+        "每chiplet8core，各4个ILA宏；每宏16个16×128bit子阵列，16行共享4个FP32子阵列乘法器。256KB IB含索引/值，256KB GB，CIM128KB。SpG先获取归约特征，SpA再用汇聚特征与稀疏权重计算。",
+        "REGM按访问计数阈值保留高复用特征和归约结果，低频项进evictionFIFO；重排/分区减少跨chiplet通信。EOCI交集GT非零列ID与WT非零行ID，按有效MAC数分配到最空core/子阵列，不是仅平分权重行数。",
+        "ILA每周期读2个非零输入，分发到16个子阵列FIFO，准备好后共同激活；Booth处理有效数，随后按指数规格化。outputmerger按行索引归并对应partial sums，不能把多输出写冲突视为无成本。"
+      ],
+      "metrics": [
+        "28nm、singlechip12.42mm²、512KB buffer+128KB CIM、0.6–1V/115–290MHz、320Mb/schipletinterface。Fig16.4.7已展示四芯片真实MCM照片，不能说期刊前只有仿真概念。",
+        "峰值INT8 .89TOPS(single)/3.56TOPS(MCM)，FP32 .09/.37TFLOPS@1V290MHz；FP32 8.3TFLOPS/W、INT8 85TOPS/W最佳点.65V175MHz，低点1.3/13.1为dense，高点稀疏模型峰值。",
+        "四芯片、FP32、.65V175MHz：GCNPubmed2.11ms/3.7nJperGather/7.6TFLOPS/W，DLRMMovieLens2.07ms/2.3nJperGather/6.4TFLOPS/W；节能4.58/3.52×。图6脚注3明确能量排除片外存储。",
+        "GCN total .31mJ（图7更精确.312mJ），DLRM.301mJ；priorFP32MCM1.76mJ/35.1nJperGather是模拟比较。8.3为algebra峰值，不是全GCN的3.7nJ/Gather倒数换算。"
+      ],
+      "analysis": [
+        "128KB CIM可由8×4×16×16×128bit/8核算；四chiplet容量不能标作一颗chiplet容量，单芯片与四芯片峰吞吐须分开。",
+        "当GT列k有a个非零、WT行k有b个非零，乘积项数为a×b；因此权重行数相同不保证工作量均衡。例a1/b10与a10/b10需10与100MAC，是结构教学例，不是论文额外实验。",
+        "与JSSC10555118互证，本会议已确认MCM实物、REGM/EOCI/ILA和offchip-excluded分母；不把期刊版本重新算独立芯片，也不把3.7nJ当任意长度Gather统一常数。"
+      ],
+      "caveats": [
+        "算法降低外部访问次数不代表表中nJ/mJ计入DRAM；须区分通信事件优化和能量分母。",
+        "稀疏效率、dense吞吐、spG一次Gather及spA一次FP加/乘不是同类分子；原文未在所有模型/图形下证明无冲突满载。"
+      ],
+      "title": "TensorCIM: A 28nm 3.7nJ/Gather and 8.3TFLOPS/W FP32 Digital-CIM Tensor Processor for MCM-CIM-Based Beyond-NN Acceleration",
+      "doi": "10.1109/isscc42615.2023.10067285",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/10067285/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2023/03_系统与应用加速/2023_10067285_ieee.pdf",
+      "pdf_sha256": "04575dbffe7ba71dc5239473c93321f0f5a6d22faac605690b79058dc97b3312",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1913014,
+      "extracted_text_path": "research/extracted_fulltext/10067285.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_10067285/view-2.png",
+          "tmp/pdfs/final_early_10067285/view-3.png",
+          "tmp/pdfs/final_early_10067285/table-detail.png",
+          "tmp/pdfs/final_early_10067285/die-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "10454308",
+      "related_publication_ids": [
+        "11495425"
+      ],
+      "locators": [
+        "PDF p1 full text; p2 Fig20.2.1: denseINT/sparseFPdelta split,FID at sampling-step counts; Fig20.2.2: recover/difference loop andheterogeneous datapaths",
+        "PDF p2 Figs20.2.3–4: sign-magnitude radix8 dualunsignedtrees and4cell8T exponentBoolean read/reference sensing plusdigitalManPE",
+        "PDF p2 Fig20.2.5: exponentzero approximation,CAM search,sparsity index,SA/RBL gating; Fig20.2.6 with footnotes:50stepFID,U-Net scope,offchip exclusion andclock conditions; table enlarged",
+        "PDF p3 Fig20.2.7 and footnotes1–3:macro/system peaks,230.88/252.81mJ50steps,autoencoder/decoder exclusion; additionalreferences read"
+      ],
+      "architectures": [
+        "邻近去噪步同层激活之差分成denseINT10 delta与sparseFP16/BF16 delta，分别送SMB-CIM和4Op-ECIM+ManPE；线性结果需加回上一步状态，非线性后再生成下一层delta。不能把不同时间步的绝对激活直接当小整数。",
+        "SMB以SM权重、radix8有重叠4bit输入组编码0/±W/±2W/±3W/±4W，正负双unsigned树以移位两份W相减实现3W，例如−3W=W−4W；三位有效推进并非四倍吞吐。",
+        "4Op-ECIM以8T多行/多读口求指数Boolean项，RBL使用参考电压感知，再由20T全摆幅FA/NMEA求两指数和及差，ManPE做尾数乘法和FP32归约；它是异构数据通路，不能以SMB数字MAC直接替代指数支路的感测条件。",
+        "指数全0的FPdelta近似为0，CAM样式一次128指数搜索生成sparsityindex；SACA把更稀疏的相邻行放到可同时关闭RBL预充与SA的路径。subnormal被一并近似掉，不能声称完整保留浮点特殊值。"
+      ],
+      "metrics": [
+        "28nm、1.87×1.96≈3.67mm²、200KB SRAM、288KibSMB+64KibECIM，.6–1V50–540MHz。system74.34BF16/67.89FP16TFLOPS/W@.65V120MHz；峰吞吐6.636BF16/4.424FP16TFLOPS@1V540MHz。SMB单宏80.3是FP16，不是BF16或全异构系统。",
+        "Fig20.2.6 50step FP16 U-Net：ImageNet64²/CIFAR10 32²/CelebA64² FIDbaseline20.73/7.02/7.33，chip20.78/7.04/7.39；time18.380/4.656/18.378s在1V540MHz，system65.73/58.01/67.89TFLOPS/W在.65V120MHz。FID越低越好，差.05/.02/.06是FID点，不是分类百分比。",
+        "Fig20.2.6脚注1排除片外访问、脚注5只测SDv1.5U-Net；Fig20.2.7脚注3进一步明确不含autoencoder/decoder。50step总能230.88mJ BF16/252.81mJ FP16属此core范围，不能当完整图像生成全部模块。"
+      ],
+      "analysis": [
+        "SMB位宽/Booth推进、低翻转符号幅值和跨步差分各有不同基线；整体0.08能量/0.17时间为组合方案，不能单独归给一个宏。",
+        "指数0门控是有损数据规则，不能以没有ADC数值乘累加误差宣称整个diffusion质量完全相同。FID和50step累积结果是比单层RMSE更贴合任务的检查。",
+        "JSSC11495425同族已在扩散专题详细精读；本会议也已明文给出AE/decoder及offchip排除。MTDiff后续按另一系统分母重算的Denim能效不能反向改写成这里原打印74.34。"
+      ],
+      "caveats": [
+        "正文引言A100256²50step示例与本表32²/64²、core-only测量范围不同，不直接用两个时间/功率得整模型公平GPU加速。",
+        "微小delta、余量FP支路和线性状态恢复不保证任意模型/采样步数无误差；完整浮点特殊值/状态存储和外部控制能量未由三页公开细化。"
+      ],
+      "title": "20.2 A 28nm 74.34TFLOPS/W BF16 Heterogeneous CIM-Based Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+      "doi": "10.1109/isscc49657.2024.10454308",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/10454308/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2024/03_系统与应用加速/2024_10454308_ieee.pdf",
+      "pdf_sha256": "44eebd8dc04a12c4ecb9ec65bc428af3c716d01357fb74922b6e2e8def44d2b9",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1588412,
+      "extracted_text_path": "research/extracted_fulltext/10454308.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_10454308/view-2.png",
+          "tmp/pdfs/final_early_10454308/view-3.png",
+          "tmp/pdfs/final_early_10454308/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "10454397",
+      "related_publication_ids": [],
+      "locators": [
+        "PDF p1 complete technical/measurement text; p2 Figs30.3.1–2:3SATcondition,60VPE,32clausecolumns,signedcontributions andsumzero inversion",
+        "PDF p2 Fig30.3.3:uncorrelated variable mapping,random initialization,12column phases andglobal satisfaction loop; Fig30.3.4:TV50=11t1+t2 and1000-run timing-accuracy experiment",
+        "PDF p2 Fig30.3.5:SATLIBproblem1–100,20/50variable budgets,iteration versus solvability/energy; Fig30.3.6 footnotesA–F definesaccuracy,solvability,time,energy; table separately enlarged",
+        "PDF p3 Fig30.3.7:65nm die,1.118×.998mm²,60×3936bitSRAM andsupplysummary"
+      ],
+      "architectures": [
+        "65nm60VPE按5×12排列。每VPE有32clausecolumns、加法树、变量寄存器/更新逻辑；SRAM保存变量选择/存在及literal符号，变量状态在寄存器广播，迭代不使用普通SRAM外设改写变量。",
+        "一个3SAT clause在另外两literal都不满足时，按当前变量以正/负literal出现输出+1/−1，否则输出0；32项求和，正则设变量1、负设0、零则翻转原变量。零和既可能局部已满足，也可能正负需求抵消，故必须结合全局SAT终止检查。",
+        "离线把不共享clause的变量放同一列，最多5个并行更新，12列依次用多相时钟处理。uf50-218例50变量占60VPE的83.33%，每VPE最多32关联clauses也限制可映射实例；扩为10×12解100变量是可扩展示意，不是本次流片100变量实测。",
+        "运行以随机初始化开始、整列序列更新和迭代，满足全部clauses才停止；不是标准WalkSAT逐次随机选unsatisfiedclause，更不是能证明UNSAT的完备SAT判定器。"
+      ],
+      "metrics": [
+        "65nmLP核心1.118×.998≈1.116mm²、60×3936bit=230.625Kib；core1–1.4V、nominal1.2V、I/O2.5V。SATLIBuf20-91/uf50-218的clause/variable=4.55/4.36；难度来自特定基准族，非任意同规模CNF都等难。",
+        "Fig30.3.4在1.2V室温、uf50-218problem1、每点1000iterations中，TV50=220ns时得到100%accuracy；160/180/200ns为.6/10.5/98.9%。这检验时序致错，并非所有50变量实例100%可解。",
+        "Fig30.3.5 problem1–100：20var91clause100%solvability=7µs/2.1nJ，50var218clause98%=18.7µs/20.8nJ@1.2V；放宽为80%/68%时为1µs/.3nJ和5.1µs/5.7nJ。",
+        "图6footnoteC accuracy=得到满足全部clauses解的概率；D solvability=给定时间内解出的3SAT实例数/比例；E/F是找到收敛解的平均时间/能量。图5每iteration预算20var.5µs、50var1.7µs；不能与一个column update或220ns整50变量更新混同。"
+      ],
+      "analysis": [
+        "50变量一轮更新220ns对应227.27Mvariableupdates/s，仅衡量变量更新；18.7µs是达到所报基准solvability的更长预算，不能以220ns替代TTS。",
+        "选择无共享clause变量并行避免同列对同一约束的同步竞争，但仍需变量关联图、映射、32clause容量及后续列依赖；映射时间/数据配置成本未在表中逐项单列。",
+        "对一个固定实例若每次独立重启成功率为p、固定runbudgett，目标成功率q需R=ceil(log(1−q)/log(1−p))，TTS=R×t加初始化等开销。这是通用分析；图中98%是实例集合solvability，不能直接当每个实例独立重启p代入。",
+        "有满足全部clause的assignment可直接验证SAT；预算结束未找到解只表示本次搜索失败，不能证明UNSAT，也不证明所有CNF或所有随机种子可解。"
+      ],
+      "caveats": [
+        "Fig6的100%accuracy与98%solvability分母不同，不能合并成98%答案正确/2%错误；求解失败与输出错误需分别记录。",
+        "相对prior38×时间/53×能量比较涉及50var218clause与prior60var258clause，基准规模/成功率不同；不是同实例同目标概率的严格统一TTS比较。",
+        "列分相和额外末列反馈t2是正确性条件；不能把单个门延迟或最高VPE更新速率改名为SAT TOPS/W。"
+      ],
+      "title": "30.3 VIP-Sat: A Boolean Satisfiability Solver Featuring 5×12 Variable In-Memory Processing Elements with98% Solvability for50-Variables218-Clauses3-SAT Problems",
+      "doi": "10.1109/isscc49657.2024.10454397",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/10454397/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2024/07_非MAC与边界应用/2024_10454397_ieee.pdf",
+      "pdf_sha256": "9c0761ebc1f5a36f88630fc11a0d29edc18a228bd7f47ee57e9bcbdcd637af38",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1521381,
+      "extracted_text_path": "research/extracted_fulltext/10454397.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_10454397/view-2.png",
+          "tmp/pdfs/final_early_10454397/view-3.png",
+          "tmp/pdfs/final_early_10454397/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    },
+    {
+      "ieee_id": "10904805",
+      "related_publication_ids": [],
+      "locators": [
+        "PDF p1 full text; p2 Figs14.7.1–2:dynamic wavefront,32×32 eight-neighborarray,START/END DDS andmemory-write/search/read stages",
+        "PDF p2 Fig14.7.3:first-arrival latch,14bitSRAM_F/SRAM_R,3bitTJLdelay,diagonal sqrt2 delay andjunctionfeedback",
+        "PDF p2 Fig14.7.4:OPC rowprecharge,holdtime/capacitance tradeoff andtraceback toexternalPC/cache; Fig14.7.5:1024²SanFranciscocoarse/fine example",
+        "PDF p2 Fig14.7.6:leakage-failure plot andnode/TTS/energytable withshort/longtaskfootnotes; table separately enlarged; p3 Fig14.7.7:die andkeysummary plusreferences"
+      ],
+      "architectures": [
+        "每PE与8邻居连接，14个SRAM位中6个保存EN/START/END/TJL[2:0]，8个方向位保存最早到达路径；搜索动态状态由MOS电容/动态逻辑保持。SRAM_F为6T+inverterdriver，SRAM_R另有局部写入/reset。",
+        "START与END同时发波，三位信号标记到达及波源；PE接受首到信号、记录方向、阻止后到覆盖，TJL延迟链表达拥堵成本，斜向延迟为直向的sqrt2倍。两波会合时反馈row/column定位junction并停止，再从junction向两端读取方向追踪。",
+        "OPC从两起点所在行向相邻行提前预充，传播略快于搜索波，缩短动态节点等待，作者给1.49×holdtime、1.35×电容需求、1.32×面积改善。它缓解泄漏而不消除有限保持窗口。",
+        "大图TsCFP先迭代分辨率得到清晰coarsemap，再分32×32段求coarse路径，沿该路径生成/连接fine段；PC/控制器参与预处理、地图写入和方向读出，不是1024²所有节点同时物理驻留在32²宏。"
+      ],
+      "metrics": [
+        "28nm、32×32PE、0.9V，macro约.228mm²、表列PE213.6µm²。searchrate3670Mnode/s，69.4fJ/node；物理node delay .45/.64ns，DDS归一化 .22/.32ns，短(<50L)/长(>100L)任务TTS11.4/25.3ns、15.53/71.06pJ。",
+        "Fig14.7.6给可解动态保持窗口<84ns/<360L，较长螺旋例Map5因leakage失败；不是任意迷宫长度均可运行。TJL=111最慢，方向传播有延迟与PVT要求。",
+        "1024×1024 SanFrancisco示例：6个coarsesearch+45个finesearch汇总373.82ns、512.5pJ、输出路径1279.8L。图中pJ是能量，不能按图示Power字样当作瓦特。",
+        "FoM=searchrate/(energypernode×PEsize)为作者定义的多目标比值，不是MAC效率；图文给相对提升31.49/31.78及2.148e7/2.172e7存在显示差别，不从这些近似数字再推更精确统一排名。"
+      ],
+      "analysis": [
+        "3670Mnode/s倒数约.27248ns，和.22ns不是同一定义：后者为DDS归一化node delay；不能把各自最优值拼为时钟周期、一次完整任务时延或实际逐节点串行速度。",
+        "69.4fJ×1024≈71.0656pJ，与长任务71.06pJ相符，说明node归一化可与阵列规模关联；不证明每个访问节点恒定69.4fJ，也不代表整机器人一次规划只耗69.4fJ。",
+        "正传播延迟下首到机制对应波前最小到达时间，但本三页稿没有给TJL量化、方向、首次会合停止、PVT/保持及coarse/fine裁剪联合下的全图最短路证明；本轮记录作者路径与实验，不升级为所有地图的全局最优证书。",
+        "终点可达、返回路径满足障碍/方向规则、路径长度是否最短、给定保持窗口内能否完成是四种不同验收。地图I/O、PC转换与traceback的完整能量/时间未由峰值node指标逐项列出。"
+      ],
+      "caveats": [
+        "这是动态逻辑/时间传播的寻路CIM边界案例，不是SRAM精确MAC；延迟链和MOS电容保持影响搜索正确性，不用无ADC一词自动证明任意PVT下结果精确。",
+        "69.4fJ/node、TTS与FP32/INT8一次乘/加的OP分母没有统一映射，禁止直接并入TOPS/W排行榜。",
+        "作者称shortest path并给示例，但没有跨地图成功率/相对参考最短路误差统计或完整外部系统能量；粗细分段路径不能自动当全局最优证明。"
+      ],
+      "title": "14.7 NeuroPilot: A 28nm, 69.4fJ/node and 0.22ns/node, 32×32 Mimetic-Path-Searching CIM-Macro with Dynamic-Logic Pilot PE and Dual-Direction Searching",
+      "doi": "10.1109/isscc49661.2025.10904805",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页PDF技术/测量正文及图表脚注，参考文献浏览；全部3页已Poppler渲染，实际查看p2全部Figs1–6、p3Fig7，关键比较表另以原分辨率裁图放大；非仅HTML、摘要或题名。",
+      "source_url": "https://ieeexplore.ieee.org/document/10904805/",
+      "source_type": "existing_verified_ieee_pdf_no_new_download",
+      "local_pdf_path": "library/01_ISSCC/2025/07_非MAC与边界应用/2025_10904805_ieee.pdf",
+      "pdf_sha256": "3ac61c31ef5643a45d927f9b76000cb333e1d9331a5aa4224b285a2065cbd79c",
+      "pdf_page_count": 3,
+      "pdf_bytes": 1621848,
+      "extracted_text_path": "research/extracted_fulltext/10904805.txt",
+      "visual_review": {
+        "render": "Poppler PNG longestside3200px, keytable native crop",
+        "pages_rendered": [
+          1,
+          2,
+          3
+        ],
+        "pages_actually_viewed": [
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/final_early_10904805/view-2.png",
+          "tmp/pdfs/final_early_10904805/view-3.png",
+          "tmp/pdfs/final_early_10904805/table-detail.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "independent_hardware_reproduction": false
+    }
+  ]
+}

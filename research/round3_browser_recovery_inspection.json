@@ -1,0 +1,193 @@
+[
+  {
+    "source_path": "D:\\Download\\A_16nm_1Mb_1-to-8b-Configurable_444.21TOPS_W_Fully_Digital_SRAM_Compute-in-Memory_Macro_for_Hybrid_SNN-CNN_Edge_Computing.pdf",
+    "source_filename": "A_16nm_1Mb_1-to-8b-Configurable_444.21TOPS_W_Fully_Digital_SRAM_Compute-in-Memory_Macro_for_Hybrid_SNN-CNN_Edge_Computing.pdf",
+    "bytes": 2687815,
+    "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+    "mtime_utc": "2026-12-02T14:52:12.629203+00:00",
+    "pdf_header_valid": true,
+    "pages": 3,
+    "first_two_page_dois": [
+      "10.1109/aicas51828.2021.9458572",
+      "10.1109/cvpr.2016.90",
+      "10.1109/cvpr.2018.00474",
+      "10.1109/iscas56072.2025.11043929",
+      "10.1109/isscc42615.2023.10067289",
+      "10.1109/isscc42615.2023.10067497",
+      "10.1109/isscc49657.2024.10454556",
+      "10.1109/isscc49663.2026.11409250",
+      "10.1109/jssc.2023.3270442",
+      "10.1109/tcsi.2024.3480350",
+      "10.1609/aaai.v34i07.6787",
+      "10.23919/vlsitechnologyandcir65189.2025.11074927"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "526  •  2026 IEEE International Solid-State Circuits Conference\nISSCC 2026 / SESSION 30 / COMPUTE-IN-MEMORY / 30.8\n979-8-3315-8936-3/26/$31.00 ©2026 IEEE\nSpiking neural networks (SNNs) [1] have demonstrated superior energy efﬁciency in event-\ndriven applications such as event-based vision and audio processing, while convolutional \nneural networks (CNNs) [2-3] provide high accuracy in image and voice recognition tasks \nat the edge. Hybrid SNN-CNN models [4-6] have shown promise in balancing accuracy and \ncompute energy, enabling robust edge infe"
+  },
+  {
+    "source_path": "D:\\Download\\A_28-nm_64-kb_31.6-TFLOPS_W_Digital-Domain_Floating-Point-Computing-Unit_and_Double-Bit_6T-SRAM_Computing-in-Memory_Macro_for_Floating-Point_CNNs.pdf",
+    "source_filename": "A_28-nm_64-kb_31.6-TFLOPS_W_Digital-Domain_Floating-Point-Computing-Unit_and_Double-Bit_6T-SRAM_Computing-in-Memory_Macro_for_Floating-Point_CNNs.pdf",
+    "bytes": 3024066,
+    "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+    "mtime_utc": "2026-12-02T14:46:44.613897+00:00",
+    "pdf_header_valid": true,
+    "pages": 13,
+    "first_two_page_dois": [
+      "10.1109/jssc.2024.3375359"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "3032 IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 59, NO. 9, SEPTEMBER 2024\nA 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain\nFloating-Point-Computing-Unit and Double-Bit\n6T-SRAM Computing-in-Memory Macro\nfor Floating-Point CNNs\nAn Guo, Graduate Student Member, IEEE , Xi Chen, Graduate Student Member, IEEE , Fangyuan Dong,\nXingyu Pu, Dongqi Li, Jingmin Zhang, Xueshan Dong, Hui Gao\n , Yiran Zhang, Bo Wang\n ,\nJun Yang\n , Member, IEEE, and Xin Si\n , Member, IEEE\nAbstract— With the rapid advancement of artificial intelli-\ngence (AI), computing-in-memory (CI"
+  },
+  {
+    "source_path": "D:\\Download\\A_3_nm_FinFET_125_TOPS_W-29_TFLOPS_W_90_TOPS_mm2-17_TFLOPS_mm2_SRAM-Based_INT8_and_FP16_Digital-CIM_Compiler_With_Support_for_Multi-Weight_Update_Cycle.pdf",
+    "source_filename": "A_3_nm_FinFET_125_TOPS_W-29_TFLOPS_W_90_TOPS_mm2-17_TFLOPS_mm2_SRAM-Based_INT8_and_FP16_Digital-CIM_Compiler_With_Support_for_Multi-Weight_Update_Cycle.pdf",
+    "bytes": 2497023,
+    "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+    "mtime_utc": "2026-12-02T14:28:41.614992+00:00",
+    "pdf_header_valid": true,
+    "pages": 11,
+    "first_two_page_dois": [],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "1502 IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 61, NO. 4, APRIL 2026\nA 3 nm FinFET 125 TOPS /W-29 TFLOPS/W,\n90 TOPS/mm2-17 TFLOPS/mm2 SRAM-Based\nINT8, and FP16 Digital-CIM Compiler With\nSupport for Multi-Weight Update /Cycle\nHaruki Mori\n , Member , IEEE, Je-Min Hung\n , Wei-Chang Zhao, Kinshuk Khare, Brian Crafton, Member , IEEE,\nHiroaki Ishii\n , Cheng-En Lee, Member , IEEE, Xiaochen Peng, Xiaoyu Sun\n , Yorinobu Fujino, Chia-Jung Tsen,\nVineet Joshi, Chao-Kai Chuang, Takeshi Hashizume, Chia-Fu Lee, Tan-Li Chou,\nKerem Akarvardar\n , Senior Member "
+  },
+  {
+    "source_path": "D:\\Download\\A_5-nm_254-TOPS_W_221-TOPS_mm2_Fully-Digital_Computing-in-Memory_Macro_Supporting_Wide-Range_Dynamic-Voltage-Frequency_Scaling_and_Simultaneous_MAC_and_Write_Operations.pdf",
+    "source_filename": "A_5-nm_254-TOPS_W_221-TOPS_mm2_Fully-Digital_Computing-in-Memory_Macro_Supporting_Wide-Range_Dynamic-Voltage-Frequency_Scaling_and_Simultaneous_MAC_and_Write_Operations.pdf",
+    "bytes": 755384,
+    "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+    "mtime_utc": "2026-12-02T14:31:46.864738+00:00",
+    "pdf_header_valid": true,
+    "pages": 3,
+    "first_two_page_dois": [
+      "10.1109/isscc42614.2022.9731754"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "186 •  2022 IEEE International Solid-State Circuits Conference\nISSCC 2022 / SESSION 11 / COMPUTE-IN-MEMORY AND SRAM / 11.6\n11.6    A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing- \n           in-Memory Macro Supporting Wide-Range Dynamic-Voltage- \n           Frequency Scaling and Simultaneous MAC and Write  \n           Operations \n \nHidehiro Fujiwara1, Haruki Mori1, Wei-Chang Zhao1, Mei-Chen Chuang1,  \nRawan Naous2, Chao-Kai Chuang1, Takeshi Hashizume3, Dar Sun1, Chia-Fu Lee1,  \nKerem Akarvardar2, Saman Adham4, Tan-Li Chou1, Mahmut Ersin"
+  },
+  {
+    "source_path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks (1).pdf",
+    "source_filename": "Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks (1).pdf",
+    "bytes": 4013350,
+    "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+    "mtime_utc": "2026-12-02T14:51:28.718630+00:00",
+    "pdf_header_valid": true,
+    "pages": 13,
+    "first_two_page_dois": [
+      "10.1109/jssc.2021.3061508"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "IEEE JOURNAL OF SOLID-STA TE CIRCUITS, VOL. 56, NO. 7, JUL Y 2021 2221\nColonnade: A Reconﬁgurable SRAM-Based Digital\nBit-Serial Compute-In-Memory Macro for\nProcessing Neural Networks\nHyunjoon Kim , Student Member , IEEE, Taegeun Y oo , Member , IEEE,\nTony Tae-Hyoung Kim , Senior Member , IEEE, and Bongjin Kim , Senior Member , IEEE\nAbstract— This article (Colonnade) presents a fully digital\nbit-serial compute-in-memory (CIM) macro. The digital CIM\nmacro is designed for processing neural networks with recon-\nﬁgurable 1–16 bit i nput and weight p"
+  },
+  {
+    "source_path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks.pdf",
+    "source_filename": "Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks.pdf",
+    "bytes": 4013345,
+    "sha256": "88535a36497eff978d98c7870b0a20acb38b4d41d3b5464ae513989a046d1642",
+    "mtime_utc": "2026-12-02T14:31:04.077771+00:00",
+    "pdf_header_valid": true,
+    "pages": 13,
+    "first_two_page_dois": [
+      "10.1109/jssc.2021.3061508"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "IEEE JOURNAL OF SOLID-STA TE CIRCUITS, VOL. 56, NO. 7, JUL Y 2021 2221\nColonnade: A Reconﬁgurable SRAM-Based Digital\nBit-Serial Compute-In-Memory Macro for\nProcessing Neural Networks\nHyunjoon Kim , Student Member , IEEE, Taegeun Y oo , Member , IEEE,\nTony Tae-Hyoung Kim , Senior Member , IEEE, and Bongjin Kim , Senior Member , IEEE\nAbstract— This article (Colonnade) presents a fully digital\nbit-serial compute-in-memory (CIM) macro. The digital CIM\nmacro is designed for processing neural networks with recon-\nﬁgurable 1–16 bit i nput and weight p"
+  },
+  {
+    "source_path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction (1).pdf",
+    "source_filename": "ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction (1).pdf",
+    "bytes": 4214527,
+    "sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+    "mtime_utc": "2026-12-02T14:50:31.936340+00:00",
+    "pdf_header_valid": true,
+    "pages": 14,
+    "first_two_page_dois": [
+      "10.1109/jssc.2025.3566283"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 61, NO. 2, FEBRUARY 2026 763\nETCIM: Error-Tolerant Digital CIM Processor With\nRedundancy-Free Hard Error Repair and Run-Time\nSoft Error Correction\nYiqi Wang\n , Graduate Student Member, IEEE , Zhen He, Graduate Student Member, IEEE , Chenggang Zhao,\nZihan Wu\n , Mingyu Gao\n , Huiming Han, Shaojun Wei\n , Fellow, IEEE, Yang Hu\n , Member, IEEE,\nFengbin Tu\n , Member, IEEE, and Shouyi Yin\n , Fellow, IEEE\nAbstract— Digital computing-in-memory (CIM) has demon-\nstrated outstanding energy and area efficiency. Alt"
+  },
+  {
+    "source_path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction.pdf",
+    "source_filename": "ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction.pdf",
+    "bytes": 4214539,
+    "sha256": "2983ad9e97be7ef0daa76a361e88ee749664a175822476fc0ddfe2c06e2eb1c7",
+    "mtime_utc": "2026-12-02T14:37:27.676826+00:00",
+    "pdf_header_valid": true,
+    "pages": 14,
+    "first_two_page_dois": [
+      "10.1109/jssc.2025.3566283"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 61, NO. 2, FEBRUARY 2026 763\nETCIM: Error-Tolerant Digital CIM Processor With\nRedundancy-Free Hard Error Repair and Run-Time\nSoft Error Correction\nYiqi Wang\n , Graduate Student Member, IEEE , Zhen He, Graduate Student Member, IEEE , Chenggang Zhao,\nZihan Wu\n , Mingyu Gao\n , Huiming Han, Shaojun Wei\n , Fellow, IEEE, Yang Hu\n , Member, IEEE,\nFengbin Tu\n , Member, IEEE, and Shouyi Yin\n , Fellow, IEEE\nAbstract— Digital computing-in-memory (CIM) has demon-\nstrated outstanding energy and area efficiency. Alt"
+  },
+  {
+    "source_path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity (1).pdf",
+    "source_filename": "MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity (1).pdf",
+    "bytes": 4405043,
+    "sha256": "dd23179115735cc245b2ae985bf00a098a0a29430bada51c82bcb06424648c35",
+    "mtime_utc": "2026-12-02T14:48:53.460065+00:00",
+    "pdf_header_valid": true,
+    "pages": 12,
+    "first_two_page_dois": [
+      "10.1109/jssc.2023.3305663"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "90 IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 59, NO. 1, JANUARY 2024\nMulTCIM: Digital Computing-in-Memory-Based\nMultimodal Transformer Accelerator With\nAttention-Token-Bit Hybrid Sparsity\nFengbin Tu\n , Member, IEEE, Zihan Wu\n , Yiqi Wang\n , Weiwei Wu\n , Leibo Liu\n , Senior Member, IEEE,\nYang Hu, Shaojun Wei\n , Fellow, IEEE, and Shouyi Yin\n , Member, IEEE\nAbstract— Multimodal Transformers are emerging artificial\nintelligence (AI) models that comprehend a mixture of signals\nfrom different modalities like vision, natural language, and\nspeech. The"
+  },
+  {
+    "source_path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity.pdf",
+    "source_filename": "MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity.pdf",
+    "bytes": 4405045,
+    "sha256": "712377c3b253909128de6f4643fc92c12d3ad1a8c3b3445613553b1ce5be6d63",
+    "mtime_utc": "2026-12-02T14:39:17.770536+00:00",
+    "pdf_header_valid": true,
+    "pages": 12,
+    "first_two_page_dois": [
+      "10.1109/jssc.2023.3305663"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "90 IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 59, NO. 1, JANUARY 2024\nMulTCIM: Digital Computing-in-Memory-Based\nMultimodal Transformer Accelerator With\nAttention-Token-Bit Hybrid Sparsity\nFengbin Tu\n , Member, IEEE, Zihan Wu\n , Yiqi Wang\n , Weiwei Wu\n , Leibo Liu\n , Senior Member, IEEE,\nYang Hu, Shaojun Wei\n , Fellow, IEEE, and Shouyi Yin\n , Member, IEEE\nAbstract— Multimodal Transformers are emerging artificial\nintelligence (AI) models that comprehend a mixture of signals\nfrom different modalities like vision, natural language, and\nspeech. The"
+  },
+  {
+    "source_path": "D:\\Download\\ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration (1).pdf",
+    "source_filename": "ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration (1).pdf",
+    "bytes": 5041058,
+    "sha256": "598d1dd587b86b6878cb57ec649f2a35fb12dbd691281c03623f20d88af60290",
+    "mtime_utc": "2026-12-02T14:46:13.379755+00:00",
+    "pdf_header_valid": true,
+    "pages": 13,
+    "first_two_page_dois": [
+      "10.1109/jssc.2022.3222059"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "IEEE JOURNAL OF SOLID-STA TE CIRCUITS, VOL. 58, NO. 1, JANUARY 2023 243\nReDCIM: Reconﬁgurable Digital Computing-\nIn-Memory Processor With Uniﬁed FP/INT\nPipeline for Cloud AI Acceleration\nFengbin Tu , Member , IEEE,Y i q iW a n g ,Z i h a nW u , Ling Liang , Y ufei Ding ,\nBongjin Kim , Senior Member , IEEE,L e i b oL i u , Senior Member , IEEE,\nShaojun Wei , Fellow, IEEE,Y u a nX i e , Fellow, IEEE,\nand Shouyi Yin , Member , IEEE\nAbstract— Cloud AI acceleration has drawn great attention\nin recent years, as big models are becoming a popular trend"
+  },
+  {
+    "source_path": "D:\\Download\\ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration.pdf",
+    "source_filename": "ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration.pdf",
+    "bytes": 5041060,
+    "sha256": "77e1c1c214051e55b465898e3d09d3623892c95c88573d31e83a485c5961514e",
+    "mtime_utc": "2026-12-02T14:35:34.268953+00:00",
+    "pdf_header_valid": true,
+    "pages": 13,
+    "first_two_page_dois": [
+      "10.1109/jssc.2022.3222059"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "IEEE JOURNAL OF SOLID-STA TE CIRCUITS, VOL. 58, NO. 1, JANUARY 2023 243\nReDCIM: Reconﬁgurable Digital Computing-\nIn-Memory Processor With Uniﬁed FP/INT\nPipeline for Cloud AI Acceleration\nFengbin Tu , Member , IEEE,Y i q iW a n g ,Z i h a nW u , Ling Liang , Y ufei Ding ,\nBongjin Kim , Senior Member , IEEE,L e i b oL i u , Senior Member , IEEE,\nShaojun Wei , Fellow, IEEE,Y u a nX i e , Fellow, IEEE,\nand Shouyi Yin , Member , IEEE\nAbstract— Cloud AI acceleration has drawn great attention\nin recent years, as big models are becoming a popular trend"
+  },
+  {
+    "source_path": "D:\\Download\\TensorCIM_Digital_Computing-in-Memory_Tensor_Processor_With_Multichip-Module-Based_Architecture_for_Beyond-NN_Acceleration.pdf",
+    "source_filename": "TensorCIM_Digital_Computing-in-Memory_Tensor_Processor_With_Multichip-Module-Based_Architecture_for_Beyond-NN_Acceleration.pdf",
+    "bytes": 4108713,
+    "sha256": "f9409e1e656a466f2b17e94876fb59e0d9bda494358bd73591daac5a4a95a8a0",
+    "mtime_utc": "2026-12-02T14:45:49.145250+00:00",
+    "pdf_header_valid": true,
+    "pages": 14,
+    "first_two_page_dois": [
+      "10.1109/jssc.2024.3406569"
+    ],
+    "ieee_download_banner": true,
+    "first_page_title_excerpt": "734 IEEE JOURNAL OF SOLID-STATE CIRCUITS, VOL. 60, NO. 2, FEBRUARY 2025\nTensorCIM: Digital Computing-in-Memory Tensor\nProcessor With Multichip-Module-Based\nArchitecture for Beyond-NN Acceleration\nYiqi Wang\n , Graduate Student Member, IEEE , Zihan Wu, Weiwei Wu\n , Leibo Liu\n , Senior Member, IEEE,\nYang Hu\n , Member, IEEE, Shaojun Wei\n , Fellow, IEEE, Fengbin Tu\n , Member, IEEE,\nand Shouyi Yin\n , Senior Member, IEEE\nAbstract— While neural networks (NNs) have achieved great\nresults in various intelligent tasks like image classification and\nspeech "
+  }
+]

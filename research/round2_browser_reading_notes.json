@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-02",
+  "method": "用户重新登录后，在原有IEEE内置浏览器会员会话中直接阅读全文。ETCIM与MulTCIM已阅读Sections I–VIII技术、测量、讨论正文；HTML公式和表格图像缺失的细节不补造。PDF下载未完成，全文阅读与文件归档分别统计。",
+  "papers": [
+    {
+      "ieee_id": "11007640",
+      "doi": "10.1109/JSSC.2025.3566283",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已读IEEE HTML全文技术正文、测量与局限；尚未取得正式PDF",
+      "source_url": "https://ieeexplore.ieee.org/document/11007640/",
+      "locators": ["Background / ETCIM Processor Architecture / FACI and Input Feeder：硬错误模型、架构和FACI", "BW-ECC CIM Macro / Fig7–11：BW-ECC与SER模拟", "Progressive Error-Cell Correction / Fig12–16：PCEC定位与写回", "Experimental Results / Fig17–23 / Table I：测量平台、注错、性能与比较"],
+      "architectures": [
+        "ETCIM期刊版扩展VLSI2024会议10631443，包含4个CIM core、FACI、BIST、32KB输入缓冲、16KB全局缓冲及SIMD。每宏16个8×281子阵列；每行256个权重位、13个checksum位和12个residue位。32个8b权重块构成输出通道。存128输入通道，每周期读16行，分8次访问；SRAM采用logic-design-rule cell。",
+        "FACI依据BIST故障图整行选择W或按位取反的~W，并对输入符号和补偿进行相应处理。单故障行可选择与stuck-at相容表示；多故障行只有全部约束一致时可兼容，不能任意修复所有多故障组合。",
+        "BW-ECC在32个权重块的13b求和checksum之外，设置6个2b模3 residue码。MAC数值差可得到错误幅度，residue syndrome定位出错块，再用数值补偿修正MAC。单个权重位翻转造成±2^i误差，其模3不为零；输出二进制可能因进位改变多位。",
+        "PCEC利用连续输入激活行集合逐步缩小候选故障行：出错周期取交集，正确周期排除其激活行，定位后读行、翻转对应位并写回。输入必须提供可区分激活模式；全零周期跳过。重复相同激活图不能保证快速唯一定位。"
+      ],
+      "metrics": [
+        "28nm芯片1.93×1.57mm²，0.55–1.0V、50–330MHz、2.13–14.56mW；1.0V330MHz峰值0.17TOPS(INT8)、0.04TOPS(INT16)。",
+        "0.65V150MHz最佳能效：ECC开启19.5TOPS/W(INT8)、4.87TOPS/W(INT16)，关闭21.3与5.33；相对于关闭ECC约8.5%能效下降。不可把关闭ECC结果当可靠模式收益。",
+        "FACI增加1.9%面积/2%功率；BW-ECC增加8.3%/8.2%；PCEC增加1.4%/1.6%，均为论文对应基准下的局部开销，不能直接相加后当整芯片准确总值。",
+        "Fig11b的79.8×(0.7V)、3138.6×(0.8V)SER改善基于典型28nm SER–电压曲线与22°C read-critical条件模拟，并非辐射照射或现场自然软错测量。",
+        "PCEC延迟降低38.62–96.80%来自ResNet50 INT8、SER=1E-5、MAC并行度16–128的参数评估；本芯片实际实现并行度16，其余并行度不能写成已流片实测。",
+        "测量平台为芯片+VC709 FPGA+DDR3+主机。芯片能效没有自动包含FPGA、DDR3和主机功耗。"
+      ],
+      "analysis": [
+        "整行取反的算术约束：在b位二补码内~W=-W-1，因此若存F=~W，xW=-xF-x。例如W=5、F=-6、x=3，18-3=15。这是本报告推导，用于解释为什么必须有输入变换/补偿，并不替代原电路中逐位+1控制的具体极性。",
+        "逐步定位示例：首次错误激活{0,1,3,15}，下次错误激活{0,2,14,15}，候选变{0,15}；随后正确周期激活{0,3,14}，排除0后剩15。这是解释性的集合运算，不是额外芯片实验。",
+        "数值纠错示例：权重3误为11，差+8；某MAC由16变24，checksum差-8可将其补偿回16。若同时多位或多个块故障，单错误假设可能失效。",
+        "数字精确加法保证给定比特下算术正确，不保证这些比特没有存储故障。系统必须分开评估故障容忍的覆盖、检测、修正输出以及最终存储内容写回。",
+        "PCEC速度依赖输入可观测性和错误出现模式；无输入区分保证就不能把最高96.80%延迟降低推广为固定收益或有界恢复时延。"
+      ],
+      "caveats": [
+        "同一候选行短期被记录超过两次时，论文会怀疑多比特故障、暂停并从片外重新载入正确权重行；因此no-stall或零额外访问不是无条件性质。",
+        "论文注入stuck-at概率HER=1E-6至1E-2以及由典型SER模型生成的逐读翻转，用于测试恢复能力。不能视为芯片现场自然故障率、辐射认证或ASIL证据。",
+        "报告中的模型准确率恢复幅度与有故障且无保护基线比较，不能解释为比健康无故障网络准确率更高。百分比/百分点若原图未明确，不自行互换。",
+        "Table I部分其他设计的repair/ECC为对其架构追加的建模比较，非把所有芯片在同一实验台重新测量。Mori等高并行度设计追加ECC后的能效下降不是原芯片实测退化。",
+        "未在本次HTML中得到足够证据确认ECC元数据自身、逻辑瞬态、相关多位或持续错误的完整覆盖，需进一步故障模型与注错验证。"
+      ],
+      "facts": [
+        {"claim": "最高19.5TOPS/W对应ECC开启的INT8工作模式，最佳点0.65V150MHz。", "locator": "Experimental Results / chip measurement"},
+        {"claim": "PCEC在重复异常提示多位故障时有暂停及片外重载路径。", "locator": "Progressive Error-Cell Correction"}
+      ]
+    },
+    {
+      "ieee_id": "10226612",
+      "doi": "10.1109/JSSC.2023.3305663",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已读IEEE HTML全文Sections I–VIII技术、测量和比较正文；尚未取得正式PDF",
+      "source_url": "https://ieeexplore.ieee.org/document/10226612/",
+      "locators": ["Sections III–IV / Fig5–9：MACN和LRES", "Section V / Fig10–12：RTP与对称模态重叠", "Section VI / Fig13–15：EBB-CIM", "Section VII / Fig16–20 / Table I–III：测量、稀疏与比较边界"],
+      "architectures": [
+        "MulTCIM是ISSCC2023会议稿的JSSC扩展：16个CIM core，每core含8个EBB-CIM宏，64KB输入缓冲、128KB全局缓冲、SIMD、RTP和LRES。FC层所有宏并行，attention层分StageS产生Q/K/V及StageD动态attention计算。",
+        "LRES先按稀疏attention图的行列度数选global-like向量，再依相似度重排其余q和k，缩短动态权重驻留但不工作的间隙；仅改变计算顺序，不改变保留attention值。其排序、FIFO和配置生成有真实面积功耗。",
+        "RTP以上层CLS分数做运行时top-n token保留；MACN在跨模态QX生成先完成后，用相同core切换生成QY，与尚未完成的KY重叠。宏部分激活结构能共同存两种模态权重并择一激活，不代表同时无限存储全部模型。",
+        "EBB-CIM以priority encoder检测有效位，把相邻long-EB输入的高位迁到short-EB空位，cross-shift MAC树同步交叉并左移相应权重以维持位权。每宏32个array，每array4×64个6T-SRAM位单元分8bank，4:1时间复用CIM逻辑。"
+      ],
+      "metrics": [
+        "28nm芯片4.46×3.22mm²，0.6–1.0V、85–275MHz、29.83–153.62mW；1.0V275MHz峰值3.55TOPS(INT8)、0.89TOPS(INT16)。最高能效101.1TOPS/W(INT8)、60.3TOPS/W(INT16)在0.7V160MHz，ViLBERT-base混合稀疏条件下测量。",
+        "Table I及正文：attention INT16、FC INT8，attention sparsity70%，模态X/Y token sparsity30%/50%，Softmax/GELU MSB bit sparsity58.03%/54.60%。0.7V160MHz的2.24μJ/token(ViLBERT-base)和7.72μJ/token(large)明确排除片外存储能耗。",
+        "Fig8 LRES仅对指定QKT层(INT16,N4096,dm512,dk32,70%attention稀疏)的中阈值2048配置报2.39×速度、2.26×节能、StageD利用率4.16×；阈值过大排序开销增加。",
+        "Fig15 EBB相对传统bit-serial宏：Softmax-MM/GELU-MM/整层延迟改善2.38×/2.20×/1.58×，能量改善2.19×/2.02×/1.45×，功率与面积开销5.1%和4.6%。",
+        "Fig19全模型依次利用attention/token/bit三个层次，边际节能因子2.10×、1.93×、1.38×，乘积约5.59×，与文中5.61×的四舍五入口径接近。attention子路径2.83×→5.91×→8.11×是累计值，不可再互乘。",
+        "Table III ViLBERT-base模型比较能效85.75TOPS/W，不应与单INT8模式101.1混作同一个工作负载点。该表给5nm宏比较对象追加192KB片上缓冲，并对面积效率作工艺、电压、频率和INT8归一化。"
+      ],
+      "analysis": [
+        "有效位例[4,1,4,7]若传统串行8周期，去leading zero只能到max=7；理想均衡下总有效位16/4=4周期。实际仅允许邻居匹配，必须计算配对限制、cross/shift开销及符号路径，不能承诺任何向量都达到ceil(sum EB/lane数)。",
+        "LRES是图重排与资源驻留管理，不是再次删除attention边；RTP和已有attention剪枝会改变模型语义；EBB与对称重叠在合法依赖下只改调度。三类优化应分别报告精度影响。",
+        "整体收益受attention/FC占比、非线性和外存能耗约束。某一MAC子路径8.11×节能不能直接等同全模型8.11×，更不能据其推断整个FPGA+DDR3测试系统节能。",
+        "跨模态两流有对称性使重叠有效，仍须满足两类权重能驻留及共享资源不冲突；不能直接外推任意LLM decode或不对称多模态批次。"
+      ],
+      "caveats": [
+        "报告精度损失来源应分开：ViLBERT-base attention/token/bit分别-0.04/-0.08/-0.17，large分别-0.07/-0.10/-0.23；bit项来自INT8/16量化，EBB本身未引入额外精度损失。HTML未显示表格所有列，不能自行累加为统一accuracy值。",
+        "Fig20稀疏扫描：attention稀疏约≥30%才让LRES开销后的延迟/能量优于对应基线；token稀疏>10%才有净收益。不是零稀疏时也固定加速。",
+        "Table III的跨芯片比较包含归一化及给宏基线补缓冲的模型调整，应区别于每个芯片独立原生实测。",
+        "作者将扩展LLM列为未来工作，不能据ViLBERT实验宣称已验证大语言模型端到端推理。"
+      ],
+      "facts": [
+        {"claim": "2.24μJ/token的模型评估排除片外memory，工作点0.7V160MHz。", "locator": "Section VII-C1 / Table I related prose"},
+        {"claim": "EBB通过cross-shift weight维持迁移input bit的位权，非仅删除高位。", "locator": "Section VI / Fig13–14"}
+      ]
+    }
+  ]
+}

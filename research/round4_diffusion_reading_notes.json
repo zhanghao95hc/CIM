@@ -1,0 +1,227 @@
+{
+  "as_of": "2026-12-03",
+  "method": "Root确认本轮已登录IEEE会话新下载成功；核验、保留原下载并独立规范归档后阅读正式PDF。正文与嵌入图像表/脚注实际交叉核对，不把元数据、会议摘要或后仿真冒充硅测。 后续按同一流程归档并全文阅读Denim11495425，与MTDiff分别记录技术和计量边界，不假定两者功能/测量相同。",
+  "papers": [
+    {
+      "ieee_id": "11655557",
+      "doi": "10.1109/JSSC.2026.3718715",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已读14页IEEE正式PDF的技术正文、实验、结论；参考文献与作者简介浏览。PDF p3–13关键图表实际查看，Fig.17另裁图放大核对嵌入图像脚注；非仅HTML/摘要或标题推断",
+      "source_url": "https://ieeexplore.ieee.org/document/11655557/",
+      "source_type": "ieee_authenticated_browser_download",
+      "local_pdf_path": "library/02_JSSC/2026/03_系统与应用加速/2026_11655557_ieee.pdf",
+      "pdf_sha256": "93894266d71d458fa0b30c5bc2e28be6ac561086815b2562834ebe8fbaeeabf9",
+      "pdf_page_count": 14,
+      "extracted_text_path": "research/extracted_fulltext/11655557.txt",
+      "locators": [
+        "PDF p2–3 / SectionII / Fig.3(a): per-layer U-Net resolution, parameter size and operational intensity; Fig.3(b) is 1MB INT4/32-reuse post-layout analysis, not fabricated-chip power",
+        "PDF p4 / SectionIII / Fig.4: RISC-V, four splitable eDRAM banks, nine clusters×four macros, coupler and MFCMU",
+        "PDF p5 / SectionIV-A / Fig.5: offline host compiler resource table versus on-chip runtime TDM and mapping; kb labels conflict with KB in body",
+        "PDF p5–6 / SectionIV-B / Figs.6–8: local/global switches, pipeline DMA/credit/backpressure, 3T eDRAM retention/refresh, Wonder3D utilization comparison",
+        "PDF p7 / SectionV-A / Figs.9–11: SRAM/LSU hierarchy, two-stage BL segmentation, LUT/bypass and 8/12-cycle datapath",
+        "PDF p7–8 / SectionV-B / Figs.12–13: concurrent update timeline, binary attention-mask reordering, global/local FIFOs and q/k residency",
+        "PDF p8–10 / SectionVI / Figs.14–15: progressive views, background/trivial-pixel skip and FP32 epipolar solver; incremental stage speedups",
+        "PDF p10 / SectionVII-A / Fig.16 and TableI: die/core areas, power domains and 160MHz footnotes versus 180MHz body",
+        "PDF p11 / Fig.17 raster table and footnotes1–3: task accuracy, high-voltage execution times, low-voltage efficiencies, image time excludes off-chip access",
+        "PDF p11–12 / SectionVII-B / Fig.18: W4A8 quantization and BF16 nonlinear path; Fig.19 cumulative U-Net ablation; Fig.20 and TableII custom FoMs",
+        "PDF p13 / Fig.21 and SectionVIII: six-view RGB/normal output and sampled video frames; reference18 explicitly cites ISSCC2025 paper37.6"
+      ],
+      "architectures": [
+        "片上九个CIM cluster，每cluster四个24Kibit宏，合计864Kibit；四个eDRAM bank各3×8阵列，每阵列256×128位，合计3Mibit；另64KB SRAM。RISC-V通过预定义指令控制加速器，主机通过JTAG下发assembly code。",
+        "内存分区Stage1在部署前由主机compiler按OI与Ccluster/BWcluster转折点形成资源表；Stage2在片上根据资源表做阵列/地址映射、TDM时间片调度，驱动DMA与非活动阵列刷新关闭。不是完整网络在线自编译，也没有创造额外物理带宽。",
+        "高OI任务分配更多cluster，低OI任务分配更多eDRAM阵列聚合容量/局部带宽；两级local/global transmission-gate交换与预定义拓扑降低面积。coupler含地址循环生成、两段pipeline DMA、virtual-channel预留、credit及eDRAM刷新/LSU更新回压。",
+        "3T gain-cell eDRAM有dummy row/column及leak-tracking reference。0.6V、85C最差保留2µs，25C约3µs；典型刷新333kHz，带宽密集阶段刷新占峰值带宽约8.5%。文中无ECC的FID/PVT质量观察不等于存储位被逐位纠正。",
+        "每宏六个128×32 6T MAC array；SRAM存多组权重，每16存储位共用一个1bit NAND-latch LSU。当前权重先锁存到LSU，由LSU供MAC，释放SRAM共享位线供其他存储权重更新；按bank和bank内部切两级BL，避免未选段充电。活动LSU被重写时的时序边界不能省略。",
+        "LUT四项索引对应两个1bit activation，对两路4bit权重预合并乘加；后级P0/P1全零时bypass降低翻转。W4A8用8拍；BF16指数对齐后转12bit整数，位串行12拍，再接后处理。外部BF16格式不自动保证完整IEEE浮点逐位语义。",
+        "reuse-aware scheduler将注意力q/k作为驻留CIM的物理权重。多视图用MFCM生成mask，单视图Top-K并随token pruning更新；对二值mask行列求和选global-like，余项按mask相似/差异排q/k，用global/local-q/local-k FIFO输出馈送与写入配置。它没有对全精度q/k执行距离排序。",
+        "MFCM三阶段：RGBA阈值与超阈像素计数决定view table何时扩展；居中物体和预设黑白背景下螺旋检测边界，TPS标记相邻去噪步低变化像素；相机位姿及3×3 FP32 PE算epipolar mask，简单偏移由RISC-V完成。属于带质量条件的删减，不是输出精确等价保证。",
+        "PTQ对卷积/linear采用INT4权重、INT8激活并离线校准逐层scale；GroupNorm/SiLU、LayerNorm/Softmax保留BF16，前后量化/反量化。精度标签必须区分模型层、外部表示与CIM内部12bit算术。"
+      ],
+      "metrics": [
+        "Fig.16/TableII：22nm，die2.91×2.82=8.2062mm²（表8.2），TableI core6.10mm²；36宏各0.149×0.168mm²。系统功率73.8–211.1mW，CIM33.7–127.6mW；混合精度吞吐6.79–9.71T(F)LOPS的图16脚注1为478MHz0.9V。",
+        "Fig.17图像/3D/video系统有效能效分别60.81/54.91/49.74TFLOPS/W，宏132.97/101.97/76.69TFLOPS/W；其脚注2为180MHz0.6V。时间13.092/5.404/1392.641s脚注1为478MHz0.9V，不能跨点求能量。图16脚注2和TableI另写160MHz0.6V，与正文/图17/表II的180MHz有内部差别。",
+        "Fig.17 SD-v1.5为64×64、Wonder3D32×32；video正文称720P。质量分别FID17.77→18.69、LPIPS0.119→0.116、FVD136.87→141.13。正文Wonder3D另有<1%FID量化描述，与这三种不同指标不能合并为统一准确率损失。",
+        "Fig.17脚注3只附在图像13.092s上，明确off-chip memory access is excluded；同时写18.378s reported in[10]，但本版ref10为Animate3D，引用关系未解释。没有足够依据把18.378/13.092强行配成实测含/不含DRAM的一对结果。",
+        "TableII effective system efficiency脚注3考虑可用on-chip memory/BW造成的CIM utilization；TableI是onchip power domains，未给外部DRAM/host/board完整能量清单。因此保留有效系统能效名称，不称含DRAM整机end-to-end能效。",
+        "TableI@0.6V160MHz/SD1.5：CPU9.5mW、frame compare0.8、STcompress1.6、epipolar2.5、cluster每个3.7（九个；正文CIM合计33.7）、eDRAM19.7、others6.0，总73.8。按显示3.7×9求和为73.4与总73.8存在舍入，不据此新增未知模块。",
+        "Wonder3D相对同总资源固定均分：平均CIM utilization2.68×、BWutilization4.73×。BL/LUT/WUS正文分别报告EE改善27%/11%/29%，整体性能1.31×、能量降54%；各分母与组合条件未齐全，不能直接相乘或相加复现总收益。",
+        "MFCM Wonder3D三阶段增量速度1.38/1.88/1.43×；相对无帧/像素pruning基线，memory access降61%、power降68%。Fig.19对等算力/面积PE基线累计速度1.66/2.17/8.07×，累计EE1.23/1.82/3.69×，脚注明Wonder3D U-Net，convINT8PTQ/attentionBF16。",
+        "Fig.16的energy per DM iteration分别29.23mJ(single-frame image64×64)、39.72mJ(12-frame3D32×32)、9.07J(25-frame video)；不是整次生成能量，亦不能自动与不同电压时间表相乘。",
+        "TableII macroFoM=macroEE×macroareaEE，@0.75V且面积scaled22nm；systemFoM=systemEE×onchipBW并使用所报峰值效率点。自定义FoM跨工作点/缩放条件须保留，不能当原生整机每焦耳指标。"
+      ],
+      "analysis": [
+        "卷积矩阵化M×K乘K×N：OP=2MKN，只算一次权重流量为KN·bW字节，权重强度=2M/bW。分辨率下降使M降低而通道扩展使KN增加，能解释参数更多但权重复用更低。实际总OI仍需激活/输出/PSUM和重载量。",
+        "容量结构独立核算：4×3×8×256×128=3145728bit=3Mibit；9×4×6×128×32=884736bit=864Kibit。每16bit共用1LSU推得逻辑活动LSU约55296bit（54Kibit），这是结构数目推导，不等于新增可寻址SRAM容量。",
+        "Fig.5表每行容量470/1040/1280kb，与正文KB相差8倍；应保留冲突。所有行重复使用九个cluster，不能把3+3+3+4+2误读成十五个实物核，不能简单把所有不同时隙存储表项相加。",
+        "TDM对同一端口的服务时间占比之和≤1；每任务带宽份额×时间需覆盖实际传输量。8.5%刷新阶段可先用0.915×peak作为数据带宽上界，再扣路由/回压，不能把子任务需求1.33Tbps当作每个任务同时具备的端口带宽。",
+        "更新模型E=NMAC·eMAC+Nupdate·eupdate+Econtrol。BL分段降每次更新能量，重排降更新次数，并行隐藏更新时间；无端口争用与依赖障碍时稳态才可用max(Tcompute,Tupdate)，初次装载前缀不能被max吞掉。",
+        "按TableI/正文显示值CIM33.7/73.8=45.664%，eDRAM19.7/73.8=26.694%；宏之外仍约54.336%片上功率，宏EE提升不等于同倍数系统EE。",
+        "三阶段MFCM增量速度乘积1.38×1.88×1.43=3.709992，与Fig19末阶段8.07/2.17=3.718894接近；二者的细分基线与舍入不同，不能把三阶段再乘在8.07上。Fig19最终/上一阶段EE=3.69/1.82=2.02747，仅对该累计消融比较成立。",
+        "图17质量复算：FID相对增加5.1773%，FVD相对增加3.1124%，LPIPS相对变化-2.5210%；三者越低越好，但不是同一种误差/准确率，不可求一个平均loss。",
+        "芯片总能量若要补到整板口径，需Echip+外存读写能量+controller/host/其他；延迟需明确片外重叠和首尾依赖。本文未提供完备外部DRAM计量，不借系统能效一词补齐该分母。",
+        "原文引用18对应ISSCC2025_37.6，支持会刊同族关联；本轮读取正式期刊扩展可增阅读记录，不能据此新增独立流片。会议全文尚未同时取得，故不能逐项声称某个电路是本版新增。"
+      ],
+      "caveats": [
+        "Fig16/TableI160MHz与正文/Fig17/TableII180MHz的低压点矛盾，必须带定位保留，不能用静默覆盖的统一数值。",
+        "64×64与32×32是原文打印任务分辨率，不擅自扩展成512×512默认图像；video最终测试为StableVideoDiffusion，前面瓶颈profile的Open-SoRA不是同一benchmark。",
+        "Fig3(b)59%访问功率属于1MB32复用后仿真，不能当实际864Kibit芯片所有任务的实测权重更新能量。",
+        "SOD依赖居中目标/规则背景；TPS与view-extension阈值、camera pose标定、运动/遮挡和attention mask元数据都可能影响质量；正文案例不证明任意视频无损。",
+        "无ECC的FID/PVT观察是生成质量容忍，不是SEC/DED或数据完整性保证；程序/控制表/刷新控制故障仍需独立覆盖。",
+        "BF16对齐到12bit内部整数的舍入、截断、范围、溢出及NaN/Inf/denormal契约没有足够细节支撑完整IEEE逐位等价，不能将negligible quality loss改称exact。",
+        "Fig17片外排除脚注仅直接挂在图像时间上，不能无根据断言其余全部时间/能量排除或全部包含外存；可确认的是论文不足以支持含DRAM整机端到端宣称。"
+      ],
+      "visual_review": {
+        "render": "Poppler pdftoppm PNG; p3–12 longest side2800px, p13 longest side2400px; Fig17 raster crop enlarged",
+        "pages_actually_viewed": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round4_mtdiff/page-03.png",
+          "tmp/pdfs/round4_mtdiff/page-04.png",
+          "tmp/pdfs/round4_mtdiff/page-05.png",
+          "tmp/pdfs/round4_mtdiff/page-06.png",
+          "tmp/pdfs/round4_mtdiff/page-07.png",
+          "tmp/pdfs/round4_mtdiff/page-08.png",
+          "tmp/pdfs/round4_mtdiff/page-09.png",
+          "tmp/pdfs/round4_mtdiff/page-10.png",
+          "tmp/pdfs/round4_mtdiff/page-11.png",
+          "tmp/pdfs/round4_mtdiff/page-12.png",
+          "tmp/pdfs/round4_mtdiff/page-13.png",
+          "tmp/pdfs/round4_mtdiff/fig17.png"
+        ],
+        "critical_raster_evidence_not_in_extracted_text": [
+          "Fig16/TableI160MHz footnotes",
+          "Fig17high/lowvoltage measurement footnotes",
+          "Fig17off-chipmemoryexclusion",
+          "TableIIeffective-efficiencyandFoMfootnotes"
+        ]
+      },
+      "new_independent_chip": false,
+      "related_publication_ids": [
+        "10904573"
+      ],
+      "report": "reports/第四轮扩散模型与动态带宽分析.md"
+    },
+    {
+      "ieee_id": "11495425",
+      "doi": "10.1109/JSSC.2026.3684745",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已读15页IEEE正式JSSC原稿技术正文、实验、结论及会刊关系；参考文献与简介浏览。PDF p3–13原图全部实际查看，核对差分/sign-mask、Booth操作表、指数/尾数路径、CAM与测量表；不是摘要或标题推断",
+      "source_url": "https://ieeexplore.ieee.org/document/11495425/",
+      "source_type": "ieee_authenticated_browser_download",
+      "local_pdf_path": "library/02_JSSC/2026/03_系统与应用加速/2026_11495425_ieee.pdf",
+      "pdf_sha256": "7f2628a7814aefaf8e72f99b8e6f3aa0aca042effcbc09f05da9edbfd12f0733",
+      "pdf_page_count": 15,
+      "extracted_text_path": "research/extracted_fulltext/11495425.txt",
+      "locators": [
+        "PDF p2 / SectionI final paragraph and ref15 on p14: explicitly expands ISSCC2024 paper20.2; no new independent-chip claim",
+        "PDF p3 / Fig.2 and Eq.1: exponent-distribution illustration, task FID, input differences and fixed-weight linear identity",
+        "PDF p4–5 / SectionIII / Figs.4–5: six SMB macros, two exponent macros, 16ManPEs and SRAM; exact restoration path versus approximate sign-mask path",
+        "PDF p5–6 / SectionIV / Eqs.2–5 / Figs.6–7: SM-weight/Booth8 input, twin unsigned adder trees, operation table and GDI16T adder",
+        "PDF p7 / SectionV / Figs.8–10 and Eq.6: four operands yield two exponent additions, NMEA difference/local maximum and shift to ManPE",
+        "PDF p8 / Figs.11–12 / SectionVI-A: 10b×2b mantissa multiplication, product alignment/FP32 accumulation and subnormal effective-exponent convention",
+        "PDF p8–9 / SectionVI-B/C / Figs.13–14: CAM zero-exponent search, SA gating and RBL-only precharge bypass with SACA",
+        "PDF p9–10 / SectionVII-A / Figs.15–17: VC709 DDR3 test platform, chip-core current power, best-performance/best-efficiency points and explicit autoencoder/decoder exclusion",
+        "PDF p10 / TableI raster note: measured Denim versus calibrated-simulation digital baseline, all normalized to original baseline total energy",
+        "PDF p10–11 / TableII / SectionVII-B1:64×64 U-Net and DiT50/100step tasks @0.9V400MHz, shared exponent64weights, FID and operation-energy denominator",
+        "PDF p11–12 / Figs.19–21: cumulative software/hardware ablation, distribution-dependent power, cumulative sparsity optimizations",
+        "PDF p13 / TableIII and SectionVII-C/VIII: original peak labels and limits of comparisons; 256×256 is simulation, not silicon task table"
+      ],
+      "architectures": [
+        "Fig4总架构：六个SMB-CIM宏共288Kibit、两个4Op-ECIM共64Kibit、16ManPE、SIMD、128KBglobal+72KBweight SRAM。4Op存指数，尾数在buffer/数字PE，不是全部FP数值都存在完整浮点存内MAC中。SIMD处理ODE/SiLU/normalization/rounding等。",
+        "首步正常推理，后续ΔIN=INnew−INref；小差分量化成密集INT，大差分保留稀疏FP16/BF16，双路径结果合并。传统路径恢复参考线性结果、分别执行非线性、求差并更新参考；sign-mask路径引用Cambricon-D并依赖符号稳定，属于近似非线性处理。",
+        "实物任务将权重fine-tune后转为64权重共享指数blockFP，以配合64并行整数MAC；p5数据流写INT8输入，而测量/图16为INT10-ΔIN，宏另支持INT8/INT12配置，不能把全篇固定成单一INT8测量。",
+        "SMB宏48个MACarray/16accumulator，每array64组4×4 8Tbank、64decoder/shifter/demux与twin-AT。权重幅度切4bit，Booth8系数{0,±1,±2,±3,±4}由两个移位幅度的差实现；每3相邻array输出按配置聚合到36b accumulator。",
+        "4Op每列四个bitcell经BL/BLB/RBL与四个SA求两组指数位的Boolean结果，NMEA含2×20TFSFA、FA/寄存器/比较器，形成两产品指数、指数差和局部最大值，向ManPE输出shift。四操作数只对应两组指数相加，不是四完整FPMAC。",
+        "ManPE内两10b×2b乘法器对01/10/11预合并，00时跳过；aggregator仅对重叠部分执行加法，再接overflow counter和shift-accumulator做FP32累加。避免全FP输入预对齐不代表取消产品归约时的对齐。",
+        "4Op CAM search以WLR/RWL及BLB/RBL并行比较128个指数是否零，生成稀疏索引，关闭不用SA；计算时BL/BLB只关感放，RBL还能省预充。SACA将较高零比例分配到RBL路径；对BL/BLB照搬无预充会扰动SRAM。",
+        "零检测依赖将subnormal有效指数视为1的存储/预处理约定。原始IEEE exponent=0也可为非零subnormal，不能直接按原始指数全零跳过；NaN/Inf/舍入/下溢的完整语义仍需实现合同。"
+      ],
+      "metrics": [
+        "Fig16/TableIII：28nm，die1.96×1.87=3.6652mm²（表3.67），0.6–1.0V、50–540MHz；图16功耗8.268–171.0mW，正文写8.26–170.0mW，保留图表口径。",
+        "峰值BF16/FP16吞吐6.636/4.424TFLOPS@1.0V540MHz；最高BF16/FP16系统EE74.34/67.89TFLOPS/W@0.65V120MHz。SMB宏峰值80.3TFLOPS/W/FP16同0.65V120MHz。不能把峰值吞吐与最佳功耗配对。",
+        "TableII任务@0.9V400MHz、64×64，完整50/100步去噪但仅U-Net/扩散核心，明确排除autoencoder/decoder。CelebA50：18.380s、93.15mW、1710.10mJ、3.690TFLOPS、FID7.33→7.39；ImageNet50：18.375s、93.07mW、1715.21mJ、3.694TFLOPS、FID20.73→20.78。",
+        "ImageNet100：36.740s、93.27mW、3425.65mJ、3.655TFLOPS、FID18.69→19.11；DiTXL/CelebA50：12.972s、94.13mW、1220.90mJ、3.543TFLOPS、FID8.21→8.44。表systemenergyperoperation依次0.05048/0.05063/0.05056/0.05320pJ，计数与P/R差约2倍需核对。",
+        "TableI数字baseline来自校准模拟，同代表U-Net/tileddataflow；Denim来自measuredchipdata。baselineglobal/weightaccess.38/.18、INT/FPcompute.24/.14、others.06，总1；Denim.11/.06/.16/.10/.01，总.45。相加.44与总.45为显示精度差，不能当另一个未报告模块。",
+        "Fig17功率比例：SMB36.02%、4Op2.88%、globalbuffer24.63%（正文24.6）、weightbuffer14.41%、ManPE19.30%、PLL1.42%、ctrl1.36%。宏之外占61.1%，不能把宏局部节能当全芯片同倍数收益。",
+        "正文INT占比30–80%扫点时功率94.4→91.2mW、延迟362–380ms；所报通信18ms+计算350ms/step仅支持该分析点。256×256只有模拟，约61.25%INT占比，不能升级为更高分辨率实测。",
+        "Fig19 SD1.5/FP16消融：INT/FP差分后归一energy.32/time.55，加入双宏后energy.08/time.17；不能将同基线累计值直接相乘。Fig20功耗分布由PrimeTimePX评估；SMB32%power降、1.61×面积效率有特定0.9V400MHz/σ10条件。",
+        "Fig21a search相对读出后比较为8×延迟改善、4.64×energy改善；b基线无稀疏优化，SA/RBL/SACA累积余能.55/.42/.39，45/58/61%是累积降幅。b下方图注写61.7%FP-ΔIN，正文平衡延迟例写38.1%FP-ΔIN，两项条件不同不可合并。"
+      ],
+      "analysis": [
+        "固定W时(xref+Δx)W=xrefW+ΔxW为实数恒等式；量化、共享指数和参考值舍入会改变数值，signmask另引近似。ReLU反例ref−1,new+1：真实激活差1，旧负号mask×Δ=0；因此99.59%符号稳定不是所有样本逐位等价。",
+        "若attention两侧都变，Δ(QK)=ΔQ·Kref+Qref·ΔK+ΔQ·ΔK，不能只保留单侧ΔxW项。全文未给足全算子逐步重构合同，不用单层等式证明完整网络绝对无损。",
+        "按Eq5 d_i=−4b_(3i+2)+2b_(3i+1)+b_(3i)+b_(3i−1)，b_−1=0、符号扩展；对8/10/12位全部signed值分别穷举，Σd_i2^(3i)均重构原值。只是独立数学复算，不是RTL/电路验证。",
+        "按正文floor(n/3)+1公式，8/10/12位分配3/4/5组，周期节省62.5/60/58.33%；INT10不能仅用渐近67%口号推为三拍。Fig20另报3.33×吞吐，首尾组/跳零/流水或编码边界未完全解释，保留实测报告与公式条件，不武断判纸错。",
+        "Fig9教学指数原始加法5+1=6、6+6=12，差−6；局部最大指数12导致另一产品右移6位。它解释NMEA输出shift，不能当真实3bitIEEE格式/偏置/归一化全路径测试。",
+        "TableII四列P×T与报告mJ分别差+0.1168%、−0.2944%、+0.0318%、+0.0126%，近似一致；CelebA50的P/R=.0252439pJ/FLOP，而表.05048pJ/operation近2倍，其余列也近2倍。推断可能MAC计一次operation、吞吐按2FLOP，但原文未明确，不能悄悄重标。",
+        "TableI片上搬移.56→.17相对baseline减少69.6429%；在Denim自身总.45中搬移占37.7778%。总节省.55中搬移减少.39贡献70.9091%；这些不是外部DDR3能量占比。总量1/.45=2.2222×，该校准baseline拆分与Fig19软件/硬件总消融不是同一比较，不能互相替换。",
+        "18ms/(350+18)ms=4.8913%通信时间，符合正文under5%，条件是这两个分段可串行相加；不等于测得所有任务都computebound。",
+        "MTDiff TableII把旧Denim会议对照调为有效system40.06TFLOPS/W，60.81/40.06=1.51797即1.52×，其分母不是本JSSC最佳74.34；跨论文峰值不能替代同任务/同精度/同外存边界测量。",
+        "与MTDiff不同，Denim实测任务是64×64图像U-Net/DiT，并未给同样的多视图/720Pvideo实物表；差分中的FPzeros也不是MFCM几何mask或低变化pixel的同一类冗余。"
+      ],
+      "caveats": [
+        "功耗为corecurrent×V，DDR3在VC709上且host/FPGA外置；未证明74.34/67.89包括外部DRAM/整板。autoencoder/decoder明确排除，不能称完整生成软件栈endtoend能量。",
+        "Traditionaldifference、signmask、INT量化及blockFP不能混为全部exact；传统实数等式也不保证有限精度归约顺序逐位不变。",
+        "SectionIII/Fig4给总16ManPE；SectionVII-B3写16ManPEassistone4OpECIM。没有足够依据把物理数量改成32，记录该对应关系待核，不用两种说法重复计资源。",
+        "Fig12正常数Representation一栏写M≠0，但IEEE正规值fraction=0也可非零；本章不将该教学表作为完整IEEE判别合同。subnormal有效指数1约定尤其需实际预处理支持。",
+        "TableIII/正文部分EdgeDiff比较混用precision/67.89与7.43×等显示值，不能据此建立跨INT12/INT8公平排序；本次没有拿它作为硬件优劣结论。",
+        "图像质量按所测数据集和50/100步FID记录；256×256或fewstep的可扩展性属于分析/模拟范围，不由标题自动证明。"
+      ],
+      "visual_review": {
+        "render": "Poppler pdftoppm PNG, p3–13 longest side2800px",
+        "pages_actually_viewed": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round4_denim/page-03.png",
+          "tmp/pdfs/round4_denim/page-04.png",
+          "tmp/pdfs/round4_denim/page-05.png",
+          "tmp/pdfs/round4_denim/page-06.png",
+          "tmp/pdfs/round4_denim/page-07.png",
+          "tmp/pdfs/round4_denim/page-08.png",
+          "tmp/pdfs/round4_denim/page-09.png",
+          "tmp/pdfs/round4_denim/page-10.png",
+          "tmp/pdfs/round4_denim/page-11.png",
+          "tmp/pdfs/round4_denim/page-12.png",
+          "tmp/pdfs/round4_denim/page-13.png"
+        ],
+        "critical_figures": [
+          "Figs2/5differencequalityandtwodataflows",
+          "Fig6Boothoperationtable",
+          "Figs8–11exponent/mantissaandpostproductalignment",
+          "Figs12–14zero/CAM/precharge",
+          "Figs15–17powerboundary",
+          "TablesI–IIIandFigs19–21conditions"
+        ]
+      },
+      "new_independent_chip": false,
+      "related_publication_ids": [
+        "10454308"
+      ],
+      "report": "reports/第四轮扩散模型与动态带宽分析.md"
+    }
+  ]
+}

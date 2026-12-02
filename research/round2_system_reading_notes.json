@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-12-02",
+  "method": "公开作者/机构/出版记录检索，不使用CUA、浏览器会话、凭证或付费访问。前轮已有明确无附件结论的同一作者目录不重复访问。",
+  "papers": [],
+  "new_verified_pdf_count": 0,
+  "new_fulltext_read_count": 0,
+  "public_source_audit": [
+    {"ieee_id": "10904573", "full_text_read": false, "status": "公开原稿未取得；作者实验室源仓库仅Scholar目录链接"},
+    {"ieee_id": "11655557", "full_text_read": false, "status": "公开原稿未取得；作者目录只列DOI"},
+    {"ieee_id": "11074939", "full_text_read": false, "status": "只有IEEE索引/网页片段与机构索引；未读取全文；同名软件项目身份不符"},
+    {"ieee_id": "11509467", "full_text_read": false, "status": "HKUST作者记录身份一致，未找到正规公开稿件附件"},
+    {"ieee_id": "10529063", "full_text_read": false, "status": "官方介绍/议程不是全文；TCSI.2025.3598287仅为待核关系线索"},
+    {"ieee_id": "10529079", "full_text_read": false, "status": "Konkuk机构记录只提供DOI，ColumbiaCV不是原文，未取到公开完整稿"},
+    {"ieee_id": "10318181", "full_text_read": false, "status": "IEEE摘要；OpenReview验证页面及公开API403，无论文文件"},
+    {"ieee_id": "10555118", "full_text_read": false, "status": "仍只有机构/出版记录及被排除的第三方批注副本；无新增正规原稿"}
+  ],
+  "audit_files": ["research/round2_system_downloads.json", "tmp/round2_system_oa.json"],
+  "interpretation_limit": "本轮未发现可取得的正规公开PDF，不证明这些论文不存在公开版本，也不能据此推断用户IEEE会员权限。任何摘要或目录信息均未提升为全文精读。"
+}

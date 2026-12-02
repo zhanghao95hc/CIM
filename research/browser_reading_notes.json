@@ -1,0 +1,376 @@
+{
+  "as_of": "2026-12-02",
+  "method": "用户授权并已登录的内置浏览器；实际阅读 IEEE HTML 正文。未将 HTML 阅读或图像下载计作正式 PDF 下载。所有机制和数值均为改写摘要，analysis 为本报告工程判断。",
+  "papers": [
+    {
+      "ieee_id": "11409100",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/11409100/",
+      "locators": [
+        "Fig.18.2.2 架构",
+        "Fig.18.2.3 CARS",
+        "Fig.18.2.4 STDY-2D MX-DCIM",
+        "Fig.18.2.5 SA-TCAM",
+        "Fig.18.2.6-.7 测量"
+      ],
+      "architectures": [
+        "3个计算簇，每簇5个数字CIM宏与CARS单元；另有RISC-V、VPU、32个TCAM bank。CIM使用静态页保存高复用权重，双动态页支持按行/列写与稀疏列输入。",
+        "CARS依次做高相似低attention分数块跳过、blank帧跳过与低置信候选的第二遍rescoring触发。SA-TCAM使用SimHash/Hamming近似匹配、活跃说话人计数器及N-best结果复用。"
+      ],
+      "metrics": [
+        "22nm；0.55-1.0V；46.4-582MHz；MXFP8系统能效37.50TFLOPS/W；多说话人任务1.87-7.51ms/frame、0.158-1.26mJ/frame。",
+        "CARS减少57%-62% MAC；二维写入相关比较减少72%访存和43%能量；SA-TCAM局部比较搜索功率下降53%、延迟下降29%，rescoring整体延迟下降32%。"
+      ],
+      "analysis": [
+        "两遍ASR的瓶颈不同：频繁调用的小joiner适合静态权重驻留，AED的QK转置与PV稀疏GEMM适合动态页和列独立输入；TCAM承接向量相似检索，不能由MAC峰值解释全部收益。",
+        "以复用条件决定是否启用跳过。需分别测掩码计算、blank检测、说话人重新激活和cache维护成本；短对话、冷启动及低相似音频可能降低收益。"
+      ],
+      "caveats": [
+        "正文对静态页维度与16.5KB描述需要原图/原版核对，暂不据此推总容量。",
+        "局部节省比例不能相加或直接相乘为系统收益；最低延迟和最低能量处于不同电压点。帧定义、音频集和完整WER数值仍需测量图表逐项核实。"
+      ],
+      "scope_update": "正文确认数字CIM系统；SA-TCAM为独立混合任务子模块，存储位单元细节仍待原图。",
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "9731645",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/9731645/",
+      "locators": [
+        "Fig.29.3.2 三级引擎与RSN",
+        "Fig.29.3.3 QKT流水",
+        "Fig.29.3.4 BLT-CIM",
+        "Fig.29.3.5 SAS",
+        "Fig.29.3.6-.7 测量"
+      ],
+      "architectures": [
+        "TranCIM有2个静态引擎和1个动态引擎，每引擎16个BLT-CIM宏。RSN在attention时连接两级流水，FC时让三个引擎并行；SIMD完成缩放和softmax。",
+        "16×256阵列采用6T SRAM+4T NOR，沿bitline送输入并使计算输入方向与权重写入方向一致，K生成后可直接写入动态宏。宏累加路径依次执行部分积求和、位串行累加、INT8/INT16融合和量化。SAS跟踪input ID、weight ID和lifetime调度块稀疏attention。"
+      ],
+      "metrics": [
+        "28nm；0.6-1.0V、80-240MHz；最高INT16 5.1TOPS/W及INT8 20.5TOPS/W均在0.65V、125MHz。",
+        "BERT-base/BERT-large与Natural Questions；论文完整系统评估包含DDR3访存。相对full-attention并行基线，BERT-base attention层5.22倍加速/7.99倍节能，全模型2.63倍加速/2.39倍节能；15.59μJ/token为论文另列chip-level结果。"
+      ],
+      "analysis": [
+        "转置并非额外复制整个K矩阵，而是改变数据的写入与消费方向，让上级引擎输出直接成为下级存储操作数；消除转置buffer并不等于消除所有中间buffer。",
+        "SAS稀疏收益依赖训练得到的块模式和序列长度。O(N)只适用于非零块数随N线性增长的给定模式，不能推广到任意attention。"
+      ],
+      "caveats": [
+        "15.59μJ/token及其12.08倍比较为chip-level，不能与包含DDR3的全模型改善混用。",
+        "pipeline局部访存2.25倍减少、能量2.14倍改善与SAS收益使用不同基线，不能直接连乘。INT16 attention不能等同BF16或现代自回归LLM decode。"
+      ],
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "10454482",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；已保存测量原图，PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/10454482/",
+      "locators": [
+        "Fig.20.1.2 11级CE",
+        "Fig.20.1.3 18-row与4-cycle切换",
+        "Fig.20.1.4 CE fusion",
+        "Fig.20.1.5 striping",
+        "Fig.20.1.6 测量"
+      ],
+      "architectures": [
+        "NVE包括11级CE流水卷积核、CV核和DMA；每周期8组点积，每组72对12b输入/权重。18组权重驻留降低重载，4周期行切换在切换能量和buffer面积间折中。",
+        "CE融合把输入通道分摊给邻接CE，再交换部分和、各自保留一部分输出通道；compiler决定逐级融合度。strided卷积只遍历有效像素，transpose卷积打包有效通道；vertical striping配合TCM和DMA减少DRAM中间特征图往返。"
+      ],
+      "metrics": [
+        "3nm；0.46V/400MHz至1.0V/1300MHz；12b非稀疏feature和weight，production AISR/AINR，目标4K-UHD 30/60fps；23.2TOPS/W@0.46V与12.0TOPS/mm²@1.0V。",
+        "各局部基线：18row设计面积/功率下降31%/28%；CE fusion利用率40%至79%、整体功率改善19%；strided/transpose利用率25%至58%/65%；striping最多减少40%DRAM访问。"
+      ],
+      "analysis": [
+        "设计价值来自权重驻留、行切换粒度、流水负载平衡与有效像素调度的组合；高分辨率场景中feature-map流量通常远大于像素网络权重。",
+        "4cycle切换是该工作设计点，不是通用最优常数。融合需要部分和交换互连和buffer，负载平衡收益应与这些代价一起评估。"
+      ],
+      "caveats": [
+        "作者称end-to-end engine效率，但正文未证明23.2TOPS/W分母包含片外DRAM器件功耗；应分别记录DRAM访问量与DRAM能量。",
+        "非稀疏12b任务不能与低bit/高稀疏单宏按标题能效直接比较；不同优化比例有独立基线。"
+      ],
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "10454567",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/10454567/",
+      "locators": [
+        "Fig.34.1.3 BRPU",
+        "Fig.34.1.4 CPCS",
+        "Fig.34.1.5 CASU",
+        "Fig.34.1.6-.7 测量"
+      ],
+      "architectures": [
+        "DP-CIM含BRPU、16个CIM core、CASU加法树、28kB全局SRAM和FP/POSIT codec。BRPU利用regime连续0/1编码，以一个regime的解码值去移位另一个并拼接，双向控制优先解码较小绝对regime，避免移出位宽。",
+        "CPCS把3b权重未用的第4bit存为预计算critical bit；2b/4b可配对借用空位，让符合条件的单元实现dual-bit MAC。CASU检测对齐尾数是否无重叠，满足条件时以OR代替加法，并循环调整位串行执行顺序增加无重叠机会。"
+      ],
+      "metrics": [
+        "28nm，芯片1.41mm²；0.55-1.0V、78-419MHz、5.5-237mW；83.23TFLOPS/W为POSIT(8,1)在0.55V/78MHz，1OP定义为一次数据级乘法或累加。",
+        "CPCS加载端预计算/配对开销正文报1.6%；CASU对POSIT(8,1)加法树节能56.9%，为局部比较。"
+      ],
+      "analysis": [
+        "POSIT动态mantissa导致固定槽位空闲；CPCS将空闲存储转为逻辑预计算资源。这里的空间换计算只对特定位型和可配对权重成立。",
+        "CASU的无损OR必须满足无重叠/无进位的语义约束；不能推广为所有低位OR近似加法。regime codec、对齐、尾数求和和输出codec需要一起计能量。"
+      ],
+      "caveats": [
+        "网页公式的嵌套上标可能丢失；POSIT规范公式需按useed=2^(2^es)独立核对，不能直接复制HTML排版。",
+        "POSIT8与BF16同模型准确率的陈述有任务依赖，不能称格式数学等价；BRPU正文多处百分比属于不同基线，不合并为一项收益。"
+      ],
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "10904659",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/10904659/",
+      "locators": [
+        "Fig.14.5.3 CWM",
+        "Fig.14.5.4 SFME/VWPA",
+        "Fig.14.5.5 DMBP",
+        "Fig.14.5.6 测量"
+      ],
+      "architectures": [
+        "CWM-SRAM采用单端口6T、4b分组独立访问。权重第i行循环右移i项；FF按行取、BP按对角线取，共享256b读端口与MAC，activation rotator恢复向量对应关系。",
+        "SFME将预对齐尾数表示为带共享指数的有符号定点数；VWPA按向量而非整层取对齐窗口，复用INT4/INT8路径支持FP8/BF16。DM-MUL使用BAM，DM-ADD使用LOA；近似模式弃部分积、低位OR并加稀疏感知bias补偿。"
+      ],
+      "metrics": [
+        "28nm；2.5ns访问@0.9V，FP8输入/权重、BF16输出；192.3TFLOPS/W为FP8近似模式@0.55V，50%权重稀疏、50%输入toggle。",
+        "近似模式相对准确模式速度提高12%、功率降31%；50000随机输入对的NMED5.3%，不是网络accuracy下降5.3%。"
+      ],
+      "analysis": [
+        "循环映射把转置从双套MAC变成索引/布线问题。共享物理MAC意味着FF与BP分时执行；并不支持两方向无限并行。",
+        "准确模式是关闭BAM/LOA后的整数尾数准确计算，FP预对齐截断仍存在。VWPA缩小指数跨度但极端outlier与取消误差仍需测试。"
+      ],
+      "caveats": [
+        "CWM斜向WL/分组读使金属布线与activation rotate成本不可忽略。",
+        "训练能力展示不能等同完整优化器、梯度累积与模型端到端训练芯片已验证。"
+      ],
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "11409034",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/11409034/",
+      "locators": [
+        "Fig.30.1.2-.3 SDBS",
+        "Fig.30.1.4 HDM/CGA/FGA",
+        "Fig.30.1.5 仿真",
+        "Fig.30.1.6-.7 实测"
+      ],
+      "architectures": [
+        "54kb、24×18×128b；每bank是split-WL 6T SRAM、局部decoder、指数处理和尾数MAC。SDBS每周期滑动2bit，用指数和最大值决定起始时间，维持垂直乘积截断，2-14周期实现可调PBW。",
+        "HDM将MXFP8映射为每18row×4col9个数，MXFP6映射12个数；global预解码+local恢复hidden bit，避免隐藏位额外占SRAM。32元素一组共用E8M0 scale；离线逐层CGA与运行时按Δscale的FGA分配精度/周期。"
+      ],
+      "metrics": [
+        "支持3bit至17/23/27bit保留位宽（依格式组合）；题名峰值MXFP6/6 127.54TFLOPS/W。MXFP8/8实测117.42TFLOPS/W@0.55V，面积效率4.44TFLOPS/mm²@0.9V；0.9V下1.2ns时钟。",
+        "正文另报推理49.53TFLOPS/W和训练19.11TFLOPS/W，属于宏及算法映射结果；Fig30.1.5的3.85/1.53倍面积与1.44/1.43倍能量对比明确为仿真。"
+      ],
+      "analysis": [
+        "PBW是乘积对齐及累加保留精度，区别于存储格式6/8bit。按scale选择周期的收益来自较小贡献分组可更早停止，而非所有MXFP8固定一次计算完成。",
+        "对齐与动态精度必须共同评估精度-周期-能量Pareto前沿；离线逐层查表可能受模型/数据漂移影响，组间调度也可能造成负载不均。"
+      ],
+      "caveats": [
+        "芯片时钟1.2ns不能直接当完整MXFP MAC访问时间，计算需2-14cycle。",
+        "Fig30.1.5网络质量及替代方案比较为模拟，不得称完整LLaMA训练硅实测。C²MOS动态寄存器还需低频保持与时序裕量评估。"
+      ],
+      "scope_update": "本次正文确认split-WL 6T SRAM与数字乘积压缩/加法树，可由候选升级为SRAM数字CIM核心组。",
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "11409207",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/11409207/",
+      "locators": [
+        "Fig.30.9.1 架构",
+        "Fig.30.9.2 Booth/latch",
+        "Fig.30.9.3 零点展开",
+        "Fig.30.9.4 PPA分解",
+        "Fig.30.9.5-.7 实测"
+      ],
+      "architectures": [
+        "128输入通道×32输出通道、2套权重、4级流水；权重存储明确为interruptible 12T multibit latch标准单元，非foundry 6T SRAM。radix4 Booth提前编码stationary weights，存12b selects，减小计算时编码切换和输入广播活动。",
+        "无符号到有符号映射与零点修正展开，将9b×9b化为8b×8b主点积及3个补偿项：输入和项逐周期共享、权重和项加载时预计算、常数项固定；双缓冲权重每套32cycle加载。"
+      ],
+      "metrics": [
+        "Intel18A，0.0856mm²；21.5TOPS、250TOPS/mm²@1.1V/2.62GHz/25°C、功率1.23W。",
+        "147TOPS/W@0.4V/25°C/输入activity25%/weight1比例50%，6.1mW；254TOPS/W@activity10%，3.5mW。"
+      ],
+      "analysis": [
+        "权重静止时，将Booth编码从每次运算移到写入路径，交换更大存储位数以降低编码/广播能量；收益取决于每次装载后复用次数。",
+        "双缓冲隐藏更新的前提是上一套权重的有效计算持续时间至少覆盖32cycle加载；小矩阵和频繁重载仍会暴露写入。"
+      ],
+      "caveats": [
+        "应单列锁存器/标准单元式DCIM，不能把18A节点和latch密度解释为6T SRAM宏的工艺缩放。",
+        "正文概述与详细章节的零点优化功率/面积百分比互有次序差异，暂保留机制与图定位，不采用未经原图核对的节省数。不同activity与电压点不能混为同时性能。"
+      ],
+      "scope_update": "已由正文确认12T latch；保留先进工艺与可综合设计对照组，严格SRAM位单元核心集不纳入。",
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "11409281",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/11409281/",
+      "locators": [
+        "Fig.30.4.2 架构",
+        "Fig.30.4.3 TCL与10相位",
+        "Fig.30.4.4 符号与使能",
+        "Fig.30.4.5 仿真与能效",
+        "Fig.30.4.6-.7 测量"
+      ],
+      "architectures": [
+        "32kb 6T SRAM、4bank；每CIM cell存16×8b权重并有8b×8b并行乘法。15条TCL按外积位权求列和，计数器把8个bit产品的1个数无损压缩为4bit，再经combine adder恢复16b乘积，64项形成22b点积。",
+        "TCL逐相位使能MMU，bit产品为1时反转传播信号、CNT记录边沿数；10相位中的前8相位完成计数，Ph8/Ph9才放行combine adder与局部树。bus TCL重用符号部分积实现二补码扩展。BF16采用预对齐、尾数MAC、指数后处理三级流水，FP32输出。"
+      ],
+      "metrics": [
+        "28nm；INT8峰值106.85TOPS/W；BF16最高77.68TFLOPS/W@0.55V，1.24TFLOPS/mm²@0.9V；BF16输入/权重FP32输出访问4.1ns@0.9V。",
+        "BF16峰值条件为90%input sparsity、10%toggle、50%weight sparsity。图30.4.5的TCL时序10k Monte Carlo与局部替代电路对比为仿真；图30.4.6为芯片测量。"
+      ],
+      "analysis": [
+        "这是逻辑无损的数字边沿计数，而不是ADC量化；节能关键是减少后级加法器在输入未稳定时的毛刺传播。",
+        "正确性依赖每个MMU的传播时间小于相邻相位间隔，并满足边沿计数/复位/后级采样窗口。数字逻辑不免除延迟链PVT与毛刺、慢角、最低频率等约束。"
+      ],
+      "caveats": [
+        "42%能效改善和6%面积效率下降来自特定stage-enable比较，不是任何网络端到端增益。",
+        "BF16输入FP32输出不自动等同IEEE754融合点积；预对齐截断数值契约与原始图表脚注待补。"
+      ],
+      "scope_update": "原文称全数字6T SRAM TCL宏，离散边沿计数整数路径可归数字核心。电路依赖延迟链和感测时序，保留不同材料中的mixed-signal称呼及PVT约束；BF16预对齐误差另列。",
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "10454308",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/10454308/",
+      "locators": [
+        "Fig.20.2.2 异构架构",
+        "Fig.20.2.3 SMB-CIM",
+        "Fig.20.2.4 4Op-ECIM",
+        "Fig.20.2.5 冗余搜索",
+        "Fig.20.2.6-.7 测量"
+      ],
+      "architectures": [
+        "相邻去噪步的同层输入差分拆成密集INT-ΔIN和稀疏FP-ΔIN；SMB-CIM处理整数差分，4Op-ECIM与16个ManPE处理浮点异常差分，SIMD负责非线性和微分方程。",
+        "SMB以sign-magnitude权重和radix8 Booth输入，将±3W表示为移位差，在正/负两棵无符号加法树中分别归约，最后相减。4Op-ECIM采用8T多端口单元与BL/BLB/RBL、多参考sense得到四操作数Boolean结果，再用近存FA做两指数和及其差；CAM搜索零指数、SACA将更稀疏行映射到可省预充电的RBL。"
+      ],
+      "metrics": [
+        "28nm；0.6-1.0V、50-540MHz；50步扩散模型；最高系统FP16 67.89TFLOPS/W、BF16 74.34TFLOPS/W，0.65V/120MHz。",
+        "差分重构及INT/FP拆分比较报3.12倍能量改善、1.82倍时间改善；SMB和ECIM另各有内部基线，不能把所有比例相乘。"
+      ],
+      "analysis": [
+        "对于固定权重线性层，W*x_t=W*x_(t-1)+W*Δx_t，因此可以复用前一步输出；非线性与归一化仍要执行，且必须保存/恢复跨步状态。差分近似误差会在多步去噪中传播，应以完整采样质量评估。",
+        "4Op-ECIM虽然输出Boolean量，但正文明确依赖多行位线电平及两参考电压感测；异构系统不能被简写为全阵列纯数字MAC。SMB的数字乘加与指数子阵列感测域应分别列图、列功耗边界。"
+      ],
+      "caveats": [
+        "论文系统能效不是每张图能耗，也不等同现代所有扩散采样器；应固定模型、50步设置、分辨率、质量指标和状态读写。",
+        "FP指数为零被近似为零的处理需与subnormal语义、阈值及质量测试一起说明；不能以浮点全精度描述该近似。"
+      ],
+      "scope_update": "原文确认异构SMB数字MAC与采用参考电压/位线多行Boolean感测的4Op-ECIM。保留系统参考，严格全数字路径比较须按子模块分界。",
+      "full_text_read": true
+    },
+    {
+      "ieee_id": "10982878",
+      "reading_level": "本次已阅读 IEEE HTML 完整技术与测量正文；PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/10982878/",
+      "locators": [
+        "Fig.2 OS宏架构",
+        "Fig.3 同周期读累加写",
+        "Fig.4 DLS",
+        "Fig.5 RPQ",
+        "Fig.6-.7 测量"
+      ],
+      "architectures": [
+        "系统含两个16kb OS-CIM宏、各8-kb activation/weight buffer。定制8T单元存PSUM而非固定权重；时钟高相位读PSUM、低相位写更新值，读写使能不重叠。位串行激活与4/8b权重在本地累加，零激活位跳过累加/回写。",
+        "DLS维护4×4非零weight bitmask和当前/下一指针，以4激活look-ahead window分配工作，降低group之间等待。RPQ可选8/12/16b PSUM，各行共享4b exponent；溢出时PSUM右移、共享指数增加，后续权重对齐此指数。"
+      ],
+      "metrics": [
+        "28nm；总32kb OS-CIM及16-kb缓冲；0.45-1.0V、33-574MHz、0.91-68mW；137.2TOPS/W峰值在0.45V、INT8、ViT-Base、2:16稀疏模式。",
+        "论文用cycle-accurate模型评估RPQ任务精度；RPQ改善24%-28%能效和50%-59%吞吐属于相应模型评估。按其他芯片面积放大后的1.39倍系统比较也属scaled估计，非新增大芯片实测。"
+      ],
+      "analysis": [
+        "OS把宽PSUM往返buffer改为宏内读-累加-写，权重与输入流量仍存在。DLS使稀疏不仅降低活动，还能实质减少周期，但窗口、指针、跨组同步和负载不均成本必须纳入。",
+        "共享指数只恢复动态范围，不恢复右移丢掉的低bit。RPQ应作为有误差的块浮点式累加路径，与完整整数累加分组对比；数据分布/相消/长累加决定误差。"
+      ],
+      "caveats": [
+        "2:16稀疏应按论文定义保留，不将该峰值用作dense INT8结果。",
+        "同周期读写不是无冲突独立双端口访问；需要满足非重叠相位、阵列读写、累加组合路径及地址保持约束。"
+      ],
+      "full_text_read": true,
+      "correction_history": [
+        {
+          "date": "2026-12-03",
+          "kind": "bit_byte_unit_correction_only",
+          "corrected_fields": [
+            "architectures[0]",
+            "metrics[0]"
+          ],
+          "original_texts": [
+            "系统含两个16kb OS-CIM宏、各8KB activation/weight buffer。定制8T单元存PSUM而非固定权重；时钟高相位读PSUM、低相位写更新值，读写使能不重叠。位串行激活与4/8b权重在本地累加，零激活位跳过累加/回写。",
+            "28nm；总32kb OS-CIM及16KB缓冲；0.45-1.0V、33-574MHz、0.91-68mW；137.2TOPS/W峰值在0.45V、INT8、ViT-Base、2:16稀疏模式。"
+          ],
+          "replacement_basis": "对应正式JSSC11456066 PDF p2/Section II/Fig2标示activation8-kb和weight8-kb，合16-kb即2KiB；限定修正本历史会议HTML笔记的两处bit/byte单位，不改其他真实KB容量。",
+          "source_url": "https://ieeexplore.ieee.org/document/11456066/",
+          "evidence_record": "research/round4_reuse_reading_notes.json",
+          "evidence_ieee_id": "11456066",
+          "evidence_pdf": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+          "reading_identity_preserved": "10982878仍为历史IEEE HTML全文阅读；本次单位更正不声明已读该会议PDF。"
+        }
+      ]
+    },
+    {
+      "ieee_id": "10904702",
+      "reading_level": "本次已阅读 IEEE HTML 正文并视觉核对精度分析原图；网页公式及部分数字缺损，PDF 未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/10904702/",
+      "locators": [
+        "Fig.14.4.2 ME-CIM/AIM/NIM",
+        "Fig.14.4.3 乘后对齐与proof-of-concept，已下载原图",
+        "Fig.14.4.4 AIM",
+        "Fig.14.4.5 sparsity",
+        "Fig.14.4.6-.7 测量，待完整原图/PDF核对"
+      ],
+      "architectures": [
+        "异构宏将尾数乘法与指数求和并行执行，乘积生成后再对齐；MantissaEE变换使用指数最低2bit先移尾数以缩小剩余指数范围。AIM在存储附近执行PSUM/残差累加并回写；NIM路由支持2:4静态稀疏，dynamic launcher/Booth pool进一步紧凑安排有效编码项。"
+      ],
+      "metrics": [
+        "题名51.6TFLOPS/W及<2^-30为作者声明；网页测量段丢失多个模式/工作点，不作为已逐项核实的峰值。正文可读224kb和compound模型平均5.55-12.54TFLOPS/W，仍待原版图表确认完整条件。",
+        "Fig14.4.3原图定义Error Rate=(ideal-sum(Ai*Wi))/ideal，并给32b窗口、截断loss<2^-30的proof-of-concept；SER图写10log10(Signal/Error)。"
+      ],
+      "analysis": [
+        "把对齐从乘前移到乘后可防止小操作数在乘法前被清零，但乘积仍需窗口截断、累加和舍入。所谓lossless product不等于整个浮点点积严格无误差。",
+        "图中相对误差推导对归一化和分母幅度有前提；有符号相消使ideal接近0时，不能直接推广成所有输入的相对误差上界。接近sparsity bound还需要固定静态/动态稀疏定义、Booth编码项数和调度开销。"
+      ],
+      "caveats": [
+        "HTML含多处缺失公式/单位/数字，缺失值保持unknown。题名<2^-30不能解释为网络accuracy下降小于2^-30，也不能当通用IEEE754误差定理。",
+        "AIM正文含预充电/位线Boolean感测；关键电路是否全部符合严格数字域需电路原图核查，保留异构边界标注。"
+      ],
+      "scope_update": "全文数据通路为异构ME-CIM/AIM/NIM组合；尚需按AIM位线感测和MAC分别核对计算域，不能仅因rail-to-rail输出概括全路径。",
+      "full_text_read": true
+    }
+  ],
+  "download_attempts": [
+    {
+      "ieee_id": "9731754",
+      "method": "已登录IEEE出版页及正文区检查",
+      "status": "abstract_only",
+      "observation": "本次页面只提供摘要，无可读HTML技术正文；保留历史原文笔记，不列本次全文阅读。"
+    },
+    {
+      "ieee_id": "11409100",
+      "method": "IEEE PDF链接→stamp iframe→downloadMedia",
+      "status": "timeout",
+      "timeout_seconds": 45,
+      "observation": "页面PDF视图空白，iframe存在；无成功PDF路径。"
+    },
+    {
+      "ieee_id": "9365766",
+      "method": "IEEE PDF链接downloadMedia",
+      "status": "timeout",
+      "timeout_seconds": 30,
+      "observation": "没有返回下载文件。"
+    },
+    {
+      "ieee_id": "10454482",
+      "method": "测量图原图downloadMedia",
+      "status": "image_only",
+      "path": "D:/Download/shih6-176_D20_01-large.gif",
+      "observation": "仅图20.1.6，不计论文PDF。"
+    }
+  ]
+}

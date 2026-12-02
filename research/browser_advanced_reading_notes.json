@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-02",
+  "papers": [
+    {
+      "ieee_id": "10454556", "full_text_read": true, "reading_level": "本次已阅读 IEEE HTML 技术与测量全文；PDF 未取得", "source_url": "https://ieeexplore.ieee.org/document/10454556/", "locators": ["Fig.34.4.1 双电源与foundry6T", "Fig.34.4.2 flying BL", "Fig.34.4.3 LUT并行MAC", "Fig.34.4.4 访问频率与能效", "Fig.34.4.5-.7 BIST与测量"],
+      "architectures": ["3nm；72输入、4输出、18套INT12权重；foundry6T bitcell 0.026μm²。权重阵列分18segment，每段18row×192col；LUT式并行MAC共享0、W0、W1、W0+W1等求和结果，降低重复算术。", "VDDM供SRAM、VDD供MAC/interface，VDDM≥VDD。短18row位线去senseamp、flying-BL改善单元拼接；SRAM读及两级MAC形成三级流水，权重驻留时不用每cycle访问阵列。"],
+      "metrics": ["宏0.0157mm²、60.75kb；32.5TOPS/W@0.55V、25%inputtoggle、50%weight1且无SRAM阵列访问。每4cycle访问一次时22.5TOPS/W，每cycle访问一次时12.1TOPS/W。", "固定VDDM条件下MAC VMIN 0.36V为SS corner、-40°C、95%yield测量；VDD=VDDM时VMIN约低于0.6V，不能说整个SRAM也在0.36V供电。1.5GHz在0.9V；CIM BIST>99% fault coverage来自gate-level fault simulation，测试时间<2ms。"],
+      "analysis": ["并行输入保留真实数据MSB跨向量相关性，可能比逐位输入翻转少，但布线和并行乘法资源增加；LUT共享在这里补偿其代价。", "能效从32.5下降至12.1TOPS/W的直接原因是权重行切换/阵列读与MAC数据切换频率增加。仅引用无阵列访问峰值会高估低复用或动态权重场景。"],
+      "caveats": ["双电源低压必须记录VDD与VDDM、level shifter及写入/访问方式；不能只报MAC最低供电。", "每次write只更新一个输入通道相关权重；并发流水不等于无限写带宽。BIST覆盖率与良率、工作电压、模型正确率是不同证据。"],
+      "scope_update": "原文确认foundry6T SRAM与全数字INT12 LUT并行MAC。"
+    },
+    {
+      "ieee_id": "10067555", "full_text_read": true, "reading_level": "本次已阅读 IEEE HTML 技术与测量全文；PDF/归一化表格脚注待补", "source_url": "https://ieeexplore.ieee.org/document/10067555/", "locators": ["Fig.7.4.1 8T/OAI", "Fig.7.4.2 bitwidth融合", "Fig.7.4.3 mixedVt/pipeline", "Fig.7.4.4 signedCLA", "Fig.7.4.5-.7 测量"],
+      "architectures": ["4nm；144输入、16输出；输入8/12/16b，权重8/12b。两8T存储单元结合OAI完成选择和位乘法，代替两12T+NOR，减少布线。三套4b LMAC片对应权重低/中/高位，中片按模式切换signed/unsigned，高片在INT8关闭。", "输入bitserial，GIO包含16/20b加法与36b累加器。mixed-Vt在大占比早期树级用high-Vt降漏电，后级low-Vt补速度；signed-CLA利用重复符号位简化高位carry，树级与寄生线延迟共同决定流水切分。"],
+      "metrics": ["宏0.0172mm²；0.32V VMIN为-40°C、95%yield条件。题名6163TOPS/W/b与4790TOPS/mm²/b为按bit归一化口径，不能去掉/b直接同INT8比较。", "正文分别出现12b×12b 42.4与42.2TOPS/W，8b×8b列87.4TOPS/W；精确归一化脚注、原生峰值与bit sparsity定义须原图核实，暂不据标题倒推。", "mixed-Vt的38.6%漏电减少与signed-CLA9.6%时序改善是具体设计/STA比较，不能全部称多芯片A/B实测。"],
+      "analysis": ["可变位宽需要逐片符号语义重构：8b权重的中4bit是符号片，12b时中片又变无符号，简单拼接低bit乘积会错误。", "high-Vt逻辑延迟与互连RC在电压变化时主导程度不同，因此流水切分必须跨DVFS检查；门数相似不保证两个阶段频率相同。"],
+      "caveats": ["正文数值42.2/42.4存在微小差异，本报告不擅自修成唯一峰值；指标以正式原表脚注为最终依据。", "本文8T/OAI与2024 foundry6T/LUT不是单纯同宏等比例缩放，不能将差异全归工艺节点。"]
+    },
+    {
+      "ieee_id": "11316899", "full_text_read": true, "reading_level": "本次已阅读 IEEE HTML 第I-V节技术与测量全文；PDF 未取得", "source_url": "https://ieeexplore.ieee.org/document/11316899/", "locators": ["SectionII/Fig.4-.5 AF与MF及SQNR", "SectionIII/Fig.6-.9 INT8/FP16与LV12T", "Fig.11-.12 多权重更新/LLM带宽模型", "Fig.14 compiler tiling", "SectionIV/Fig.16-.20 测量"],
+      "architectures": ["compiler支持输入通道16-64步长16、输出2-8步长1、额外权重行2-18步长2。INT8版LUT并行MAC；FP16版采用Booth mantissa乘法、指数和/最大值搜索、乘后对齐、树累加与FP32输出。", "FP16先生成完整22b尾数乘积，再对齐截为16b，带sign为17b LMAC输出，GIO累加为23b并结合6b EMAX转换FP32。SectionII用4个ImageNet模型的SQNR选择16b，对应经验精度约束，不是对所有输入的无损证明。", "原文采用LV12T bitcell 0.055μm²，FP16权重含hidden bit共17bit，最大153kb；INT8最大72kb。leaf-cell tiling还需输入通道减少时tie-low及固定外围，因此小配置未必按比例省面积。"],
+      "metrics": ["3nm：INT8 124.6TOPS/W与FP16 28.6TFLOPS/W均在0.5V、inputtoggle10%、weight1比例50%、无memory access；INT8 90.2TOPS/mm²及FP16 17.4TFLOPS/mm²在1.1V。", "最大宏INT8 0.01749mm²、FP16 0.04274mm²。-40°C、95%yield下160MHz测VMIN为0.37/0.41V，降低测试频率至5MHz二者0.30V。1.1V下fMAX为1.54/0.72GHz。", "多权重更新改善write带宽；图12 Llama2-7B decode评估的8updates/cycle 98.56GB/s会超过示例LPDDR5 51.2GB/s带宽。该token结果是带宽评估，不应称完整LLM硅推理已测。"],
+      "analysis": ["乘后对齐保留较完整乘积，仍会16b截断；与FP16软件SQNR接近是所测4模型结果，FP32输出和完整22b初始乘积不消除后续信息损失。", "较大输入通道提高能效但可能降低实际利用率；compiler价值是按形状在两者间选择，同时计tie-low、外围和互连，不能把一个最大宏最佳点推广所有配置。", "一次更新一套权重只需IN_CH/2cycle即可启动计算，余下N套可后台加载；整体N*IN_CH/2加载并未消失。读写带宽加倍后瓶颈可能转到片外接口。"],
+      "caveats": ["LV12T与2024 foundry6T不同，应保留cell标签；本次未把12T自动称latch或标准foundry6T。", ">99% BIST fault coverage为门级故障模拟；160MHz/5MHz下VMIN不可混为一个无频率条件的最低电压。", "正式卷期2026年4月，IEEE页面给2025-12-29首次出版；与2025VLSI会议同族，不能按两颗独立芯片重复统计。"],
+      "scope_update": "已核查LV12T静态存储、INT8与FP16数字路径以及compiler配置范围；按12T组与foundry6T分列。"
+    }
+  ]
+}

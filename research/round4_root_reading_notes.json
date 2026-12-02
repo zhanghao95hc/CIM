@@ -1,0 +1,42 @@
+{
+  "as_of": "2026-12-03",
+  "method": "本轮IEEE会话成功下载后，重新提取正式PDF全文并实际查看关键原图；原文事实、数值复算与工程推导分别记录。",
+  "papers": [
+    {
+      "ieee_id": "11509467",
+      "full_text_read": true,
+      "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11509467_ieee.pdf",
+      "reading_level": "第四轮已读正式PDF全部4页技术与测量正文，实际看p2–4/Fig3–10；补齐第三轮HTML未取得的原版图表。",
+      "source_url": "https://ieeexplore.ieee.org/document/11509467/",
+      "locators": ["p2/Fig3–4 AT/ACC 25b/21b及高16b保留", "p3/Fig5–8 hybrid调度、对齐与SoftMax", "p4/Fig9比较脚注、Fig10模式汇总及one-layer估计"],
+      "architectures": ["8个64×512b阵列=256Kib，Fig10另1Kb Calibre合257Kb。dual-WL支持同/异两列权重读出，8b权重bit-serial；AT归约512路8b激活，ACC广播4b激活。", "Fig6 AT按Ein+Ewmax作输入预对齐，ACC以比较器、寄存器、移位及循环加法作指数和后对齐。", "Fig4 98.5% skip示例基于token length8k/tile number64，Fig8 128–2048区间重缩放削减另属不同试验。"],
+      "metrics": ["Fig10 AT VMM18.2–53.35、ACC VMM16.98–44.74TFLOPS/W；LoRA-MM11.5–30.42、KV-MM10.33–29.9，后两者峰值面积效率.96/.93TFLOPS/mm2。", "Fig9 .25TFLOPS峰值脚注为.9V500MHz/FP8 IN FP16 OUT；EE脚注.6–.9V100MHz；2.29面积效率脚注.9V500MHz且without SFU。", "Fig10 die2.558×2.558mm，宏.511mm2，禁止直接将不同面积边界互换。", "DeepSeekV3 one-layer明确Estimated：prefill12.38、decode10.33uJ/token；并非整671B模型实物测试。"],
+      "analysis": ["Fig6 15.49%参考误差比1.35%约11.47；此比值不是分类准确率百分点。", "同一M用于C=DM的正反访问，score侧D必须在SoftMax前施加；完整误差Y−Y0=(p−p0)C0+pE，不能只留固定p的pE。"],
+      "caveats": ["正文将KV峰值重复写为30.42，Fig10则29.9；保留差异，分模式引用表值。", "Fig9曲线.6V附近高于53.3表值，未获作者解释，不自行更改峰值。", "FP8 E4M3/E5M2、特殊值、舍入和队列容量未完整规定，不能把工作尾数宽度当外部标准格式。"]
+    },
+    {
+      "ieee_id": "11577204",
+      "full_text_read": true,
+      "path": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+      "reading_level": "第四轮正式PDF全文3页，p1技术正文已读，p2–3/Fig1–10与全部表格已实际查看。",
+      "source_url": "https://ieeexplore.ieee.org/document/11577204/",
+      "locators": ["p1全文与p2/Fig2–4 双MAC、INT4/8/16与12T leaf", "p2/Fig1映射利用率与Fig5 RSW对照", "p3/Fig7–10 PVT、分布与比较表"],
+      "architectures": ["Compiler-A每权重1MAC，B每权重2MAC并共享权重读取，激活XINA/XINB和输出独立。INT4×INT4输入通道数加倍，INT16×INT8则合并两MAC的高低8b结果而将独立MAC数减半。", "每MAC四个4b×4b局部乘法，低精度关交叉组；INT8保留8b位权，INT4取消该移位并归约两个独立低位组。", "12T latch bitcell .0437um2；双MAC夹在两组bitcell之间，interleaved WL允许每周期写4个权重。"],
+      "metrics": ["Fig10 B: INT8 88.8TOPS/W、INT4 234.4@.5V/18weightsets；2sets为94/248。A相应95.6/250.4及101.2/264.9。", "Fig8/10 B INT4 511.9、INT8 168.7TOPS/mm2@1.2V；A INT8 174.2而INT4 479.9，不能把174.2和511.9误标同compiler。", "Fig9 B输入toggle25%，wide/narrow分布EE分别INT8 88.8/145.6、INT4 234.4/324.4。", "Fig5 64in8out .5V INT8：A MAC95.6/加RSW每4cycle74.1/每cycle46.3；B88.8/73.4/47.3TOPS/W。", "Fig7 Vmin95%yield在−40C<.38V，图注VDD<.3V未测；Fig8 Fmax在−40C，不能描述全温无条件保证。"],
+      "analysis": ["双MAC摊销权重读取，同时增加激活与输出带宽及面积；MAC-only时A更省电，频繁row switch后B可能反超。", "Fig1小input粒度提高MobileNetv4映射利用率：16in1MAC37.0%，64in2MAC14.8%；高原生密度不保证高有效密度。", "所有外部数据格式均整数；不能因图1展示RMSNorm/Transformer就称该编译器直接原生支持FP或跑完整LLM。"],
+      "caveats": ["标题234.4与511.9属于.5V/1.2V不同点；前者INT4而非INT8。", "几种shape利用率是作者映射评估，不是完整网络实测吞吐；不把密度×利用率的教学结果当测得端到端性能。", "mixed signed/unsigned与INT16组合必须核对高低片符号和移位，文中未给完整RTL接口。"]
+    },
+    {
+      "ieee_id": "11577409",
+      "full_text_read": true,
+      "path": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+      "reading_level": "第四轮正式PDF全文3页，技术和测量正文已读；实际看p2–3/Fig1–10及TableI，原始码例与macro/system边界已核对。",
+      "source_url": "https://ieeexplore.ieee.org/document/11577409/",
+      "locators": ["p1技术正文", "p2/Fig4–5 leading-one与hidden compensation", "p2–3/Fig6–7 XNOR共享", "p3/Fig8–9 residue码例、Fig10/TableI原始测量脚注"],
+      "architectures": ["IJAU分离hidden位和mantissa，按leading-one位置LP左移并更新UE=E−LP，再按UEMax右移；in-window由输入bitcounter注入H，out-window由HC单周期补偿。", "一子阵列存W0，另一存W0 XOR W1，激活侧相应变换，使P=(W0 XOR W1) XOR(I0 XOR I1)在阵列内预计算；首级6T、后级10T FA复用P，不是孤立6T FA替代全部逻辑。", "128b operand+9b residue成137b codeweight，Codeweight=(Operand<<M)+Residue，为素数N倍数。CodeMAC余数索引128×9b LUT，按可识别残差恢复；需误差集合下syndrome唯一。"],
+      "metrics": ["Fig10 BF16 macro44.15、system32.15TFLOPS/W；INT8 macro59.16、system40.95TOPS/W，均最高能效点.62V150MHz。", "Fig10 area efficiency BF16 macro1.57/system.24、INT8 macro1.77/system.27@1V500MHz；die1.79×1.07约1.92mm2。", "Fig10 CIM137Kb、globalbuffer48KB；编码净数据128Kb与9/128=7.03125%位数冗余是结构复算，不等宏面积8.41%。", "Fig9平均SDC .50%，Fig10部分BF16模型项达到.65%；不把平均.50当所有任务上界。", "TableI脚注dense mode，1OP为一次乘法或加法；最高能效与面积效率工作点不同。", "HAT的71.35%为局部adder area比较，UASD 8.41%area/8.15%power为指定保护方案开销，非完整ADAS系统指标。"],
+      "analysis": ["Fig8教学码例N29/M5：3364与3277均被29整除；CodeMAC6673 syndrome3，LUT3→32；6673−32=6641，右移5得207。", "码保护依赖规定错误集合、模数及LUT一致性；syndrome0不证明无所有多位错误，检测器和LUT自身故障也需纳入覆盖。", "预存W0 XOR W1要求动态写入时维护相邻编码一致性，不能把预计算共享当无成本的任意更新。", "Fig5 56.6dB与3.39×SER措辞需区分dB和线性比值，不能直接用dB相除推导线性误差功率收益。"],
+      "caveats": ["ASIL-D是作者按论文故障覆盖口径作的评估表述，不是本报告见到第三方量产认证。未完整给出故障注入分布/持续时间、模数选择及整个安全生命周期工作产品。", "ISO官方Part5概述还包括安全需求、硬件设计、架构度量、随机失效安全目标和集成验证：https://www.iso.org/standard/68387.html；不以平均任务SDC率替代全部标准要求。"]
+    }
+  ]
+}

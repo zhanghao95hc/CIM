@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-03",
+  "method": "Independent review of both three-page original PDFs, root notes and actual rendered pages2–3; source root notes left unchanged. No new download or paper-count claim.",
+  "papers": [
+    {
+      "ieee_id": "11577204",
+      "pdf_pages": 3,
+      "images_actually_viewed": [
+        "tmp/pdfs/round4_2nm/page-2.png",
+        "tmp/pdfs/round4_2nm/page-3.png"
+      ]
+    },
+    {
+      "ieee_id": "11577409",
+      "pdf_pages": 3,
+      "images_actually_viewed": [
+        "tmp/pdfs/round4_joint/page-2.png",
+        "tmp/pdfs/round4_joint/page-3.png"
+      ]
+    }
+  ],
+  "calculations": {
+    "A_MAC_only_EE_advantage_percent": 7.657657657657646,
+    "B_RSW_per_cycle_EE_advantage_percent": 2.1598272138228847,
+    "A_fJ_per_OP_RSWcycle": 21.598272138228943,
+    "B_fJ_per_OP_RSWcycle": 21.141649048625794,
+    "shape_teaching_effective_density_A16": 11.950999999999999,
+    "shape_teaching_effective_density_B64": 6.6008,
+    "teaching_codeweights_mod29": [
+      0,
+      0
+    ],
+    "teaching_corrupted_sum": 6673,
+    "teaching_syndrome": 3,
+    "teaching_error32_mod29": 3,
+    "teaching_corrected_mac": 207,
+    "data_bit_overhead_percent": 7.03125,
+    "redundant_fraction_total_percent": 6.569343065693431,
+    "undetected_error_example_mod29": 0,
+    "common_wrong_input_still_legal_mod29": 0,
+    "BF16_system_density_on_die": 0.24017125254529315
+  },
+  "new_caveats": [
+    "syndrome uniqueness only over specified allowed error set; actual N not inferred from teaching N29",
+    "common input/address/control errors can keep a legal residue codeword",
+    "mean0.50percent is not all-task bound; Fig10 has0.65",
+    "neither ASIL label nor macro/system wording establishes board/vehicle certification or DRAM inclusion"
+  ],
+  "standard_source": "https://www.iso.org/standard/68387.html",
+  "report": "reports/第四轮先进工艺与结果级保护分析.md"
+}

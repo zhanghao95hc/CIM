@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-02",
+  "papers": [
+    {
+      "id": "ESSCIRC2023_10268725",
+      "ieee_id": "10268725",
+      "doi": "10.1109/esscirc59616.2023.10268725",
+      "title": "D6CIM: 60.4-TOPS/W, 1.46-TOPS/mm2, 1005-Kb/mm2 Digital 6T-SRAM-Based Compute-in-Memory Macro Supporting 1-to-8b Fixed-Point Arithmetic in 28-nm CMOS",
+      "venue": "ESSCIRC",
+      "year": 2023,
+      "category": "exact_integer_macro",
+      "scope_status": "supplemental_method_reference_added_after_original_71_records",
+      "authors": "Jonghyun Oh, Chuan-Tung Lin, Mingoo Seok",
+      "source_urls": [
+        "https://par.nsf.gov/servlets/purl/10526026",
+        "https://api.crossref.org/works/10.1109/esscirc59616.2023.10268725",
+        "https://ieeexplore.ieee.org/document/10268725/"
+      ],
+      "note": "本次公开全文阅读后新增的补充方法参考，不改变ISSCC主线口径。包含6T SRAM数字CIM硅测量。",
+      "formal_publication_date_parts": [
+        2023,
+        9,
+        11
+      ],
+      "published_by_2026_12_02": true
+    },
+    {
+      "id": "DATE2025_10993192",
+      "ieee_id": "10993192",
+      "doi": "10.23919/date64628.2025.10993192",
+      "title": "SEGA-DCIM: Design Space Exploration-Guided Automatic Digital CIM Compiler with Multiple Precision Support",
+      "venue": "DATE",
+      "year": 2025,
+      "category": "synthesizable_digital_cim_methodology",
+      "scope_status": "supplemental_method_reference_added_after_original_71_records",
+      "authors": "Haikang Diao, Haoyi Zhang, Jiahao Song, Haoyang Luo, Yibo Lin, Runsheng Wang, Yuan Wang, Xiyuan Tang",
+      "source_urls": [
+        "https://arxiv.org/pdf/2505.09451",
+        "https://api.crossref.org/works/10.23919/date64628.2025.10993192",
+        "https://ieeexplore.ieee.org/document/10993192/"
+      ],
+      "note": "本次公开全文阅读后新增的补充方法参考，不改变ISSCC主线口径。作者稿为建模与版图生成评估，不是流片实测。",
+      "formal_publication_date_parts": [
+        2025,
+        3,
+        31
+      ],
+      "published_by_2026_12_02": true
+    }
+  ]
+}

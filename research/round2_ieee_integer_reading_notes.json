@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-12-02",
+  "full_text_review_count": 1,
+  "papers": [
+    {
+      "ieee_id": "9731754",
+      "title": "A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing-in-Memory Macro Supporting Wide-Range Dynamic-Voltage-Frequency Scaling and Simultaneous MAC and Write Operations",
+      "full_text_read": true,
+      "reading_level": "本次实际阅读IEEE正式PDF全部3页技术正文、测量与比较内容，并视觉核对图11.6.1-11.6.7；不是仅摘要或HTML阅读",
+      "source_url": "https://ieeexplore.ieee.org/document/9731754/",
+      "local_pdf": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+      "pdf_pages": 3,
+      "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+      "bytes": 755384,
+      "extracted_text": "research/extracted_fulltext/9731754.txt",
+      "locators": [
+        "PDF p1，印刷页186：整体架构、标准单元规则布局、并发异地址条件、高位宽拼接、测量条件。",
+        "PDF p2，印刷页187，图11.6.1：5nm DCIM与charge-injection ACIM的设计PPA benchmark，不是同片实测对比。",
+        "PDF p2，图11.6.2：64个MAC arrays、每阵列1kb、64个4b输入与4b权重、64个14b输出。",
+        "PDF p2，图11.6.3：反极性全加器、standard-cell-rule12T bitcell、interleaved WWL布局。",
+        "PDF p2，图11.6.4：读/MAC时钟CLKR与写时钟CLKW独立，图中蓝色写位置与红色MAC位置不同；8b拼接需要宏外电路。",
+        "PDF p2，图11.6.5：Input bit=1 w/10%、25%、50%；Weight bit=1 w/50%；VMIN、fMAX及能效-密度曲线。",
+        "PDF p2，图11.6.6：8b*的63TOPS/W和55TOPS/mm²标(*)Estimated value；4b结果为254和221。",
+        "PDF p3，图11.6.7：8个宏的芯片照片，单宏109×122µm，4b/4b/14b配置，10%和25%输入1占比的能效汇总。"
+      ],
+      "architectures": [
+        "64kb宏采用1R1W12T存储单元，分为64个1kb MAC arrays；每阵列包含64个bank，每bank4行×4列。64个4b输入先由4:1MUX按位串行送入NOR乘法器，经加法树、位权移位和最终累加产生64个14b输出。",
+        "读出复用MAC加法树代替常规寄存器文件的层次读出电路。CMOS读端口用inverter/transmission-gate，不需每次读前后对RBL预充电；权重复用时RWL保持，减少切换。",
+        "读/MAC与写使用独立CLKR/CLKW，允许异步并发；明确要求计算访问地址与写地址不同。写访问更快，可独立提高CLKW频率。",
+        "存储和计算逻辑均按standard-cell设计规则绘制并混排，减少存储-逻辑过渡空白；反极性全加器、交织WWL和共享RWL缓解面积与布线拥塞。",
+        "基本MAC为64项4b输入×4b权重。4b输入需4个CLKR计算周期，输出延迟5周期。8b有符号权重按高4b有符号/低4b无符号存入两个阵列；8b输入分成两次4b操作并在宏外控制与合并。"
+      ],
+      "metrics": [
+        "5nm HKMG FinFET；单宏64kb、0.0133mm²（109×122µm）；12T单元0.075µm²；片上8个宏。",
+        "实测fMAX为0.36/0.96/1.44GHz，分别在0.5/0.7/0.9V；图11.6.5同时给仿真曲线，但这些标数来自Si曲线。",
+        "4b输入×4b权重、64项累加、14b输出；最高能效253.5TOPS/W在0.5V、输入bit=1占比10%、权重bit=1占比50%。同点计算密度55.3TOPS/mm²。",
+        "最高计算密度221.2TOPS/mm²在0.9V；同输入10%1占比时能效69.9TOPS/W（依据图11.6.5曲线和图11.6.7表）。",
+        "0.5V能效随输入bit=1占比10%/25%/50%分别253.5/205.0/155.2TOPS/W。0.9V按图表分别69.9/55.8/41.9TOPS/W；正文该句按相反顺序罗列，存在内部矛盾。",
+        "输入bit=1占比10%时动态电流16.2/23.4/32.5µA/MHz，分别在0.5/0.7/0.9V；权重1占比固定50%。",
+        "VMIN低于0.5V是-40°C、95% yield条件；图含-40/25/125°C分布，不能写成全样本、全PVT均保证低于0.5V。",
+        "图11.6.6的8b63TOPS/W与55TOPS/mm²带星号并注明Estimated value；不属于已直接量测的8b结果。",
+        "相对标准单元库FA，作者报告反极性FA使面积减少12.5%、总MAC功耗减少15%；该数字是电路设计比较，不应与单宏整芯实测数据混为一类。",
+        "图11.6.7给0.74TOPS@0.5V至2.95TOPS@0.9V及1024MAC/CLK cycle。结合每4个读周期完成64输入×64输出的4b MAC，可核对该吞吐计数；不能把4周期位串行运算写成单周期完整矩阵乘积。"
+      ],
+      "analysis": "该工作的主要贡献是把独立读写端口、按位串行精确数字MAC及紧密混排布局组合起来，在先进工艺下同时改善低压工作与权重更新调度。1R1W使MAC和权重写入能在不同地址并发，计算周期与写周期可分别优化；但上层调度仍须避免地址冲突，跨4b格式扩展仍依赖宏外控制和结果合并。无重复RBL预充电减少权重复用的功耗，算术逻辑仍受输入1占比影响。其数字精确性针对完整位宽计算和ADC误差消除，不等于忽略时序、低压良率或系统量化开销。",
+      "caveats": [
+        "图11.6.5明确是bit=1占比，不是输入翻转率toggle rate，也不是零值稀疏率。正文使用input bit sparsity一词时必须结合图中定义解释。",
+        "并发MAC+write要求不同地址；不能描述为同一权重位置边读边写且结果无冲突。",
+        "253.5TOPS/W与221.2TOPS/mm²来自不同VDD点；不能拼成同时达到的性能坐标。",
+        "正文p1在0.9V下将41.9/55.8/69.9按10/25/50顺序列出，与p2曲线及p3汇总表相反。应保留原文内部差异提示，以图表定义和分配为核对依据。",
+        "8b的63TOPS/W和55TOPS/mm²为Estimated value；8b支持能力须同时说明宏外电路、格式分割与多操作代价。",
+        "图11.6.1相对5nm ACIM的>1.3倍能效、>1.4倍性能/面积来自设计benchmark，非同片实测，且比较ADC截断/增益误差条件不同。",
+        "0.0133mm²比相似RTL→综合→APR实现小3倍是实现流程/布局比较，不能据此声称本文宏完全由通用RTL自动综合生成。",
+        "正式下载文件字节数与历史一致而SHA不同；可见本次IEEE下载水印及日期，且正文身份/3页结构一致，没有证据表明文件损坏。"
+      ],
+      "visual_checks": [
+        {
+          "pdf_page": 1,
+          "image_path": "tmp/pdfs/round2_9731754/page_1.png",
+          "verified": "技术与测量正文"
+        },
+        {
+          "pdf_page": 2,
+          "image_path": "tmp/pdfs/round2_9731754/page_2.png",
+          "verified": "图11.6.1-11.6.6，包括异地址并发、输入1占比、8b估算脚注"
+        },
+        {
+          "pdf_page": 3,
+          "image_path": "tmp/pdfs/round2_9731754/page_3.png",
+          "verified": "图11.6.7宏尺寸、位宽、能效汇总与0.9V口径"
+        }
+      ]
+    }
+  ]
+}

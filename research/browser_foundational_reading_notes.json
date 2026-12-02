@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-12-02",
+  "papers": [
+    {
+      "ieee_id": "9365766", "full_text_read": true, "reading_level": "本次已阅读 IEEE HTML 技术与测量全文；PDF 尚未恢复，历史图表脚注另列", "source_url": "https://ieeexplore.ieee.org/document/9365766/", "locators": ["Fig.16.4.1-.2 6T+NOR和5cycle MAC", "Fig.16.4.3 DVS/混合FA仿真", "Fig.16.4.4 多宏映射与权重更新", "Fig.16.4.5 测量"],
+      "architectures": ["64列各256个4b权重；6T SRAM+4T NOR位乘法，输入MSB-first bit-serial。4b输入经过4个计算cycle及1个累加输出cycle；有符号权重通过树内符号扩展，输入符号位通过补码/加1处理。256项4b×4b点积16b输出，8b×4b为20b。", "多列组合signed/unsigned实现4/8/12/16b权重；多宏并行/级联适配卷积。NCHW输入输出一致可减少格式转换。"],
+      "metrics": ["22nm；89TOPS/W@0.72V/25°C/18%inputtoggle/50%weight1；50%inputtoggle下降为52TOPS/W；同文3.3TOPS。", "97TOPS/W@0.68V、混合14T/28T FA的30%节能和5nm缩放预估都在正文标作simulation/design assessment，不是该芯片直接实测。"],
+      "analysis": ["从位串行分解可以准确推导每拍加法树工作量和输出位宽。并行树中的低晶体管数FA能降低能量，但器件驱动、逻辑极性、信号恢复与后端互连仍需验证。", "输入toggle从18%变成50%时能效显著变化，说明无ADC数字宏也必须保留数据活动率条件。"],
+      "caveats": ["正文提及并发更新但本次未取得图16.4.4电路细节，不视为同地址独立1R1W；与2022独立读写端口应分别说明。", "原有INT8估算等图表脚注属于历史核查；本次HTML正文未重新展示该表格细节。"]
+    },
+    {
+      "ieee_id": "11409250", "full_text_read": true, "reading_level": "本次已阅读 IEEE HTML 技术与测量全文；PDF 尚未恢复，性能表脚注沿用历史核查并显式单列", "source_url": "https://ieeexplore.ieee.org/document/11409250/", "locators": ["Fig.30.8.2-.3 共享MAC与DM-MPDBU", "Fig.30.8.4 时间步分块", "Fig.30.8.5 方案仿真", "Fig.30.8.6 测量"],
+      "architectures": ["16nm，1Mb由16个64kb bank组成；每bank含32个RIB、加法树和数字膜电位单元。SNN与CNN共享MUX乘法器/局部计算，CNN先shift-and-add再入树，SNN脉冲直接入树。数字DM-MPDBU支持IF、LIF和integer-quadratic IF。", "PS-WR-ODM把时间步分成用户可选块，在块内复用权重。逐时间步策略省PSUM却重载权重；跨所有时间步复用权重则增加PSUM状态。分块在两者间折中。"],
+      "metrics": ["正文明确444.21TOPS/W对应1bIN×8bW→14bOUT SNN；62.84TOPS/W对应8bIN×8bW→22bOUT CNN，不能把前者当8bit CNN能效。", "Fig30.8.6正文给8bIN×8bW→22bOUT在0.8V下1.3ns计算延迟；Fig30.8.5的33%面积下降/2.31倍能效/复合FoM为仿真。"],
+      "analysis": ["SNN的MAC之外还要计膜电位更新、阈值判断、泄漏/非线性状态与时间步。低脉冲率能减少算术活动，但长时间步可能增加状态流量。", "时间步分块是存储-访存联合优化：块扩大时权重重载减少，但活跃PSUM/膜电位状态更多。最优块长依赖网络宽度、脉冲率、状态精度和可用buffer。"],
+      "caveats": ["原有性能表中Average/Peak、输入稀疏、供电及OP脚注是历史原PDF核查，本次只重新读取HTML正文，表格原图下载未成功。", "DM-MPDBU的IQIF公式在HTML存在字符排版问题；不直接据网页残缺公式生成可执行神经元模型。"]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "ieee_id": "10982870",
+    "doi": "10.1109/CICC63670.2025.10982870",
+    "title": "A 52.03TOPS/W DCIM-Based Accelerator with FlashAttention and Sparsity-Aware Alignment for LLMs",
+    "version": "ieee",
+    "status": "downloaded",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "current_user_authorized_IEEE_browser_download_recovered_locally",
+    "source_url": "https://ieeexplore.ieee.org/document/10982870/",
+    "path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_10982870_ieee.pdf",
+    "pages": 3,
+    "bytes": 566163,
+    "sha256": "a837f30213849df1fcec02cc11c96b7ac8562f688d8070aa37267218877e6a61",
+    "source_path": "D:\\Download\\A_52.03TOPS_W_DCIM-Based_Accelerator_with_FlashAttention_and_Sparsity-Aware_Alignment_for_LLMs.pdf",
+    "extracted_text": "research/extracted_fulltext/10982870.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "metadata_article_id": "10982870",
+      "metadata_subject_doi": "10.1109/CICC63670.2025.10982870",
+      "first_page_title_and_authors_match": true,
+      "first_page_printed_doi_present": true,
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "browser_request_owner": "root",
+      "network_download_initiated_by_this_agent": false,
+      "original_file_preserved": true,
+      "note": "root reported this user-authorized current IEEE browser download; this agent verified and archived the local file without a separate network request."
+    }
+  }
+]

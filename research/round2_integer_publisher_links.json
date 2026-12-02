@@ -1,0 +1,428 @@
+[
+  {
+    "ieee_id": "9373949",
+    "doi": "10.1109/jssc.2021.3061508",
+    "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+    "metadata_url": "https://api.crossref.org/works/10.1109/jssc.2021.3061508",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/4/9466892/09373949.pdf?arnumber=9373949",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/9373949/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              7,
+              1
+            ]
+          ],
+          "date-time": "2021-07-01T00:00:00Z",
+          "timestamp": 1625097600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              7,
+              1
+            ]
+          ],
+          "date-time": "2021-07-01T00:00:00Z",
+          "timestamp": 1625097600000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              7,
+              1
+            ]
+          ],
+          "date-time": "2021-07-01T00:00:00Z",
+          "timestamp": 1625097600000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  },
+  {
+    "ieee_id": "9830438",
+    "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+    "metadata_url": "https://api.crossref.org/works/10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/9830116/9830138/09830438.pdf?arnumber=9830438",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/9830438/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              12
+            ]
+          ],
+          "date-time": "2022-06-12T00:00:00Z",
+          "timestamp": 1654992000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              12
+            ]
+          ],
+          "date-time": "2022-06-12T00:00:00Z",
+          "timestamp": 1654992000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10529046",
+    "doi": "10.1109/cicc60959.2024.10529046",
+    "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+    "metadata_url": "https://api.crossref.org/works/10.1109/cicc60959.2024.10529046",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/10528947/10528954/10529046.pdf?arnumber=10529046",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/10529046/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              4,
+              21
+            ]
+          ],
+          "date-time": "2024-04-21T00:00:00Z",
+          "timestamp": 1713657600000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              4,
+              21
+            ]
+          ],
+          "date-time": "2024-04-21T00:00:00Z",
+          "timestamp": 1713657600000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10684274",
+    "doi": "10.1109/lssc.2024.3463697",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "metadata_url": "https://api.crossref.org/works/10.1109/lssc.2024.3463697",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/8011414/10359146/10684274.pdf?arnumber=10684274",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/10684274/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2024-01-01T00:00:00Z",
+          "timestamp": 1704067200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2024-01-01T00:00:00Z",
+          "timestamp": 1704067200000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2024-01-01T00:00:00Z",
+          "timestamp": 1704067200000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10631443",
+    "doi": "10.1109/vlsitechnologyandcir46783.2024.10631443",
+    "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+    "metadata_url": "https://api.crossref.org/works/10.1109/vlsitechnologyandcir46783.2024.10631443",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/10631290/10631310/10631443.pdf?arnumber=10631443",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/10631443/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              16
+            ]
+          ],
+          "date-time": "2024-06-16T00:00:00Z",
+          "timestamp": 1718496000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              16
+            ]
+          ],
+          "date-time": "2024-06-16T00:00:00Z",
+          "timestamp": 1718496000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10982870",
+    "doi": "10.1109/cicc63670.2025.10982870",
+    "title": "A 52.03TOPS/W DCIM-Based Accelerator with FlashAttention and Sparsity-Aware Alignment for LLMs",
+    "metadata_url": "https://api.crossref.org/works/10.1109/cicc63670.2025.10982870",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "ieee_id": "10983358",
+    "doi": "10.1109/cicc63670.2025.10983358",
+    "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+    "metadata_url": "https://api.crossref.org/works/10.1109/cicc63670.2025.10983358",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/10982532/10982698/10983358.pdf?arnumber=10983358",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/10983358/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              4,
+              13
+            ]
+          ],
+          "date-time": "2025-04-13T00:00:00Z",
+          "timestamp": 1744502400000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              4,
+              13
+            ]
+          ],
+          "date-time": "2025-04-13T00:00:00Z",
+          "timestamp": 1744502400000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  },
+  {
+    "ieee_id": "11007640",
+    "doi": "10.1109/jssc.2025.3566283",
+    "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+    "metadata_url": "https://api.crossref.org/works/10.1109/jssc.2025.3566283",
+    "publisher_links": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/4/11368630/11007640.pdf?arnumber=11007640",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/11007640/"
+      }
+    },
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              1
+            ]
+          ],
+          "date-time": "2026-02-01T00:00:00Z",
+          "timestamp": 1769904000000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              1
+            ]
+          ],
+          "date-time": "2026-02-01T00:00:00Z",
+          "timestamp": 1769904000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              1
+            ]
+          ],
+          "date-time": "2026-02-01T00:00:00Z",
+          "timestamp": 1769904000000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ]
+  }
+]

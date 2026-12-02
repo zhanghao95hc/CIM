@@ -1,0 +1,126 @@
+{
+  "scope": "Only algebraic teaching checks derived from the read papers; no chip/RTL reproduction or empirical fault claim.",
+  "colonnade_four_bit_code_values": [
+    -15,
+    -13,
+    -11,
+    -9,
+    -7,
+    -5,
+    -3,
+    -1,
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+  ],
+  "colonnade_figure11_range_question": {
+    "weight_channels": 128,
+    "weight_value": 255,
+    "input_code": "111111111",
+    "encoded_input_value": 511,
+    "partial_sum": 32640,
+    "ideal_dot_product": 16679040,
+    "figure11_output_bits": 24,
+    "maximum_signed_24b": 8388607,
+    "exceeds_given_output_range": true
+  },
+  "dynamic_logic_truth_table": [
+    {
+      "input": 0,
+      "weight": 0,
+      "mode": "AND",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 0
+    },
+    {
+      "input": 0,
+      "weight": 0,
+      "mode": "OR",
+      "DLO": 0,
+      "sampled_result_after_required_polarity": 0
+    },
+    {
+      "input": 0,
+      "weight": 0,
+      "mode": "XOR",
+      "DLO": 0,
+      "sampled_result_after_required_polarity": 0
+    },
+    {
+      "input": 0,
+      "weight": 1,
+      "mode": "AND",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 0
+    },
+    {
+      "input": 0,
+      "weight": 1,
+      "mode": "OR",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 1
+    },
+    {
+      "input": 0,
+      "weight": 1,
+      "mode": "XOR",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 1
+    },
+    {
+      "input": 1,
+      "weight": 0,
+      "mode": "AND",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 0
+    },
+    {
+      "input": 1,
+      "weight": 0,
+      "mode": "OR",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 1
+    },
+    {
+      "input": 1,
+      "weight": 0,
+      "mode": "XOR",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 1
+    },
+    {
+      "input": 1,
+      "weight": 1,
+      "mode": "AND",
+      "DLO": 0,
+      "sampled_result_after_required_polarity": 1
+    },
+    {
+      "input": 1,
+      "weight": 1,
+      "mode": "OR",
+      "DLO": 1,
+      "sampled_result_after_required_polarity": 1
+    },
+    {
+      "input": 1,
+      "weight": 1,
+      "mode": "XOR",
+      "DLO": 0,
+      "sampled_result_after_required_polarity": 0
+    }
+  ],
+  "LUT_four_bit_weight_pair_checks": 1024,
+  "dynamic_post_sum_utilization": {
+    "baseline": 0.28125,
+    "packed_including_extra_sum4": 0.96875,
+    "ratio": 3.4444444444444446
+  },
+  "dynamic_SWaP_approximation": 1825.90375,
+  "12nm_reported_density_recalculation": 41.57894736842105
+}

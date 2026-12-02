@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-02",
+  "papers": [],
+  "supplementary_papers": [
+    {
+      "id": "polimi:11311/1333986",
+      "ieee_id": "11773907",
+      "doi": "10.1109/SOCC71045.2026.11773907",
+      "title": "System-Level Modeling of Digital In-Memory Computing Accelerators in gem5 for Edge SoC",
+      "authors": [
+        "Tiya Jreige",
+        "Tommaso Spagnolo",
+        "Cristina Silvano"
+      ],
+      "scope": "methods_supplement_not_main_73",
+      "status": "verified_pdf",
+      "version": "institution_repository_author_preprint",
+      "path": "library/04_Methods_Supplement/2026/polimi_1333986_gem5_dcim_author.pdf",
+      "source_url": "https://re.public.polimi.it/bitstream/11311/1333986/3/Preprint_System-Level_Modeling_of_Digital_In-Memory_Computing_Accelerators_in_gem5_for_Edge_SoC.pdf",
+      "record_url": "https://re.public.polimi.it/handle/11311/1333986",
+      "downloaded_date": "2026-12-02",
+      "pages": 6,
+      "bytes": 797124,
+      "sha256": "bab19476013cd75fc49199ed298ae8a5c0b05eb445f38c56d54e98dcb6dcd6f0",
+      "identity_verification": "首PDF页题名、三位作者及Politecnico di Milano DEIB身份一致；机构库标2026 SOCC，PDF逐页PRE_PRINT，metadata含IEEE11773907和所列DOI；不标IEEE正式出版版。",
+      "acquisition": "首次.venv urllib因本地issuer CA验证失败；root明确允许换一次PowerShell Invoke-WebRequest，使用正常Windows TLS验证成功；未跳过证书校验。",
+      "extracted_text": "research/extracted_fulltext/polimi_1333986_gem5_dcim_author.txt",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文机构合法公开作者预印本PDF全部6页；六页均渲染并视觉核对Fig1-3和TableI-VI；属于系统建模方法补充，不是新增硅测芯片",
+      "locators": [
+        "PDF p1：题名、Tiya Jreige/Tommaso Spagnolo/Cristina Silvano、DEIB Politecnico di Milano、PRE-PRINT标记",
+        "PDF p2：Fig1参数化宏架构、INT4/8、32b累加、E_MAC标定及银行并发",
+        "PDF p3：TableI六架构七工作点；Fig2 SoC及im2col/PSUM软件管理、离线权重重排",
+        "PDF p4：TableII CPU/cache/SRAM能量与频率；IV-A各项功能/周期/能量响应验证",
+        "PDF p5：TableIII动态能量按有效MAC线性缩放，TableIV校准误差；TableV GEMM、TableVI卷积层结果",
+        "PDF p6：Fig3延迟-SRAM搬移Pareto，108配置/864层仿真、M折叠、面积/能量/延迟数值与参考文献"
+      ],
+      "architectures": [
+        "gem5宏为参数化矩阵向量乘：Di输入深度、Do输出宽度、宏数决定并行，4/8b输入和权重，32b定点累加；当前不是BF16/FP16/FP32数值模型。",
+        "重量并行、输入串行；signed标志、输入串行粒度、M折叠、Nbanks多权重bank可配置。bank允许当前MAC与下一组权重写入重叠，但隐藏加载须有足够复用/带宽，非自动无停顿。",
+        "低级位单元/加法器/互连等差异通过测得频率、延时及E_MAC进入行为模型。E_MAC作为指定工艺/几何锚点，按有效MAC数计算宏动态能量。",
+        "CPU通过命令与存储互连控制松耦合DIMC，500MHz；CPU执行工作窗口im2col并合并跨tile部分和，tile缓冲只保留当前输入窗口。静态权重离线重排不计运行时间/能量。",
+        "系统包含L1I/L1D两路缓存与512KB片上SRAM scratchpad，避免使用DRAM；CPU指令能量缩放、CACTI缓存/SRAM能量与宏能量相加。静态功耗排除，DSE以面积作静态成本代理。",
+        "M在本文表示逻辑tile按时间折叠到较小硬件，不能与GEMM任务batch=256直接等同；M/Di相同逻辑容量仍可能有不同串行时延/面积。"
+      ],
+      "metrics": [
+        "机构公开作者预印本6页，SOCC2026身份由机构库与PDF metadata交叉核实；本项目没有运行其gem5代码。",
+        "TableI/IV列7个硅测对照点，来源6篇架构工作；其中5nm[8]是A/B两DVFS点，不能称7颗独立样片。最大cycle-time1.0%、throughput3.7%、能效0.05%偏差是对已标定点的重现。",
+        "TableII：CPU20.40pJ/instruction来自34pJ乘0.6的节点估计；宏0.065pJ/MAC（正文64.94fJ）取28nmReDCIM基线；L1 tag .83pJ、data read/write4.57/4.33pJ；512KB SRAM26.88/22.32pJ。未把这些能量当新硅测值。",
+        "正文L1 CACTI延迟1.4ns，SPM2.15ns，CPU500MHz周期2ns；L1单周期叙述不自动覆盖SPM。",
+        "TableV匹配阵列形状的GEMM：batch1仿真延时3.5×、动态能量减少因子5.9×；batch256为6.3×/14.0×。该microbenchmark不需要运行时im2col，不能代表任意CNN。",
+        "TableVI TinyML Perf ResNet-v1八个卷积层：CPU/DIMC平均能量300.5/75.3uJ，平均延迟50.9/14.2ms，能量/速度因子4.0/3.6；来自总量或均值之比，不是八个逐层gain的算术均值。",
+        "指定卷积案例CPU占56-66%动态能量、宏<1%；DSE跨配置CPU占62-65%。不是芯片功耗仪实测，也不能用能量比例直接代替时延比例。",
+        "p6 DSE为Di3值×Do3值×M3值×宏数2值×粒度2值=108点，864层仿真约36min；跨配置E_MAC借ICCAD2023解析成本比缩放锚点，不是108个硅测配置。",
+        "Fig3坐标是整层集合延迟与SRAM搬移Bytes；后文面积-动态能量-延迟范围.031mm2/670uJ/123ms至.557mm2/142uJ/35ms来自模型。",
+        "32×24、M4与128×24、M1在该CPU主导案例约346uJ、68.8/68.7ms相近，前者面积低3.2倍；不是时间复用在所有数据流里无延时成本。"
+      ],
+      "analysis": [
+        "E_total(s)=s·N_inst·E_inst_ref+E_cache+E_SRAM+N_MAC·E_MAC，其中s=.6仅CPU节点缩放。对不同配置N_inst和其他能量占比不同，s不会从能量比或排序普遍约掉；原文关于所有energy rankings/Pareto与s无关的概括需敏感度分析。时延本身不受这个纯能量因子影响。",
+        "E_MAC由硅测能效反推，再重现同一能效，本质上首先检验计数和输入标定一致性。TableIV极低能效误差不能独立证明对新工艺/新尺寸、活动模式或整SoC能量预测也有.05%精度。",
+        "宏只按MAC数和固定E_MAC算能量，所以改变串行粒度而MAC数不变会让模型动态能量不变；真实硬件的额外时钟/控制/漏电随周期增长未被独立预测。32b寄存器不影响报告指标同样是抽象性质，不是位宽零成本的物理事实。",
+        "TableIII可推导每有效MAC约168.27pJ/5184=32.46fJ；与系统案例64.94fJ不是同值。可能采用不同基准或计数/配置，原文未把TableIII独立配置E_MAC讲全；需代码确认，不能据此断言论文算错或跨尺寸E_MAC固定。",
+        "量纲必须对齐：pJ/MAC与TOPS/W转换用1MAC=2operations；缓存能量须对齐访问宽度、cache-line refill和burst交易数，SRAM搬移Bytes本身不是能量。Fig3搬移量与动态能量可能相关，但不同位置/读写类型的成本不同。",
+        "宏能量若仅占总动态能量1%，只把宏能量减半且其余保持不变，整系统能量最多下降.5%；这是通用分母推导，不是原型系统实测，也不能据能量分母直接推出速度提升上限。",
+        "以面积代理静态功耗不能替代E_leak=P_leak(V,T,state,area)×runtime。若比较不同运行时间，应加入泄漏敏感性，否则动态能量Pareto不等同电池总能量Pareto。",
+        "该论文最有价值的是揭示CPU窗口变换、部分和归并、缓存/互连和宏复用的相互制约；它不改变本项目各芯片的硅测精度、可靠性与浮点数值契约。"
+      ],
+      "caveats": [
+        "新SoC与工作负载结果全部是gem5/能量模型仿真，不是流片SoC系统测量；硅测仅来自既有论文的校准输入。",
+        "CNN结果只覆盖选定八个卷积/投影层，不能称含所有非线性、池化、输入输出传输的完整网络端到端实测。",
+        "静态功耗、DRAM和离线权重重排不在运行能量边界内；不能用其系统能效与包含这些成本的芯片系统横向无条件比较。",
+        "0.6 CPU缩放来自经验假设；参考[13]题名是45nm而正文称40nm，基准节点与34pJ/inst出处需复现时追溯，不直接当精确28nmCPU测量。",
+        "360K数值等于86.85C而不是恰85C；文中JEDEC温度循环条件引用不等于已验证芯片工业工作温度/最坏漏电。本文静态功耗又明确排除，不能借该句宣称系统总功耗有最坏温度保证。",
+        "b_cycles在TableI注释称compute cycles，正文又描述input granularity/cycles-per-bit；重现需明确是bits/cycle还是cycles/bit。特别ReDCIM2b/cycle不能按2cycle总MAC直接套用。",
+        "未见完整公开gem5实现仓库和所有CPU/cache/bus配置/访问粒度随稿提供；本项目完成原文与算式核对，没有声称独立跑通或复现论文曲线。",
+        "论文first-model措辞是作者文献定位，不作为本项目对所有既有工具的排他性结论。"
+      ],
+      "file_verification": {
+        "pages": 6,
+        "bytes": 797124,
+        "sha256": "bab19476013cd75fc49199ed298ae8a5c0b05eb445f38c56d54e98dcb6dcd6f0",
+        "pdf_signature_valid": true
+      },
+      "classification": "methods_only_not_main_73_not_new_measured_chip"
+    }
+  ],
+  "reading_count_policy": "此记录独立方法补充；不增加主73篇芯片库下载/精读/流片数量。",
+  "method": "读取全部6页提取文字，逐页渲染查看PDF原图，核对题名/作者/版本、TableI-VI/Fig1-3；facts为原文，analysis为本项目数学和工程审校。"
+}

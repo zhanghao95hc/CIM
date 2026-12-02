@@ -1,0 +1,20 @@
+[
+  {
+    "ieee_id": "OCP_MX_1.0",
+    "source_url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/",
+    "status": "not_downloaded",
+    "issue": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "ieee_id": "POSIT_2022",
+    "version": "official_standard",
+    "path": "library/00_Standards/Posit_Standard_2022.pdf",
+    "bytes": 138415,
+    "pages": 12,
+    "sha256": "ac844cb993d74af29b0fd5eed3e4e2b60240d77b3df348dec3a9574e00c0026b",
+    "source_url": "https://posithub.org/docs/posit_standard-2.pdf",
+    "downloaded_date": "2026-12-02",
+    "status": "verified_pdf",
+    "acquisition": "public_author_or_official_source_no_browser_session"
+  }
+]

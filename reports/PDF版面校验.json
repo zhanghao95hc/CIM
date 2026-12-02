@@ -1,17 +1,12 @@
 {
-  "pages": 87,
-  "text_out_of_bounds": [],
+  "file": "output/pdf/SRAM_DCIM_2020-2026_原文深化技术报告_第四轮深化版.pdf",
+  "sha256": "eee7a78eafb7859d26bfac9b24b2a1300bbe14c53da15186fcf6510f03632cc6",
+  "pages": 322,
+  "geometry_pages_checked": 0,
+  "text_out_of_bounds": null,
+  "geometry_status": "not_executed: this runtime provides pdftoppm/pdfinfo but not pdftotext; visual review is separate",
   "short_pages": [],
-  "MTDiff_pages": [
-    76,
-    87
-  ],
-  "high_resolution_samples": [
-    2,
-    8,
-    12,
-    76,
-    87
-  ],
-  "renderer": "PyMuPDF; initial report also checked with Poppler"
+  "footer_only_pages": [],
+  "renderer": "pypdf text/blank-page checks; Poppler visual rendering recorded separately",
+  "visual_review_record": "research/final_pdf_visual_review_round4.json"
 }

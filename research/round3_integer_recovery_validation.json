@@ -1,0 +1,27 @@
+{
+  "manifest_verified_papers": 12,
+  "recovered_delayed_downloads": 11,
+  "confirmed_current_downloads": 1,
+  "pages_total": 85,
+  "integer_actual_pdf_reviews": 3,
+  "ieee_ids": [
+    "11409250",
+    "9373949",
+    "11007640",
+    "10226612",
+    "9731545",
+    "9830438",
+    "10067555",
+    "10983358",
+    "10684274",
+    "11543489",
+    "9931922",
+    "11074939"
+  ],
+  "remaining_latest_requested_ids_without_local_file": [
+    "11016687",
+    "11509467"
+  ],
+  "checks": "PDF signature, hash, byte size, page count, article DOI text or explicit IEEE article-ID/DOI metadata, source preservation, extracted text, reading SHA, figure images and chapter local links",
+  "issues": []
+}

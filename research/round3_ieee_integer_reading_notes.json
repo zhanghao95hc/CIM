@@ -1,0 +1,190 @@
+{
+  "as_of": "2026-12-02",
+  "full_text_review_count": 3,
+  "method": "Read actual locally archived IEEE PDF text and visually inspect rendered original figures/tables; preserve measured, simulated, estimated and algebraic-inference labels.",
+  "analysis_check_record": "research/round3_integer_analysis_checks.json",
+  "papers": [
+    {
+      "ieee_id": "9373949",
+      "doi": "10.1109/jssc.2021.3061508",
+      "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮直接阅读13页IEEE正式PDF的全部技术、测量、讨论和结论正文；视觉核对PDF p5-11的Fig6-21和TableI-IV；参考文献及作者简历浏览，非逐字校勘",
+      "reading_medium": "pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9373949/",
+      "path": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+      "pages": 13,
+      "bytes": 4013350,
+      "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+      "extracted_text": "research/extracted_fulltext/9373949.txt",
+      "acquisition_record": "research/round3_recovered_browser_downloads.json",
+      "locators": [
+        "PDF p5 / 印刷p2225 / Fig7及SectionIV-A：6T+XNOR+2MUX+FA单元及Type-A/Type-B。",
+        "PDF p6 / 印刷p2226 / Figs8-10、TableI：输入的±1位编码、首进位补偿、权重/输出二补码、并行输出数。",
+        "PDF p7 / 印刷p2227 / Fig11：9b权重、16b partial sum及24b post-accumulator例；SectionsIV-B/C：数值与稀疏流水。",
+        "PDF p8 / 印刷p2228 / Figs12-15、TableII：示例(-3)*(-1)+6*(+1)=9；1/2/4/8/16列寄存器；TableII明确Simulated。",
+        "PDF p9 / 印刷p2229 / Fig16、Fig17、TableIII：室温测量、面积与功耗分解的Post Accumulator not included及Simulated脚注。",
+        "PDF p10-11 / 印刷p2230-2231 / Figs18-21、TableIV：4096×256晶体管级模拟、模型映射、位宽与模型时延/能量评估。",
+        "PDF p12 / 印刷p2232 / SectionVII：结论复述吞吐与能效；其测量概括与前述TableII仿真标记需分开保留。"
+      ],
+      "architectures": [
+        "每个定制数字单元含标准6T SRAM存储、XNOR位乘、全加器和两个2:1MUX。Type-A用存储/XNOR/FA；Type-B只参与累加和符号扩展。128×128单元构成16Kb物理阵列。",
+        "128项点积的每个column MAC使用bw个Type-A和7个Type-B；并行输出数约floor(128/(bw+7))，Fig9给1/9/16b权重对应16/8/5路。输入位宽由LSB-first串行周期数决定。",
+        "TableI将输入比特0/1解释为-1/+1；权重和输出为二补码。XNOR选择W或反W，首进位C0=not(input)补足取反加一。没有该进位，乘以-1会差1。",
+        "后级post-accumulator按输入位权移位合并各周期partial sums。Fig11例为128项9b权重，16b每周期partial和24b最终输出。",
+        "稀疏流水是空间上每隔若干column MAC插一组寄存器，选择1/2/4/8/16列；不是稀疏权重跳零。样片中输入本身未逐列流水，减少寄存器会拉长组合链。"
+      ],
+      "metrics": [
+        "65nm实物为128×128、16Kb；TableIII列core0.2272mm²、die1mm²、bitcell10.53µm²。",
+        "Fig16明确Measured、室温、0.6-0.8V、16 pipeline stages；0.6V下输入/权重同宽1b、8b、16b能效117.3、6.87、2.06TOPS/W。",
+        "Fig16(b)固定输入1b时，8b/16b权重能效为55.0/32.9TOPS/W；不能替代输入和权重均8b/16b的测量点。",
+        "TableII整表脚注为Simulated(65nm,TT,0.8V,50°C)，16列寄存器；1b/1b为138MHz、567GOPS、156TOPS/W；16b/16b为75.8MHz、6.1GOPS、1.4TOPS/W。这组仿真能效不是Fig16测量值。",
+        "TableII仿真时延0.12-3.59µs；Fig14较少流水列有更短时延，而16列提高吞吐但增加寄存器活动。",
+        "Fig17面积/功耗分解为Simulated(65nm,0.8V,50°C)@138MHz，脚注Post Accumulator not included；array面积83.9%、功耗60.2%均是该分解口径。",
+        "SectionVI的4096×256、1-32b为晶体管级模拟；典型角TT1.0V50°C，快角FF1.2V0°C，慢角SS0.8V100°C。393TOPS/W为1b慢角模拟，非样片峰值。",
+        "Fig21的8b串行架构相对256×256传统8b并行MAC基线：LeNet7.6µs/21.5nJ、AlexNet0.73ms/12.7µJ、VGG16 6.14ms/0.63mJ，是模型/映射评估，不是完整模型在16Kb样片上的实测。"
+      ],
+      "analysis": [
+        "由TableI可推导b位码u对应x=2u-(2^b-1)。4位码覆盖-15,-13,...,15，不能按普通二补码直接解释，也不直接包含0和偶整数。标准整数张量适配需要清楚的量化、缩放/偏置或扩展协议；这是本报告代数推导。",
+        "对输入码位d∈{-1,+1}，W*d可以用XNOR选择W或not(W)，再加not(input)实现。(-3)*(-1)+6*(+1)=9核对了Fig12的逻辑，而不替代多周期/最坏幅度验证。",
+        "由Fig11/TableI直接构造的范围待核例：128个9b权重均255、9位输入均111111111即511，partial=32640，理想点积16679040，超过24b二补码上限8388607。论文需额外输入范围、输出扩展/截断或编码约束才能闭合全域精确性；这是基于图示的契约问题，不是硅片注错/故障实测。",
+        "物理容量、可用Type-A权重数、并行输出数及输入串行周期共同决定层吞吐；只比较固定16Kb容量或只报最大频率会漏掉重配置代价。",
+        "Fig21降低位宽继续节能并未同时给出各低位宽的任务准确率；TableIV是baseline accuracy，不能据此声称每种位宽均保持同等模型质量。"
+      ],
+      "caveats": [
+        "TableII、Fig14/15明确仿真；TableIII/结论又复述部分相同吞吐。保留原文归类差异，不把同一数字的重复出现视作独立硅测证据。",
+        "Fig17排除post-accumulator的脚注只能用于该分解；Fig16能效的完整计量边界尚需额外测量说明，不能自动挪用或声称全系统能量。",
+        "数字域消除模拟求和量化误差，不消除时序、PVT、编码适配或溢出风险。",
+        "未独立复现宏RTL、芯片、完整NN精度或量测平台。"
+      ],
+      "visual_checks": [
+        "tmp/pdfs/round3_colonnade/page-05.png",
+        "tmp/pdfs/round3_colonnade/page-06.png",
+        "tmp/pdfs/round3_colonnade/page-07.png",
+        "tmp/pdfs/round3_colonnade/page-08.png",
+        "tmp/pdfs/round3_colonnade/page-09.png",
+        "tmp/pdfs/round3_colonnade/page-10.png",
+        "tmp/pdfs/round3_colonnade/page-11.png"
+      ]
+    },
+    {
+      "ieee_id": "9731545",
+      "doi": "10.1109/isscc42614.2022.9731545",
+      "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已阅读全文IEEE正式3页PDF并视觉核对图11.7.1-11.7.7及比较表脚注，单独检查动态逻辑真值、长计算时间风险与数据重载边界",
+      "reading_medium": "pdf",
+      "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9731545",
+      "path": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+      "pages": 3,
+      "bytes": 1395196,
+      "sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+      "extracted_text": "research/extracted_fulltext/9731545.txt",
+      "acquisition_record": "research/round3_recovered_browser_downloads.json",
+      "locators": [
+        "PDF p1 / 印刷p188：RLPU/DCC、MSB-first、16b VHP结果、Σ9重组及测量条件正文。",
+        "PDF p2 / 印刷p189 / Fig11.7.2：32 compartments、4T RLPU/16bitcells及4路复用。",
+        "PDF p2 / Fig11.7.3：DLO预充电/求值/DFF、AND结果反相、OR/XOR极性及配置真值表。",
+        "PDF p2 / Fig11.7.4：Σ4/Σ9/Σ32、三个Σ9加额外Σ4、31/32利用率及Hamming应用。",
+        "PDF p2 / Fig11.7.5：333MHz@0.8V、25°C shmoo、data reload not included、DCC0.5%功耗、tC<600ns及BER测试说明。",
+        "PDF p2 / Fig11.7.6：0.030mm²、1067Kb/mm²、平均27.38TOPS/W、SWaP位长归一化脚注；VHP输出标8b与正文16b存在差异。",
+        "PDF p3 / Fig11.7.7：实物照片、32Kb、signed INT8、3ns/input bit、19.21-35.55TOPS/W汇总。"
+      ],
+      "architectures": [
+        "28nm、32Kb foundry compact6T阵列分32 compartments。每4T RLPU关联16bitcells，4个RLPU复用1个DCC输出线，每compartment16根输出线。",
+        "memory模式负责读写和预加载权重，CIM模式用MSB-first输入串行位；8b需8个时钟形成shift/add乘积，32个16b乘积可输出VHP或经post-sum合成VMM。",
+        "DLO先预充高电平，求值时RLPU条件放电，DFF采样保持。设下拉条件g=INP*w+INN*not(w)，则DLO=not(g)；AND需要输出反相，OR/XOR使用图示非反相结果，不能总把DLO当真实逻辑值。",
+        "ICL配置AND为(IN,0)，OR为(0,not(IN))，XOR为(IN,not(IN))；整个阵列共享ICL模式，不是每bit自由异构配置。",
+        "post-sum提供Σ4、Σ9、Σ32。Σ9利用Σ8加第9项，同时输出3个Σ9和额外Σ4；XOR+Σ32可求Hamming距离，AND可做VHP/VMM。"
+      ],
+      "metrics": [
+        "实物宏0.030mm²、32Kb、1067Kb/mm²≈1.041Mb/mm²；图11.7.7列32并发输入通道、8b有符号操作。",
+        "平均27.38TOPS/W对应8b输入和权重、0.8V、3ns/input bit即333MHz；图11.7.5测量测试温度25°C。",
+        "平均值用量化ResNet34和MobileNet的conv/fc层，数据集CIFAR100/10；图11.7.5脚注明确data reload not included。",
+        "Fig11.7.6能效脚注标average energy efficiency、no sparsity technique employed；19.21-35.55TOPS/W见汇总，但不能补猜每个端点的完整模型条件。",
+        "Fig11.7.5分解为array(6T+RLPU)80.8%、WLDCIC10.2%、DFF/postsum/controller8.5%、DCC0.5%；分解测量使用独立供电、权重/输入0/1均匀分布。",
+        "Fig11.7.3 DCC+DFF相对所选SAR ADC的17.5倍面积差为局部比较，不是宏面积或整系统节能17.5倍。",
+        "DCC不采用high keeper以省面积；实测图显示安全计算时间tC<600ns，更长求值时间会因泄漏下拉出现错误。",
+        "Σ9模式31/32利用率相对9/32为31/9≈3.44倍；ResNet全conv/fc层整体利用率>98.4%是特定映射结果。",
+        "SWaP1826按图11.7.6脚注使用归一到28nm的密度及按输入、权重位长缩放的能效，约27.38*8*8*(1067/1024)=1825.9；不是原生8b能效直接乘密度。"
+      ],
+      "analysis": [
+        "该宏的动态逻辑是被时钟采样的布尔计算，不需要ADC读取多级模拟乘加幅度；动态电压节点和泄漏仍真实存在，数字域与时序敏感性并不矛盾。",
+        "4路RLPU共享DCC要求合法选择、预充/求值顺序及采样裕量；不能把架构解释成任意多行同时放电后直接得到精确算术和。",
+        "3个Σ9只覆盖27项，额外Σ4才使有效项达到31。Σ4若不能用于当前映射或需要额外后续拼接，应计回周期、带宽和能量。",
+        "Hamming例减少约50%memory access来自缓存图像并与采集过程融合的特定比较，不等于所有视觉应用能量降低50%。",
+        "与静态逻辑比较应同时计入周期控制、DFF、权重重载、模式切换、时钟与keeper/泄漏容限，不能仅拿DCC0.5%当计算总能量。"
+      ],
+      "caveats": [
+        "正文说32个16b VHP结果，图11.7.6却将VHP输出写为8b(8b/8b)；原文内部位宽不一致，保留待核，不静默改写。",
+        "图11.7.5不计data reload，未据此证明实时系统、片外存储及完整输入输出搬运均被量测。",
+        "tC<600ns及BER<1e-5标注是给定测试条件；图还说明10^4 inputs停止测量，统计置信界需要每输入观察bit数、相关性和温度/电压条件。",
+        "“整阵列配置相同”“8b需8周期”“memory/CIM模式分开”均限制通用性；本文未证明5nm论文式独立异步并发读写。"
+      ],
+      "visual_checks": [
+        "tmp/pdfs/round3_dynamic/page-1.png",
+        "tmp/pdfs/round3_dynamic/page-2.png",
+        "tmp/pdfs/round3_dynamic/page-3.png",
+        "tmp/pdfs/round3_dynamic/comparison_table_detail.png"
+      ]
+    },
+    {
+      "ieee_id": "9830438",
+      "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+      "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已阅读全文IEEE正式2页PDF并视觉核对Fig1-12；重点读LUT等价表、模式维度、time-stealing图和Fig12的estimation脚注",
+      "reading_medium": "pdf",
+      "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9830438",
+      "path": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+      "pages": 2,
+      "bytes": 4427801,
+      "sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+      "extracted_text": "research/extracted_fulltext/9830438.txt",
+      "acquisition_record": "research/round3_recovered_browser_downloads.json",
+      "locators": [
+        "PDF p1 / 印刷p24 / Key Design FeaturesA-D：预计算LUT、多bit并行、4b单元重配置、PVT跟踪time-stealing。",
+        "PDF p2 / 印刷p25 / Fig1-3：0/WA/WB/WA+WB LUT、局部功耗与面积设计比较。",
+        "PDF p2 / Fig4-5：1b/4b输入比较，32通道8b×4b、64通道4b×4b、32通道4b×8b配置。",
+        "PDF p2 / Fig6-7：HA改FA抬高最短路径延迟及FA延迟跟踪的锁存窗口。",
+        "PDF p2 / Fig8-11：-40/25/125°C速度与归一化动态电流、版图和实物照片。",
+        "PDF p2 / Fig12及*estimation脚注：4b/4b1343GOPS/121TOPS/W；8b/8b336GOPS/30.3TOPS/W为估算。"
+      ],
+      "architectures": [
+        "相邻权重WA/WB先相加，2个输入位索引{0,WA,WB,WA+WB}；它与a*WA+b*WB相等，消除每拍重复首级乘法/相加切换，但增加预计算结果和选择结构。",
+        "并行处理多个输入位，为各输入位复制加法树，以硬件面积换取更少位串行shift/sum寄存器与时钟活动；LUT预加部分可共享。",
+        "以4b×4b MAC单元为基础，通过复制输入或权重完成拼接。Fig5的示例从64通道4b×4b变为32通道8b×4b或4b×8b，满利用率不等于通道数不变。",
+        "time-stealing利用前一周期最迟到达与下一周期最早到达之间的锁存窗口。把部分HA换成FA提高最短路径延迟，使窗口更有裕量；再用FA单元延迟生成锁存控制，提高与加法树的PVT相关性。"
+      ],
+      "metrics": [
+        "12nm，Fig12列8Kb、宏0.0323mm²、0.72V、18b输出、输入4-8b/权重4/8b；Fig11有实物照片。",
+        "正文实测1.34TOPS与121TOPS/W，结论明确4b输入×4b权重、41.6TOPS/mm²；Fig12给1343GOPS，可用1.343/0.0323≈41.58核对密度。",
+        "Fig12的8b×8b336GOPS与30.3TOPS/W均带*，脚注*estimation；不得写为8b硅片实测。",
+        "测量正文明确50% sparsity of weights、10% sparsity of input activations，但未给出bit=1/toggle/整元素稀疏的操作定义；保留原词，不自行换算。",
+        "Fig8/9画0.6-0.9V及-40/25/125°C曲线，Fig9单位为µA/MHz。Fig12列1.25ns，但未把表中每项峰值逐一绑定相同频率/温度，不能拼成无条件单点。",
+        "Fig1作者设计比较报告LUT减少21%功耗，Fig3估算4b-input结构面积84%即省16%；这些不是完整系统独立实测21%/16%收益。",
+        "正文提可支持4/8/16b，Fig12样片比较只列输入4-8、权重4/8；没有独立16b能效测量点。"
+      ],
+      "analysis": [
+        "LUT是精确预计算的算术分解，收益依赖权重驻留复用。权重频繁更新时，WA+WB刷新、额外存储/布线、预加位宽与装载时延必须计入。",
+        "对signed4b，WA+WB可超出4b范围，预和需5b；后续符号扩展和跨4b片合并也须按目标数值定义验证，LUT名称本身不保证整个点积不溢出。",
+        "time-stealing没有缩短每一条路径；通过限制最早新数据、安排锁存相位，将路径间裕量重新分配。需联合检查setup、hold、clock skew、全PVT及失配，不能把“PVT tracking”写成无需角落验证。",
+        "100% utilization是特定单元资源占用，不保证每层都保持同一输出并行度、通道长度或系统吞吐；需要把模式选择和真实形状一同映射。"
+      ],
+      "caveats": [
+        "正文64×64 CIM表述、Fig11的64×16测试芯片以及8Kb容量未在短文中完整给出所有维度对应；不据一个阵列标签推定4096个全精度并行MAC。",
+        "正文sparsity术语不够精确，不能擅自和5nm input bit=1比例、3nm toggle指标合并比较。",
+        "8b结果为估算，16b只有支持描述；输出18b与各种高位宽/长点积的完整拼接规则需要额外实现说明。",
+        "局部设计比较、宏硅测与实际DNN系统能量分开记账，本文未提供完整系统复现。"
+      ],
+      "visual_checks": [
+        "tmp/pdfs/round3_12nm/page-1.png",
+        "tmp/pdfs/round3_12nm/page-2.png",
+        "tmp/pdfs/round3_12nm/comparison_table_detail.png"
+      ]
+    }
+  ]
+}

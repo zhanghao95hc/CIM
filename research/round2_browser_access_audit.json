@@ -1,0 +1,13 @@
+{
+  "as_of": "2026-12-02",
+  "source_url": "https://ieeexplore.ieee.org/document/11316899/",
+  "observed": "本轮起初会话失效；用户明确告知重新登录后，会员会话恢复。随后从可见PDF链接成功取得11316899、9731754、10555118、9968289、10477933五份IEEE正式PDF，均已通过PDF头、页数与SHA256校验并分类归档。ETCIM11007640及MulTCIM10226612的技术、测量和讨论正文可读并已完成阅读。",
+  "status": "authenticated_session_restored_with_verified_downloads_and_html_reads",
+  "download_success": true,
+  "new_fulltext_read": true,
+  "verified_pdf_ids": ["11316899", "9731754", "10555118", "9968289", "10477933"],
+  "new_html_read_ids": ["11007640", "10226612"],
+  "pdf_attempts_still_incomplete": ["9373949", "11007640", "10226612", "11074939", "11409250", "9365766"],
+  "historical_timeouts_later_recovered": ["9968289", "10477933"],
+  "handling": "下载超时逐篇保留，不推断为会员无权限；已取得文件以round2_ieee_downloads.json为准，阅读以round2_*reading_notes.json为准。没有读取凭证、导出cookie或绕过访问限制。"
+}

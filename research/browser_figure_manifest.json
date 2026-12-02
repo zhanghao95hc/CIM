@@ -1,0 +1,22 @@
+[
+  {
+    "ieee_id": "10454482",
+    "figure": "20.1.6",
+    "path": "research/primary_browser/10454482_fig20.1.6.gif",
+    "source_url": "https://ieeexplore.ieee.org/mediastore/IEEE/content/media/10454133/10454267/10454482/shih6-176_D20_01-large.gif",
+    "bytes": 185196,
+    "sha256": "aa330295b5b9019f8b6970db19a4cb75fa4b5d866547b2fee0692c822031e638",
+    "kind": "figure_only_not_paper_pdf",
+    "visually_reviewed": true
+  },
+  {
+    "ieee_id": "10904702",
+    "figure": "14.4.3",
+    "path": "research/primary_browser/10904702_fig14.4.3.gif",
+    "source_url": "https://ieeexplore.ieee.org/mediastore/IEEE/content/media/10904417/10904496/10904702/10904702-fig-3-source-large.gif",
+    "bytes": 181648,
+    "sha256": "7f41419720937c5768dca23785b4c7c23ffdbbe67b4d45ad3c5cd3689608686c",
+    "kind": "figure_only_not_paper_pdf",
+    "visually_reviewed": true
+  }
+]

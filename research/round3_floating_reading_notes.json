@@ -1,0 +1,178 @@
+{
+  "as_of": "2026-12-02",
+  "scope": "round3_public_OA_search_only; five specified JSSC candidates; no logged-in browser, credentials, paywall bypass, author contact, or speculative download URL",
+  "method": "检索准确题名、作者和机构公开页面；不重复前轮失败的直接下载URL。只将真实PDF且校验/阅读全文后才记full_text_read=true。本轮没有发现可校验公开PDF，以下均未提升全文状态。",
+  "papers": [],
+  "failed_or_missing_fulltext": [
+    {
+      "ieee_id": "11016687",
+      "doi": "10.1109/JSSC.2025.3571315",
+      "full_text_read": false,
+      "reading_level": "本次只检查作者机构成果列表；未读期刊全文",
+      "status": "public_pdf_not_discovered",
+      "source_url": "https://ieeexplore.ieee.org/document/11016687/",
+      "attempts": [
+        {
+          "kind": "new_author_institution_page",
+          "url": "https://fics.fudan.edu.cn/e1/98/c22620a450968/page.htm",
+          "result": "复旦FICS朱浩哲页面列出OA-CIM作者与题名（代表成果第1项），可见页面没有论文PDF附件或作者稿链接。"
+        },
+        {
+          "kind": "author_profile_navigation",
+          "url": "https://zhutmost.com/author/haozhe-zhu",
+          "result": "作者档案导航指向此前已查的Publications & Awards；没有新公开PDF，未重试既有DOI/IEEE付费入口。"
+        },
+        {
+          "kind": "targeted_search",
+          "queries": [
+            "\"Outlier-Aware\" \"Siqi He\" pdf CIM",
+            "\"Outlier-Aware Floating-Point\" pdf Fudan",
+            "\"Outlier-Aware\" \"3571315\" -site:researchgate.net -site:eurekamag.com",
+            "\"Outlier-Aware Floating-Point\" site:fudan.edu.cn"
+          ],
+          "result": "未发现正规作者/机构PDF；出现ResearchGate request-fulltext及商业代购页，未用于下载。"
+        }
+      ],
+      "prior_evidence": "research/round2_floating_oa_locations.json显示closed/no OA location；本轮未重复相同OpenAlex探测。",
+      "caveats": [
+        "未取得IEEE原版或作者全文，不补充内部位宽/实测条件推断；本轮0篇新增阅读。"
+      ]
+    },
+    {
+      "ieee_id": "11543489",
+      "doi": "10.1109/JSSC.2026.3694927",
+      "full_text_read": false,
+      "reading_level": "本次只检查作者主页路由和公开索引；未读期刊全文",
+      "status": "public_pdf_not_discovered",
+      "source_url": "https://ieeexplore.ieee.org/document/11543489/",
+      "attempts": [
+        {
+          "kind": "new_verified_author_homepage",
+          "url": "https://www.ee.columbia.edu/~mgseok/",
+          "result": "可读主页只说明已迁移到vlsidl3.ee.columbia.edu。该实验室publications入口前轮已查，无新PDF，不重复失败下载。"
+        },
+        {
+          "kind": "bibliographic_record",
+          "url": "https://dblp.org/rec/journals/jssc/LinOS26.html",
+          "result": "web open不可访问；作者索引所标unpaywalled-version是外部发现入口，未发现实际公开PDF，不作为全文证据。"
+        },
+        {
+          "kind": "targeted_repository_search",
+          "queries": [
+            "\"STAR-SRAM\" site:par.nsf.gov",
+            "\"STAR-SRAM\" site:academiccommons.columbia.edu",
+            "\"STAR-SRAM\" site:columbia.edu",
+            "\"STAR-SRAM\" \"author manuscript\""
+          ],
+          "result": "NSF/Columbia AcademicCommons未命中可验证PDF；Columbia只找到作者CV会议条目。未把CV或CICC会议program算期刊原文。"
+        }
+      ],
+      "prior_evidence": "前轮Columbia论文列表、IEEE SSCS摘要和OpenAlex均未提供公开PDF；不重复其失败URL。",
+      "caveats": [
+        "CICC10529048与JSSC11543489版本分别保留；没有用会议题名指标替代期刊全文精读。"
+      ]
+    },
+    {
+      "ieee_id": "11113258",
+      "doi": "10.1109/JSSC.2025.3590632",
+      "full_text_read": false,
+      "reading_level": "本次只读机构成果介绍与OA索引元数据；未读期刊全文",
+      "status": "public_pdf_not_discovered",
+      "source_url": "https://ieeexplore.ieee.org/document/11113258/",
+      "attempts": [
+        {
+          "kind": "primary_institution_news",
+          "url": "https://ime.cas.cn/kygz/kydt/202509/t20250908_7963256.html",
+          "result": "中科院微电子所2025-09-08新闻提供论文全文入口，但实际链接为IEEE stamp；本页无作者稿PDF附件。未重试已知受限stamp。"
+        },
+        {
+          "kind": "new_public_OA_metadata_probe",
+          "url": "https://api.openalex.org/works/https://doi.org/10.1109/JSSC.2025.3590632",
+          "result": "HTTP成功：is_oa=false、oa_status=closed、any_repository_has_fulltext=false、best_oa_location=null；唯一location是IEEE DOI，pdf_url=null。已存round3_floating_oa_new_probe.json。"
+        },
+        {
+          "kind": "targeted_search",
+          "queries": [
+            "\"POSIT-Approximate-Calculation\" pdf",
+            "\"Hao Wu\" \"POSIT\" \"3590632\"",
+            "\"POSIT-Approximate-Calculation-Based\" \"pdf\" -site:eurekamag.com -site:researchgate.net -site:jglobal.jst.go.jp",
+            "\"POSIT\" \"88.3\" site:tsinghua.edu.cn"
+          ],
+          "result": "只有机构介绍与书目页。researchr的PDF区是Upload PDF for personal use，不是可下载全文。"
+        }
+      ],
+      "caveats": [
+        "机构报道含FCF/MACC/AMAS简介不替代完整算术/测量正文；未据新闻提升full_text_read。"
+      ]
+    },
+    {
+      "ieee_id": "11475654",
+      "doi": "10.1109/JSSC.2026.3679560",
+      "full_text_read": false,
+      "reading_level": "本次题名与作者定向检索；期刊全文仍未取得",
+      "status": "public_pdf_not_discovered",
+      "source_url": "https://ieeexplore.ieee.org/document/11475654/",
+      "attempts": [
+        {
+          "kind": "targeted_author_institution_search",
+          "queries": [
+            "\"A 28-nm Digital Transpose\" SRAM pdf",
+            "\"28-nm Digital Transpose\" \"pdf\" -site:eurekamag.com -site:researchgate.net",
+            "\"Transpose\" \"Yiyang Yuan\" 2026 JSSC pdf",
+            "\"Digital Transpose\" \"SRAM\" site:cas.cn"
+          ],
+          "result": "未找到正规作者/机构PDF；只有书目/商业供应页与会议版本交叉引用。"
+        },
+        {
+          "kind": "prior_failure_avoidance",
+          "result": "前轮OpenAlex只给IEEE；不重复相同失败直接下载URL。"
+        }
+      ],
+      "caveats": [
+        "先前ISSCC10904659 HTML全文阅读不自动提升本期刊扩展版的阅读状态，也不据此宣称已读新增实验。"
+      ]
+    },
+    {
+      "ieee_id": "11641834",
+      "doi": "10.1109/JSSC.2026.3718075",
+      "full_text_read": false,
+      "reading_level": "本次只读西电官方期刊成果新闻；未读期刊全文",
+      "status": "public_pdf_not_discovered",
+      "source_url": "https://ieeexplore.ieee.org/document/11641834/",
+      "attempts": [
+        {
+          "kind": "new_primary_institution_news",
+          "url": "https://jcdlyjy.xidian.edu.cn/info/1009/1592.htm",
+          "result": "西电集成电路学院2026-08-07新闻，含TCL架构与die图片、论文作者和IEEE document入口；无期刊PDF附件。"
+        },
+        {
+          "kind": "targeted_author_search",
+          "queries": [
+            "\"Sign-Bit-Embedded\" \"Stage-Wise\" pdf",
+            "\"Sign-Bit-Embedded\" SRAM Feng Xidian",
+            "\"Sign-Bit-Embedded\" \"3718075\"",
+            "冯立琛 柳云龙 3718075 PDF"
+          ],
+          "result": "找到官方成果新闻和ISSCC程序/presskit，未找到正规期刊作者PDF。未把程序/presskit当论文全文。"
+        }
+      ],
+      "primary_news_locator": "机构新闻正文及图1-2；对应web可见行54-65。",
+      "caveats": [
+        "机构称混合信号TCL：不得只因无损数字计数结果就抹去时序/过渡事件的实现约束。新期刊实现细节须等原文核验。",
+        "会议11409281之前HTML阅读不替代本期刊原文。"
+      ]
+    }
+  ],
+  "summary": {
+    "targeted_candidates": 5,
+    "new_verified_pdf": 0,
+    "new_full_text_read": 0,
+    "new_oa_probe": 1,
+    "report_or_script_modified": false
+  },
+  "limitations": [
+    "检索未发现不等于证明全网不存在公开作者稿；状态仅记录本轮已检查来源。",
+    "未发邮件/站内消息索取全文，未使用不明第三方下载、商业代购或付费墙旁路。",
+    "未将任何摘要、新闻、CV、program、presskit计作论文原文或HTML全文。"
+  ]
+}

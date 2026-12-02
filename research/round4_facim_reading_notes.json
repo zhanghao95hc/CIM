@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-03",
+  "method": "root用户授权IEEE会话下载后，本代理校验本地PDF签名/metadata ArticleID/印刷DOI/页数/SHA，规范归档，提取技术正文并实际逐页/关键图阅读。",
+  "papers": [
+    {
+      "ieee_id": "10982870",
+      "doi": "10.1109/CICC63670.2025.10982870",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已完整阅读IEEE正式3页PDF技术正文、Figs1-7及Fig6比较表/脚注；Poppler220dpi实际逐页查看，另裁切放大核对Figs2-6；非原RTL或芯片复测",
+      "source_url": "https://ieeexplore.ieee.org/document/10982870/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_10982870_ieee.pdf",
+      "pdf_sha256": "a837f30213849df1fcec02cc11c96b7ac8562f688d8070aa37267218877e6a61",
+      "pdf_page_count": 3,
+      "extracted_text_path": "research/extracted_fulltext/10982870.txt",
+      "locators": [
+        "PDF p1: full technical text, 3 WEngines/4 AEngines, approximate DPCIM, FASU/DTSA/SAU and measured conditions",
+        "PDF p2 Fig1: decoder-only workloads, storage/tiling/sparsity challenges; token/tile symbol definitions",
+        "PDF p2 Fig2: all buffer sizes, ping-pong A/B Dcells, low-bit truth table 3*3 -> 7, accurate-MSB/approximate-LSB adders and carry compensation",
+        "PDF p2 Fig3: KV-cache baseline, tiled online attention, PPU max/exp/normalization paths, latency/EMA/working-buffer comparisons",
+        "PDF p2 Fig4: task detection/mismatch/tiling refresh/allocation/pipeline control, 1280/1281/1282 tile example, alternating A/B compute/update and two-AEngine-group timing",
+        "PDF p2 Fig5: 1bit bitmap+8bit nonzero, four-stage butterfly prefix-popcount/LRCM, DDRM concatenation and reconfigurable output accumulation",
+        "PDF p2 Fig6: LLaMA/LLaMA2 accuracy/speed/energy table, sparse energy curves, technique breakdown, full comparison table and OP/external-memory footnotes",
+        "PDF p3 Fig7: 1.17mm by 1.78mm die photo, engine/control/buffer regions; references1-15 read for provenance"
+      ],
+      "architectures": [
+        "FACIM包含3个WEngine生成Q/K/V、4个AEngine计算QK^T/PV、SAU、DTSA、PPU、top controller与220KB SRAM buffers。Fig2逐项为token64KB/weight64KB/query32KB/possibility32KB/KV16KB/FlashAttention4KB/output8KB，合计220KB。每引擎图示16个1Kb DPCIM，8×128bit阵列；不把220KB都当KV容量。",
+        "DPCIM以A/B Dcell ping-pong在compute和update之间交替，局部低2bit乘法中F=W=11时1001(9)替成111(7)。上层近似LSB加法与准确MSB/carry路径做补偿，但没有提供全输入逐位等价证明；明确属于Digital Approximate CIM。",
+        "FASU只处理当前query并复用历史K/V投影，KV分tile由片外取入16KB工作buffer，4KB FlashAttention buffer存局部max/sum等中间状态，PPU做指数、分段softmax、归一化与输出聚合；分tile减少片上工作集及中间结果往返，不减少全上下文逻辑KV总量。",
+        "DTSA按Task Detection→Mismatch Controller→Tiling Size Refresh→Dynamic Allocator→Pipeline Controller协调；Fig4 mismatch目标<10%，示意宏channel优化点约115并选硬件友好128；当1281/1282项时把tile128改117，减少末块空闲。两组AEngine与PPU交错，A/B bank分别更新和计算。",
+        "SAU离线剪枝并按列存非零8bit值和每原元素1bit bitmap；BAU利用prefix-popcount与LRCM产生16输入4-stage butterfly控制，让激活与稀疏权重配对。DDRM把压缩列连接、按CIM容量重新分割并移位，adder tree随数据归属重配置。它不只是压缩存储，也要保护输出归约索引。"
+      ],
+      "metrics": [
+        "p1/Fig6：28nm，0.6-1.0V，最高200MHz；Fig6表频率80-200MHz、功率6.47-138.25mW、die2.08mm²；Fig7外框1.17×1.78=2.0826mm²近似吻合。最高吞吐1.56TOPS@1.0V200MHz；最佳52.03TOPS/W@0.65V95MHz且87.5%unstructured weight sparsity；50%稀疏为20.67TOPS/W。",
+        "Fig6模型表：LLaMA-7B/LLaMA-2-7B、WikiText、INT8、token number2048、50%unstructured weight sparsity，对dense FP32；Perplexity7.28/6.39，AccuracyLoss字段1.6/1.27未印百分号。速度6.18/6.54×、能效7.23/6.84×，基线为同设计去所提技术（表脚注称FlashCIM），明确排除external memory access。",
+        "Fig6峰值表脚注也明确排除external memory access，benchmark20.67属于LLaMA2-7B 50%稀疏且entire-attention口径；87.5%峰值没有同时给出与50%表相同的模型精度。",
+        "Fig3：attention相对baseline延迟减少67.9%（约3.12倍），FA减少58.3%；外存访问FA少89.1%、FASU少93.8%。另一个KV-cache单项35.78→2.23MB约93.77%。这些有不同基准，不互相连乘。",
+        "Fig3原图片上working-memory baseline1000.98KB，62.56/31.28/15.64/7.82KB，报告减少93.75/96.88/98.44/99.22%。保留各显示值；tile标签N128/N64/N16/N8与正文N定义及后两档线性估算存在未解释差异。",
+        "Fig4给23%computation-complexity减少、82%energy-efficiency增加（约1.82倍）、图示两任务延迟减少63%；它们是局部模型/调度示意，不是任意单序列decode总延迟保证。",
+        "Fig5：50%/87.5%稀疏的权重加载访问减少37.5%/75%；DDRM利用率>95%、相对示意baseline1.95×，norm throughput3.2×；2-to-9× utilization为不同稀疏配置概括，不与3.2直接相乘。",
+        "Fig6技术分解图标50%weight sparsity@0.65V95MHz，边际箭头2.1/1.82/1.79倍，其乘积6.84138接近LLaMA2表6.84；但末柱视觉约52而同图50%曲线/正文为20.67，存在标签/数值口径待核，不将柱高作为另一实测能效。"
+      ],
+      "analysis": [
+        "编码复算：每原元素8bit变为1+8(1-s)bit，存储减少s-1/8；s=.5/.875时37.5%/75%，忽略列头、对齐、burst和bitmap控制。压缩开始省bit的阈值为s>12.5%，不直接等于全系统能量阈值。",
+        "按Fig4的1281/tile128→117独立算例：两种均11块，末块1→111元素；末块利用率0.78125%→94.8718%，平均填充90.9801%→99.5338%。不能把原图0.78%与99.22%直接当同一种全局分母，无法从三页PDF重建所有allocator规则。",
+        "正确实数域online-softmax合并：m=max(m_old,m_tile)，alpha=exp(m_old-m)、beta=exp(m_tile-m)；l=alpha*l_old+beta*l_tile，u=alpha*u_old+beta*u_tile，最终O=u/l。Fig3顶层O2示意未完整写旧O的重归一化因子，下方PPU明确有exp(mprev-mnew)路径；不能把简图当位级规格。",
+        "自设反例：两tile score均0、V为2和4，正确global softmax输出3；若按未重缩放旧归一化输出的简写2+(1/2)*4会得4。用m/l/u不变量可独立测试分tile一致性，仍需有限位宽/舍入测试。",
+        "近似局部3*3从9变7，误差-2；若对应输入/权重位片偏移p/q，完整乘积误差会乘2^(p+q)。补偿需要结合有符号/移位/进位全路径；不把近似加法树称为ETCIM式纠错码。"
+      ],
+      "caveats": [
+        "关键测量排除外存访问/能量，且whole-model/entire-attention/peak有不同分母；不能从7B名称推断所有参数常驻220KB SRAM或完整服务端到端能量。",
+        "87.5%峰值与50%剪枝模型表不能拼成同一精度/能效点；AccuracyLoss未给清晰百分数单位，不写任务准确率下降1.27个百分点。perplexity越低越好。",
+        "Fig6 OP脚注字面把one multiplication AND one addition对应one OP，与其他论文常用OR有歧义；表中直接沿用TranCIM1.48也未消除此歧义。不擅自给FACIM做2/EE的pJ/MAC换算或两倍校正。",
+        "Fig3 N在正文为token_length/tile_size、图中又为tile size，后两档标签也不完全符合2048上下文线性工作集计算。保留容量和百分比为作者报告，不强制拟合全部标签。",
+        "DTSA的Task i/i+1没有完整给出batch/head/tile或同序列生成token的定义；跨任务流水必须满足真实因果依赖，不能推断未来query可在当前token未完成时自动得到。",
+        "原图无完整存储cell规格/端口冲突/所有权重更新和算术真值表；digital ping-pong与图示无stall不等于任意数据、形状和共享带宽下无条件无停顿。",
+        "Fig3能量示意0.9/3.7/5/640pJ引用2016年45nm EIE，每32bit操作量，不能称本芯片28nm DRAM/SRAM实测或用于校准全部层的单价。",
+        "Poppler报告Symbol/ArialUnicode显示字体提示，实际图和脚注可读；未声称原PDF完全没有字体问题。"
+      ],
+      "visual_review": {
+        "dpi": 220,
+        "pages_actually_viewed": [
+          1,
+          2,
+          3
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round4_facim/page-1.png",
+          "tmp/pdfs/round4_facim/page-2.png",
+          "tmp/pdfs/round4_facim/page-3.png"
+        ],
+        "figure_crops_actually_viewed": [
+          "tmp/pdfs/round4_facim/fig2.png",
+          "tmp/pdfs/round4_facim/fig3.png",
+          "tmp/pdfs/round4_facim/fig4.png",
+          "tmp/pdfs/round4_facim/fig5.png",
+          "tmp/pdfs/round4_facim/fig6.png"
+        ],
+        "scope": "全部三页实际查看；技术图集中于p2并另裁切核对Figs2-6，p3核对die和参考来源；不冒充样片复现"
+      },
+      "new_independent_chip": false,
+      "evidence_upgrade_from": "原主库已有元数据条目；root本轮HTML阅读后取得正式PDF，本代理升级为原版全文/图表阅读，不新增主库条目。"
+    }
+  ]
+}

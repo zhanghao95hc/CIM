@@ -1,0 +1,86 @@
+[
+  {
+    "ieee_id": "11456066",
+    "doi": "10.1109/jssc.2026.3675444",
+    "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "version": "ieee",
+    "status": "downloaded",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11456066/",
+    "acquisition": "current_user_authorized_IEEE_browser_download_recovered_locally",
+    "path": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+    "source_path": "D:\\Download\\OS-CIM_A_28-nm_Output-Stationary_SRAM_Compute-in-Memory_Macro_Featuring_Dynamic_Look-Ahead_Zero_Weight_Skipping_and_Runtime_Partial_Sum_Quantization.pdf",
+    "pages": 14,
+    "bytes": 4214315,
+    "sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+    "extracted_text": "research/extracted_fulltext/11456066.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "metadata_ArticleID": "11456066",
+      "metadata_subject_doi": "10.1109/jssc.2026.3675444",
+      "printed_doi_present": true,
+      "title_and_authors_match": true
+    },
+    "provenance": {
+      "browser_request_owner": "root",
+      "network_download_initiated_by_this_agent": false,
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "10454387",
+    "doi": "10.1109/isscc49657.2024.10454387",
+    "title": "30.6 Vecim: A 289.13GOPS/W RISC-V Vector Co-Processor with Compute-in-Memory Vector Register File for Efficient High-Performance Computing",
+    "version": "ieee",
+    "status": "downloaded",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/10454387/",
+    "acquisition": "current_user_authorized_IEEE_browser_download_recovered_locally",
+    "path": "library/01_ISSCC/2024/03_系统与应用加速/2024_10454387_ieee.pdf",
+    "source_path": "D:\\Download\\30.6_Vecim_A_289.13GOPS_W_RISC-V_Vector_Co-Processor_with_Compute-in-Memory_Vector_Register_File_for_Efficient_High-Performance_Computing.pdf",
+    "pages": 3,
+    "bytes": 957185,
+    "sha256": "6c1be4af2bf88dea9e436b3db7c7c4439eb299e2d9cf882219835b418a440624",
+    "extracted_text": "research/extracted_fulltext/10454387.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "metadata_ArticleID": "10454387",
+      "metadata_subject_doi": "10.1109/isscc49657.2024.10454387",
+      "printed_doi_present": true,
+      "title_and_authors_match": true
+    },
+    "provenance": {
+      "browser_request_owner": "root",
+      "network_download_initiated_by_this_agent": false,
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "10529063",
+    "doi": "10.1109/cicc60959.2024.10529063",
+    "title": "Quartet: A 22nm 0.09mJ/Inference Digital Compute-in-Memory Versatile AI Accelerator with Heterogeneous Tensor Engines and Off-Chip-Less Dataflow",
+    "version": "ieee",
+    "status": "downloaded",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/10529063/",
+    "acquisition": "current_user_authorized_IEEE_browser_download_recovered_locally",
+    "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10529063_ieee.pdf",
+    "source_path": "D:\\Download\\Quartet_A_22nm_0.09mJ_lnference_Digital_Compute-in-Memory_Versatile_AI_Accelerator_with_Heterogeneous_Tensor_Engines_and_Off-Chip-Less_Dataflow.pdf",
+    "pages": 2,
+    "bytes": 1142471,
+    "sha256": "85a88d50f64cac15928fe990958de6211d82019fe8aa117e63a22b5a40145ca6",
+    "extracted_text": "research/extracted_fulltext/10529063.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "metadata_ArticleID": "10529063",
+      "metadata_subject_doi": "10.1109/cicc60959.2024.10529063",
+      "printed_doi_present": true,
+      "title_and_authors_match": true
+    },
+    "provenance": {
+      "browser_request_owner": "root",
+      "network_download_initiated_by_this_agent": false,
+      "original_file_preserved": true
+    }
+  }
+]

@@ -1,0 +1,295 @@
+{
+  "as_of": "2026-12-03",
+  "method": "Local formal PDFs identity/SHA checked; complete technical text read and listed Poppler pages actually inspected. New downloads and reading are separate. No browser use in this task.",
+  "papers": [
+    {
+      "ieee_id": "11641834",
+      "doi": "10.1109/jssc.2026.3718075",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已完整阅读IEEE正式14页PDF的Sections I-VI技术/实验/结论，参考文献浏览；160dpi实际看p5-9、11-12原图，核对时序/计数/符号与比较表脚注；升级同族ISSCC2026 HTML证据而不重复计独立芯片",
+      "source_url": "https://ieeexplore.ieee.org/document/11641834/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "acquisition": "recovered_delayed_current_ieee_browser_download",
+      "local_pdf_path": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+      "pdf_sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "pdf_page_count": 14,
+      "extracted_text_path": "research/extracted_fulltext/11641834.txt",
+      "locators": [
+        "PDF p1-3/Sections I-II/Figs1-5:32-kb,4banks x4blocks x16cells,64input broadcast,4x22bit MACVs,INT8 and BF16 pipeline",
+        "PDF p4-6/SectionIII-A/B/Figs6-12/Eqs1-3:15 weighted TCL columns, MMU transitions, tgen+7tpass+tCNT+tmargin, Ph9 adder-settling window and post-layout/10k simulation",
+        "PDF p7/SectionIII-C/D/Figs13-14:dual-edge counters, per-column count widths and unsigned7x5=35 weighted reconstruction",
+        "PDF p8/SectionIV-A/Figs15-16:bus sign-extension reuse, invert-bit MMUs, TCL7 initialized to XIN7, signed14tpass constraint and 10k MonteCarlo",
+        "PDF p9/SectionIV-B/Figs17-19:Ph8/Ph9 isolation,2stage tradeoff,1.42xEE plus sign overhead net1.35x",
+        "PDF p10-12/SectionV/Figs20-27/TableI:measured macro/shmoo/activity conditions, integer versus prealigned BF16, exponent inclusion and simulated weight-conversion energy"
+      ],
+      "architectures": [
+        "四bank各四block、每block16 computingcells，合256MACcells；每block16x128bit 6T SRAM，合32Kib。64个输入广播到4bank，每周期输出4个22bit整数MACV。权重读出占首cycle后保持多次MAC；BF16输入预对齐/MAC/后处理三级pipeline，稳态每cycle出FP32，不等于首结果一cycle。",
+        "每8x8局部乘法64个1bit partial products进入15条按位权划分的TCL。每MMU只有phase已启用且局部乘积1才反转输入，乘积0透明传递；dual-edge counter记录上升/下降两种边沿，输出列的整数和，再按2^k合并。是全数字full-swing边沿计数，不是电压幅值ADC或近似popcount。",
+        "unsigned最大列8项，因此4bit CNT可表示0..8，其余列按1/2/3bit缩减；signed模式TCL7-14共享sign-MMU bus，使用4bit CNT。复用符号项避免92项直接展开，invert-bit MMU及TCL7按XIN7初始化是正确乘积的必要补偿。二补码低7位不是sign-magnitude幅值。",
+        "Ph0-7顺序启MMU，Ph8释放combine adder，Ph9释放inblock adder；10phase在一个系统cycle内。phase spacing至少覆盖tgen+7tpass+tCNT,out+tmargin，signed bus额外7TG后为tgen+14tpass+tCNT,out+tmargin；Ph9剩余时间另要容纳in/out-block两级归约。",
+        "BF16权重{sign,hidden1,mantissa}先在片外预对齐并转成有符号整数，输入有片上exponent prealignment。lossless TCL只保证既定整数部分积的计数，不保证预对齐后的整个BF16函数与IEEE逐位等价。"
+      ],
+      "metrics": [
+        "28nm、32kb宏0.072mm2、0.55-0.9V；INT8 access4.1ns@0.9V、5ns@.8V、5.7ns@.7V、8.3ns@.6V；64input x4output=256MAC，按2OP/MAC推得约.12488TOPS，除.072约1.7344TOPS/mm2，与表1.73一致。",
+        "Fig23/26/TableI：weight sparsity50%、input sparsity90%、input toggle10%；peakINT8106.85TOPS/W、BF1677.68TFLOPS/W@.55V，areaeff1.73/1.24@.9V。不能省略活动条件或把最佳EE和最快access拼同一点。",
+        "p12/TableI BF16面积效率明确包括exponent circuits；同整数MAC数量/4.1ns假设倒推面积约.1007mm2，仅是分母解释，不新增作者未直接打印的精确实测面积。",
+        "Fig18为post-layout阶段使能分析：两级1.42xEE、.94xareaeff；Fig19 sign-only EE约.95，合使能约1.35x且area+9%。42%EE增加对应固定工作量约29.58%能量减少，不是42%energy reduction。",
+        "Figs9/10/12/16是post-layout或10k MonteCarlo仿真；signed调Vdelay480mV。不能将10k样本当实测芯片数或故障率保证。",
+        "Fig24@.9V/W50%/A50%：MMU/adder面积32.18/29.38%，CNT面积16.67%；adder/CNT功率35.37/25.64%。reset6.6%另为post-layout估计，不是独立实测功耗分区。",
+        "p10：ResNet50 ImageNet1kV2 FP3280.34、INT880.10、BF1680.19；ViT-B baseline81.07、INT879.50、BF1681.05；loss为相应分数差，不能说BF16全函数零误差。",
+        "p12：将simulated BF16 weight-conversion energy加到measured.9V macro energy，一次ResNet50/ViT-B推理EE变27.50/27.67TFLOPS/W。它仍非包括CPU/DDR整机测量。"
+      ],
+      "analysis": [
+        "原Fig14无符号7x5：列计数[1,1,2,1,1]按[1,2,4,8,16]加权=35=6b100011。若只对最终线路电平采样则仅有奇偶信息，不能替代双边沿计数。",
+        "权重位权重建与正/负号补偿必须一同验证；反例二补码11111111为-1而非-127或符号幅值127，故低7位不能照原文某句称作magnitude后直接算SM。",
+        "64/15=4.2667是局部线路数量/平均pitch放松，不是信息量、输出bit数或吞吐4.27x。若相邻边沿还未稳定就再次翻转，事件可能丢失；组合逻辑正确不自动满足物理时序。"
+      ],
+      "caveats": [
+        "TableI自定义FoM把输出精度、EE、密度相乘，不等于端到端pJ/MAC或独立质量指标。相位/加法器净收益来自指定post-layout基线，不能额外乘实测峰值。",
+        "正文Fig14结果字面写2b宽度但原图正确输出6b100011，按算术与图定位，不复制明显不足的2bit标签。Fig7包含bus符号项P07/P17，不把它用作纯unsigned m+n=k示例。",
+        "phase guardband的10k模拟覆盖有限PVT；counter复位、两边沿脉宽、时钟偏差、signed额外通路都要单独约束，无全错误概率保证。"
+      ],
+      "visual_review": {
+        "renderer": "Poppler pdftoppm",
+        "dpi": 160,
+        "actually_viewed_pdf_pages": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "image_paths": [
+          "tmp/pdfs/round4_numeric/11641834/page-05.png",
+          "tmp/pdfs/round4_numeric/11641834/page-06.png",
+          "tmp/pdfs/round4_numeric/11641834/page-07.png",
+          "tmp/pdfs/round4_numeric/11641834/page-08.png",
+          "tmp/pdfs/round4_numeric/11641834/page-09.png",
+          "tmp/pdfs/round4_numeric/11641834/page-11.png",
+          "tmp/pdfs/round4_numeric/11641834/page-12.png"
+        ],
+        "scope": "阅读完整技术正文并实际查看所列关键原图；不声称对所有参考文献/作者简介逐字校勘，无RTL复现或芯片重测。"
+      }
+    },
+    {
+      "ieee_id": "11577503",
+      "doi": "10.1109/vlsitechnologyandcir65830.2026.11577503",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式3页VLSI2026 PDF技术正文与参考文献；220dpi实际看p2全部Figs1-6及p3Figs7-10/TableI，非标题/摘要推断",
+      "source_url": "https://ieeexplore.ieee.org/document/11577503/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "acquisition": "recovered_delayed_current_ieee_browser_download",
+      "local_pdf_path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+      "pdf_sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "pdf_page_count": 3,
+      "extracted_text_path": "research/extracted_fulltext/11577503.txt",
+      "locators": [
+        "PDF p1 complete technical text: HDEA/SMSPA/SSAT and measured voltage/frequency range",
+        "PDF p2/Figs3-4:16x64x4bit6T subarrays,FP8(E4M3),Emid=Emax-DeltaE,FA/FW and product shifts0/DeltaE/2DeltaE;DeltaE2 design sweep",
+        "PDF p2/Figs5-6:serial masked Emax/difference accumulation,SM temporal shift and saturation/gating,4cycle versus5cycle interface",
+        "PDF p3/Figs7-8:shift-concat overlap addition,sign inversion and exact4bit7+(-2)=5 example",
+        "PDF p3/Fig9:separate energy/area breakdown, task quality table and post/prealignment comparison",
+        "PDF p3/Fig10/TableI:die/active rectangle dimensions,shmoo,power/activity footnotes and different precision/nodes comparison"
+      ],
+      "architectures": [
+        "40nm数字宏由SMSPA、16个64x4b standard6T subarray、16个SSAT组成，合4Kib；Fig4明确FP8 E4M3。激活尾数为5bit SM（含sign），权重为4bit二补码；不凭外部FP8端口断言全部内部使用8x8标准浮点乘法。",
+        "HDEA分别对activation/weight形成Emax与Emid=Emax-DeltaE；E>Emid的outlier标F1并对齐Emax，其余F0对齐Emid。产品以EmidA+EmidW为共同尺度，用(FA+FW)DeltaE补左移；DeltaE2只需0/2/4三种移位。各组内部仍因有限尾数/shift saturation量化，near-ideal是所测任务结果而非无损证明。",
+        "SMSPA用带mask的串行OR树逐指数bit求max，并同步累计指数差。group unit选择F与相应移位，超过阈值可gate并输出0；以DFF链的时间延迟替代空间barrel shift。4cycle串行幅值不额外耗signcycle，而不是整个FP计算1cycle。",
+        "SSAT第一层只对移位后重叠高位加法，互不重叠低位直接concat；后续通过sign inversion偏置把有符号加法化为无符号，再在最终级恢复符号。Fig4中BW4+2DeltaE=8是对齐部分积宽度，完整64路树还增长到Fig7所示14b，不是所有归约仅8b。"
+      ],
+      "metrics": [
+        "Fig10：40nm、die1.6x.8=1.28mm2，活动矩形1.18x.38=.4484mm2；0.8-1.1V、100-326MHz、peak.167TFLOPS、areaeff.372TFLOPS/mm2。以.167/.372倒推约.448925mm2吻合活动区，不等于全die密度（按全die约.13047）。",
+        "Fig10 power .633mW@.8V100MHz；EE24.85标50%input sparsity/50%toggle，80.59标80%input sparsity/10%toggle。不能把24.85-80.59整个范围仅解释为电压扫描，或把全部活动点对应到一个功耗数。",
+        "Fig5对比serialized方案4cycle相对parallelprealign+2C5cycle；Fig6 latency/area/energy分别降20/41.1/34.1%。Fig8 SSAT area/energy降25.9/18.2%。",
+        "Fig9图实际EnergyEfficiency累计1.50x、AreaEfficiency累计1.71x，边际SSAT1.17/1.32；p1Implementation段称area/energy1.50/1.71顺序相反，保留冲突并按图坐标报告。",
+        "Fig9同一对照post/pre/本设计：Moonshine-base61M LibriSpeech WER4.55/23.07/4.79；DeiT-base86M ImageNet1K accuracy81.67/80.41/81.34；SmolLM2-135M ARC-easy55.81/45.66/54.88。WER低为好，另外两项高为好。",
+        "Fig4 DeltaE1/2/3/4 Moonshine WER5.22/4.79/6.17/8.61，width6/8/10/12；并非DeltaE越大任务误差单调降低。TableI跨FP8/BF16/FP16、不同节点/宏分母，不直接按TFLOPS/W全排序。"
+      ],
+      "analysis": [
+        "教学HDEA尺度恒等：a=ma*2^(EmidA+FA*d),w=mw*2^(EmidW+FW*d)，产品=ma*mw*2^((FA+FW)d)*2^(EmidA+EmidW)。前提是ma/mw已精确定义；实际预对齐Q误差不会被最后移位修复。",
+        "教学shift-concat：9*2^2+6=(9+floor(6/4))*4+(6mod4)=10*4+2=42；s4时9<<4与6完全不重叠可得150。带符号情况必须先遵守SSAT的符号处理，不可对负数任意拼接。",
+        "教学sign-inversion：4bit signed7和-2分别翻MSB得到unsigned15和6，相加21=5b10101，翻结果MSB得00101=5。偏置随每级位宽/操作数数目变化，不能只删全部符号线。",
+        "原吞吐可由16x64 MAC x2OP x326MHz /4cycles=.166912TFLOPS复算，和.167打印近似一致；这是结构一致性校验，不证明所有任务均无stall或完整数据搬移已计。"
+      ],
+      "caveats": [
+        "TableI面积1.28mm2与.372密度若同用会不一致；活动区解释是由实际die图和吞吐反算支持的推断，未把它改成作者另报的精确macro面积。",
+        "仅给宏/指定任务评估，没有含CPU/DDR完整系统边界或完整IEEE E4M3特殊值/舍入合同；DFF时间移位也有时序成本，不以all-digital推断任意PVT正确。",
+        "新read研究对象是11577503，不与OA-CIM混合INT4/BF16的victim-pruning机制混同；两者outlier一词对应不同数值处理。"
+      ],
+      "visual_review": {
+        "renderer": "Poppler pdftoppm",
+        "dpi": 220,
+        "actually_viewed_pdf_pages": [
+          2,
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/round4_numeric/11577503/page-2.png",
+          "tmp/pdfs/round4_numeric/11577503/page-3.png"
+        ],
+        "scope": "阅读完整技术正文并实际查看所列关键原图；不声称对所有参考文献/作者简介逐字校勘，无RTL复现或芯片重测。"
+      }
+    },
+    {
+      "ieee_id": "11509500",
+      "doi": "10.1109/cicc65509.2026.11509500",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮完整阅读IEEE正式4页CICC2026 PDF SectionsI-VI、参考文献，220dpi实际看p2/Figs3-4、p3/Figs5-6、p4/Figs7-8并核对公式与波形；沿用root已成功归档文件，不重复声明由本代理新下载",
+      "source_url": "https://ieeexplore.ieee.org/document/11509500/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "acquisition": "recovered_delayed_current_ieee_browser_download",
+      "local_pdf_path": "library/03_其他会议期刊/2026/03_系统与应用加速/2026_11509500_ieee.pdf",
+      "pdf_sha256": "39dacf53541fabf6efe6095f0b7ae2e974ddef3c4c084a2f4d46b31d3e302c32",
+      "pdf_page_count": 4,
+      "extracted_text_path": "research/extracted_fulltext/11509500.txt",
+      "locators": [
+        "PDF p1-2/SectionsI-II/Figs1-2:8DCIM+SMU+SIMD+shared512Kb buffer and bus,host/secondchip IO modes",
+        "PDF p2/SectionIII/Figs3-4:7T decoupledVDD initialization,128x64bit array,DDR write_skip/read_skip,AZRR and max3row skip",
+        "PDF p2-3/SectionIV/Fig5/Eq1:bitwise topK,counters,move_recorder,waveform8to4 and pingpong1024to64",
+        "PDF p3/SectionV/Fig6:AZI/WT/RD/CIM and LD/CMP/CLR/SM highlevel instructions,10vs>1000 fetch/decode example",
+        "PDF p3-4/SectionVI/Figs7-8:INT8group8prune,topK training/inference,quality differences,AZI energy and benchmark/normalization footnotes"
+      ],
+      "architectures": [
+        "65nm8个DCIM宏，各128rowx64bit=8Kib，合64Kib=8KiB；另shared512Kb=64KiB buffer。7T DVSC左右反相器使用分开的VDDL/VDDR，上电顺序使Q0/QB1，先AZI后仅写非零行。跳写零行要求该行确实已被初始化为零，不能在保留旧非零数据的任意更新中无条件省写。",
+        "ZSWC在前半周期检查DIN，AZRS/AZRR记录行零状态；外部provider和skipper支持双边沿。read_skip2bit一次跳最多3连续零行，同时激活FIFO按对应位数前移，避免权重行/输入错位；更长零串需要正确分段推进，不是丢弃索引。",
+        "INT8以8个权重匹配64bit行成组剪枝；普通byte独立零比例s转全零行的s^8只是独立性假设，相关分布不保证。稀疏P乘V中topK外概率置0，再提供后续行零。",
+        "SMU按位比较选择topK，两个最大256输入比较器pingpong，每轮把已有top64和后续192输入合并，1024输入需256+4x192=5轮。LD+完整CMP循环可用10条高层指令描述；后续Softmax、初始CLR、数据搬移和整个attention不因此只10cycles。",
+        "Softmax只在选中子集归一化，其他置0，改变原分布；topK同时嵌入训练和推理。不是保持dense Softmax完全精确的加速。"
+      ],
+      "metrics": [
+        "Fig8：65nm2mm2、0.63-1.2V/10-100MHz，INT8 Q8BERT/GLUE、weight sparsity50%group8、top1/16 inputs；native峰值5.73TOPS/W@.63V10MHz，.58TOPS/.29TOPS/mm2@1.2V100MHz。",
+        "Fig8另26TOPS/W/.68TOPSmm2/FoM17.68是缩放到28nm比较，不是65nm原生实测；EE和density分别最高点不能作为一个瞬时功耗状态。",
+        "p4AZI一次约2.01-2.16倍单行写能，作者说>3%全零行可净省写能；此结论仅写能，不等于全部系统能量阈值。Fig8 AZI时间/能量降44/45%，再加topK相对中间基线降11/9%，不可55/54直接相加。",
+        "Fig7 baseline/topK/joint分别SST2 92.8/92.7/86.7；STSB Pearson89.4/88.9/84.7、Spearman89.0/88.6/84.5；QNLI91.1/90.5/83.2；CoLA82.4/82.3/76.1。STSB是相关系数指标，不全是accuracy。正文joint约5.82%和topK<.3%概括不逐项成立。",
+        "Fig7 topK每任务从1/4、1/8、1/16选最好；granularity探索图注明pruning25%，而最终benchmark50%。不能把最好质量行直接绑定全部top1/16+50%能效条件。"
+      ],
+      "analysis": [
+        "正式Eq1印output=(out_temp<<counter2)|move_recorder，与Fig5波形不符：step4 out_temp56,counter2=1输出28；step7 out_temp56,counter2=3,recorder8输出15。右移候选56>>1=28、(56>>3)|8=15相符；左移则112/456。记录疑似方向笔误，不静默更正作者公式或称其为RTL。",
+        "教学若原softmax被删概率总质量r，选中集合重新归一化后L1距离恰为2r；若各value范数<=V，则输出误差界<=2rV。k/n小不意味着r小，必须观察分数分布。",
+        "独立零假设下(.9375)^8约.596719，支持原近似60%行零；50%独立byte零只有.00390625行零，说明结构成组剪枝与随机元素零不是同一种硬件收益。",
+        "按Fig8局部增量归一化：time=.56*.89=.4984（总降50.16%），energy=.55*.91=.5005（总降49.95%）。原图的44/45与11/9不是同基线可直接相加百分比。",
+        "仅写能教学：128行、每行写能Er、AZI=cEr，净省ZEr-cEr；连续比例门槛c/128约1.57-1.69%，整数Z>=3即2.34375%，未计其他开销。作者>3%是更保守条件，不将简单教学下界当与作者测试矛盾。"
+      ],
+      "caveats": [
+        "最大256输入/最高192输出是单comparator资源上限；signed INT/FP/BF的排序编码、重复值和负数处理未完整说明，不能把按原始最高bit比较直接推广为任意signed/IEEE全序。",
+        "图8没有完整host/DDR功耗清单；IO支持协处理/第二chip仅是接口能力，不能当真实多芯片实测或完整服务端端到端能效。",
+        "Fig4个别零DIN行可能未及时被write_skip完全省掉，故模型要按实际握手事件计量，不把所有零行自动变成零周期/零能。"
+      ],
+      "visual_review": {
+        "renderer": "Poppler pdftoppm",
+        "dpi": 220,
+        "actually_viewed_pdf_pages": [
+          2,
+          3,
+          4
+        ],
+        "image_paths": [
+          "tmp/pdfs/round4_numeric/11509500/page-2.png",
+          "tmp/pdfs/round4_numeric/11509500/page-3.png",
+          "tmp/pdfs/round4_numeric/11509500/page-4.png"
+        ],
+        "scope": "阅读完整技术正文并实际查看所列关键原图；不声称对所有参考文献/作者简介逐字校勘，无RTL复现或芯片重测。"
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "name": "TCL原图乘法复算",
+      "inputs": {
+        "x": 5,
+        "w": 7,
+        "counts": [
+          1,
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      "output": 35,
+      "kind": "original_example_recalculation"
+    },
+    {
+      "name": "TCL宏整数密度",
+      "output": {
+        "tops": 0.12487804878048779,
+        "density": 1.7344173441734416
+      },
+      "kind": "structural_consistency"
+    },
+    {
+      "name": "TCL使能EE变能量",
+      "output": {
+        "energy_reduction": 0.2957746478873239,
+        "net_ee": 1.349
+      },
+      "kind": "derived_fixed_work"
+    },
+    {
+      "name": "FP8面积/吞吐分母",
+      "output": {
+        "active_mm2": 0.44839999999999997,
+        "implied_mm2": 0.44892473118279574,
+        "die_mm2": 1.2800000000000002,
+        "die_density": 0.13046875,
+        "structural_tflops": 0.166912
+      },
+      "kind": "derived_with_active_area_inference"
+    },
+    {
+      "name": "FP8 shift_concat/SI教学",
+      "output": {
+        "shift2": 42,
+        "concat_high": 10,
+        "concat_low": 2,
+        "shift4": 150,
+        "si_unsigned": 21,
+        "si_signed": 5
+      },
+      "kind": "teaching_not_original_experiment"
+    },
+    {
+      "name": "TOK公式/波形核对",
+      "output": {
+        "step4_printed_left": 112,
+        "step4_right_candidate": 28,
+        "step7_printed_left": 456,
+        "step7_right_candidate": 15
+      },
+      "kind": "printed_formula_conflict"
+    },
+    {
+      "name": "TOK零行概率教学",
+      "output": {
+        "s9375_row": 0.5967194738332182,
+        "s50_row": 0.00390625
+      },
+      "kind": "independent_byte_assumption"
+    },
+    {
+      "name": "TOK局部比例累计",
+      "output": {
+        "final_time": 0.49840000000000007,
+        "time_reduction": 0.5015999999999999,
+        "final_energy": 0.5005000000000001,
+        "energy_reduction": 0.49949999999999994
+      },
+      "kind": "derived_from_incremental_rounded_percent"
+    },
+    {
+      "name": "TOK写能教学下界",
+      "output": {
+        "continuous_min": 0.015703125,
+        "continuous_max": 0.016875,
+        "minimum_integer_zero_rows": 3,
+        "integer_fraction": 0.0234375
+      },
+      "kind": "teaching_excludes_additional_control"
+    }
+  ]
+}

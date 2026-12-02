@@ -1,0 +1,78 @@
+{
+  "as_of": "2026-12-02",
+  "method": "本轮合法IEEE正式PDF全文精读，渲染关键原图，分别记录silicon measurement、SPICE、解析探索与软件质量评估；不以先前摘要/会议HTML替代期刊。",
+  "papers": [
+    {
+      "ieee_id": "11543489",
+      "doi": "10.1109/JSSC.2026.3694927",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文IEEE正式原版PDF共13页，包括Appendix全部模型公式；渲染全部13页并实际核对Fig2-15、TableI、Eq29等关键架构/近似/测量原图",
+      "source_url": "https://ieeexplore.ieee.org/document/11543489/",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+      "locators": [
+        "PDF p1-3 / 印刷p5169-5171 / 三作者、CICC扩展关系、Fig1-4建模探索及归一化脚注",
+        "PDF p4-6 / 印刷p5172-5174 / Fig5-9架构、symmetric pre-multiply alignment、10项partial-product消除",
+        "PDF p5-7 / 印刷p5173-5175 / Fig10-11 WL/clock/data gating与SPICE实验",
+        "PDF p7-8 / 印刷p5175-5176 / Fig12 depthwise映射、Fig13 die尺寸/面积/FP32输出shmoo",
+        "PDF p8 / 印刷p5176 / Fig14实测VDD/温度/10样片/标准与DW卷积能效",
+        "PDF p9 / 印刷p5177 / TableI脚注6输入90%稀疏、输出FP32、0.04mm2；Fig15四CIFAR100模型",
+        "PDF p10-12 / 印刷p5178-5180 / Appendix Eq1-31 ECWP/面积/动态能量/关键路径、Eq29相对误差RMSE",
+        "PDF p13 / 印刷p5181 / 参考[19]明确CICC2024 STAR-SRAM前版"
+      ],
+      "architectures": [
+        "16列，每列4组EXP位单元和4组sign/mantissa位单元，每组16×8个split-WL6T；总16Kb。EXP与MTS两级流水，采用bit-parallel输入，每列4个乘法器分16cycle处理64对操作数，权重复用度Nrow/Ninput=16。",
+        "与分别max输入/权重的块预对齐不同：先找四对指数和的最大值Emax=max(ex_i+ew_i)，每对总移位Delta=Emax−ex_i−ew_i；输入右移ceil(Delta/2)、权重floor(Delta/2)。奇数时输入多移1位；权重原码不改写，读取后on-the-fly移位。",
+        "8b尾数乘法原图为16b乘积，随后加符号/leading位形成18b路径；两级对内加法19b后进入23b累加，TableI与shmoo明确最终FP32 OUT。该外部容器不证明保留完整FP32中间信息。",
+        "近似乘法保留因symmetric shift而重要的对角/相邻对角partial products，64个1b partial products中消去10项。Fig9最终设计面积1647um2、RMSE1.32%；准确基准2184um2、图读RMSE.06%，仅symmetric alignment1759um2/.974%。",
+        "静态单端读出避免LBL预充，16cell短LBL降低read-upset风险；两条WL有约4%宏面积成本，静态vs动态读出能量改进>2×为作者电路比较，不是新芯片A/B样片统计。",
+        "WL gating以输入exponent==0跳读，涵盖零和被视为极小的subnormal；column clock gating要求四对每对至少一个exponent0；data gating按zero_check及Delta>=15导致8b输入尾数全零关闭后级活动。",
+        "DW模式允许4至64、granularity4的有效累计窗口，输入驱动器在16列间时分共享，每次只启一列；9term DW用3个4输入周期而非64term的16周期，不代表16列全并行DW。"
+      ],
+      "metrics": [
+        "28nm；TableI宏面积.04mm2、16Kb、400Kb/mm2；正文p8却写.049mm2。Fig13尺寸243.86×164.48um=0.0401100928mm2支持表值，保留正文差异不静默合并。",
+        "Fig13/TableI：.6-1.2V，93-591MHz；shmoo明确BF16 IN/W、FP32 OUT、25C。最大compute density1.89TFLOPS/mm2@1.2V；.6V为.297。",
+        "Fig14a/TableI脚注6：weight sparsity固定50%，input zero sparsity90%时标准卷积EE12.79-43.06TFLOPS/W（1.2至.6V）；input50%时7.29-22.67。输入零比例不是toggle率。",
+        "Fig14e/TableI同工作点ECWP：1.0V为10561，.6V为5123；不能把43.06@.6V与1.89@1.2V相乘再配400密度称同一最大FoM。",
+        "Fig14d DW实际EE为input90%时1.76-3.14TFLOPS/W，input50%时1.22-2.3；MobileNetv1 DW bitcell utilization56%，不能用标准卷积43.06代表DW。",
+        "Fig14b温度−15至75C@.9V，throughput约增加5%、EE下降；Fig14c十芯片.9V/25C，throughput sigma/mu=.013、EE=.0109，是有限样本分散统计。",
+        "Fig15 CIFAR100计算质量评估：ResNet18 77.36%，较软件BF16基线降.13pp；MobileNet/MobileNetv2/Xception损失分别1.19/.08/.38pp。不是普遍零损失或ImageNet/LLM验证。",
+        "Fig9 Gaussian输入/权重的软件算术模型相对RMSE1.32%、局部算术面积约降25%；Eq29为sqrt(mean(((yhat−y)/y)^2))，未完整交代接近零的分母处理与采样量，不是NMED或分类损失。",
+        "Fig11 0.9V、Gaussian输入/权重各50%零的SPICE gating比较：无门控1.26mW、全开.618mW（降51%）；面积开销估4%。不是51%整机实测节能。",
+        "模型Fig2-5的7.7×bitparallel FoM、8.3×reuse比较均归一化解析探索；脚注明确未完成电路实现前不报告绝对PPA。"
+      ],
+      "analysis": [
+        "STAR在完整乘积形成之前量化两个因子，但参考指数取乘积指数和最大值，区别于ReDCIM的max(ex)+max(ew)。Delta拆成ceil/floor可让两边8b移位器覆盖总偏移并保留乘积leading区域；Delta>=15时输入8位全被移走，主动形成有效零。",
+        "给a=ceil(Delta/2)、b=floor(Delta/2)，a+b=Delta。因此无限精度移位不会改变所选尺度的数学乘积；实际误差来自两个独立截断及10个partial products消除。两者不能与FP32输出宽度抵消。",
+        "消除无符号partial products产生幅值低估；带符号网络可能部分抵消，但需数据符号与误差联合分布，不能保证所有点积误差零均值，更不能保证对抗抵消/异常输入。",
+        "指数0即门控也会将subnormal视零，不能根据BF16名声称完整保留IEEE特殊数值。论文没有完整NaN/Inf、指数和溢出及舍入契约，8b指数加法边界需要实现核对。",
+        "原文给column-clock gate ratio8%；仅依据输入/权重各50%零的边际比例不能推出该值。若四对独立、每对零OR概率.75，则全四对为.75^4=31.64%；需作者testbench相关性与统计定义确认，保留8%为其报告值。",
+        "DW减少无效累计与时分共享输入驱动是面积/吞吐交换；4粒度让9个有效项占3组周期，不能把5.3×相对64项空算收益当普遍DW系统加速。",
+        "ECWP=eenergy×compute_density×weight_density同时对面积出现两次，是作者定义的多目标权重，不是通用系统能效；必须同电压、相同精度和稀疏条件比较。",
+        "400密度/16Kb/.04mm2与图中尺寸相互支持；.049正文矛盾应显式列出，不能拿.049复算再偷偷将作者密度改成另一个数字。"
+      ],
+      "caveats": [
+        "Fig15原文用estimate/mapping表述推理准确率，Fig9/Appendix明确软件随机Gaussian误差模型，Fig11 SPICE；Fig13-14才明确测试芯片数据。不能把所有精度、局部面积收益和门控收益当系统实测。",
+        "TableI只用ResNet18 .13pp代表一项；不能省略Fig15 MobileNet最大1.19pp，或把其比较段其他网络.05-.17概括当本稿所有模型范围。",
+        "静态单端读出12-sigma read-upset正margin是MonteCarlo/最坏失配分析措辞；没有12sigma规模硅样片，十芯片PVT统计也不证明12sigma制造良率。",
+        "正文Ninput=16/area更小段与Fig4横轴Nrow/Ninput的表述需按原图物理复用比理解；最终明确Ninput4、Nrow64，不错误写成16个乘法器/列。",
+        "内部leading/sign位计数与指数偏置应通过RTL/位级模型核验；原图18/23bit数字和FP32接口不构成全IEEE754一致性证据。",
+        "正式期刊扩展CICC2024同工作，不新增主73目录条目或独立流片计数。本项目未复现芯片/模型代码。"
+      ],
+      "file_verification": {
+        "pages": 13,
+        "bytes": 5915488,
+        "sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+        "pdf_signature_valid": true
+      }
+    }
+  ],
+  "pending": [
+    {
+      "ieee_id": "11016687",
+      "full_text_read": false,
+      "status": "awaiting_verified_ieee_pdf",
+      "detail": "已向root恢复线程请求；未重复下载原链，未把作者新闻或摘要当全文。"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "as_of": "2026-12-02",
+  "method": "主代理读取四篇已核验IEEE正式PDF的完整技术正文、测量和讨论，并以Poppler 180dpi实际查看关键原图。原文事实、原文内部不一致及本报告数学推导分开记录。",
+  "papers": [
+    {
+      "ieee_id": "10067555",
+      "path": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "已阅读全文IEEE正式PDF，并视觉核对PDF p2 Fig7.4.1–6及p3 Fig7.4.7；升级此前网页证据",
+      "source_url": "https://ieeexplore.ieee.org/document/10067555/",
+      "locators": ["PDF p1正文；p2 Fig7.4.1–4单元、分片、Vt及CLA", "PDF p2 Fig7.4.5–6输入1占比、工作点与归一化表", "PDF p3 Fig7.4.7宏配置与各模式能效"],
+      "architectures": [
+        "4nm宏含144输入、16输出、54Kb；144个输入通道采用一bit/cycle串行输入，支持8/12/16b输入及8/12b权重，GIO最终36b累加。",
+        "Fig7.4.1称latch-based 8T bitcell；两行8T加OAI共24T，基准两行12T加NOR共28T。0.161um²是两位存储加OAI面积，局部比基准小11%，不能说整个宏小11%或标foundry6T。",
+        "权重分成4b片A/B/C，A无符号，C有符号，B在8b权重时为有符号、12b时为无符号；8b时关闭C。输入第一组4周期承担符号，其余组为无符号，不能只关闭高位而忽略符号角色。",
+        "混合Vt和两级流水联合平衡门延迟与长线RC；低位本地树以高Vt降低泄漏，高位归约/累加用低Vt提速。signed-CLA利用20b部分和向36b的16位相同符号扩展简化高位进位。"
+      ],
+      "metrics": [
+        "Fig7.4.5–7：W12×X12在0.5V、W bit1=50%、X bit1=12.5%为42.4TOPS/W，0.9V同活动为12.1；正文末另写42.2，图与表均42.4，保留内部差异。",
+        "Fig7.4.6原生0.5V能效：W8×X8=87.4，W12×X8=64.1，W12×X12=42.4，W12×X16=32.1TOPS/W。49.9TOPS/mm²(W8×X8)与33.3(W12×X12)在0.9V。",
+        "6163.2TOPS/W/bit和4790.2TOPS/mm²/bit为1b归一化行，区别于原生8/12b结果；不得把6163作为INT8或INT12实测能效。",
+        "最低0.32V附-40°C、95%yield条件，不能与GHz吞吐组合。1.49GHz@0.9V来自device-level STA的SSG/-40°C路径，不是该段明确的频率硅测。",
+        "38.6%泄漏改善属于MAC阵列对纯低Vt设计的比较；signed-CLA比传统CLA快9.6%为STA，面积比RCA多0.9%，不要跨基准相乘。"
+      ],
+      "caveats": [
+        "图例输入比例是XIN bit1占比，不是toggle率、神经元非零率或完整网络零稀疏率。",
+        "bitcell为latch-based 8T加OAI的定制混排；不能沿用下一年foundry6T或将其等同通用RTL自动综合。",
+        "正式图表W12×X12为42.4，正文42.2差异不静默合并。"
+      ],
+      "analysis": [
+        "四位分片教学推导：8b的-1写为16×(-1)+15=-1；若把高片误当无符号，则16×15+15=255。12b时中片又必须无符号。可变精度改变的不仅是有效片数量，也改变符号扩展。",
+        "将14b、20b、36b等中间状态与输入编码分开定义，检查MSB周期、启动和跨组累加，才能建立位宽切换的逐位等价模型。"
+      ]
+    },
+    {
+      "ieee_id": "11409250",
+      "path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "已阅读全文IEEE正式PDF并查看p2 Fig30.8.1–2和p3 Fig30.8.3–7；更新历史表格脚注",
+      "source_url": "https://ieeexplore.ieee.org/document/11409250/",
+      "locators": ["PDF p1技术正文", "PDF p3 Fig30.8.3 MPDB及位片映射、Fig30.8.4数据映射", "PDF p3 Fig30.8.5仿真、Fig30.8.6测量、Fig30.8.7表及四条脚注"],
+      "architectures": [
+        "16nm 1Mb宏由16个64Kb bank组成，采用compact6T SRAM；SNN/CNN共享CMDM-LCC和移位累加路径，INT4/INT8权重在不同位片映射中复用。",
+        "SNN的1b输入乘积直接进入adder tree，CNN多bit输入先经SaA再归约。DM-MPDBU支持IF、LIF与IQIF，IF阈值发放/复位，LIF增加leakage，IQIF图中为由pdeth选择两段斜率并右移3的IQ项，不是通用平方乘法器。",
+        "PS-WR-ODM按可配置时间步块复用权重，折中逐时间步加载的更新开销与跨所有时间步驻留的PSUM容量；神经元状态递推仍需保持时间依赖。"
+      ],
+      "metrics": [
+        "Fig30.8.7平均性能行：0.6V、90%输入稀疏，SNN1b×8b→14b为444.21TOPS/W，CNN8b×8b→22b为62.84；SNN1b×4b为870.28、CNN4b×4b为123.62。标题444.21属于该平均性能行，不能称表中绝对峰值。",
+        "同表峰值性能行：0.8V、50%输入稀疏，四配置依次为949.41/586.36/148.35/76.35TOPS/W。原表两种行、两种活动条件均保留，不混成一个点。",
+        "1.3ns TMAC在0.8V且对应图30.8.6的8b×8b→22b测试；该CNN8b配置在0.6V为3.1ns。1OP表示一次乘法或加法。",
+        "Fig30.8.7 SNN4bW/8bW输入通道为128/64，输出128；CNN相应输入128/64、输出16；模式差异不能只按输入位宽换算。",
+        "Fig30.8.5标题明确simulated：共享架构33%面积下降、2.31×能效，PS-WR-ODM FoM1约1.22×及组合FoM2=5.48×均按其模型/比较基准，不是新的统一硅测结论。FoM1用2048输入神经元、128时间步；FoM2为Spiking-YOLO/COCO。"
+      ],
+      "analysis": [
+        "时间步教学模型：K份权重、T时间步、块长B，顺序处理每块时权重加载次数约K×ceil(T/B)，PSUM活跃状态随B增长。该推导忽略边界、端口与具体神经元状态，不是原文额外测量。",
+        "线性MAC可在时间步块内重排，但IF/LIF/IQIF的MP[t]与spike/reset依赖前一时刻。复用权重不能让膜电位更新任意乱序。",
+        "Accuracy Loss=No应限定在作者相应数字实现/模型评估，不能证明任意CNN转SNN或任意时间步压缩都无任务精度损失。"
+      ],
+      "caveats": [
+        "444.21与62.84的精度不同，不能作为同格式能效高低的直接比较；表的平均/峰值行需同时保留脚注。",
+        "稀疏输入条件不自动把TOPS计数转换成有效spike/SOP计数；完整任务需含膜状态、PSUM、权重更新和所有时间步。",
+        "尚未见足够说明所有MP状态位宽、溢出、reset或IQIF参数约束的完整实现契约，不以流程示意推断任意模型通用等价。"
+      ]
+    },
+    {
+      "ieee_id": "10983358",
+      "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "已阅读全文IEEE正式PDF，视觉核对p2 Fig1–6和p3芯片表",
+      "source_url": "https://ieeexplore.ieee.org/document/10983358/",
+      "locators": ["PDF p1机制及测量正文", "PDF p2 Fig2–4 Product-Cache、Booth16及PRE3", "PDF p2 Fig5–6实测/估计及脚注", "PDF p3 die和summary table"],
+      "architectures": [
+        "32输入、16输出，16个product-cache bank，每bank32个18×16b乘积cache和8个单周期Booth16乘法器；1W2R6T SRAM实现precharge-free读与共享W-LUT，输出数字乘积/adder tree。",
+        "每4输入通道共享一个Booth16乘法器，W-LUT存1/3/5/7W，两个4b Booth16 digit及移位/符号恢复构成8b乘法。缓存命中读乘积，未命中再算、替换并写回。",
+        "PRE3提前两周期preload、pre-lookup、pre-update，串行服务同组多miss；16个直接映射行之外加2个buffer行，防止N+2预更新覆盖仍在使用的N/N+1乘积。"
+      ],
+      "metrics": [
+        "28nm实物16输出宏0.169mm²，8b输入/8b权重/24b输出，product-cache容量144Kb、Booth16 multiplier相关22Kb；后者不是额外22Kb通用权重驻留容量。",
+        "p3 summary：VDDMAIN0.8V、VDDAT0.53V、ResNet50/ImageNet，平均39.9TOPS/W；layer50峰值69.4TOPS/W。不能用峰值代表全模型平均。",
+        "64输出的0.571mm²、平均59.5和峰值131.7TOPS/W均明确Estimated，非另一个已流片64输出宏。p2功耗饼图16输出PRE3占63%，64输出约30%为估计摊销。",
+        "Fig5固定VDDMAIN0.8V而扫VDDAT；不能把0.53V称所有存储/控制与乘法单元的统一供电。",
+        "Fig3的乘法器比较标simulated且用std_w=40/std_a=5(ResNet50)；Fig4的1.9×吞吐、miss率/替换策略扫描也标simulated。Fig6 ResNet50逐层EE/miss/stall图为measurement，64输出曲线另标estimated。"
+      ],
+      "analysis": [
+        "假定32路miss独立且每路概率p，任何一miss引起等待的概率为1-(1-p)^32；p=1%也约27.5%，解释高并行全局停顿为何放大miss。但真实通道可能相关，不能把独立模型当作者实测。",
+        "共享乘法器一周期一结果，四通道同一deadline的冷miss可能超过两周期预取加当前周期的服务容量。PRE3利用未来已知数据流降低停顿，并不保证任意输入零stall。",
+        "固定权重才能重用ACT×W乘积；换权重后cache tag和乘积必须失效或更新，需计冷启动、W-LUT预计算、更新与缓存一致性。原文未完整交代所有测量区间的预热摊销边界。",
+        "由16输出功耗占比做教学摊销：controller0.63、其他0.37，输出扩4倍且controller固定，则EE比约4/(0.63+4×0.37)=1.896，与69.4→131.7估计趋势接近。不是新硅测或证明真实扩展无布线开销。"
+      ],
+      "caveats": [
+        "全文精度是数字乘积与归约准确，不等于无需cache一致性与signed Booth边界测试。",
+        "依赖视觉激活局部性，随机/异常值/动态权重/弱局部层未必获得同样收益；报告应给miss分布而不只最优层。",
+        "表中256种预计算组合是8b索引的逻辑空间，物理实现每cache18行，不能称256行全部乘积都常驻。"
+      ]
+    },
+    {
+      "ieee_id": "10684274",
+      "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "已阅读全文IEEE正式PDF，视觉核对p2 Fig2–4、p3 Fig5–7及p4 Fig8与脚注",
+      "source_url": "https://ieeexplore.ieee.org/document/10684274/",
+      "locators": ["PDF p1–3 Sections I–III技术机制", "PDF p2 Fig2–4 DDP/TSPC/SSCU及三路径", "PDF p3 Fig5异步脉冲、Fig6–7测量与effective定义", "PDF p4 Fig8芯片表及Section IV–V单位/基准"],
+      "architectures": [
+        "22nm 128Kb宏由2个512×128b bank构成；每bank16个VVM列，每列32个EEM-DCS，采用logic-rule6T SRAM、DDP、TSPC及SSCU。每元素存16套8b权重。",
+        "BC模式把一个bit-serial输入向量广播到所有列；SY模式沿16列DDP传送不同的8b输入向量，再执行8个COMCK位平面。NUM_SYIN配置实际输入列数。",
+        "SSCU收到首个时钟后，在后续边沿允许下一级工作，避免尚未传播到的寄存器空翻转。异步PG分别生成较快INCK和较慢COMCK；TSPC是保留时间有限的动态触发器，不能无限暂停。",
+        "MODE=0复用DDP将已载入的输入矩阵作为权重，经burst write驱动和局部decoder二维并行写入SRAM；不是以MAC和写回天然同时进行为前提。"
+      ],
+      "metrics": [
+        "实测8b×8b→21b，12.5%输入toggle、50%权重稀疏；0.6V的满利用率EE BC24.4、SY9.19TOPS/W，0.8V分别13.9/4.12。两种模式各有额外数据路径成本。",
+        "0.8V：BW6.9ns、SY18ns、BC13ns，面积0.127mm²；计算密度BC1.24、SY0.896TOPS/mm²。最快access与0.6V最高EE不能合并。",
+        "Fig8写带宽1.187Tb/s@0.8V，32×32byte/6.9ns可复算；基准同容量foundry SRAM约83.2Gb/s，1.187Tb/s/83.2Gb/s≈14.27。不是Tb/s等同TB/s，也不是整个128Kb一次写完。",
+        "Fig7脚注：既有BC宏effective EE按仅一个有效输出的低利用率情景归一化，SY不除以原广播输出数；如4nm87.4/16≈5.46，与SY9.19比约1.68。不是同条件满载原生EE排行榜。",
+        "正文/摘要写1.67× effective EE，结论写1.43×，原文内部不一致需保留。BC-SY组合的1.25–2.84×是三个NN的数据流评估，不据此称所有SoC环节硅测。"
+      ],
+      "analysis": [
+        "教学时钟翻转模型：N级移位链若每周期全开，N周期共N²次寄存器时钟；按到达顺序启用则1+...+N=N(N+1)/2。N=16为136对256，约46.9%减少，接近但不等于无开销精确减半。",
+        "通用SY周期模型T≈n×tIN+8×tCOM+tcontrol，BC复用同一输入可免除大部分列间传播。短向量可省空闲，但大而规则矩阵可能BC更优；应按相同任务和输出数量比较总能量。",
+        "二维写入提高宏内装载并行度，系统仍需把真实权重送入DDP并维护地址/权重版本；外存总线达不到同等带宽时，不能直接获得14.3×端到端模型切换速度。"
+      ],
+      "caveats": [
+        "不能把domino数据路径与模拟时间域MAC混同；它是动态寄存/时钟控制加数字乘加，但必须验证PVT、最短脉冲、保持时间和reset。",
+        "6T为logic rule，表中bitcell0.445×0.804um，不自动等同最高密foundry6T。",
+        "期刊为LSSC2024，会议10529046为同工作族，不能计作独立两颗样片；正式期刊阅读不自动把会议也标已读。"
+      ]
+    }
+  ]
+}

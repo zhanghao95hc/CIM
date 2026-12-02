@@ -1,0 +1,191 @@
+{
+  "as_of": "2026-12-02",
+  "scope": "本次浮点分工：直接精读 10904738 作者完整 PDF；其余仅公开来源访问审计。通用算术推导不是芯片实测。",
+  "papers": [
+    {
+      "ieee_id": "10904738",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "完整作者论文逐页阅读及电路/指标图表视觉核对",
+      "evidence_type": "author_full_paper_pdf",
+      "source_url": "https://mn.cs.tsinghua.edu.cn/xinwang/PDF/papers/2025_A%2028-nm%2017.83-62.84%20TFLOPSW%20Broadcast-Alignment%20Floating-Point%20CIM%20Macro%20with%20Non-2s-Complement%20MAC%20for%20CNNs%20and%20Transformers.pdf",
+      "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904738_author.pdf",
+      "sha256": "0df1bcdfdcb3390154b8246c49c9329896105436b7ebb6680fe82a9746c204a6",
+      "pages": 4,
+      "locators": [
+        {
+          "pdf_page": 1,
+          "content": "全文正文；背景、ESICU、N2CMAC、测试条件说明"
+        },
+        {
+          "pdf_page": 2,
+          "figures": [
+            "14.3.1",
+            "14.3.2",
+            "14.3.3",
+            "14.3.4",
+            "14.3.5",
+            "14.3.6"
+          ],
+          "content": "设计挑战、总体结构、串行对齐、补偿符号计算、模拟对比、芯片实测"
+        },
+        {
+          "pdf_page": 3,
+          "figures": [
+            "14.3.7"
+          ],
+          "content": "芯片表、实测脚注、参考文献"
+        },
+        {
+          "pdf_page": 4,
+          "content": "其余参考文献"
+        }
+      ],
+      "facts": [
+        {
+          "locator": "p1 / Fig14.3.2",
+          "claim": "16 个 triple-stacked array，各计算一个输出通道；每通道 16×256 6T SRAM，ESICU、N2CMACU，分层输入缓冲向各通道广播；全局指数8bit并行、尾数2bit串行。"
+        },
+        {
+          "locator": "p1 / Fig14.3.3",
+          "claim": "ESICU由align-signal generator和16个light-converter组成。指数和、最大值搜索、shift destination tracer与相等比较器产生移位控制，寄存器链在存储与移位状态间切换以实现局部2bit串行对齐。"
+        },
+        {
+          "locator": "p1 / Fig14.3.4",
+          "claim": "输入采用二补码、权重采用符号幅值。通过输入变换、无符号部分MAC和权重相关补偿恢复二补码输出；补偿可离线预设或用两个额外周期计算并复用。"
+        },
+        {
+          "locator": "p1 / Fig14.3.4",
+          "claim": "BF16A与BF16B保留对齐尾数10bit与8bit；MACV内部位宽分别23bit与21bit，INT8模式20bit；BF16对外输出FP32。"
+        },
+        {
+          "locator": "Fig14.3.7",
+          "claim": "28nm；64kb；0.136mm2；470.59Kb/mm2；0.55-0.9V；INT8 25.47-90.15TOPS/W；BF16 17.83-62.84TFLOPS/W。"
+        },
+        {
+          "locator": "Fig14.3.6 / Fig14.3.7 footnote 2",
+          "claim": "峰值real-case数据在0.55V、80% input bit sparsity、10% input toggle、ResNet50/ViT真实权重条件；不能视为dense无条件峰值。"
+        },
+        {
+          "locator": "Fig14.3.7 footnote 1",
+          "claim": "访问时间在0.9V、25% input sparsity、50% input toggle、15% weight sparsity最坏条件：INT8 4.8ns，BF16 5.4/6.8ns。"
+        },
+        {
+          "locator": "Fig14.3.5 caption / Fig14.3.6 caption",
+          "claim": "14.3.5为模拟对比结果，14.3.6为measured results；不得把模拟设计收益统称芯片实测收益。"
+        }
+      ],
+      "analysis": [
+        "局部对齐使广播输入仍可在不同输出通道复用，避免每个输出通道在外围生成独立完整对齐总线；其收益应联合对齐控制和串行周期评价。",
+        "符号幅值权重让小负数保持稀疏幅值编码，但计算结果仍需补偿。对权重多次复用的推理很有利；动态矩阵和频繁写入场景必须计入补偿再生成。",
+        "同一宏同时支持BF16A/B，说明输入格式与内部保留位宽是独立设计维度。外部FP32结果不能恢复已经在对齐阶段丢失的信息。",
+        "能效、面积效率、访问时间对应不同工作点和活动率；比较时保留模式、电压、数据分布，避免把多个极值拼接。"
+      ],
+      "unresolved": [
+        "4页作者稿未完整定义所有舍入边界、异常值编码、溢出/下溢和逐位IEEE754一致性。",
+        "尚需可执行数值模型或更详细期刊稿才能核验完整点积与软件浮点语义的逐位对应。",
+        "宏级测试平台包含FPGA驱动，不等于芯片完整网络端到端能耗。"
+      ],
+      "general_derivation": {
+        "status": "本项目通用推导；不冒充芯片完整实现或实测",
+        "identity": "w_i=(-1)^s_i a_i；z_i=x_i(s_i=0), NOT_m(x_i)(s_i=1)；u_i=z_i+2^(m-1)；sum(x_i*w_i)=sum(a_i*u_i)+sum(a_i*s_i)-2^(m-1)sum(a_i)",
+        "purpose": "解释权重相关补偿为什么可以跨输入复用。具体信号、符号门和流水以Fig14.3.4为准。",
+        "example": "m=8,x=-3,w=-2；z=2,u=130；PMAC=260,C=-254；MAC=6。"
+      }
+    }
+  ],
+  "public_source_audit": [
+    {
+      "ieee_ids": [
+        "10454567",
+        "10873364"
+      ],
+      "status": "未由本分工取得论文PDF；公开结果多为IEEE摘要、官方press kit、报告讲稿",
+      "do_not_infer": "BRPU/CPCS/CASU摘要线索不构成新增全文归档"
+    },
+    {
+      "ieee_ids": [
+        "10904659",
+        "11475654"
+      ],
+      "status": "未由本分工取得公开作者PDF；交主代理通过已登录IEEE阅读",
+      "sources": [
+        "https://www.ime.ac.cn/kygz/kydt/202502/t20250214_7527355.html"
+      ]
+    },
+    {
+      "ieee_ids": [
+        "11409034"
+      ],
+      "status": "公开IEEE摘要、ISSCC议程和press kit可见，未发现正规公开完整论文链接；交主代理已登录IEEE阅读"
+    },
+    {
+      "ieee_ids": [
+        "10529048",
+        "11543489"
+      ],
+      "status": "作者实验室列出论文，未提供全文下载链接",
+      "sources": [
+        "https://vlsidl3.ee.columbia.edu/publications.html"
+      ],
+      "do_not_infer": "CICC议程和JSSC元数据不是原文"
+    },
+    {
+      "ieee_ids": [
+        "11016687"
+      ],
+      "status": "作者发表列表与news确认OA-CIM及混合精度方向，无公开论文PDF链接",
+      "sources": [
+        "https://zhutmost.com/publication",
+        "https://zhutmost.com/news"
+      ]
+    },
+    {
+      "ieee_ids": [
+        "9968289",
+        "9931922",
+        "10226612",
+        "10555118",
+        "11495425"
+      ],
+      "status": "作者主页、HKUST/KAIST元数据页与PDF按钮均回到IEEE；未获取新增公开PDF",
+      "sources": [
+        "https://fengbintu.github.io/publications/",
+        "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+        "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/",
+        "https://pure.kaist.ac.kr/en/publications/redcim-reconfigurable-digital-computing-in-memory-processor-with-/"
+      ]
+    }
+  ],
+  "supplementary_standards": [
+    {
+      "id": "POSIT_2022",
+      "evidence": "完整12页正式标准PDF",
+      "source_url": "https://posithub.org/docs/posit_standard-2.pdf",
+      "locators": [
+        "section3.3,p6",
+        "section4,p8"
+      ],
+      "note": "2022标准固定2bit指数字段；论文的参数化POSIT(n,es)不应自动等同于标准格式。支持编码不证明实现完整quire、正确舍入及全部标准运算。"
+    },
+    {
+      "id": "OCP_MX_1.0",
+      "evidence": "官方规范网页内容可读，公开下载403，未本地归档PDF",
+      "source_url": "https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/",
+      "locators": [
+        "section5.2,table1,p10"
+      ],
+      "note": "MXFP8/6/4等具体格式采用32元素共享8bit E8M0缩放；元素仍为小浮点数，不能当作只有共享指数的纯整数块。"
+    },
+    {
+      "id": "POSIT_parameterized_author_definition",
+      "evidence": "作者公开一手资料检索核对；未计新增已下载论文",
+      "source_url": "https://posithub.org/docs/Posits4.pdf",
+      "locators": [
+        "p9",
+        "p17"
+      ],
+      "note": "useed=2^(2^es)，等价从2开始连续平方es次；es=0/1/2/3 -> 2/4/16/256。负数先对整个编码取二补码再按幅值解码。"
+    }
+  ]
+}

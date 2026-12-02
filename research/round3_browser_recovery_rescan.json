@@ -1,0 +1,21 @@
+{
+  "coverage": "Recursive filename-only search in D:/Download for the 62 main-catalogue papers lacking archived PDFs at scan start. Used exact article IDs, distinctive technical-title overlap and explicit known paper acronyms. Unrelated filenames are not emitted. No generic stamp.pdf or unrelated file was opened.",
+  "already_inspected_or_archived_task_files": 16,
+  "additional_candidates": [
+    {
+      "path": "D:\\Download\\Pro-Cache-CIM_A_28nm_69.4TOPS_W_Product-Cache-based_Digital-Compute-in-Memory_Macro_Leveraging_Data_Locality_Pattern_in_Vision_AI_Tasks.pdf",
+      "name": "Pro-Cache-CIM_A_28nm_69.4TOPS_W_Product-Cache-based_Digital-Compute-in-Memory_Macro_Leveraging_Data_Locality_Pattern_in_Vision_AI_Tasks.pdf",
+      "candidate_ids": [
+        "10983358"
+      ]
+    },
+    {
+      "path": "D:\\Download\\S2D-CIM_SRAM-Based_Systolic_Digital_Compute-in-Memory_Framework_With_Domino_Data_Path_Supporting_Flexible_Vector_Operation_and_2-D_Weight_Update.pdf",
+      "name": "S2D-CIM_SRAM-Based_Systolic_Digital_Compute-in-Memory_Framework_With_Domino_Data_Path_Supporting_Flexible_Vector_Operation_and_2-D_Weight_Update.pdf",
+      "candidate_ids": [
+        "10529046",
+        "10684274"
+      ]
+    }
+  ]
+}

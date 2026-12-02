@@ -1,0 +1,40 @@
+[
+  {
+    "ieee_id": "11543489",
+    "status": "verified_pdf",
+    "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+    "pages": 13,
+    "bytes": 5915488,
+    "sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+    "extracted_text": "research/extracted_fulltext/11543489.txt",
+    "latest_acquisition_record": "research/round3_recovered_browser_downloads.json"
+  },
+  {
+    "ieee_id": "11016687",
+    "status": "matching_valid_pdf_not_detected_at_this_scan"
+  },
+  {
+    "ieee_id": "9931922",
+    "status": "verified_pdf",
+    "path": "library/02_JSSC/2023/03_系统与应用加速/2023_9931922_ieee.pdf",
+    "pages": 12,
+    "bytes": 4365278,
+    "sha256": "4117a354f60d915fed5115461817a8513d54af4f5a3850f796a9e01b562df11a",
+    "extracted_text": "research/extracted_fulltext/9931922.txt",
+    "latest_acquisition_record": "research/round3_recovered_browser_downloads.json"
+  },
+  {
+    "ieee_id": "11074939",
+    "status": "verified_pdf",
+    "path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_11074939_ieee.pdf",
+    "pages": 3,
+    "bytes": 5180338,
+    "sha256": "8f3969094ea3961ce2ea5a56e34b198c360dc803d2a4c4cf911574b410649eae",
+    "extracted_text": "research/extracted_fulltext/11074939.txt",
+    "latest_acquisition_record": "research/round3_recovered_browser_downloads.json"
+  },
+  {
+    "ieee_id": "11509467",
+    "status": "matching_valid_pdf_not_detected_at_this_scan"
+  }
+]

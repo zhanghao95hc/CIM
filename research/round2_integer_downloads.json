@@ -1,0 +1,232 @@
+[
+  {
+    "ieee_id": "9373949",
+    "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+    "doi": "10.1109/jssc.2021.3061508",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx7/4/9466892/09373949.pdf?arnumber=9373949",
+    "url": "http://xplorestaging.ieee.org/ielx7/4/9466892/09373949.pdf?arnumber=9373949",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx7/4/9466892/09373949.pdf?arnumber=9373949",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://sites.google.com/view/mslab/publications",
+        "result": "KAIST作者组网页Colonnade条目PAPER仅指IEEE，没有公开稿文件"
+      },
+      {
+        "url": "https://pure.kaist.ac.kr/en/publications/colonnade-a-reconfigurable-sram-based-digital-bit-serial-compute-/",
+        "result": "机构门户只给DOI和引用，无公开附件"
+      }
+    ]
+  },
+  {
+    "ieee_id": "9830438",
+    "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+    "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx7/9830116/9830138/09830438.pdf?arnumber=9830438",
+    "url": "http://xplorestaging.ieee.org/ielx7/9830116/9830138/09830438.pdf?arnumber=9830438",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx7/9830116/9830138/09830438.pdf?arnumber=9830438",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": []
+  },
+  {
+    "ieee_id": "10529046",
+    "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+    "doi": "10.1109/cicc60959.2024.10529046",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx7/10528947/10528954/10529046.pdf?arnumber=10529046",
+    "url": "http://xplorestaging.ieee.org/ielx7/10528947/10528954/10529046.pdf?arnumber=10529046",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx7/10528947/10528954/10529046.pdf?arnumber=10529046",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm",
+        "result": "北大机构新闻介绍技术，未给原论文PDF"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10684274",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "doi": "10.1109/lssc.2024.3463697",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx8/8011414/10359146/10684274.pdf?arnumber=10684274",
+    "url": "http://xplorestaging.ieee.org/ielx8/8011414/10359146/10684274.pdf?arnumber=10684274",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx8/8011414/10359146/10684274.pdf?arnumber=10684274",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://ir.pku.edu.cn/handle/20.500.11897/725092",
+        "result": "前轮直接HTTP握手超时，机构句柄不是已取得全文，本轮未重复同一路径"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10631443",
+    "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+    "doi": "10.1109/vlsitechnologyandcir46783.2024.10631443",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx8/10631290/10631310/10631443.pdf?arnumber=10631443",
+    "url": "http://xplorestaging.ieee.org/ielx8/10631290/10631310/10631443.pdf?arnumber=10631443",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx8/10631290/10631310/10631443.pdf?arnumber=10631443",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://researchportal.hkust.edu.hk/en/publications/etcim-an-error-tolerant-digital-cim-processor-with-redundancy-fre-2/",
+        "result": "机构门户仅摘要、DOI及引用，无公开附件"
+      }
+    ]
+  },
+  {
+    "ieee_id": "10982870",
+    "title": "A 52.03TOPS/W DCIM-Based Accelerator with FlashAttention and Sparsity-Aware Alignment for LLMs",
+    "doi": "10.1109/cicc63670.2025.10982870",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "error": "HTTP Error 429: Too Many Requests",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref DOI元数据请求被限流，未猜测PDF地址。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://www.ieee-cicc.org/wp-content/uploads/2025/04/CICC-2025-Program-4-8-25.pdf",
+        "result": "官方会议程序仅列标题、作者、报告时间，不是论文正文"
+      }
+    ],
+    "source_url": "https://ieeexplore.ieee.org/document/10982870/",
+    "url": "https://ieeexplore.ieee.org/document/10982870/"
+  },
+  {
+    "ieee_id": "10983358",
+    "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+    "doi": "10.1109/cicc63670.2025.10983358",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx8/10982532/10982698/10983358.pdf?arnumber=10983358",
+    "url": "http://xplorestaging.ieee.org/ielx8/10982532/10982698/10983358.pdf?arnumber=10983358",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx8/10982532/10982698/10983358.pdf?arnumber=10983358",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://web.ee.tsinghua.edu.cn/lixueqing/zh_CN/lwcg/2036/content/11313.htm",
+        "result": "清华作者页列论文标题与作者，无PDF附件"
+      },
+      {
+        "url": "https://nics.ee.tsinghua.edu.cn/people/Xueqing/",
+        "result": "作者主页与研究组发表列表没有提供该文的公开PDF下载"
+      },
+      {
+        "url": "https://icacworkshop.cn/icac2025_programbook.pdf",
+        "result": "搜索曾列同题海报摘要，实际GET返回HTTP404，未取得文件；不能当论文全文"
+      }
+    ]
+  },
+  {
+    "ieee_id": "11007640",
+    "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+    "doi": "10.1109/jssc.2025.3566283",
+    "version": "publisher_pdf",
+    "status": "failed",
+    "path": null,
+    "pages": null,
+    "sha256": null,
+    "source_url": "http://xplorestaging.ieee.org/ielx8/4/11368630/11007640.pdf?arnumber=11007640",
+    "url": "http://xplorestaging.ieee.org/ielx8/4/11368630/11007640.pdf?arnumber=11007640",
+    "attempted_url": "https://xplorestaging.ieee.org/ielx8/4/11368630/11007640.pdf?arnumber=11007640",
+    "error": "HTTP Error 418: Unknown Code",
+    "checked_date": "2026-12-02",
+    "attempt_basis": "Crossref注册的具体publisher PDF地址；仅把http升级为https，一次匿名正常GET，无凭证或会话。",
+    "open_access_index": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "source_checks": [
+      {
+        "url": "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+        "result": "机构仓储只有Browzine/DOI入口，无公开附件"
+      }
+    ]
+  }
+]

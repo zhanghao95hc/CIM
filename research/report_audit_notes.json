@@ -1,0 +1,101 @@
+{
+  "as_of": "2026-12-02",
+  "scope": "Read-only audit of existing reports and generators; independent generic technical chapter added.",
+  "chapter": "reports/技术原理与评估方法.md",
+  "evidence_policy": "The chapter contains generic mathematical derivations and explicitly hypothetical engineering examples. Two bounded IEEE HTML cases (11409207, 11409281) are based on root's current-session browser_reading_notes.json, with exact figure locators and PDF-unavailable status. Other literature links are reading targets and do not establish full-text review.",
+  "build_library_overwrites": [
+    "reports/文献总台账.json",
+    "reports/原文文件校验.json",
+    "reports/逐篇文献分析.md",
+    "reports/全文下载台账.md",
+    "reports/references.bib",
+    "reports/文献范围与排除清单.md",
+    "reports/分类目录.html"
+  ],
+  "render_report_inputs": [
+    "reports/技术综述_2020-2026.md",
+    "reports/补充文献与指标可比性.md",
+    "reports/逐篇文献分析.md",
+    "reports/文献范围与排除清单.md",
+    "reports/全文下载台账.md"
+  ],
+  "integration_recommendations": [
+    "Add 技术原理与评估方法.md explicitly to render_report.py input tuple; it is not currently included.",
+    "Keep all paper-specific evidence in structured research inputs. Direct edits to 逐篇文献分析.md will be overwritten on the next build.",
+    "Load new download manifests into known_files. build_library.py currently registers only its hard-coded known_files plus provenance local_pdf/primary_path; newly downloaded unrelated PDFs will not be discovered automatically.",
+    "Load reading evidence separately from file availability, and record source version, reviewed pages/figures, date and scope. Existing REVIEWED_PAPERS is a hard-coded historical assertion for seven IDs.",
+    "Preserve historical download provenance separately from current filesystem availability, so clone-only status does not silently repeat a prior machine's seven available files.",
+    "Update render_report.py cover wording after rebuilding current counts. Its download failure and seven-file wording reflects historical work rather than necessarily current conditions.",
+    "Consider rendering formulas as normal text or verified equation figures. Current renderer treats markdown literally and does not provide a LaTeX engine.",
+    "Add a dedicated system measurement boundary field and one-row-per-workpoint metrics rather than only a list of prose metric strings."
+  ],
+  "integrity_findings": [
+    {
+      "finding": "Tracked reports contain previous seven-PDF and 87-page validation results while originals and output PDFs are ignored by Git.",
+      "implication": "These JSON files are historical snapshots; validate_library.py must be rerun against the reconstructed local library before current availability claims."
+    },
+    {
+      "finding": "validate_library.py uses next(output/pdf/*.pdf) without an explicit intended PDF filename.",
+      "implication": "Multiple report PDFs could cause the wrong artifact to be validated. Select the generated report explicitly."
+    },
+    {
+      "finding": "validate_library.py assumes report PDF exists and minimum page_lengths has at least one element.",
+      "implication": "On a fresh clone it can fail with an unhelpful missing-file exception before producing a diagnostic result."
+    },
+    {
+      "finding": "Current validation checks local catalogue links and basic extracted page text but does not establish technical factual correctness or visual layout.",
+      "implication": "Keep numerical/source review and final rendered-page inspection as separate evidence."
+    },
+    {
+      "finding": "Tech review and comparability report already contain a substantial methodology outline.",
+      "implication": "The new chapter adds worked derivations, numeric examples and explicit resource/accuracy models instead of repeating the existing chronological survey."
+    }
+  ],
+  "checks_on_new_chapter": [
+    "Signed 4-bit point-product example: -3*5+2*(-4)=-23; bit serial S=[5,-4,5,5] reconstructs -23.",
+    "K=256 signed4x4 worst positive sum: 256*64=16384; 15-bit signed upper bound is 16383, 16-bit is sufficient.",
+    "64 columns, K=128, 8-cycle interval, 500 MHz: 1.024 TOPS under 2 OP/MAC.",
+    "PSUM spill example: 2*7*64*64*4=229376 bytes=224 KiB; local storage 64*64*4=16 KiB.",
+    "Shape fill example: (130*65)/(256*128)=25.787353515625 percent.",
+    "Sparse Amdahl example: q=.8,s=.75 -> speedup=2.5.",
+    "Energy Amdahl example: p=.6,r=2 -> remaining energy=.7, efficiency improvement=1/.7.",
+    "100 TOPS/W, 2 OP/MAC -> 20 fJ/MAC.",
+    "Double buffering example: 32-cycle load overlapped by 8 compute cycles leaves at least 24 uncovered load cycles under the stated independent-resource assumption."
+  ],
+  "current_integration_review": {
+    "status": "Read-only review of root's in-progress loader changes; no generator edited by this agent.",
+    "findings": [
+      {
+        "priority": "blocking",
+        "location": "build_library.py per-paper positions join",
+        "finding": "floating_reading_notes.json locators is a list of dictionaries; direct string join raises TypeError.",
+        "action": "Format each dictionary into PDF page + figures + content before joining."
+      },
+      {
+        "priority": "content",
+        "location": "build_library.py current-session reading loader",
+        "finding": "Floating notes use facts and unresolved, which are not imported by the shown loader.",
+        "action": "Preserve locator + claim as explicit reviewed facts, and merge unresolved into caveats."
+      },
+      {
+        "priority": "robustness",
+        "location": "build_library.py known_files and destination naming",
+        "finding": "Hash deduplication correctly prevents identical bytes being attributed to different IDs; however two different files with the same (ID,version) would target the same filename and overwrite the earlier file while retaining two hashes in the manifest.",
+        "action": "Reject differing content for a repeated (ID,version), or use a deliberate version/content suffix with explicit preferred edition selection.",
+        "current_dataset_check": "Seven successful acquisition entries inspected; all existing, no differing-content collision for the same (ID,version)."
+      },
+      {
+        "priority": "provenance",
+        "location": "build_library.py reading_level replacement",
+        "finding": "Last reading note replaces reading_level; if the same paper later has both PDF and HTML evidence, a late HTML label containing PDF未取得 could disagree with files.",
+        "action": "Derive current display status from evidence set and actual files rather than copying a stale source-local sentence. Current 14 reviewed notes have no repeated-ID overlap."
+      },
+      {
+        "priority": "maintenance",
+        "location": "build_library.py added record counters and download ledger text",
+        "finding": "original_catalogue_records=71 and the phrase 新增2条 are hard-coded.",
+        "action": "Prefer computed counts from base vs supplemental provenance if the catalogue will continue growing."
+      }
+    ]
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "dry_run": false,
+  "new_network_requests": 0,
+  "candidate_files_inspected": 64,
+  "unverified_candidates_skipped": 15,
+  "manual_version_candidates": [],
+  "results": [
+    {
+      "ieee_id": "10067260",
+      "status": "copied",
+      "path": "library/01_ISSCC/2023/02_浮点与新数值格式/2023_10067260_ieee.pdf",
+      "sha256": "53907dded3cc321d1a6db3632cd558f0308f0471241c79f4ebdbe6b4eab9ea55",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10067285",
+      "status": "copied",
+      "path": "library/01_ISSCC/2023/03_系统与应用加速/2023_10067285_ieee.pdf",
+      "sha256": "04575dbffe7ba71dc5239473c93321f0f5a6d22faac605690b79058dc97b3312",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10067305",
+      "status": "copied",
+      "path": "library/01_ISSCC/2023/01B_近似数字计算/2023_10067305_ieee.pdf",
+      "sha256": "7927cb27935b079baaaa09dd16e2b29f3b641ab38cb2d166f6a97c21b5c42d26",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10067360",
+      "status": "copied",
+      "path": "library/01_ISSCC/2023/03_系统与应用加速/2023_10067360_ieee.pdf",
+      "sha256": "65255bd4a2e96f2de26e401747646c419499336cad963ae6ba10adf20b59423e",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10067842",
+      "status": "copied",
+      "path": "library/01_ISSCC/2023/03_系统与应用加速/2023_10067842_ieee.pdf",
+      "sha256": "e8c21415ec68d64754b712498c2d9b3132754c36a2f0d21b41e7d9d050d892d2",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10454308",
+      "status": "copied",
+      "path": "library/01_ISSCC/2024/03_系统与应用加速/2024_10454308_ieee.pdf",
+      "sha256": "44eebd8dc04a12c4ecb9ec65bc428af3c716d01357fb74922b6e2e8def44d2b9",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10454387",
+      "status": "already_archived",
+      "path": "library/01_ISSCC/2024/03_系统与应用加速/2024_10454387_ieee.pdf",
+      "sha256": "6c1be4af2bf88dea9e436b3db7c7c4439eb299e2d9cf882219835b418a440624",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10454397",
+      "status": "copied",
+      "path": "library/01_ISSCC/2024/07_非MAC与边界应用/2024_10454397_ieee.pdf",
+      "sha256": "9c0761ebc1f5a36f88630fc11a0d29edc18a228bd7f47ee57e9bcbdcd637af38",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10454482",
+      "status": "copied",
+      "path": "library/01_ISSCC/2024/03_系统与应用加速/2024_10454482_ieee.pdf",
+      "sha256": "88e7826966791818c4369c71de93befefcc7821dda4a786c34b88bb6e997d9e7",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10454556",
+      "status": "copied",
+      "path": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+      "sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10454567",
+      "status": "copied",
+      "path": "library/01_ISSCC/2024/02_浮点与新数值格式/2024_10454567_ieee.pdf",
+      "sha256": "c595674c562b684e2ad7ac5929372d50d8780348d4b847e86ed923a4914ccf3a",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10528985",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10528985_ieee.pdf",
+      "sha256": "f9e443314d29313e9d2bcbd603e7e3f0e5e643fb07983b2412882d9167e8b6a5",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10529046",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10529046_ieee.pdf",
+      "sha256": "9d7ac0f41d3dab3c3c338a469859b5d0fc448ab01daa68ace8ecc8a430335042",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10529048",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10529048_ieee.pdf",
+      "sha256": "46ce5fd078a6bc0350169d9f9a2462e4bfd5e4bdcb446ccca80d7c1c9d246a3e",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10529063",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10529063_ieee.pdf",
+      "sha256": "85a88d50f64cac15928fe990958de6211d82019fe8aa117e63a22b5a40145ca6",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10529079",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2024/03_系统与应用加速/2024_10529079_ieee.pdf",
+      "sha256": "4172a0d6a425f4fa5220c24821c334f51f2dbeee354c46c6cd76a345f8a1a8d2",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10622078",
+      "status": "copied",
+      "path": "library/02_JSSC/2025/01B_近似数字计算/2025_10622078_ieee.pdf",
+      "sha256": "7f32ceb9f933a1c60a5d37e69400757c7bc4b198cf8d53ec99adbe1748311a14",
+      "pages": 12
+    },
+    {
+      "ieee_id": "10631443",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2024/05_可靠性与容错/2024_10631443_ieee.pdf",
+      "sha256": "25b6fdff258c2271f57dc5f931282f730c7186e3395c8e5a9b2f13fdd8eee943",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10631459",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10631459_ieee.pdf",
+      "sha256": "b4f70dec742a78d1df4668e3ef4cb75059b917c41425b3c16e07f73c612be012",
+      "pages": 2
+    },
+    {
+      "ieee_id": "10829928",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10829928_ieee.pdf",
+      "sha256": "ae3e5a441591c32a0752291feaf9fdd05d9522cc844596f58a182c1081d25a22",
+      "pages": 13
+    },
+    {
+      "ieee_id": "10873364",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+      "sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+      "pages": 14
+    },
+    {
+      "ieee_id": "10904573",
+      "status": "copied",
+      "path": "library/01_ISSCC/2025/03_系统与应用加速/2025_10904573_ieee.pdf",
+      "sha256": "3f646a3759bb4925ac6762a435f069f718f0ae77287902636f88b1062fde3484",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10904659",
+      "status": "copied",
+      "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904659_ieee.pdf",
+      "sha256": "5f0527228797e04757da8965e8c9cd5e0ae21ff00a54bfee3973b32bb3d9ae3d",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10904702",
+      "status": "copied",
+      "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904702_ieee.pdf",
+      "sha256": "aea475cd15a5af16db576bf3f5891dc42aa4ad72d7cc8d67639575c6a231a478",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10904805",
+      "status": "copied",
+      "path": "library/01_ISSCC/2025/07_非MAC与边界应用/2025_10904805_ieee.pdf",
+      "sha256": "3ac61c31ef5643a45d927f9b76000cb333e1d9331a5aa4224b285a2065cbd79c",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10982870",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_10982870_ieee.pdf",
+      "sha256": "a837f30213849df1fcec02cc11c96b7ac8562f688d8070aa37267218877e6a61",
+      "pages": 3
+    },
+    {
+      "ieee_id": "10982878",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10982878_ieee.pdf",
+      "sha256": "d7d9700b8024a8cb4ead783af63f9f19e0e9ca8d51630f85c3b4eb384f5ea62b",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11016687",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+      "sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+      "pages": 14
+    },
+    {
+      "ieee_id": "11074897",
+      "status": "copied",
+      "path": "library/03_其他会议期刊/2025/06_先进工艺与可综合设计/2025_11074897_ieee.pdf",
+      "sha256": "d9a9dfd80697b1b1220d0f6517e6d9534e65b95dda896f651e6f944451542482",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11113258",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+      "sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+      "pages": 15
+    },
+    {
+      "ieee_id": "11409034",
+      "status": "copied",
+      "path": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+      "sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11409100",
+      "status": "copied",
+      "path": "library/01_ISSCC/2026/03_系统与应用加速/2026_11409100_ieee.pdf",
+      "sha256": "4fda4e8cbac05d99c2de5a28d0c71102ef8867748b64c147b52f9c388ac848dd",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11409207",
+      "status": "copied",
+      "path": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+      "sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11409281",
+      "status": "copied",
+      "path": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409281_ieee.pdf",
+      "sha256": "95431573f3036e50a26b327da15849cb59f099b3efc7bc5f9aa93d8e49eb1630",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11456066",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+      "sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "pages": 14
+    },
+    {
+      "ieee_id": "11475654",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11475654_ieee.pdf",
+      "sha256": "a480575b67b15fa1cff41d9ae35b4eac5712be2e34720a237ede633591f00459",
+      "pages": 13
+    },
+    {
+      "ieee_id": "11495425",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/03_系统与应用加速/2026_11495425_ieee.pdf",
+      "sha256": "7f2628a7814aefaf8e72f99b8e6f3aa0aca042effcbc09f05da9edbfd12f0733",
+      "pages": 15
+    },
+    {
+      "ieee_id": "11509467",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11509467_ieee.pdf",
+      "sha256": "baaaf04cff4014060cf4d4ae70f06ce9a10aa0e96567a166410e921d2b9dfd50",
+      "pages": 4
+    },
+    {
+      "ieee_id": "11509500",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2026/03_系统与应用加速/2026_11509500_ieee.pdf",
+      "sha256": "39dacf53541fabf6efe6095f0b7ae2e974ddef3c4c084a2f4d46b31d3e302c32",
+      "pages": 4
+    },
+    {
+      "ieee_id": "11577204",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+      "sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11577409",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+      "sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11577503",
+      "status": "already_archived",
+      "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+      "sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "pages": 3
+    },
+    {
+      "ieee_id": "11641834",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+      "sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "pages": 14
+    },
+    {
+      "ieee_id": "11655557",
+      "status": "already_archived",
+      "path": "library/02_JSSC/2026/03_系统与应用加速/2026_11655557_ieee.pdf",
+      "sha256": "93894266d71d458fa0b30c5bc2e28be6ac561086815b2562834ebe8fbaeeabf9",
+      "pages": 14
+    },
+    {
+      "ieee_id": "9062938",
+      "status": "copied",
+      "path": "library/01_ISSCC/2020/07_非MAC与边界应用/2020_9062938_ieee.pdf",
+      "sha256": "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983",
+      "pages": 3
+    },
+    {
+      "ieee_id": "9365766",
+      "status": "copied",
+      "path": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+      "sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+      "pages": 3
+    },
+    {
+      "ieee_id": "9731645",
+      "status": "copied",
+      "path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731645_ieee.pdf",
+      "sha256": "0d969394f44feca3193cacb0d05c8135e1bd4de896359ebb00b73f8b2feba518",
+      "pages": 3
+    },
+    {
+      "ieee_id": "9731762",
+      "status": "copied",
+      "path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf",
+      "sha256": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+      "pages": 3
+    }
+  ],
+  "manifest": "D:\\Document\\CodexProject\\DCIM\\research\\round4_ieee_downloads.json",
+  "manual_audit_manifest": null
+}

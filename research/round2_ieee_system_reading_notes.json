@@ -1,0 +1,71 @@
+{
+  "as_of": "2026-12-02",
+  "method": "Read the locally archived official IEEE TensorCIM PDF and its complete extracted technical text. Rendered PDF pages 5-12 with Poppler at 150dpi and visually inspected architecture figures, measurement photos, tables and footnotes. No browser session accessed by this sub-agent.",
+  "papers": [
+    {
+      "ieee_id": "10555118",
+      "doi": "10.1109/JSSC.2024.3406569",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文技术、测量与讨论正文，并视觉核对正式PDF p5-12关键图表；参考文献和作者信息浏览，非逐字校勘",
+      "source_url": "https://ieeexplore.ieee.org/document/10555118/",
+      "path": "library/02_JSSC/2025/03_系统与应用加速/2025_10555118_ieee.pdf",
+      "version": "ieee",
+      "pages": 14,
+      "sha256": "f9409e1e656a466f2b17e94876fb59e0d9bda494358bd73591daac5a4a95a8a0",
+      "locators": [
+        "PDF p1-4 / Sections I-III / Figs1-6: GCN/DLRM, SpG/SpA and overall architecture",
+        "PDF p5-6 / Section IV / Figs7-10: repartition, REGM feature/reduction reuse, overhead and local evaluation",
+        "PDF p6-8 / Section V / Figs11-15: nonzero-ID intersections, balanced GT/WT assignment and tiled initialization",
+        "PDF p8-9 / Section VI / Figs16-19: input lookahead, Booth FP32 path, output merging and utilization",
+        "PDF p9-10 / Sections VII-A/B / Figs20-22: real four-chiplet MCM and single-chip packages, VF, capacity, power and test boards",
+        "PDF p10-11 / Section VII-C / TablesI-III: task results, off-chip exclusion and per-layer timing/energy",
+        "PDF p11 / Fig23: postsynthesis baseline; Fig24: simulated bandwidth scaling, graph latency axis in ms",
+        "PDF p12 / TableIV / Section VII-E: comparison footnotes, 512KB buffer addition and simulated prior-work MCM results"
+      ],
+      "architectures": [
+        "TensorCIM contains 8 ILA-CIM cores with 8 REGMs, one EOCI, 256KB input buffer, 256KB global buffer, SIMD and controller. Each core has four macros; each macro has sixteen 16x128 6T subarrays with Booth FP32 multiplier resources shared across sixteen rows. Fig20 gives128KB CIM and512KB buffer per chiplet.",
+        "REGM manages frequently reused feature vectors and reduction results in CIM during SpG. Initial access/workload repartition improves local-DRAM locality; runtime filtering, reduction-reuse speculation and eviction FIFO reduce repeated accesses and adds.",
+        "EOCI intersects GT nonzero column IDs and WT nonzero row IDs, counts effective MACs, selects the least-busy core/subarray and loads only intersected WT rows. Effective WT larger than CIM capacity still requires multiple initialization/computation tiles.",
+        "ILA-CIM looks ahead at later GT rows and feeds nonzero values plus IDs to subarray FIFOs. Input preparation, CIM multiplication and output merging are pipelined. Output merger reads prior PSUM from global buffer and writes updated results back; it is not a zero-PSUM-traffic design.",
+        "Four fabricated28nm TensorCIM processors are physically integrated in an MCM with320Mb/s interchiplet bandwidth. Fig20 and Fig22 show real MCM/single-chip packages and board photographs; the higher-bandwidth sweep is a separate simulation."
+      ],
+      "metrics": [
+        "Die3.88x3.20mm2;0.6-1.0V;115-290MHz;29.10-166.84mW per chip. Single-chip peak0.89TOPS INT8,0.15TOPS INT16,0.09TFLOPS FP32 at1.0V290MHz. Four-chiplet MCM corresponding peaks3.56/0.59/0.37.",
+        "Fig20/TableIV single-chip algebra energy efficiency peaks85.0TOPS/W INT8,14.2TOPS/W INT16,8.3TFLOPS/W FP32 at0.65V175MHz on sparse GCN/Pubmed. Energy-efficiency numerator counts equivalent nonsparse operations including skipped zeros;1OP is one multiplication or addition.",
+        "TableI four-chiplet task evaluation at0.65V175MHz excludes off-chip-memory energy: GCN/Pubmed3.7nJ/Gather and7.6TFLOPS/W algebra; DLRM/MovieLens2.3nJ/Gather and6.4TFLOPS/W. Task values are distinct from the8.3 peak single-chip algebra efficiency.",
+        "TableII GCN total2.109ms and0.312mJ; aggregation51.2% latency/46.3% energy. TableIII DLRM total2.069ms and0.301mJ; embedding59.1% latency/54.4% energy.",
+        "Fig10 GCN layer1/Pubmed SpG:1.74x fewer DRAM accesses,3.55x fewer interchiplet accesses,1.35x fewer reductions against no-repartition/no-REGM baseline. These metrics have different denominators.",
+        "Fig15 EOCI reduces max/min subarray-operation ratio5.51 to1.24, and WT off-chip access by1.28x. Fig19 ILA-only utilization17.6% to33.2%,1.88x speedup; adding EOCI reaches95.4% and total5.28x speedup, not an additional5.28x.",
+        "Fig21 REGM3.6% area/5.7% power, EOCI2.0% area/3.0% power. The tiny feature-address FIFO alone0.3% area/0.2% power is not the whole REGM overhead.",
+        "Fig23 entire-model energy improvements4.58x GCN/3.52x DLRM use a postsynthesis no-optimization baseline at28nm0.65V175MHz. Fig24 is a simulation scaling interchiplet bandwidth320Mb/s to2Gb/s; graph latency2.109 to1.426ms and energy0.312 to0.221mJ."
+      ],
+      "analysis": [
+        "New official-PDF evidence supersedes the earlier uncertainty about whether the MCM was fabricated. The periodical version demonstrates both a real four-chiplet package and a single-chip package, while comparison baselines and wider-bandwidth configurations remain simulations.",
+        "Sparse matrix product can be viewed as outer products over intersected inner IDs. nnz(G column k)*nnz(W row k) explains effective MAC count; equal WT row count does not imply equal compute time. This is a generic derivation, not independent hardware reproduction.",
+        "Locality repartition, cache tags, sparse ID streams, tile reload and output PSUM merge have real data traffic. Tensor support does not establish a free generic tensor unfold/transpose interface.",
+        "FP32 output products and adders do not by themselves establish bitwise equality under arbitrary accumulation reordering, every rounding mode, NaN/subnormal input or exceptions. REGM reduction reuse and EOCI remapping should retain a defined numerical contract.",
+        "Chiplet capacity and compute scale-out do not eliminate interconnect bottlenecks. Bandwidth simulation saturation beyond about1Gb/s is specific to optimized GCN/Pubmed access patterns and the stated four-chiplet configuration.",
+        "1.74x/3.55x/1.35x local traffic/reduction gains must not be multiplied; SpG and SpA energy improvements require baseline energy weighting. Post-optimization layer shares cannot substitute for baseline shares."
+      ],
+      "caveats": [
+        "PDF p11 prose says latency falls2.109 to1.426s, while Fig24 y-axis is ms and p10/TableII reports2.109ms. The report follows the two explicit figure/table units in milliseconds and records the prose inconsistency.",
+        "TableI excludes off-chip memory. FPGA DDR3/host/test-board presence does not demonstrate that their energy is included. Exact interface supply, package-link and external-device metering boundaries require additional measurement documentation.",
+        "TableIV adds512KB on-chip buffers to the5nm macro comparison and states prior MCM-task results are simulated. Cross-paper ratios therefore are not uniform raw-silicon measurements.",
+        "The reported dense-equivalent sparse efficiency is model dependent; skipped zero MACs are still counted in its numerator. Do not infer physical per-cycle arithmetic capacity solely from the efficiency value.",
+        "REGM feature/reduction reuse assumes unchanged data and available access-pattern information. Dynamic graphs, embedding updates or training require consistency/invalidation and repartition-amortization analysis.",
+        "Higher-dimensional unfold/transpose, arbitrary graph size and larger chiplet topology were not independently reproduced here. The chapter's worked examples are explicitly generic engineering derivations."
+      ],
+      "evidence_images": [
+        {"pdf_page":5,"image":"tmp/pdfs/tensorcim_round2/p5.png","checked":"Figs7-9 actual feature/reduction reuse, eviction and access pattern"},
+        {"pdf_page":6,"image":"tmp/pdfs/tensorcim_round2/p6.png","checked":"Fig10 three distinct local metrics and EOCI tiled workflow"},
+        {"pdf_page":7,"image":"tmp/pdfs/tensorcim_round2/p7.png","checked":"Figs12-15 sparse mapping, nonzero IDs and imbalance ratio"},
+        {"pdf_page":8,"image":"tmp/pdfs/tensorcim_round2/p8.png","checked":"Figs16-18 lookahead example, FIFOs, multiplier and global-buffer PSUM merge"},
+        {"pdf_page":9,"image":"tmp/pdfs/tensorcim_round2/p9.png","checked":"Figs19-21 physical MCM photo, capacity/specification footnotes, utilization and PPA breakdown"},
+        {"pdf_page":10,"image":"tmp/pdfs/tensorcim_round2/p10.png","checked":"Fig22 real test platforms; TablesI-II MCM/voltage/frequency/off-chip footnotes and GCN ms/mJ values"},
+        {"pdf_page":11,"image":"tmp/pdfs/tensorcim_round2/p11.png","checked":"Fig23 postsynthesis-baseline caption; Fig24 ms axis versus prose s; TableIII DLRM values"},
+        {"pdf_page":12,"image":"tmp/pdfs/tensorcim_round2/p12.png","checked":"TableIV single-chip/MCM, added512KB buffer, dense/sparse and simulation footnotes"}
+      ]
+    }
+  ]
+}

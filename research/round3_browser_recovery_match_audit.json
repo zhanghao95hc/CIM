@@ -1,0 +1,43 @@
+{
+  "matching_method": "Filename technical tokens target the 62 papers without archived PDFs; final identity requires the article DOI in the first two pages plus >=80% filename-title and first-page-title token agreement. Generic DOI references alone are rejected.",
+  "recovered_papers": 4,
+  "new_downloads_initiated": 0,
+  "nonrecovered_candidates": [
+    {
+      "source_path": "D:\\Download\\A_28-nm_64-kb_31.6-TFLOPS_W_Digital-Domain_Floating-Point-Computing-Unit_and_Double-Bit_6T-SRAM_Computing-in-Memory_Macro_for_Floating-Point_CNNs.pdf",
+      "status": "already_catalogued_article_not_recovered_again",
+      "ieee_id": "10477933",
+      "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0"
+    },
+    {
+      "source_path": "D:\\Download\\A_3_nm_FinFET_125_TOPS_W-29_TFLOPS_W_90_TOPS_mm2-17_TFLOPS_mm2_SRAM-Based_INT8_and_FP16_Digital-CIM_Compiler_With_Support_for_Multi-Weight_Update_Cycle.pdf",
+      "status": "already_catalogued_article_not_recovered_again",
+      "ieee_id": "11316899",
+      "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344"
+    },
+    {
+      "source_path": "D:\\Download\\A_5-nm_254-TOPS_W_221-TOPS_mm2_Fully-Digital_Computing-in-Memory_Macro_Supporting_Wide-Range_Dynamic-Voltage-Frequency_Scaling_and_Simultaneous_MAC_and_Write_Operations.pdf",
+      "status": "already_catalogued_article_not_recovered_again",
+      "ieee_id": "9731754",
+      "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae"
+    },
+    {
+      "source_path": "D:\\Download\\ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration (1).pdf",
+      "status": "already_catalogued_article_not_recovered_again",
+      "ieee_id": "9968289",
+      "sha256": "598d1dd587b86b6878cb57ec649f2a35fb12dbd691281c03623f20d88af60290"
+    },
+    {
+      "source_path": "D:\\Download\\ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration.pdf",
+      "status": "already_catalogued_article_not_recovered_again",
+      "ieee_id": "9968289",
+      "sha256": "77e1c1c214051e55b465898e3d09d3623892c95c88573d31e83a485c5961514e"
+    },
+    {
+      "source_path": "D:\\Download\\TensorCIM_Digital_Computing-in-Memory_Tensor_Processor_With_Multichip-Module-Based_Architecture_for_Beyond-NN_Acceleration.pdf",
+      "status": "already_catalogued_article_not_recovered_again",
+      "ieee_id": "10555118",
+      "sha256": "f9409e1e656a466f2b17e94876fb59e0d9bda494358bd73591daac5a4a95a8a0"
+    }
+  ]
+}

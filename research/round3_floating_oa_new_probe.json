@@ -1,0 +1,56 @@
+{
+  "ieee_id": "11113258",
+  "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/JSSC.2025.3590632",
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "best_oa_location": null,
+  "locations": [
+    {
+      "id": "doi:10.1109/jssc.2025.3590632",
+      "doi": "https://doi.org/10.1109/jssc.2025.3590632",
+      "is_oa": false,
+      "landing_page_url": "https://doi.org/10.1109/jssc.2025.3590632",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S83637746",
+        "display_name": "IEEE Journal of Solid-State Circuits",
+        "issn_l": "0018-9200",
+        "issn": [
+          "0018-9200",
+          "1558-173X"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "listed_in": [
+          "cwts-core",
+          "dongbi-a",
+          "jufo-3",
+          "norway-2",
+          "poland-140",
+          "russia-white-list-1"
+        ],
+        "host_organization": "https://openalex.org/P4310319808",
+        "host_organization_name": "Institute of Electrical and Electronics Engineers",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310319808"
+        ],
+        "host_organization_lineage_names": [
+          "Institute of Electrical and Electronics Engineers"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "IEEE Journal of Solid-State Circuits",
+      "raw_type": "journal-article"
+    }
+  ]
+}

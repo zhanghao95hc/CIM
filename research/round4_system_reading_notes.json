@@ -1,0 +1,189 @@
+{
+  "as_of": "2026-12-03",
+  "method": "先核验PDF头、题名/DOI、页数及SHA，再阅读全文并实际查看渲染关键图表；来源包含正常公开机构单篇和root明确确认的本轮IEEE正常会话下载，均分别记录。来源检索失败与仅讲稿不计全文阅读；历史公开检索状态不覆盖后续正式PDF成功。未改总台账或构建脚本。",
+  "papers": [
+    {
+      "ieee_id": "10121221",
+      "doi": "10.1109/CICC57935.2023.10121221",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已读NSF公开存档的CICC2023两页论文全文，技术/测量/比较表与脚注全部核对；两页实际渲染，Fig.5/6另裁图放大复核；不是仅摘要、不是讲稿，也不是本轮IEEE浏览器新下载",
+      "source_url": "https://par.nsf.gov/servlets/purl/10435540",
+      "source_type": "public_funder_repository",
+      "local_pdf_path": "library/03_其他会议期刊/2023/03_系统与应用加速/2023_10121221_repository.pdf",
+      "pdf_sha256": "083bf6b62bd8da7a0be75ccaf5e6dbdd1b43ece7fca01dcc91e9a555a6b50c1b",
+      "pdf_page_count": 2,
+      "extracted_text_path": "research/extracted_fulltext/10121221.txt",
+      "locators": [
+        "PDF p1 left / acceleration-target profiling and one-layer weight buffering paragraphs; p2 Fig.2: profiling estimates versus IMC-capacity/latency tradeoff",
+        "PDF p1 right / layer execution sequence and memory-size paragraphs; p2 Figs.1/3: host-DMA-accelerator handoff, memory map and TFLite-micro deployment",
+        "PDF p1 right / three-stage pipeline, quantization and time-sharing macro paragraphs; p2 Fig.4: 4×4 macro cluster, two512B buffers and quantization datapath",
+        "PDF p2 Fig.5: supply sweeps, latency/area/energy breakdown with visually verified legends",
+        "PDF p2 Fig.6 and footnotes1/4/5: simulated macro efficiency, measured accelerator/system figures and benchmark quality condition",
+        "PDF p1 introduction/final measurement paragraph/Fig.7 versus p2 Fig.6: inconsistent total-area and SRAM-capacity statements"
+      ],
+      "architectures": [
+        "32b RISC-V主机负责控制和未加速层，32b AHB/APB连接DMA、IMEM、DMEM及IMC加速器；TFLite-micro部署链把BN融合到卷积并编译模型/输入/库。支持框架不等于任意TFLite算子都由IMC执行。",
+        "全模型权重放256KB普通6T DMEM；32KB IMC仅缓冲当前层，48KB scratchpad保留层输出给下一层，128KB IMEM容纳程序。每层主机先配DMA搬权重，首层另搬输入，再配置尺寸/stride/padding/offset/地址及宏时钟门控；完成中断后主机继续。",
+        "INVEC、IMC、QUAN各64cycle。INVEC用2×512B ping-pong；4×4宏在64cycle产生8b512维输入乘8b64×512矩阵的64个输出，归约结果最高25b；QUAN以32b加法、64b乘法、32b移位落实离线量化参数，每64cycle处理64维输出。层大于cluster时分块产生并合并partial sums。",
+        "128×128 6T宏采用时间共享：8个bitcell共享乘法单元，128×8单元共享压缩器/加法树。以较慢的复用换取约125.8KB/mm² IMC存储密度；不是每个存储单元都有完整乘法器。"
+      ],
+      "metrics": [
+        "Fig.6宏能效40.16TOPS/W@0.6V、8b/8b明确带footnote1 Simulated；p1另给25%input-toggle条件。不能写作实测系统能效。Fig.5/6加速器实测能效8.86TOPS/W@0.6V，吞吐0.318TOPS@1V，二者不在同一电压点。",
+        "MLPerf-Tiny ResNetv1/CIFAR10端到端为60.9ms、102.18µJ/inference；Fig.5曲线上对应约0.7V点，表未另打印该点电压；Fig.6 footnote4规定各比较系统top1>85%，并未打印此表中每个系统的精确accuracy。",
+        "Fig.5能量块占比：digital IMC accelerator58.46%、RISC-V CPU+bus17.39%、DMA4.35%、IMEM6.94%、DMEM11.75%、UART/GPIO1.11%。此为图中报告的块级分解，不是纯数据搬移事件的独立计量。",
+        "Fig.5加速后时间比例：卷积84.16%、加法2.61%、pooling/FC/softmax13.22%。Fig.2的119×/434×是SPIKE剖析并假设卷积500×加速的估计，不是端到端实测加速倍数。",
+        "Fig.2/p1报告逐层权重暂存相对于全模型IMC驻留方案，使所需IMC硬件规模约缩5倍、cycle增加23%；针对论文目标模型和复用次数100–10000 VMM/layer，不是任意模型的常数。"
+      ],
+      "analysis": [
+        "容量核算：IMEM128+DMEM256+scratchpad48=432KB普通SRAM，加32KB IMC=464KB，与末段和Fig.6一致；引言433KB未能由这三个主容量项复现。两个512B临时buffer是否纳入引言口径未被解释，不能擅自补成已确认的统一口径。",
+        "64×512输出矩阵任务含32768 MAC=65536OP，稳态每64cycle接收一个任务为1024OP/cycle；310MHz可得0.31744TOPS，与0.318打印值一致。这是按结构推导的稳态容量，不含DMA、首尾流水与主机控制。",
+        "三段流水的首次结果约需3×64cycle；连续B个任务、无回压理想执行为64×(B+2)cycle，而非每个任务只需64cycle的端到端承诺。实际图3的装载/配置前缀另加。",
+        "按端到端E/T复算，102.18µJ/60.9ms=1.67783mW平均功率。DMA+IMEM+DMEM图示合计23.04%；加速器之外41.54%。这些占比说明宏内节能只能覆盖系统的一部分，不能把23.04%直接命名为纯搬移能耗。",
+        "用Fig.6打印值复算xG24比较：能量2248.02/102.18=22.0006×，时延239.98/60.9=3.94056×，EDP=86.6946×。正文标88×，保留作者值并列算术复算，不将86.6946×冒充论文打印值。",
+        "复用阈值仅作分析：若每次层装载代价为D字节、片上写有效带宽B、每VMM耗t，则搬移/计算时间比为D/(B·R·t)；要压至ε以下需R≥D/(ε·B·t)。论文未给可支撑精确代入的DMA有效带宽，故只提出复用依赖关系，不预测未测模型的µJ。"
+      ],
+      "caveats": [
+        "面积内部不一致：引言及Fig.6 Totalarea=2.03mm²；p1末段=2.73mm²，Fig.7尺寸1.545×1.764mm=2.72538mm²。原稿未说明core/die差别，不能自行解释成两种已确证分母。",
+        "8.86/40.16约22.06%仅是不同层级能效的数值比例，不能据此认定77.94%为加速器外围损耗；宏仿真与实测加速器的活动/任务口径不同。",
+        "逐层写权重能摊销于卷积中的空间/批次复用，但MLP、短序列或单token decode的权重复用可能更低；本文未给这些场景的测量，也没有证明无限容量的off-chip-less运行。",
+        "TFLite兼容量化不等于IEEE浮点或任意整数溢出语义；论文所称全数字PVT鲁棒性不等于已经证明所有电压温度、时序故障和软硬错误都被覆盖。",
+        "本次获得的是CICC10121221会议版本，既有JSSC10436137属于同族扩展；文献全文数量可分别记录，独立实物芯片不能因此加一。"
+      ],
+      "visual_review": {
+        "render": "Poppler pdftoppm PNG, longest side3600px",
+        "pages_actually_viewed": [
+          1,
+          2
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round4_imcu/page-1.png",
+          "tmp/pdfs/round4_imcu/page-2.png",
+          "tmp/pdfs/round4_imcu/measurement.png",
+          "tmp/pdfs/round4_imcu/table.png"
+        ],
+        "figures_verified": [
+          "Figs.1–4 architecture and pipeline",
+          "Fig.5 supply sweeps and pie-chart legends",
+          "Fig.6 exact table entries and footnotes",
+          "Fig.7 die dimensions"
+        ]
+      },
+      "new_independent_chip": false,
+      "related_publication_ids": [
+        "10436137"
+      ]
+    },
+    {
+      "ieee_id": "10529079",
+      "doi": "10.1109/CICC60959.2024.10529079",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已读IEEE正式CICC2024两页PDF全文，逐页实际查看渲染，Figs.1–6全部核对；Fig.5供电/频率/功率及Fig.6表格脚注另裁图放大。不是摘要、讲稿或HTML，也不是历史延迟下载恢复。",
+      "source_url": "https://ieeexplore.ieee.org/document/10529079/",
+      "source_type": "ieee_authenticated_browser_download",
+      "local_pdf_path": "library/03_其他会议期刊/2024/03_系统与应用加速/2024_10529079_ieee.pdf",
+      "pdf_sha256": "4172a0d6a425f4fa5220c24821c334f51f2dbeee354c46c6cd76a345f8a1a8d2",
+      "pdf_page_count": 2,
+      "extracted_text_path": "research/extracted_fulltext/10529079.txt",
+      "locators": [
+        "PDF p1 introduction/CPR4 and dictionary paragraphs; p2 Fig.2: in-training lossy clustering, BF16 reconstruction, FP32 output and four accuracy comparisons",
+        "PDF p1 architecture paragraph; p2 Fig.1: four72×64 macros, MemWgt18KB, two105KB MemAct, eight12KB MemPS, post-IMC and max-pooling units",
+        "PDF p1 DCOMP and COMPA paragraphs; p2 Fig.3: eight parallel16-entry decoder LUTs, four-round binary search, zero-look-ahead and392KB working-set capacity illustration",
+        "PDF p1 IMC/zero-gating paragraphs; p2 Fig.4: 18cell subrows, two-cycle exponent/mantissa loading, BF16 multiplication plusFP32 addition, held WL/input and output mux cases",
+        "PDF p1 final measurement paragraph versus p2 Fig.5 lower-left: nominal0.9V/127MHz text versus approximately0.65V red-arrow location for1.00TFLOPS/W",
+        "PDF p2 Fig.6 table and footnotes c/e/f/g/h: macro/compute/total boundaries, estimated baseline RMSE and31pJ/bit off-chip weight cost"
+      ],
+      "architectures": [
+        "CPR4在训练中将BF16权重聚为16个代表值，4bit索引存储和传输，片上重建BF16参与乘法；这是训练适配的有损表示，不能无损表达任意BF16。激活字典也在训练中确定，在线将FP32全和经四轮二分查找压成4bit索引。",
+        "DCOMPW有8个并行16项BF16查找表，32bit索引输出128bit BF16。DCOMPA类似并增加8个zero-look-ahead单元。COMPA可通过参考阈值结合激活函数；原稿没有给任意非单调函数的通用实现证明。",
+        "芯片包含4个72×64 SRAM宏，每宏8个8×72 6T子阵列，每子阵列2个BF16乘法器和1个FP32加法器；8个后处理单元各含4输入FP32加法树、12KB部分和存储及激活压缩器；8个max-pool单元。MemWgt18KB，两105KB激活缓冲跨层乒乓。",
+        "装权重时先存指数、下一周期存符号与尾数。18个bitcell共享局部BLB的单端读形成子行，分别送指数相加和尾数乘法，再对齐、FP32归约。此论文BF16格式与其位域不同于FP16，不能因正文偶有FP16 multiplier字样把架构改写为FP16。",
+        "ZLA识别零激活编码后保持解码器输出与WL1不变以减少乘法器动态翻转；单路零时mux绕过无用乘积与加法，两路零时直接输出零。这是活动门控，未证明删除该任务时钟周期；也不等于静态功耗归零。"
+      ],
+      "metrics": [
+        "Fig.2 FP32/CPR4 top1：CIFAR10 ResNet20=93.4/93.2%、ResNet110=94.2/93.8%；ImageNet ResNet18=71.8/71.5%、ResNet50=77.0/76.8%。按显示值差0.2/0.4/0.3/0.2个百分点；不是所有模型损失低于0.3个百分点。",
+        "Fig.6：28nm、active area0.884mm²、331KB SRAM、2.25KB IMC、0.65–1.1V、46–184MHz、5.5–65mW（表中范围）。die图1.34×0.66mm=0.8844mm²。",
+        "Fig.6宏能效0.82–6.62TFLOPS/W（BF16 mult+FP32 add），片上compute能效0.33–1.97TFLOPS/W（footnotee仅片上），total1.00TFLOPS/W（footnoteh包含权重装载）；这些不同层级/工作点数字不能任意互换。Fig.5宏曲线分别给50%与90%稀疏率。",
+        "作者报告90%输入零稀疏率时最高节省57%宏能量；不是57%整芯片/DRAM能量减少，也没有给任意稀疏度下的固定比例。",
+        "Fig.6 VGG16本芯片片上compute19.0mJ、权重装载17.1mJ、总36.1mJ；off-chip按31pJ/bit估算，p1引文范围20–41pJ/bit。不是实际板级DRAM能量测量。",
+        "算术RMSE0%指所述非近似BF16乘法与FP32加法，不能延伸为有损CPR4或模型推理相对于原FP32网络没有误差。Fig.6基线RMSE3.45/1.96/2.09%带footnotef：未报告、由本论文估计MAC误差。"
+      ],
+      "analysis": [
+        "4bit索引相对BF16的16bit载荷减为1/4；FP32部分和仍在MemPS中保留，不能说全部SRAM容量降4倍或FP32到4bit仅4倍。字典、控制、部分和及边界层的数据仍须计入。",
+        "Fig.3的392KB工作集压为约98KB，能够落入单个105KB缓冲，因而在此示例跨过容量阈值、消掉图示激活片外访问。4倍压缩在已经片上可容纳或压缩后仍超容量的层未必有同样系统收益；图中示例不能扩为任意网络无需片外激活。",
+        "同一VGG16表行可复算：权重外存成本17.1/36.1=47.3684%，片上计算52.6316%；没有压缩时按固定位能量约需4×17.1=68.4mJ权重，与表中未压缩VGG16基线68.6mJ接近。后者还含显示舍入，不能称精确逐事件测量一致。",
+        "在保持本芯片片上能量19mJ、权重bit数、任务量不变的教学敏感性分析中，20/41pJ每bit分别给总能量30.032258064516128/41.616129032258065mJ；相对作者显示1.00TFLOPS/W点，等效能效约1.2020408163265306/0.8674521354933726TFLOPS/W。这是模型外推，不是新增实测。",
+        "跨论文排序需保持任务、算子计数和分母：Fig.6有VGG16、EfficientNetB0、EfficientNetL0不同网络；2.66mJ不能直接与VGG16的36.1mJ比出倍数。某些基线宏排除了pre-alignment面积/能量（footnotec），全表宏能效不能被当作同范围榜单。",
+        "iMCU通过较长层内复用摊薄普通SRAM到IMC的写入；CPR4通过训练适配的表示降低外部权重载荷与激活容量。两条路线可概念互补，但原文没有实现二者组合，也没有验证其对低复用LLM解码的实际效果。"
+      ],
+      "caveats": [
+        "重要原稿内部工作点差别：p1末段将1.00TFLOPS/W置于nominal0.9V、127MHz VGG16；Fig.5左下红圈/同名标签却指向约0.65V最低功率点。Fig.6未印该total值的电压。本轮保留两种原文定位，不擅自判定哪处是笔误。",
+        "Fig.5功率曲线在1.1V约35mW，而Fig.6 Power上限65mW；原稿没有解释活动/统计范围差别，因此表中范围不直接套作曲线上每点的实测功率。",
+        "CPR4精度需训练、字典及目标网络共同支持；不能把0%算术RMSE说成无损压缩，也不能把16项字典看作可无损支持任意动态BF16值。",
+        "原稿正文对ImageNet ResNet18写差<0.3%，但图中显示71.8与71.5；本轮按图表示约0.3个百分点，并保留舍入可能，不改成严格上界。ResNet110显示0.4个百分点。",
+        "外部权重估算只给单位bit能量，没有完整DRAM器件、突发粒度、激活预充电或外部控制器实测功率轨迹；固定31pJ/bit是比较假设，不是与新一代存储器无关的常数。",
+        "ZLA保持WL/输入和mux可以削减动态切换，不自动带来相同比例吞吐提升；一般非零码字、阈值查找和字典装载仍有成本。",
+        "正式原稿实际为2页，不是初始任务预计3页；题名、DOI、Subject、IEEEArticleID及许可下载banner均已对应。"
+      ],
+      "visual_review": {
+        "render": "Poppler pdftoppm PNG, longest side3800px; full pages resized for visual viewing andFigs5/6 separately cropped at native resolution",
+        "pages_actually_viewed": [
+          1,
+          2
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round4_cpr4/page-1-view.png",
+          "tmp/pdfs/round4_cpr4/page-2-view.png",
+          "tmp/pdfs/round4_cpr4/measurement-crop.png",
+          "tmp/pdfs/round4_cpr4/table-crop.png"
+        ],
+        "figures_verified": [
+          "Fig.1 architecture/capacity",
+          "Fig.2 compression/accuracy",
+          "Fig.3 decoder/binary search/capacity threshold",
+          "Fig.4 macro/zero gating",
+          "Fig.5 voltage/energy curves and1.00 label conflict",
+          "Fig.6 all own entries andfootnotesc/e/f/g/h"
+        ]
+      }
+    }
+  ],
+  "not_read": [
+    {
+      "ieee_id": "10318181",
+      "full_text_read": false,
+      "reading_level": "本轮未取得对应论文全文；仅进行公开来源审计",
+      "source_url": "https://sites.google.com/view/chalvescao/publications",
+      "reason": "no_public_paper_pdf_found"
+    },
+    {
+      "ieee_id": "10454387",
+      "full_text_read": false,
+      "reading_level": "本轮未取得对应论文全文；仅进行公开来源审计",
+      "source_url": "https://sites.utexas.edu/CRL/pub/",
+      "reason": "supporting_slides_only_not_paper"
+    },
+    {
+      "ieee_id": "10529063",
+      "full_text_read": false,
+      "reading_level": "本轮未取得对应论文全文；仅进行公开来源审计",
+      "source_url": "https://ieeexplore.ieee.org/document/10529063/",
+      "reason": "no_public_paper_pdf_found"
+    },
+    {
+      "ieee_id": "11074897",
+      "full_text_read": false,
+      "reading_level": "本轮未取得对应论文全文；仅进行公开来源审计",
+      "source_url": "https://ken.ieice.org/ken/paper/202604109cue/eng/",
+      "reason": "new_route_metadata_only_version_not_original"
+    }
+  ],
+  "local_download_directory_audit": {
+    "method": "Reusable recovery script --dry-run with only five target IDs; no manifest/file writes",
+    "candidate_files_inspected": 1,
+    "new_verified_pdf": 0,
+    "specific_related_existing_file": "D:/Download/A_3_nm_FinFET_125_TOPS_W-29_TFLOPS_W_90_TOPS_mm2-17_TFLOPS_mm2_SRAM-Based_INT8_and_FP16_Digital-CIM_Compiler_With_Support_for_Multi-Weight_Update_Cycle.pdf",
+    "reason": "Existing filename is the related JSSC version, not new proof of conference11074897; no new archive action performed."
+  }
+}

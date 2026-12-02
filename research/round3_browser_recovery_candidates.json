@@ -1,0 +1,484 @@
+[
+  {
+    "path": "D:\\Download\\A_16nm_1Mb_1-to-8b-Configurable_444.21TOPS_W_Fully_Digital_SRAM_Compute-in-Memory_Macro_for_Hybrid_SNN-CNN_Edge_Computing.pdf",
+    "name": "A_16nm_1Mb_1-to-8b-Configurable_444.21TOPS_W_Fully_Digital_SRAM_Compute-in-Memory_Macro_for_Hybrid_SNN-CNN_Edge_Computing.pdf",
+    "bytes": 2687815,
+    "candidates": [
+      {
+        "ieee_id": "11409250",
+        "title": "A 16nm, 1Mb, 1-to-8b-Configurable 444.21TOPS/W Fully Digital SRAM Compute-in-Memory Macro for Hybrid SNN-CNN Edge Computing",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "1",
+          "16",
+          "444.21",
+          "8",
+          "cnn",
+          "edge",
+          "fully",
+          "hybrid",
+          "snn"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\A_28-nm_64-kb_31.6-TFLOPS_W_Digital-Domain_Floating-Point-Computing-Unit_and_Double-Bit_6T-SRAM_Computing-in-Memory_Macro_for_Floating-Point_CNNs.pdf",
+    "name": "A_28-nm_64-kb_31.6-TFLOPS_W_Digital-Domain_Floating-Point-Computing-Unit_and_Double-Bit_6T-SRAM_Computing-in-Memory_Macro_for_Floating-Point_CNNs.pdf",
+    "bytes": 3024066,
+    "candidates": [
+      {
+        "ieee_id": "10067260",
+        "title": "A 28nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "28",
+          "31.6",
+          "6",
+          "64",
+          "cnns",
+          "domain",
+          "double",
+          "floating",
+          "point",
+          "t",
+          "tflops",
+          "unit"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "11543489",
+        "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+        "title_overlap": 0.8,
+        "distinctive_matches": [
+          "28",
+          "floating",
+          "point"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10529048",
+        "title": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+        "title_overlap": 0.619,
+        "distinctive_matches": [
+          "28",
+          "floating",
+          "point",
+          "tflops"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10904659",
+        "title": "14.5 A 28nm 192.3TFLOPS/W Accurate/Approximate Dual-Mode-Transpose Digital 6T-SRAM CIM Macro for Floating-Point Edge Training and Inference",
+        "title_overlap": 0.56,
+        "distinctive_matches": [
+          "28",
+          "6",
+          "floating",
+          "point",
+          "t",
+          "tflops"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "11475654",
+        "title": "A 28-nm Digital Transpose SRAM Compute-in-Memory Macro With Accurate/Approximate Dual Mode for Floating-Point Edge Training and Inference",
+        "title_overlap": 0.545,
+        "distinctive_matches": [
+          "28",
+          "floating",
+          "point"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "11016687",
+        "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+        "title_overlap": 0.524,
+        "distinctive_matches": [
+          "floating",
+          "point",
+          "tflops"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10631459",
+        "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+        "title_overlap": 0.48,
+        "distinctive_matches": [
+          "28",
+          "floating",
+          "point",
+          "tflops"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10528985",
+        "title": "A 28nm 128TFLOPS/W Computing-In-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+        "title_overlap": 0.48,
+        "distinctive_matches": [
+          "28",
+          "floating",
+          "point",
+          "tflops"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "11409034",
+        "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+        "title_overlap": 0.44,
+        "distinctive_matches": [
+          "28",
+          "6",
+          "tflops"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "11577409",
+        "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+        "title_overlap": 0.385,
+        "distinctive_matches": [
+          "28",
+          "floating",
+          "point",
+          "tflops"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\A_3_nm_FinFET_125_TOPS_W-29_TFLOPS_W_90_TOPS_mm2-17_TFLOPS_mm2_SRAM-Based_INT8_and_FP16_Digital-CIM_Compiler_With_Support_for_Multi-Weight_Update_Cycle.pdf",
+    "name": "A_3_nm_FinFET_125_TOPS_W-29_TFLOPS_W_90_TOPS_mm2-17_TFLOPS_mm2_SRAM-Based_INT8_and_FP16_Digital-CIM_Compiler_With_Support_for_Multi-Weight_Update_Cycle.pdf",
+    "bytes": 2497023,
+    "candidates": [
+      {
+        "ieee_id": "11074897",
+        "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "125",
+          "16",
+          "17",
+          "29",
+          "3",
+          "8",
+          "90",
+          "compiler",
+          "cycle",
+          "multi",
+          "tflops",
+          "update"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "11577204",
+        "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+        "title_overlap": 0.522,
+        "distinctive_matches": [
+          "2",
+          "compiler",
+          "support"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "9731762",
+        "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+        "title_overlap": 0.452,
+        "distinctive_matches": [
+          "16",
+          "8",
+          "tflops"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\A_5-nm_254-TOPS_W_221-TOPS_mm2_Fully-Digital_Computing-in-Memory_Macro_Supporting_Wide-Range_Dynamic-Voltage-Frequency_Scaling_and_Simultaneous_MAC_and_Write_Operations.pdf",
+    "name": "A_5-nm_254-TOPS_W_221-TOPS_mm2_Fully-Digital_Computing-in-Memory_Macro_Supporting_Wide-Range_Dynamic-Voltage-Frequency_Scaling_and_Simultaneous_MAC_and_Write_Operations.pdf",
+    "bytes": 755384,
+    "candidates": [
+      {
+        "ieee_id": "10067555",
+        "title": "A 4nm 6163-TOPS/W/b 4790-TOPS/mm2/b SRAM Based Digital-Computing-in-Memory Macro Supporting Bit-Width Flexibility and Simultaneous MAC and Weight Update",
+        "title_overlap": 0.577,
+        "distinctive_matches": [
+          "2",
+          "mac",
+          "simultaneous"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10454556",
+        "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+        "title_overlap": 0.438,
+        "distinctive_matches": [
+          "2",
+          "fully",
+          "mac"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks (1).pdf",
+    "name": "Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks (1).pdf",
+    "bytes": 4013350,
+    "candidates": [
+      {
+        "ieee_id": "9373949",
+        "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "colonnade",
+          "processing",
+          "serial"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks.pdf",
+    "name": "Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks.pdf",
+    "bytes": 4013345,
+    "candidates": [
+      {
+        "ieee_id": "9373949",
+        "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "colonnade",
+          "processing",
+          "serial"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction (1).pdf",
+    "name": "ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction (1).pdf",
+    "bytes": 4214527,
+    "candidates": [
+      {
+        "ieee_id": "11007640",
+        "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "correction",
+          "error",
+          "etcim",
+          "free",
+          "hard",
+          "redundancy",
+          "repair",
+          "run",
+          "soft",
+          "time",
+          "tolerant"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10631443",
+        "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+        "title_overlap": 0.824,
+        "distinctive_matches": [
+          "correction",
+          "error",
+          "etcim",
+          "free",
+          "redundancy",
+          "repair",
+          "run",
+          "time",
+          "tolerant"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction.pdf",
+    "name": "ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction.pdf",
+    "bytes": 4214539,
+    "candidates": [
+      {
+        "ieee_id": "11007640",
+        "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "correction",
+          "error",
+          "etcim",
+          "free",
+          "hard",
+          "redundancy",
+          "repair",
+          "run",
+          "soft",
+          "time",
+          "tolerant"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10631443",
+        "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+        "title_overlap": 0.824,
+        "distinctive_matches": [
+          "correction",
+          "error",
+          "etcim",
+          "free",
+          "redundancy",
+          "repair",
+          "run",
+          "time",
+          "tolerant"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity (1).pdf",
+    "name": "MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity (1).pdf",
+    "bytes": 4405043,
+    "candidates": [
+      {
+        "ieee_id": "10226612",
+        "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "attention",
+          "hybrid",
+          "multcim",
+          "multimodal",
+          "sparsity",
+          "token",
+          "transformer"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10067842",
+        "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+        "title_overlap": 0.5,
+        "distinctive_matches": [
+          "attention",
+          "hybrid",
+          "multcim",
+          "multimodal",
+          "token"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity.pdf",
+    "name": "MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity.pdf",
+    "bytes": 4405045,
+    "candidates": [
+      {
+        "ieee_id": "10226612",
+        "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+        "title_overlap": 1.0,
+        "distinctive_matches": [
+          "attention",
+          "hybrid",
+          "multcim",
+          "multimodal",
+          "sparsity",
+          "token",
+          "transformer"
+        ],
+        "id_match": false
+      },
+      {
+        "ieee_id": "10067842",
+        "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+        "title_overlap": 0.5,
+        "distinctive_matches": [
+          "attention",
+          "hybrid",
+          "multcim",
+          "multimodal",
+          "token"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration (1).pdf",
+    "name": "ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration (1).pdf",
+    "bytes": 5041058,
+    "candidates": [
+      {
+        "ieee_id": "9731762",
+        "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+        "title_overlap": 0.419,
+        "distinctive_matches": [
+          "cloud",
+          "pipeline",
+          "unified"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration.pdf",
+    "name": "ReDCIM_Reconfigurable_Digital_Computing-_In_-Memory_Processor_With_Unified_FP_INT_Pipeline_for_Cloud_AI_Acceleration.pdf",
+    "bytes": 5041060,
+    "candidates": [
+      {
+        "ieee_id": "9731762",
+        "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+        "title_overlap": 0.419,
+        "distinctive_matches": [
+          "cloud",
+          "pipeline",
+          "unified"
+        ],
+        "id_match": false
+      }
+    ]
+  },
+  {
+    "path": "D:\\Download\\TensorCIM_Digital_Computing-in-Memory_Tensor_Processor_With_Multichip-Module-Based_Architecture_for_Beyond-NN_Acceleration.pdf",
+    "name": "TensorCIM_Digital_Computing-in-Memory_Tensor_Processor_With_Multichip-Module-Based_Architecture_for_Beyond-NN_Acceleration.pdf",
+    "bytes": 4108713,
+    "candidates": [
+      {
+        "ieee_id": "10067285",
+        "title": "TensorCIM: A 28nm 3.7nJ/Gather and 8.3TFLOPS/W FP32 Digital-CIM Tensor Processor for MCM-CIM-Based Beyond-NN Acceleration",
+        "title_overlap": 0.391,
+        "distinctive_matches": [
+          "beyond",
+          "nn",
+          "tensor",
+          "tensorcim"
+        ],
+        "id_match": false
+      }
+    ]
+  }
+]

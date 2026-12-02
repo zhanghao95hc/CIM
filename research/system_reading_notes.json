@@ -1,0 +1,404 @@
+{
+  "as_of": "2026-12-02",
+  "paper_fulltext_reviews": 0,
+  "supporting_document_reviews": 1,
+  "method": "限定已有作者/机构来源与OA索引；没有对无候选地址反复猜链。未用浏览器、会话、认证或付费绕过。",
+  "papers": [
+    {
+      "ieee_id": "9731762",
+      "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+      "full_text_read": false,
+      "reading_level": "作者ICAC2022报告技术评读；不是ISSCC论文全文精读",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731762/",
+        "https://ieeexplore.ieee.org/document/9731762",
+        "https://fengbintu.github.io/publications/",
+        "https://researchportal.hkust.edu.hk/en/publications/a-28nm-292tflopsw-bf16-and-365topsw-int8-reconfigurable-digital-c/",
+        "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf"
+      ],
+      "principle": "作者报告把输入/权重指数预对齐与存内整数尾数MAC解耦，以Booth输入编码/部分积重编码和层次可重构累加，共享FP/INT通路。",
+      "implementation_tradeoffs": [
+        "输入先做Booth编码，每周期处理2b；部分积为0、±W、±2W，减少bit-serial轮数。",
+        "Subarray/Macro多层累加重构，在同一CIM单元支持INT8/INT16、BF16/FP32。",
+        "预对齐把浮点变为整数尾数计算；报告只提供选定网络精度，不能推断任意IEEE运算严格等价。"
+      ],
+      "metrics_conditions": [
+        {
+          "metric": "peak system energy efficiency",
+          "value": "36.5 TOPS/W INT8;29.2 TFLOPS/W BF16;3.7 TFLOPS/W FP32",
+          "conditions": "作者表明峰值在0.65V、95MHz；不是最高吞吐点",
+          "evidence": "支持材料PDF p39，印刷幻灯片38脚注2"
+        },
+        {
+          "metric": "peak throughput",
+          "value": "1.35 TOPS INT8;1.08 TFLOPS BF16;0.14 TFLOPS FP32",
+          "conditions": "1.0V、220MHz；28nm芯片，3.28×2.04mm²",
+          "evidence": "支持材料PDF p37,p39"
+        },
+        {
+          "metric": "macro/system distinction",
+          "value": "BF16 macro24.6-46.2 vs system15.6-29.2 TFLOPS/W",
+          "conditions": "报告表给范围；64个0.0147mm²宏，12KB CIM及128KB buffer",
+          "evidence": "支持材料PDF p37，印刷幻灯片36"
+        },
+        {
+          "metric": "application BF16 inference",
+          "value": "EfficientNet-B0 ImageNet76.23% top1;0.94ms;14.0 TFLOPS/W system",
+          "conditions": "1.0V、220MHz；该任务值低于硬件峰值29.2，不能混写",
+          "evidence": "支持材料PDF p38，印刷幻灯片37"
+        }
+      ],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。",
+        "上述证据只支持该2022作者报告所述ISSCC芯片，不应直接升级JSSC扩展版9968289的全文阅读级别。"
+      ],
+      "evidence": [
+        {
+          "document_type": "author_slides",
+          "pdf_page": 23,
+          "location": "幻灯片22",
+          "finding": "指数预对齐架构"
+        },
+        {
+          "document_type": "author_slides",
+          "pdf_page": 29,
+          "location": "幻灯片28",
+          "finding": "Booth编码及每周期2b"
+        },
+        {
+          "document_type": "author_slides",
+          "pdf_page": 34,
+          "location": "幻灯片33",
+          "finding": "层次可重构累加"
+        },
+        {
+          "document_type": "author_slides",
+          "pdf_page": 37,
+          "location": "幻灯片36",
+          "finding": "宏和系统指标分列",
+          "rendered_page": "tmp/pdfs/system/ICAC2022_37.png"
+        },
+        {
+          "document_type": "author_slides",
+          "pdf_page": 38,
+          "location": "幻灯片37",
+          "finding": "应用实测和条件",
+          "rendered_page": "tmp/pdfs/system/ICAC2022_38.png"
+        },
+        {
+          "document_type": "author_slides",
+          "pdf_page": 39,
+          "location": "幻灯片38脚注1/2",
+          "finding": "最高性能和最高能效点不同",
+          "rendered_page": "tmp/pdfs/system/ICAC2022_39.png"
+        }
+      ],
+      "supporting_document": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf"
+    },
+    {
+      "ieee_id": "9731645",
+      "title": "A 28nm 15.59μJ/Token Full-Digital Bitline-Transpose CIM-Based Sparse Transformer Accelerator with Pipeline/Parallel Reconfigurable Modes",
+      "full_text_read": false,
+      "reading_level": "作者ICAC2022报告中TranCIM概要页视觉核对；没有论文技术全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731645/",
+        "https://ieeexplore.ieee.org/document/9731645",
+        "https://ieeexplore.ieee.org/document/9931922",
+        "https://fengbintu.github.io/publications/",
+        "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf"
+      ],
+      "principle": "作者报告概述通过CIM间可重构互联实现pipeline/parallel两种模式，具体bitline-transpose电路与稀疏调度仍需论文全文核查。",
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [
+        {
+          "metric": "energy per token",
+          "value": "15.59µJ/token BERT-base;55.10µJ/token BERT-large",
+          "conditions": "来自报告概要表；该页未列序列长度、batch或逐项片外能耗计入口径，不能自行补齐",
+          "evidence": "支持材料PDF p15，幻灯片14右表"
+        },
+        {
+          "metric": "macro/system configuration",
+          "value": "TSMC28nm;2.14×3.19mm²;24KB CIM;192KB buffer;INT8/INT16",
+          "conditions": "0.6-1.0V，80-240MHz；1.48TOPS INT8/0.37TOPS INT16",
+          "evidence": "支持材料PDF p15右表"
+        },
+        {
+          "metric": "reported energy efficiency",
+          "value": "INT8 12.5-20.5TOPS/W;INT16 3.1-5.1TOPS/W",
+          "conditions": "作者报告概要；仍需论文确认具体工作点与稀疏条件",
+          "evidence": "支持材料PDF p15右表"
+        }
+      ],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。",
+        "后续JSSC9931922全文未取得；报告概要不能代替对期刊原文的逐篇精读。"
+      ],
+      "evidence": [
+        {
+          "document_type": "author_slides",
+          "pdf_page": 15,
+          "location": "幻灯片14右表与芯片照片",
+          "finding": "视觉核对TranCIM概要指标；pypdf文本未提取图内表格，已人工看图",
+          "rendered_page": "tmp/pdfs/system/ICAC2022_15.png"
+        }
+      ],
+      "supporting_document": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf"
+    },
+    {
+      "ieee_id": "10067842",
+      "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067842/",
+        "https://ieeexplore.ieee.org/document/10067842",
+        "https://ieeexplore.ieee.org/document/10226612",
+        "https://fengbintu.github.io/publications/",
+        "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10067285",
+      "title": "TensorCIM: A 28nm 3.7nJ/Gather and 8.3TFLOPS/W FP32 Digital-CIM Tensor Processor for MCM-CIM-Based Beyond-NN Acceleration",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067285/",
+        "https://ieeexplore.ieee.org/document/10067285",
+        "https://ieeexplore.ieee.org/document/10555118",
+        "https://fengbintu.github.io/publications/",
+        "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "9931922",
+      "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9931922/",
+        "https://fengbintu.github.io/publications/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "9968289",
+      "title": "ReDCIM: Reconfigurable Digital Computing- In -Memory Processor With Unified FP/INT Pipeline for Cloud AI Acceleration",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9968289/",
+        "https://pure.kaist.ac.kr/en/publications/redcim-reconfigurable-digital-computing-in-memory-processor-with-/",
+        "https://fengbintu.github.io/publications/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10454308",
+      "title": "20.2 A 28nm 74.34TFLOPS/W BF16 Heterogeneous CIM-Based Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10454308/",
+        "https://researchportal.hkust.edu.hk/en/publications/202-a-28nm-7434tflopsw-bf16-heterogenous-cim-based-accelerator-ex/",
+        "https://fengbintu.github.io/publications/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10529046",
+      "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10529046/",
+        "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10226612",
+      "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10226612/",
+        "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/",
+        "https://fengbintu.github.io/publications/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10684274",
+      "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10684274/",
+        "https://ieeexplore.ieee.org/abstract/document/10684274",
+        "https://ir.pku.edu.cn/handle/20.500.11897/725092"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10631443",
+      "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10631443/",
+        "https://researchportal.hkust.edu.hk/en/publications/etcim-an-error-tolerant-digital-cim-processor-with-redundancy-fre-2/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10982878",
+      "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10982878/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "10555118",
+      "title": "TensorCIM: Digital Computing-in-Memory Tensor Processor With Multichip-Module-Based Architecture for Beyond-NN Acceleration",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10555118/",
+        "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+        "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "11007640",
+      "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11007640/",
+        "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+        "https://fengbintu.github.io/research/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "11456066",
+      "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11456066/",
+        "https://xplorestaging.ieee.org/document/11456066",
+        "https://seo.ece.cornell.edu/chip-gallery/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    },
+    {
+      "ieee_id": "11495425",
+      "title": "Denim: Heterogeneous Compute-in-Memory Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+      "full_text_read": false,
+      "reading_level": "仅元数据/官方材料；未取得或精读论文全文",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/11495425/"
+      ],
+      "principle": null,
+      "implementation_tradeoffs": [],
+      "metrics_conditions": [],
+      "limitations": [
+        "本次限定公开作者/机构路径及OA索引，不使用会话、凭证或绕过付费访问；未取得全文的条目不新增论文图号、原理或实测细节。"
+      ],
+      "evidence": []
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "url": "https://invoker-pray.github.io/files/grad-rec/TensorCIM-annotate.pdf",
+      "reason": "搜索出现带手写批注的第三方副本，未核实为作者或机构授权公开稿，本次未下载且不计入正规原稿。"
+    }
+  ]
+}

@@ -8,13 +8,44 @@
 
 - [可检索分类目录](reports/分类目录.html)：按年份、分类和全文状态筛选。
 - [技术综述](reports/技术综述_2020-2026.md)：演进路线、关键取舍和可执行研究方向。
+- [技术原理与评估方法](reports/技术原理与评估方法.md)：逐步解释二进制乘加、精确累加、端口时序、稀疏调度和系统评估。
+- [计算通路与保护机制图解](reports/计算通路与保护机制图解.md)：先对齐/先乘法，以及表示、输出和存储保护的原创示意图。
+- [可重构整数宏与动态逻辑机制分析](reports/可重构整数宏与动态逻辑机制分析.md)：Colonnade编码、动态节点、周期与估算脚注。
+- [权重表示与复用数据流机制分析](reports/权重表示与复用数据流机制分析.md)：4b符号分片、SNN时间步分块、乘积cache和二维写入。
+- [浮点数值路径深度分析](reports/浮点数值路径深度分析.md)：指数对齐、尾数保留位宽、符号补偿、误差及格式语义。
+- [异常值与近似浮点宏机制分析](reports/异常值与近似浮点宏机制分析.md)：STAR-SRAM对称对齐、近似乘法、稀疏门控和工作点。
+- [原文复核与关键技术详解](reports/原文复核与关键技术详解.md)：原文案例、计算域修正、测量脚注和可复现实验。
+- [可靠性与稀疏调度深度分析](reports/可靠性与稀疏调度深度分析.md)：硬错误翻转补偿、MAC纠错、渐进故障定位与MulTCIM稀疏调度。
+- [第三轮原版复核与机制补充](reports/第三轮原版复核与机制补充.md)：ETCIM真实码字、MulTCIM逐拍位权和完整表格复算。
+- [Transformer预填充与解码机制分析](reports/Transformer预填充与解码机制分析.md)：TranCIM与LLM-CIM的层覆盖、外存边界和非线性路径。
+- [D2CIM解码路径与缩放机制分析](reports/D2CIM解码路径与缩放机制分析.md)：双方向FP8缩放、OD-SFU与prefill/decode加权能量。
+- [张量映射与多芯片系统分析](reports/张量映射与多芯片系统分析.md)：TensorCIM的gather、张量代数、四芯粒模块及互连瓶颈。
+- [近似电路与自动化设计的证据边界](reports/近似电路与自动化设计的证据边界.md)：OpenACM方法原文、数值精度、面积分母与实现证据。
+- [系统级仿真与数据搬移模型分析](reports/系统级仿真与数据搬移模型分析.md)：gem5宏模型、CPU/PSUM开销、能量标定与外推边界。
+- [第四轮体系结构对比与复现模型](reports/第四轮体系结构对比与复现模型.md)：流量、周期、能量账本及跨算子比较。
+- [第四轮先进工艺与结果级保护分析](reports/第四轮先进工艺与结果级保护分析.md)：2nm双MAC与RSW、联合对齐及残数保护的范围。
+- [第四轮浮点训练与近似计算分析](reports/第四轮浮点训练与近似计算分析.md)：OA-CIM、L1/min one-shot与POSIT近似。
+- [第四轮转置训练与POSIT数值路径分析](reports/第四轮转置训练与POSIT数值路径分析.md)：accurate模式契约、格式转换与主机参与训练。
+- [第四轮输出驻留与可编程数据流分析](reports/第四轮输出驻留与可编程数据流分析.md)：OS-CIM、Vecim与Quartet的真实状态和访存边界。
+- [第四轮共享指数与位级压缩分析](reports/第四轮共享指数与位级压缩分析.md)：TCL位权、FP8分层对齐和TOKCIM稀疏SoftMax。
+- [第四轮扩散模型与动态带宽分析](reports/第四轮扩散模型与动态带宽分析.md)：MTDiff与Denim的内存、相似性与质量取舍。
+- [第四轮可编程系统与数据搬移分析](reports/第四轮可编程系统与数据搬移分析.md)：iMCU及在线压缩/BF16加速器的系统分母。
+- [第四轮浮点会议原版与乘法近似复核](reports/第四轮浮点会议原版与乘法近似复核.md)：逐版本核对浮点宏、Mitchell与Multiply-Less的原生指标和近似约束。
+- [第四轮微缩格式与先进工艺原版复核](reports/第四轮微缩格式与先进工艺原版复核.md)：MXFP、ASR、可综合18A及3nm编译器的原始图表与数据流。
+- [第四轮早期宏与非MAC应用原版分析](reports/第四轮早期宏与非MAC应用原版分析.md)：早期全数字宏，以及CIM-Spin、VIP-Sat和NeuroPilot的算法状态与评价单位。
 - [逐篇文献分析](reports/逐篇文献分析.md)：架构、指标条件、技术评析、未知项和来源。
 - [补充文献与指标可比性](reports/补充文献与指标可比性.md)：会议 / 期刊关系及原文指标核对。
 - [全文下载台账](reports/全文下载台账.md)：已下载文件和待补全文。
 - [文献范围与排除清单](reports/文献范围与排除清单.md)：检索边界和容易误收的论文。
 - [BibTeX](reports/references.bib) 与 [结构化总台账](reports/文献总台账.json)。
 
-本地合订 PDF 位于 `output/pdf/`。本轮原文下载尚未全部完成，不能把有索引记录理解为已取得或已精读全文。
+本地合订 PDF：[原文深化技术报告·第四轮深化版](output/pdf/SRAM_DCIM_2020-2026_原文深化技术报告_第四轮深化版.pdf)，附可点击目录和章节书签。下载、原文阅读、原图核对分别留有证据；检索集合不宣称穷尽该领域全部论文。
+
+状态更新2026-12-03：主目录73条，已归档并阅读72篇PDF，共428页（65篇IEEE会话原版、7篇公开作者/机构来源）；19篇另有IEEE HTML阅读历史，两种阅读证据按篇去重。第四轮新增归档49篇、249页：48篇IEEE原版（43篇工具明确成功、5篇超时后经本地身份核验恢复）和1篇NSF公开原稿，49篇均已完成技术与测量正文阅读及关键原图核对。另有3篇OpenACM/gem5方法作者稿独立列示、均已读，不混入主库或独立流片数量。
+
+唯一尚缺的是[TCAD/MLPerf Mobile论文10318181](https://ieeexplore.ieee.org/document/10318181/)：本次已登录会员会话明确无该篇PDF访问；用户确认暂无机构订阅，先完成已有原文。该篇保持未取得全文，不由摘要补写实现。Git忽略原始全文，克隆仓库不会自动恢复本地PDF；所有文件路径和阅读定位见下载台账及逐篇记录。
+
+浏览器工具超时不一定意味着文件未保存。继续下载前先检查本任务相关的本地下载文件，并以DOI/IEEE元数据、题名、PDF头、页数和SHA-256核验后归档；恢复文件保留原路径及来源，不虚称新下载，也不覆盖已有不同哈希的原版。
 
 ## 整理原则
 
@@ -41,15 +72,26 @@
 
 ## 重建与检查
 
-使用安装了 `pypdf`、`reportlab` 的 Python；PDF 合订脚本使用 Windows 宋体。
+使用安装了 `pypdf`、`reportlab`、`fonttools` 的 Python；PDF 合订脚本使用 Windows 宋体，并嵌入 Arial、Segoe UI Symbol 补充数学符号。此电脑已建立本地 `.venv`，生成时可使用 `.venv/Scripts/python.exe -X utf8`；环境本身不提交Git。Poppler用于版面渲染与核查。
 
 ```powershell
-python scripts/build_library.py
-python scripts/render_report.py
-python scripts/validate_library.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_explanatory_figures.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_library.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/render_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/validate_library.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/check_report_layout.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/round4_architecture_model.py
 ```
 
 `build_library.py` 合并人工核验的记录并保留来源，不会自动补猜缺失值。原文下载仍通过用户已授权的 IEEE 会话或明确公开的作者 / 机构来源取得。
+
+检查浏览器延迟保存的原文可运行：
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 scripts/recover_ieee_browser_downloads.py --download-dir D:\Download --dry-run
+```
+
+恢复脚本仅检查本地文件；核对候选后去掉 `--dry-run` 才会归档。仅有 DOI 和题名的文件保留为待确认候选，不能自动标为 IEEE 正式版；脚本保留下载原件及不同哈希的已有文件。
 
 ## Git
 

@@ -1,0 +1,189 @@
+[
+  {
+    "status": "not_found_public_fulltext",
+    "path": null,
+    "version": null,
+    "pdf_header_valid": false,
+    "page_count": null,
+    "sha256": null,
+    "full_text_read": false,
+    "as_of": "2026-12-02",
+    "ieee_id": "9931922",
+    "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+    "doi": "10.1109/JSSC.2022.3213542",
+    "source_url": "https://repository.hkust.edu.hk/ir/Record/1783.1-127213",
+    "reason": "本轮新增检查HKUST机构存档、FACT Lab条目和作者Fengbin Tu目录：身份、12页与58(6)1798-1809一致，未提供可取得的稿件附件。新查OpenAlex标记closed且两个位置均无pdf_url。正规索引提供的出版社直接PDF链接做一次无凭证公开请求，返回HTTP418；未取得PDF字节，不重试同URL。",
+    "evidence_urls": [
+      "https://repository.hkust.edu.hk/ir/Record/1783.1-127213",
+      "https://fact-lab.hkust.edu.hk/publications/journal-article/2022/tu-2022-trancim/",
+      "https://fengbintu.github.io/publications/",
+      "https://api.openalex.org/works/https://doi.org/10.1109/JSSC.2022.3213542",
+      "https://cir.nii.ac.jp/crid/1360587979323135488"
+    ],
+    "search_queries": [
+      "\"TranCIM\" \"9931922\" PDF",
+      "\"TranCIM\" filetype:pdf site:ucsb.edu",
+      "\"TranCIM\" site:escholarship.org",
+      "\"TranCIM\" NSF pdf",
+      "\"TranCIM\" site:arxiv.org"
+    ],
+    "download_attempts": [
+      {
+        "url": "https://xplorestaging.ieee.org/ielx7/4/10136239/09931922.pdf?arnumber=9931922",
+        "method": "ordinary public GET, no credentials",
+        "outcome": "HTTP418",
+        "attempt_count": 1
+      }
+    ],
+    "excluded_non_paper_material": [
+      "Yufei Ding CV only lists publication; not the article",
+      "ICAC 2022 Fengbin Tu slides; already known as slides, not downloaded again"
+    ]
+  },
+  {
+    "status": "not_found_public_fulltext",
+    "path": null,
+    "version": null,
+    "pdf_header_valid": false,
+    "page_count": null,
+    "sha256": null,
+    "full_text_read": false,
+    "as_of": "2026-12-02",
+    "ieee_id": "11074939",
+    "title": "LLM-CIM: A 28nm 126.7TOPS/W Input-LUT-Based Digital CIM Macro with Reconfigurable Matrix Multiplication and Nonlinear Operation Modes for LLMs",
+    "doi": "10.23919/VLSITechnologyandCir65189.2025.11074939",
+    "source_url": "https://computer-arch-dev.hkust.edu.hk/publication/vlsi25-llmcim/",
+    "reason": "本轮新增检查HKUST作者组专用条目，实际跟随PDF按钮后指向IEEE document/11074939，未发现站内作者PDF。HKUST Research Portal的Access to Document仅DOI，没有稿件附件；未将摘要或IEEE索引片段计作全文。",
+    "evidence_urls": [
+      "https://computer-arch-dev.hkust.edu.hk/publication/vlsi25-llmcim/",
+      "https://researchportal.hkust.edu.hk/en/publications/llm-cim-a-28nm-1267topsw-input-lut-based-digital-cim-macro-with-r/",
+      "https://fengbintu.github.io/publications/"
+    ],
+    "search_queries": [
+      "\"LLM-CIM\" \"Yiqi Wang\" pdf",
+      "\"LLM-CIM\" pdf site:ust.hk",
+      "\"LLM-CIM\" \"126.7\" \"pdf\" -site:wispass.com -site:researchgate.net"
+    ],
+    "pdf_button_target": "https://ieeexplore.ieee.org/document/11074939",
+    "prior_identity_exclusion_not_retried": "https://github.com/iCAS-Lab/llm-cim is a different analog CPU-CiM software project"
+  },
+  {
+    "status": "not_found_public_fulltext",
+    "path": null,
+    "version": null,
+    "pdf_header_valid": false,
+    "page_count": null,
+    "sha256": null,
+    "full_text_read": false,
+    "as_of": "2026-12-02",
+    "ieee_id": "10982870",
+    "title": "A 52.03TOPS/W DCIM-Based Accelerator with FlashAttention and Sparsity-Aware Alignment for LLMs",
+    "doi": "10.1109/CICC63670.2025.10982870",
+    "source_url": "https://doi.org/10.1109/CICC63670.2025.10982870",
+    "reason": "本轮按完整题名、Bo Liu/Xingyu Xu/Hao Cai/Xin Si作者及Southeast University检索，未发现正规作者或机构全文附件。新查OpenAlex仅出版社DOI位置，closed、无pdf_url；官方会议议程和目录可核对身份但不是3页论文，均未归档为原文。",
+    "evidence_urls": [
+      "https://api.openalex.org/works/https://doi.org/10.1109/CICC63670.2025.10982870",
+      "https://www.ieee-cicc.org/wp-content/uploads/2025/04/CICC-2025-Program-4-8-25.pdf",
+      "https://www.proceedings.com/content/080/080191webtoc.pdf"
+    ],
+    "search_queries": [
+      "\"52.03TOPS/W\" FlashAttention pdf",
+      "\"52.03TOPS/W\" site:seu.edu.cn",
+      "\"FlashAttention\" \"DCIM\" \"Bo Liu\" pdf",
+      "\"Xingyu Xu\" \"DCIM\" github"
+    ],
+    "excluded_non_paper_material": [
+      "CICC 2025 program (agenda)",
+      "CICC 2025 table of contents"
+    ],
+    "publisher_download_attempted": false
+  },
+  {
+    "status": "not_found_public_fulltext",
+    "path": null,
+    "version": null,
+    "pdf_header_valid": false,
+    "page_count": null,
+    "sha256": null,
+    "full_text_read": false,
+    "as_of": "2026-12-02",
+    "ieee_id": "11509467",
+    "title": "D2CIM: A 28nm 53.3 TFLOPS/W Decoding Digital CIM Macro for Efficient FlashMLA-based LLM Inference",
+    "doi": "10.1109/CICC65509.2026.11509467",
+    "source_url": "https://researchportal.hkust.edu.hk/en/publications/dsup2supcim-a-28nm-533-tflopsw-decoding-digital-cim-macro-for-eff/",
+    "reason": "本轮新增HKUST Research Portal明确记录作者、4页和DOI，但Access to Document仅DOI，无公开稿附件。Fengbin Tu目录亦只链接IEEE。搜索引擎可见xplorestaging的摘要与Introduction片段；未读取完整正文，不计全文。未重复访问前轮已无附件的cicc26-d2cim作者目录，也未对已失败IEEE下载URL重新请求。",
+    "evidence_urls": [
+      "https://researchportal.hkust.edu.hk/en/publications/dsup2supcim-a-28nm-533-tflopsw-decoding-digital-cim-macro-for-eff/",
+      "https://fengbintu.github.io/publications/",
+      "https://xplorestaging.ieee.org/document/11509467/"
+    ],
+    "search_queries": [
+      "\"D2CIM\" \"FlashMLA\" filetype:pdf",
+      "\"D2CIM\" \"Chen\" github"
+    ],
+    "reading_level": "本轮仅机构摘要/出版元数据及搜索可见Introduction片段，未获得全文",
+    "historical_no_attachment_url_skipped": "https://computer-arch-dev.hkust.edu.hk/publication/cicc26-d2cim/"
+  },
+  {
+    "status": "not_found_public_fulltext",
+    "path": null,
+    "version": null,
+    "pdf_header_valid": false,
+    "page_count": null,
+    "sha256": null,
+    "full_text_read": false,
+    "as_of": "2026-12-02",
+    "ieee_id": "11655557",
+    "title": "MTDiff: A Multi-Task Diffusion Accelerator With Bandwidth-Aware Memory Partition and Efficient Digital Compute-in-Memory",
+    "doi": "10.1109/JSSC.2026.3718715",
+    "source_url": "https://sscs.ieee.org/tag/memory-partition/",
+    "reason": "本轮检索完整题名、DOI及作者Jiaqi Zhou/Tianyu Jia，新增正规IEEE SSCS出版摘要记录，无公开论文附件。搜索结果仍指向前轮已核查的PACIFIC作者目录与同一CSV，未重复打开/克隆；arXiv命中的同名异常检测或强化学习工作身份不同，不取作芯片论文。",
+    "evidence_urls": [
+      "https://sscs.ieee.org/tag/memory-partition/",
+      "https://sscs.ieee.org/tag/multi-task-generation/"
+    ],
+    "search_queries": [
+      "\"MTDiff\" JSSC pdf",
+      "\"MTDiff\" \"Jiaqi Zhou\" pdf",
+      "\"MTDiff\" filetype:pdf site:pku.edu.cn",
+      "\"MTDiff\" \"3718715\" filetype:pdf",
+      "\"MTDiff\" site:arxiv.org \"Jia\""
+    ],
+    "historical_no_attachment_sources_skipped": [
+      "https://www.tianyuj.com/publications.html",
+      "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv"
+    ],
+    "excluded_identity_mismatch": "Other MTDiff visual-anomaly/multi-task-learning works are not this JSSC accelerator."
+  },
+  {
+    "status": "not_found_public_fulltext",
+    "path": null,
+    "version": null,
+    "pdf_header_valid": false,
+    "page_count": null,
+    "sha256": null,
+    "full_text_read": false,
+    "as_of": "2026-12-02",
+    "ieee_id": "10529063",
+    "title": "Quartet: A 22nm 0.09mJ/Inference Digital Compute-in-Memory Versatile AI Accelerator with Heterogeneous Tensor Engines and Off-Chip-Less Dataflow",
+    "doi": "10.1109/CICC60959.2024.10529063",
+    "source_url": "https://doi.org/10.1109/CICC60959.2024.10529063",
+    "reason": "本轮完整题名与Yikan Qiu/Yufei Ma检索未找到作者/机构完整PDF，主要仍返回官方议程、出版目录和前轮已无附件的作者CSV；未重复下载议程或重查同目录。另见同名TCSI期刊题名，尚无正规公开全文，未作为本CICC两页原文替代或计入阅读。",
+    "evidence_urls": [
+      "https://www.ieee-cicc.org/wp-content/uploads/2024/04/CICC-2024-Program-4-16-24pdf.pdf",
+      "https://www.proceedings.com/content/074/074691webtoc.pdf"
+    ],
+    "search_queries": [
+      "\"Quartet\" \"heterogeneous tensor engines\" pdf",
+      "\"Quartet\" \"Yikan Qiu\" filetype:pdf",
+      "\"Yikan Qiu\" \"Quartet\" pdf github",
+      "\"Quartet\" \"3598287\" pdf"
+    ],
+    "historical_no_attachment_source_skipped": "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv",
+    "related_unacquired_candidate_doi": "10.1109/TCSI.2025.3598287",
+    "excluded_non_paper_material": [
+      "CICC 2024 program (agenda)",
+      "CICC 2024 table of contents"
+    ]
+  }
+]

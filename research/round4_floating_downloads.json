@@ -1,0 +1,68 @@
+[
+  {
+    "ieee_id": "11016687",
+    "doi": "10.1109/JSSC.2025.3571315",
+    "version": "ieee",
+    "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/document/11016687/",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser_download_by_root; local_identity_verified_and_archived_by_floating_sources",
+    "downloaded_date": "2026-12-03",
+    "pdf_license_footer_date_utc": "2026-12-02 16:28:58",
+    "bytes": 6499621,
+    "pages": 14,
+    "sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+    "identity_check": "PDF /IEEE Article ID=11016687；/Subject与首页DOI均为10.1109/JSSC.2025.3571315；JSSC2026卷61期2，印刷736–749，14页；%PDF且pypdf可完整解析",
+    "extracted_text": "research/extracted_fulltext/11016687.txt",
+    "rendered_pages": "tmp/floating/round4/11016687/page_1.png至page_14.png；另有p9/p11高分辨率图"
+  },
+  {
+    "ieee_id": "10829928",
+    "version": "ieee",
+    "path": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10829928_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/document/10829928/",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser_download_by_root; local_identity_verified_and_archived_by_floating_sources",
+    "downloaded_date": "2026-12-03",
+    "bytes": 3753299,
+    "pages": 13,
+    "sha256": "ae3e5a441591c32a0752291feaf9fdd05d9522cc844596f58a182c1081d25a22"
+  },
+  {
+    "ieee_id": "11113258",
+    "version": "ieee",
+    "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/document/11113258/",
+    "status": "verified_pdf",
+    "acquisition": "user_authorized_logged_in_IEEE_browser_download_by_root; local_identity_verified_and_archived_by_floating_sources",
+    "downloaded_date": "2026-12-03",
+    "bytes": 5785581,
+    "pages": 15,
+    "sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9"
+  },
+  {
+    "ieee_id": "11475654",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11475654_ieee.pdf",
+    "source_url": "https://ieeexplore.ieee.org/document/11475654/",
+    "acquisition": "user_authorized_logged_in_IEEE_browser_download_by_root; local_identity_verified_by_floating_sources",
+    "downloaded_date": "2026-12-03",
+    "bytes": 3613976,
+    "pages": 13,
+    "sha256": "a480575b67b15fa1cff41d9ae35b4eac5712be2e34720a237ede633591f00459",
+    "doi": "10.1109/JSSC.2026.3679560",
+    "source_type": "ieee_authenticated_browser_download",
+    "checked_date": "2026-12-03",
+    "extracted_text": "research/extracted_fulltext/11475654.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "ieee_article_id_in_pdf_metadata": "11475654",
+      "metadata_subject_doi": "10.1109/JSSC.2026.3679560",
+      "first_page_printed_doi_verified": true,
+      "first_page_title_verified": true,
+      "ieee_download_banner": true
+    },
+    "provenance": "Root reported successful current authorized IEEE browser download; this agent independently verified local PDF identity, archived, extracted, read and rendered it. No browser or credential access by child."
+  }
+]

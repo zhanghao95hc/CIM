@@ -1,0 +1,372 @@
+{
+  "reviewed_at_utc": "2026-12-02T15:12:10.792536+00:00",
+  "reviewer": "report_audit independent agent",
+  "pdf": {
+    "path": "D:\\Document\\CodexProject\\DCIM\\output\\pdf\\SRAM_DCIM_2020-2026_原文深化技术报告_第二轮增补版.pdf",
+    "bytes": 1431569,
+    "page_count": 159,
+    "sha256": "fac477e06a51f22c93cc39e16265472c91638a617f66852c007a418d3808f9a6"
+  },
+  "result": "pass_sampled_visual_review",
+  "scope_statement": "本记录针对所列SHA的新159页PDF。实际查看全部159页缩略联系表，并对下列29页进行150dpi图像抽查；不是逐页逐字校勘，也不把仅生成但未打开的高清图算作已审。",
+  "rendering": {
+    "engine": "Poppler pdftoppm",
+    "thumbnail_dpi": 42,
+    "detailed_dpi": 150,
+    "artifact_directory": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0",
+    "all_page_thumbnails_generated": 159,
+    "all_page_thumbnails_visually_viewed": 159,
+    "contact_sheets": [
+      {
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\contact-1.png",
+        "page_start": 1,
+        "page_end": 30,
+        "actually_viewed": true
+      },
+      {
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\contact-2.png",
+        "page_start": 31,
+        "page_end": 60,
+        "actually_viewed": true
+      },
+      {
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\contact-3.png",
+        "page_start": 61,
+        "page_end": 90,
+        "actually_viewed": true
+      },
+      {
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\contact-4.png",
+        "page_start": 91,
+        "page_end": 120,
+        "actually_viewed": true
+      },
+      {
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\contact-5.png",
+        "page_start": 121,
+        "page_end": 150,
+        "actually_viewed": true
+      },
+      {
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\contact-6.png",
+        "page_start": 151,
+        "page_end": 159,
+        "actually_viewed": true
+      }
+    ],
+    "high_resolution_pages_rendered": [
+      1,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      120,
+      152,
+      153,
+      159
+    ],
+    "high_resolution_pages_actually_viewed": [
+      1,
+      24,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      42,
+      43,
+      44,
+      46,
+      47,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      120,
+      152,
+      153,
+      159
+    ],
+    "high_resolution_page_images_actually_viewed": [
+      {
+        "page": 1,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-1.png"
+      },
+      {
+        "page": 24,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-24.png"
+      },
+      {
+        "page": 25,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-25.png"
+      },
+      {
+        "page": 26,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-26.png"
+      },
+      {
+        "page": 27,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-27.png"
+      },
+      {
+        "page": 28,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-28.png"
+      },
+      {
+        "page": 30,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-30.png"
+      },
+      {
+        "page": 31,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-31.png"
+      },
+      {
+        "page": 32,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-32.png"
+      },
+      {
+        "page": 33,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-33.png"
+      },
+      {
+        "page": 34,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-34.png"
+      },
+      {
+        "page": 42,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-42.png"
+      },
+      {
+        "page": 43,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-43.png"
+      },
+      {
+        "page": 44,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-44.png"
+      },
+      {
+        "page": 46,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-46.png"
+      },
+      {
+        "page": 47,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-47.png"
+      },
+      {
+        "page": 49,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-49.png"
+      },
+      {
+        "page": 50,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-50.png"
+      },
+      {
+        "page": 51,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-51.png"
+      },
+      {
+        "page": 52,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-52.png"
+      },
+      {
+        "page": 53,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-53.png"
+      },
+      {
+        "page": 54,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-54.png"
+      },
+      {
+        "page": 55,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-55.png"
+      },
+      {
+        "page": 56,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-56.png"
+      },
+      {
+        "page": 57,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-57.png"
+      },
+      {
+        "page": 120,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-120.png"
+      },
+      {
+        "page": 152,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-152.png"
+      },
+      {
+        "page": 153,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-153.png"
+      },
+      {
+        "page": 159,
+        "path": "D:\\Document\\CodexProject\\DCIM\\tmp\\pdfs\\round2_independent_review_fac477e0\\page-159.png"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "pages": [
+        1
+      ],
+      "topic": "封面",
+      "finding": "标题、日期、证据数量和阅读范围说明可读，未见文字覆盖或裁切。"
+    },
+    {
+      "pages": [
+        24,
+        25
+      ],
+      "topic": "新增原创图解",
+      "finding": "图1与图注同在p24；图2、图注及紧接解释同在p25。箭头、框内文字、教学公式和输入bit=1条件可读，图注跨页问题已消除。"
+    },
+    {
+      "pages": [
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "topic": "浮点数据通路",
+      "finding": "预对齐、非二补码补偿、编译器表、ReDCIM表、DB6T公式及结果表、强相消与POSIT公式均无可见截断或重叠。p32近似乘法符号⊗和减号、p33三行-0.17/-1.51/-2.52均实际确认显示。"
+    },
+    {
+      "pages": [
+        42,
+        43,
+        44,
+        46,
+        47
+      ],
+      "topic": "可靠性及稀疏调度",
+      "finding": "FACI补偿式、BW-ECC的ŷ/δ及负号、PCEC集合式、EBB位权式与收益计算均可见；表格与段落未越出正文区域。"
+    },
+    {
+      "pages": [
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "topic": "TensorCIM张量及多芯片",
+      "finding": "证据边界表、归约/负载算例、PSUM账本、6.4μs带宽换算、逐层结果表和系统收益公式正常显示，无表格裁切。"
+    },
+    {
+      "pages": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "topic": "OpenACM方法补充",
+      "finding": "来源表、尾数分段公式、逻辑/完整宏面积表及比率、采样公式正常；p57下一章标题后保留引言，未见孤立标题或页脚覆盖。"
+    },
+    {
+      "pages": [
+        120,
+        152,
+        153,
+        159
+      ],
+      "topic": "逐篇条目与尾部台账",
+      "finding": "长英文题名及定位信息正常换行；下载表、待下载续表重复表头、方法补充台账完整显示。"
+    },
+    {
+      "pages": [
+        13,
+        23,
+        48
+      ],
+      "topic": "续尾留白",
+      "finding": "全页缩略概览可见这三页仅有短续尾文本、下方留白较多；有正文与页码，非空白页或截断。"
+    },
+    {
+      "pages": [
+        159
+      ],
+      "topic": "自然结束留白",
+      "finding": "末页为两条方法补充记录，表格结束后留白属于文档自然结束。"
+    }
+  ],
+  "resolved_candidate_issues": [
+    {
+      "candidate_sha256": "8e0fc4f9efdd67dddb1e059c52247877e1c65cd9d0ad3c9cdbb5f49247a5bf92",
+      "pages": [
+        24,
+        25
+      ],
+      "issue": "图2在p24而图注到p25。",
+      "final_verification": "最终fac版本p25图2与图注同页，已实际查看。"
+    },
+    {
+      "candidate_sha256": "eacc6f7ec6316906f67b733a1100c69ff5858de4c2c76bb749910c56dc265a09",
+      "pages": [
+        32,
+        33,
+        43
+      ],
+      "issue": "字体覆盖不足使⊗、Unicode减号及ŷ漏字；其中p32/33的公式/负差值在旧候选高清抽查中确实失真。",
+      "final_verification": "最终fac版本p32/33/43已实际查看，符号与负数恢复。"
+    }
+  ],
+  "unresolved_issues": [],
+  "second_reviewer": {
+    "reviewer": "root",
+    "evidence_origin": "主代理消息报告的独立实际查看范围；未将前一SHA的页面混计。",
+    "same_final_sha256": "fac477e06a51f22c93cc39e16265472c91638a617f66852c007a418d3808f9a6",
+    "high_resolution_pages_actually_viewed_as_reported": [
+      24,
+      25,
+      30,
+      32,
+      33,
+      43,
+      54,
+      159
+    ],
+    "reported_observation": "图注同页、⊗/ŷ/减号及三行负差显示正常，表格无裁切。"
+  },
+  "limitations": [
+    "全页缩略概览用于发现空白、明显截断和总体布局异常，不能证明每个小字和数学符号均正确。",
+    "高清抽查范围限于所列29页；p29/p45虽生成高清图，本审阅者未打开，不计入实际高清审阅。",
+    "本次记录不替代逐篇原文证据审查、统计复现或所有链接点击验证。"
+  ]
+}

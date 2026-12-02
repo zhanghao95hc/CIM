@@ -1,0 +1,411 @@
+[
+  {
+    "ieee_id": "9731762",
+    "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+    "doi": "10.1109/isscc42614.2022.9731762",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731762",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf"
+  },
+  {
+    "ieee_id": "9731645",
+    "title": "A 28nm 15.59μJ/Token Full-Digital Bitline-Transpose CIM-Based Sparse Transformer Accelerator with Pipeline/Parallel Reconfigurable Modes",
+    "doi": "10.1109/isscc42614.2022.9731645",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731645",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf"
+  },
+  {
+    "ieee_id": "10067842",
+    "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+    "doi": "10.1109/isscc42615.2023.10067842",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42615.2023.10067842",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10067285",
+    "title": "TensorCIM: A 28nm 3.7nJ/Gather and 8.3TFLOPS/W FP32 Digital-CIM Tensor Processor for MCM-CIM-Based Beyond-NN Acceleration",
+    "doi": "10.1109/isscc42615.2023.10067285",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42615.2023.10067285",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "9931922",
+    "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+    "doi": "10.1109/jssc.2022.3213542",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2022.3213542",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      },
+      {
+        "url": "https://fact-lab.hkust.edu.hk/publications/journal-article/2022/tu-2022-trancim/",
+        "result": "合作者机构页面只有引用信息，没有公开PDF链接"
+      }
+    ],
+    "supporting_material": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf"
+  },
+  {
+    "ieee_id": "9968289",
+    "title": "ReDCIM: Reconfigurable Digital Computing- In -Memory Processor With Unified FP/INT Pipeline for Cloud AI Acceleration",
+    "doi": "10.1109/jssc.2022.3222059",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2022.3222059",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf"
+  },
+  {
+    "ieee_id": "10454308",
+    "title": "20.2 A 28nm 74.34TFLOPS/W BF16 Heterogeneous CIM-Based Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+    "doi": "10.1109/isscc49657.2024.10454308",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc49657.2024.10454308",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10529046",
+    "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+    "doi": "10.1109/cicc60959.2024.10529046",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/cicc60959.2024.10529046",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm",
+        "result": "机构新闻包含S2D架构、芯片与性能介绍，没有论文PDF附件"
+      },
+      {
+        "url": "https://ir.pku.edu.cn/handle/20.500.11897/725092",
+        "result": "直接公开HTTP访问SSL握手超时；Web工具亦不可访问"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10226612",
+    "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+    "doi": "10.1109/jssc.2023.3305663",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2023.3305663",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      },
+      {
+        "url": "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/",
+        "result": "机构门户可读摘要和DOI，无开放附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10684274",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "doi": "10.1109/lssc.2024.3463697",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/lssc.2024.3463697",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm",
+        "result": "机构新闻包含S2D架构、芯片与性能介绍，没有论文PDF附件"
+      },
+      {
+        "url": "https://ir.pku.edu.cn/handle/20.500.11897/725092",
+        "result": "直接公开HTTP访问SSL握手超时；Web工具亦不可访问"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10631443",
+    "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+    "doi": "10.1109/vlsitechnologyandcir46783.2024.10631443",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/vlsitechnologyandcir46783.2024.10631443",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10982878",
+    "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "doi": "10.1109/cicc63670.2025.10982878",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/cicc63670.2025.10982878",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://seo.ece.cornell.edu/chip-gallery/",
+        "result": "直接公开HTTP访问读取超时；Web工具亦不可访问"
+      },
+      {
+        "url": "https://seo.ece.cornell.edu/publications/",
+        "result": "搜索可见作者发表列表，但打开页面失败；未取得公开稿下载地址"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "10555118",
+    "title": "TensorCIM: Digital Computing-in-Memory Tensor Processor With Multichip-Module-Based Architecture for Beyond-NN Acceleration",
+    "doi": "10.1109/jssc.2024.3406569",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2024.3406569",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      },
+      {
+        "url": "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+        "result": "机构页面标记PDF的链接仍指向IEEE，没有机构文件附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "11007640",
+    "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+    "doi": "10.1109/jssc.2025.3566283",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2025.3566283",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      },
+      {
+        "url": "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+        "result": "机构仓储仅给Browzine和DOI入口，无公开下载附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "11456066",
+    "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "doi": "10.1109/jssc.2026.3675444",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2026.3675444",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://seo.ece.cornell.edu/chip-gallery/",
+        "result": "直接公开HTTP访问读取超时；Web工具亦不可访问"
+      },
+      {
+        "url": "https://seo.ece.cornell.edu/publications/",
+        "result": "搜索可见作者发表列表，但打开页面失败；未取得公开稿下载地址"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "ieee_id": "11495425",
+    "title": "Denim: Heterogeneous Compute-in-Memory Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+    "doi": "10.1109/jssc.2026.3684745",
+    "status": "paper_fulltext_not_obtained",
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "checked_date": "2026-12-02",
+    "checked_sources": [
+      {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2026.3684745",
+        "result": "索引未提供OA全文地址；此结果不证明作者稿不存在"
+      },
+      {
+        "url": "https://fengbintu.github.io/publications/",
+        "result": "作者发表列表内该系列条目只指向IEEE页面，没有作者PDF附件"
+      },
+      {
+        "url": "https://researchportal.hkust.edu.hk/en/publications/denim-heterogeneous-compute-in-memory-accelerator-exploiting-deno/",
+        "result": "机构门户可读摘要和DOI，无开放附件"
+      }
+    ],
+    "supporting_material": null
+  },
+  {
+    "related_ieee_ids": [
+      "9731762",
+      "9731645",
+      "9968289",
+      "9931922"
+    ],
+    "document_type": "author_slides_not_paper_fulltext",
+    "status": "downloaded_supporting_material",
+    "source_url": "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf",
+    "path": "downloads/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.pdf",
+    "extracted_text": "research/extracted_fulltext/ICAC2022_FengbinTu_ReDCIM_TranCIM_slides.txt",
+    "pages": 42,
+    "bytes": 6807110,
+    "sha256": "88fa1b7f0cca8889e40bfc39b68157dfb6c7b8ecb4a12430dbe5812ca2735f3c",
+    "pdf_header": "%PDF-1.7",
+    "downloaded_date": "2026-12-02",
+    "ieee_id": "ICAC2022_Tu_Fengbin_supporting_slides",
+    "version": "author_slides",
+    "paper_fulltext": false
+  }
+]

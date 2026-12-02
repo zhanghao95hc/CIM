@@ -1,0 +1,260 @@
+[
+  {
+    "ieee_id": "9373949",
+    "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+    "doi": "10.1109/jssc.2021.3061508",
+    "checked_date": "2026-12-02",
+    "status": "public_fulltext_not_obtained",
+    "version": null,
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "source_url": "https://ieeexplore.ieee.org/document/9373949/",
+    "source_checks": [
+      {
+        "url": "https://hdl.handle.net/10356/222543",
+        "check_method": "web.open",
+        "status": "tool_access_error",
+        "result": "本轮新NTU机构句柄不可由Web工具打开；未获得附件或PDF，未重复请求。"
+      },
+      {
+        "url": "https://dr.ntu.edu.sg/handle/10356/222543",
+        "check_method": "web.open",
+        "status": "tool_access_error",
+        "result": "同一机构句柄的DR-NTU落地页不可由Web工具打开；未获得附件或PDF，未再次重试。"
+      },
+      {
+        "url": "https://sites.google.com/view/mslab/members/hyunjoon-kim",
+        "check_method": "web.open",
+        "status": "metadata_only",
+        "locators": [
+          "Publications item 5; page lines29"
+        ],
+        "result": "第一作者的实验室个人页列出Colonnade JSSC2021，但PAPER只链接IEEE；没有作者稿附件。"
+      },
+      {
+        "query": "\"Colonnade\" \"SRAM\" \"pdf\"; \"Colonnade\" site:dr.ntu.edu.sg; \"Colonnade\" site:ece.ucsb.edu",
+        "check_method": "web.search_query",
+        "status": "no_new_qualified_pdf",
+        "result": "未发现新的作者/机构原稿；第三方商业用户上传及其他论文引用未用于全文或技术阅读证据。"
+      }
+    ],
+    "skipped_prior_failed_downloads": [
+      {
+        "url": "https://xplorestaging.ieee.org/ielx7/4/9466892/09373949.pdf?arnumber=9373949",
+        "record_file": "research/round2_integer_downloads.json",
+        "prior_error": "HTTP Error 418: Unknown Code",
+        "this_round_action": "not_retried"
+      }
+    ],
+    "new_oa_index_check": {
+      "record_file": "research/round3_integer_oa_index.json",
+      "status": "HTTP429_batch_rate_limited",
+      "interpretation": "未获得索引结果，不能据此判断这篇论文没有OA版本。"
+    },
+    "error": "本轮新公开来源未取得可验证完整论文PDF；不代表论文不存在或IEEE账户无权限。",
+    "subsequent_acquisition": {
+      "status": "verified_pdf",
+      "record_file": "research/round3_recovered_browser_downloads.json",
+      "source_type": "recovered_local_ieee_browser_download",
+      "note": "Earlier public-source audit failed, but a later authorized IEEE browser/local-recovery path obtained the complete paper. Preserve this failure as stage history; it is not the current download status."
+    }
+  },
+  {
+    "ieee_id": "9830438",
+    "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+    "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "checked_date": "2026-12-02",
+    "status": "public_fulltext_not_obtained",
+    "version": null,
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "source_url": "https://ieeexplore.ieee.org/document/9830438/",
+    "source_checks": [
+      {
+        "query": "\"121-TOPS/W\" \"12nm\" pdf; \"121-TOPS\" site:research.tsmc.com; \"121-TOPS\" site:tsmc.com; \"A 12nm 121-TOPS\" \"download\"",
+        "check_method": "web.search_query",
+        "status": "no_new_qualified_pdf",
+        "result": "新的TSMC及作者题名检索没有返回可验证作者/机构PDF。"
+      },
+      {
+        "url": "https://cir.nii.ac.jp/crid/1360021394464221056",
+        "check_method": "web.search_result",
+        "status": "old_failed_pdf_pointer_only",
+        "result": "该索引的PDF指针仍是第二轮已HTTP418失败的IEEE staging URL；本轮不重试该URL。Scribd和ResearchGate请求全文页不作为正规公开原文。"
+      }
+    ],
+    "skipped_prior_failed_downloads": [
+      {
+        "url": "https://xplorestaging.ieee.org/ielx7/9830116/9830138/09830438.pdf?arnumber=9830438",
+        "record_file": "research/round2_integer_downloads.json",
+        "prior_error": "HTTP Error 418: Unknown Code",
+        "this_round_action": "not_retried"
+      }
+    ],
+    "new_oa_index_check": {
+      "record_file": "research/round3_integer_oa_index.json",
+      "status": "HTTP429_batch_rate_limited",
+      "interpretation": "未获得索引结果，不能据此判断这篇论文没有OA版本。"
+    },
+    "error": "本轮新公开来源未取得可验证完整论文PDF；不代表论文不存在或IEEE账户无权限。",
+    "subsequent_acquisition": {
+      "status": "verified_pdf",
+      "record_file": "research/round3_recovered_browser_downloads.json",
+      "source_type": "recovered_local_ieee_browser_download",
+      "note": "Earlier public-source audit failed, but a later authorized IEEE browser/local-recovery path obtained the complete paper. Preserve this failure as stage history; it is not the current download status."
+    }
+  },
+  {
+    "ieee_id": "9731545",
+    "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+    "doi": "10.1109/isscc42614.2022.9731545",
+    "checked_date": "2026-12-02",
+    "status": "public_fulltext_not_obtained",
+    "version": null,
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "source_url": "https://ieeexplore.ieee.org/document/9731545/",
+    "source_checks": [
+      {
+        "url": "https://bonany.cc/",
+        "check_method": "ordinary_public_HTTP_GET_and_HTML_link_inspection",
+        "http_status": 200,
+        "status": "author_listing_only",
+        "result": "公开HTML的publication数据准确列出本文，唯一link为https://ieeexplore.ieee.org/abstract/document/9731545；页面没有PDF链接，未读取浏览器会话或凭证。"
+      },
+      {
+        "query": "\"9731545\" site:duke.edu; \"A 1.041-Mb/mm2\"; \"27.38\" \"SRAM\" site:arxiv.org",
+        "check_method": "web.search_query",
+        "status": "no_new_qualified_pdf",
+        "result": "未发现Duke或arXiv作者原稿。作者会议讲稿及引用本文的其他论文均不替代本篇完整论文。"
+      }
+    ],
+    "skipped_prior_failed_downloads": [],
+    "new_oa_index_check": {
+      "record_file": "research/round3_integer_oa_index.json",
+      "status": "HTTP429_batch_rate_limited",
+      "interpretation": "未获得索引结果，不能据此判断这篇论文没有OA版本。"
+    },
+    "error": "本轮新公开来源未取得可验证完整论文PDF；不代表论文不存在或IEEE账户无权限。",
+    "subsequent_acquisition": {
+      "status": "verified_pdf",
+      "record_file": "research/round3_recovered_browser_downloads.json",
+      "source_type": "confirmed_current_ieee_browser_download",
+      "note": "Earlier public-source audit failed, but a later authorized IEEE browser/local-recovery path obtained the complete paper. Preserve this failure as stage history; it is not the current download status."
+    }
+  },
+  {
+    "ieee_id": "10684274",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "doi": "10.1109/lssc.2024.3463697",
+    "checked_date": "2026-12-02",
+    "status": "public_fulltext_not_obtained",
+    "version": null,
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "source_url": "https://ieeexplore.ieee.org/document/10684274/",
+    "source_checks": [
+      {
+        "url": "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv",
+        "check_method": "GitHub_connector.fetch_file",
+        "ref": "master",
+        "content_blob_sha": "856ee383cb7b6c035a781db1b24e52c0637fbc7f",
+        "locators": [
+          "CSV line64 (SSC-L journal row)"
+        ],
+        "status": "author_listing_only",
+        "result": "作者组公开发表清单的S2D-CIM期刊条目仅链接Google Scholar，没有PDF附件；会议条目也只给Scholar。"
+      },
+      {
+        "url": "https://ir.pku.edu.cn/handle/20.500.11897/725092",
+        "check_method": "web.search_cached_primary_page",
+        "status": "repository_no_files_in_index",
+        "result": "本轮搜索可见机构条目的Files in This Work显示没有关联文件；没有再次请求前轮握手超时的同一URL。缓存内容不能保证实时附件状态。"
+      },
+      {
+        "query": "\"S2D-CIM\" pdf author; \"S2D-CIM\" site:arxiv.org; \"S2D-CIM\" \"Le Ye\" publications",
+        "check_method": "web.search_query",
+        "status": "no_new_qualified_pdf",
+        "result": "未发现新的正规公开全文；议程、摘要、同名会议版元数据均未计为期刊全文。"
+      }
+    ],
+    "skipped_prior_failed_downloads": [
+      {
+        "url": "https://xplorestaging.ieee.org/ielx8/8011414/10359146/10684274.pdf?arnumber=10684274",
+        "record_file": "research/round2_integer_downloads.json",
+        "prior_error": "HTTP Error 418: Unknown Code",
+        "this_round_action": "not_retried"
+      }
+    ],
+    "new_oa_index_check": {
+      "record_file": "research/round3_integer_oa_index.json",
+      "status": "HTTP429_batch_rate_limited",
+      "interpretation": "未获得索引结果，不能据此判断这篇论文没有OA版本。"
+    },
+    "error": "本轮新公开来源未取得可验证完整论文PDF；不代表论文不存在或IEEE账户无权限。",
+    "subsequent_acquisition": {
+      "status": "verified_pdf",
+      "record_file": "research/round3_recovered_browser_downloads.json",
+      "source_type": "recovered_local_ieee_browser_download",
+      "note": "Earlier public-source audit failed, but a later authorized IEEE browser/local-recovery path obtained the complete paper. Preserve this failure as stage history; it is not the current download status."
+    }
+  },
+  {
+    "ieee_id": "10983358",
+    "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+    "doi": "10.1109/cicc63670.2025.10983358",
+    "checked_date": "2026-12-02",
+    "status": "public_fulltext_not_obtained",
+    "version": null,
+    "path": null,
+    "pages": null,
+    "bytes": null,
+    "sha256": null,
+    "source_url": "https://ieeexplore.ieee.org/document/10983358/",
+    "source_checks": [
+      {
+        "url": "https://nics-aim.ee.tsinghua.edu.cn/research/publications",
+        "check_method": "web.open_and_find",
+        "locators": [
+          "2025 item14; page lines150-154"
+        ],
+        "status": "author_listing_only",
+        "result": "作者组当前公开发表清单列题名、作者与CICC2025，条目没有PDF或其他全文链接。该清单可访问，重新核对不属于重试失败下载URL。"
+      },
+      {
+        "query": "\"Pro-Cache-CIM\" pdf; \"Pro-Cache-CIM\" \"tsinghua\" filetype:pdf; \"Pro-Cache-CIM\" site:arxiv.org",
+        "check_method": "web.search_query",
+        "status": "no_new_qualified_pdf",
+        "result": "未发现新的机构或作者PDF；海报摘要、会议program和Request Full-text页面未用作全文。前轮404的programbook URL未重试。"
+      }
+    ],
+    "skipped_prior_failed_downloads": [
+      {
+        "url": "https://xplorestaging.ieee.org/ielx8/10982532/10982698/10983358.pdf?arnumber=10983358",
+        "record_file": "research/round2_integer_downloads.json",
+        "prior_error": "HTTP Error 418: Unknown Code",
+        "this_round_action": "not_retried"
+      }
+    ],
+    "new_oa_index_check": {
+      "record_file": "research/round3_integer_oa_index.json",
+      "status": "HTTP429_batch_rate_limited",
+      "interpretation": "未获得索引结果，不能据此判断这篇论文没有OA版本。"
+    },
+    "error": "本轮新公开来源未取得可验证完整论文PDF；不代表论文不存在或IEEE账户无权限。",
+    "subsequent_acquisition": {
+      "status": "verified_pdf",
+      "record_file": "research/round3_recovered_browser_downloads.json",
+      "source_type": "recovered_local_ieee_browser_download",
+      "note": "Earlier public-source audit failed, but a later authorized IEEE browser/local-recovery path obtained the complete paper. Preserve this failure as stage history; it is not the current download status."
+    }
+  }
+]

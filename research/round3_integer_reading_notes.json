@@ -1,0 +1,85 @@
+{
+  "as_of": "2026-12-02",
+  "full_text_review_count": 0,
+  "papers": [
+    {
+      "ieee_id": "9373949",
+      "full_text_read": false,
+      "reading_level": "仅记录第三轮公开来源检索阶段，当时没有该源的完整原文；后续IEEE实际精读见较新记录",
+      "source_url": "https://ieeexplore.ieee.org/document/9373949/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": "本轮没有新增可支撑技术或测量解读的原文证据。来源审计见research/round3_integer_downloads.json。",
+      "caveats": [
+        "未将搜索摘要、作者发表清单、第三方上传、讲稿或会议议程等同论文全文。",
+        "未使用前轮已失败的相同PDF下载URL重新尝试。"
+      ],
+      "subsequent_acquisition_record": "research/round3_recovered_browser_downloads.json",
+      "subsequent_actual_reading_record": "research/round3_ieee_integer_reading_notes.json"
+    },
+    {
+      "ieee_id": "9830438",
+      "full_text_read": false,
+      "reading_level": "仅记录第三轮公开来源检索阶段，当时没有该源的完整原文；后续IEEE实际精读见较新记录",
+      "source_url": "https://ieeexplore.ieee.org/document/9830438/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": "本轮没有新增可支撑技术或测量解读的原文证据。来源审计见research/round3_integer_downloads.json。",
+      "caveats": [
+        "未将搜索摘要、作者发表清单、第三方上传、讲稿或会议议程等同论文全文。",
+        "未使用前轮已失败的相同PDF下载URL重新尝试。"
+      ],
+      "subsequent_acquisition_record": "research/round3_recovered_browser_downloads.json",
+      "subsequent_actual_reading_record": "research/round3_ieee_integer_reading_notes.json"
+    },
+    {
+      "ieee_id": "9731545",
+      "full_text_read": false,
+      "reading_level": "仅记录第三轮公开来源检索阶段，当时没有该源的完整原文；后续IEEE实际精读见较新记录",
+      "source_url": "https://ieeexplore.ieee.org/document/9731545/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": "本轮没有新增可支撑技术或测量解读的原文证据。来源审计见research/round3_integer_downloads.json。",
+      "caveats": [
+        "未将搜索摘要、作者发表清单、第三方上传、讲稿或会议议程等同论文全文。",
+        "未使用前轮已失败的相同PDF下载URL重新尝试。"
+      ],
+      "subsequent_acquisition_record": "research/round3_recovered_browser_downloads.json",
+      "subsequent_actual_reading_record": "research/round3_ieee_integer_reading_notes.json"
+    },
+    {
+      "ieee_id": "10684274",
+      "full_text_read": false,
+      "reading_level": "仅记录第三轮公开来源检索阶段，当时没有该源的完整原文；后续IEEE实际精读见较新记录",
+      "source_url": "https://ieeexplore.ieee.org/document/10684274/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": "本轮没有新增可支撑技术或测量解读的原文证据。来源审计见research/round3_integer_downloads.json。",
+      "caveats": [
+        "未将搜索摘要、作者发表清单、第三方上传、讲稿或会议议程等同论文全文。",
+        "未使用前轮已失败的相同PDF下载URL重新尝试。"
+      ],
+      "subsequent_acquisition_record": "research/round3_recovered_browser_downloads.json"
+    },
+    {
+      "ieee_id": "10983358",
+      "full_text_read": false,
+      "reading_level": "仅记录第三轮公开来源检索阶段，当时没有该源的完整原文；后续IEEE实际精读见较新记录",
+      "source_url": "https://ieeexplore.ieee.org/document/10983358/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": "本轮没有新增可支撑技术或测量解读的原文证据。来源审计见research/round3_integer_downloads.json。",
+      "caveats": [
+        "未将搜索摘要、作者发表清单、第三方上传、讲稿或会议议程等同论文全文。",
+        "未使用前轮已失败的相同PDF下载URL重新尝试。"
+      ],
+      "subsequent_acquisition_record": "research/round3_recovered_browser_downloads.json"
+    }
+  ],
+  "scope": "Historical public-source search stage only. Subsequent actual IEEE PDF acquisitions and readings supersede the lack-of-fulltext observations in this audit; do not use it as the current reading-status summary."
+}

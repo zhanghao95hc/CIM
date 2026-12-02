@@ -1,0 +1,1334 @@
+[
+  {
+    "ieee_id": "9731762",
+    "doi": "10.1109/isscc42614.2022.9731762",
+    "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731762",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/9731762/",
+      "https://ieeexplore.ieee.org/document/9731762",
+      "https://fengbintu.github.io/publications/",
+      "https://researchportal.hkust.edu.hk/en/publications/a-28nm-292tflopsw-bf16-and-365topsw-int8-reconfigurable-digital-c/",
+      "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42614.2022.9731762",
+        "doi": "https://doi.org/10.1109/isscc42614.2022.9731762",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42614.2022.9731762",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2022 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-127238",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "https://repository.hkust.edu.hk/ir/Record/1783.1-127238",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": "",
+        "raw_type": "Conference paper"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9731645",
+    "doi": "10.1109/isscc42614.2022.9731645",
+    "title": "A 28nm 15.59μJ/Token Full-Digital Bitline-Transpose CIM-Based Sparse Transformer Accelerator with Pipeline/Parallel Reconfigurable Modes",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42614.2022.9731645",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/9731645/",
+      "https://ieeexplore.ieee.org/document/9731645",
+      "https://ieeexplore.ieee.org/document/9931922",
+      "https://fengbintu.github.io/publications/",
+      "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42614.2022.9731645",
+        "doi": "https://doi.org/10.1109/isscc42614.2022.9731645",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42614.2022.9731645",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2022 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-127237",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-127237",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Conference paper"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10067842",
+    "doi": "10.1109/isscc42615.2023.10067842",
+    "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42615.2023.10067842",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10067842/",
+      "https://ieeexplore.ieee.org/document/10067842",
+      "https://ieeexplore.ieee.org/document/10226612",
+      "https://fengbintu.github.io/publications/",
+      "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42615.2023.10067842",
+        "doi": "https://doi.org/10.1109/isscc42615.2023.10067842",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42615.2023.10067842",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2023 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-127214",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-127214",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Conference paper"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10067285",
+    "doi": "10.1109/isscc42615.2023.10067285",
+    "title": "TensorCIM: A 28nm 3.7nJ/Gather and 8.3TFLOPS/W FP32 Digital-CIM Tensor Processor for MCM-CIM-Based Beyond-NN Acceleration",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc42615.2023.10067285",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10067285/",
+      "https://ieeexplore.ieee.org/document/10067285",
+      "https://ieeexplore.ieee.org/document/10555118",
+      "https://fengbintu.github.io/publications/",
+      "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc42615.2023.10067285",
+        "doi": "https://doi.org/10.1109/isscc42615.2023.10067285",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc42615.2023.10067285",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2023 IEEE International Solid- State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-127216",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "https://repository.hkust.edu.hk/ir/usage-metrics/download/1783.1-127216",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": "",
+        "raw_type": "Conference paper"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9931922",
+    "doi": "10.1109/jssc.2022.3213542",
+    "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2022.3213542",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/9931922/",
+      "https://fengbintu.github.io/publications/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2022.3213542",
+        "doi": "https://doi.org/10.1109/jssc.2022.3213542",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2022.3213542",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-127213",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-127213",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "9968289",
+    "doi": "10.1109/jssc.2022.3222059",
+    "title": "ReDCIM: Reconfigurable Digital Computing- In -Memory Processor With Unified FP/INT Pipeline for Cloud AI Acceleration",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2022.3222059",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/9968289/",
+      "https://pure.kaist.ac.kr/en/publications/redcim-reconfigurable-digital-computing-in-memory-processor-with-/",
+      "https://fengbintu.github.io/publications/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2022.3222059",
+        "doi": "https://doi.org/10.1109/jssc.2022.3222059",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2022.3222059",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-127218",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-127218",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10454308",
+    "doi": "10.1109/isscc49657.2024.10454308",
+    "title": "20.2 A 28nm 74.34TFLOPS/W BF16 Heterogeneous CIM-Based Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/isscc49657.2024.10454308",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10454308/",
+      "https://researchportal.hkust.edu.hk/en/publications/202-a-28nm-7434tflopsw-bf16-heterogenous-cim-based-accelerator-ex/",
+      "https://fengbintu.github.io/publications/",
+      "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/isscc49657.2024.10454308",
+        "doi": "https://doi.org/10.1109/isscc49657.2024.10454308",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/isscc49657.2024.10454308",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210210374",
+          "display_name": "Digest of technical papers/Digest of technical papers - IEEE International Solid-State Circuits Conference",
+          "issn_l": "0193-6530",
+          "issn": [
+            "0193-6530",
+            "2376-8606"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2024 IEEE International Solid-State Circuits Conference (ISSCC)",
+        "raw_type": "proceedings-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-138078",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-138078",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Conference paper"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10529046",
+    "doi": "10.1109/cicc60959.2024.10529046",
+    "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/cicc60959.2024.10529046",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10529046/",
+      "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/cicc60959.2024.10529046",
+        "doi": "https://doi.org/10.1109/cicc60959.2024.10529046",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/cicc60959.2024.10529046",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306418143",
+          "display_name": "Custom Integrated Circuits Conference",
+          "issn_l": "0886-5930",
+          "issn": [
+            "0886-5930"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2024 IEEE Custom Integrated Circuits Conference (CICC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10226612",
+    "doi": "10.1109/jssc.2023.3305663",
+    "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2023.3305663",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10226612/",
+      "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/",
+      "https://fengbintu.github.io/publications/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2023.3305663",
+        "doi": "https://doi.org/10.1109/jssc.2023.3305663",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2023.3305663",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-131442",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-131442",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": "",
+        "raw_type": "Article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10684274",
+    "doi": "10.1109/lssc.2024.3463697",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/lssc.2024.3463697",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10684274/",
+      "https://ieeexplore.ieee.org/abstract/document/10684274",
+      "https://ir.pku.edu.cn/handle/20.500.11897/725092"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/lssc.2024.3463697",
+        "doi": "https://doi.org/10.1109/lssc.2024.3463697",
+        "is_oa": false,
+        "landing_page_url": "http://dx.doi.org/10.1109/lssc.2024.3463697",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210192596",
+          "display_name": "IEEE Solid-State Circuits Letters",
+          "issn_l": "2573-9603",
+          "issn": [
+            "2573-9603"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "jufo-1",
+            "norway-1",
+            "poland-20",
+            "russia-white-list-2"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Solid-State Circuits Letters",
+        "raw_type": "journal-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10631443",
+    "doi": "10.1109/vlsitechnologyandcir46783.2024.10631443",
+    "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/vlsitechnologyandcir46783.2024.10631443",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10631443/",
+      "https://researchportal.hkust.edu.hk/en/publications/etcim-an-error-tolerant-digital-cim-processor-with-redundancy-fre-2/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/vlsitechnologyandcir46783.2024.10631443",
+        "doi": "https://doi.org/10.1109/vlsitechnologyandcir46783.2024.10631443",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/vlsitechnologyandcir46783.2024.10631443",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363605407",
+          "display_name": "IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2024 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+        "raw_type": "proceedings-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-142303",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-142303",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Conference paper"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10982878",
+    "doi": "10.1109/cicc63670.2025.10982878",
+    "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/cicc63670.2025.10982878",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10982878/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/cicc63670.2025.10982878",
+        "doi": "https://doi.org/10.1109/cicc63670.2025.10982878",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/cicc63670.2025.10982878",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306418143",
+          "display_name": "Custom Integrated Circuits Conference",
+          "issn_l": "0886-5930",
+          "issn": [
+            "0886-5930"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2025 IEEE Custom Integrated Circuits Conference (CICC)",
+        "raw_type": "proceedings-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "10555118",
+    "doi": "10.1109/jssc.2024.3406569",
+    "title": "TensorCIM: Digital Computing-in-Memory Tensor Processor With Multichip-Module-Based Architecture for Beyond-NN Acceleration",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2024.3406569",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/10555118/",
+      "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+      "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2024.3406569",
+        "doi": "https://doi.org/10.1109/jssc.2024.3406569",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2024.3406569",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-139480",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-139480",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11007640",
+    "doi": "10.1109/jssc.2025.3566283",
+    "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2025.3566283",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/11007640/",
+      "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+      "https://fengbintu.github.io/research/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2025.3566283",
+        "doi": "https://doi.org/10.1109/jssc.2025.3566283",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2025.3566283",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-170203",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "http://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11456066",
+    "doi": "10.1109/jssc.2026.3675444",
+    "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2026.3675444",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/11456066/",
+      "https://xplorestaging.ieee.org/document/11456066",
+      "https://seo.ece.cornell.edu/chip-gallery/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2026.3675444",
+        "doi": "https://doi.org/10.1109/jssc.2026.3675444",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2026.3675444",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      }
+    ],
+    "best_oa_location": null
+  },
+  {
+    "ieee_id": "11495425",
+    "doi": "10.1109/jssc.2026.3684745",
+    "title": "Denim: Heterogeneous Compute-in-Memory Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+    "query_url": "https://api.openalex.org/works/https://doi.org/10.1109/jssc.2026.3684745",
+    "source_urls": [
+      "https://ieeexplore.ieee.org/document/11495425/"
+    ],
+    "open_access": {
+      "is_oa": false,
+      "oa_status": "closed",
+      "oa_url": null,
+      "any_repository_has_fulltext": false
+    },
+    "locations": [
+      {
+        "id": "doi:10.1109/jssc.2026.3684745",
+        "doi": "https://doi.org/10.1109/jssc.2026.3684745",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/jssc.2026.3684745",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S83637746",
+          "display_name": "IEEE Journal of Solid-State Circuits",
+          "issn_l": "0018-9200",
+          "issn": [
+            "0018-9200",
+            "1558-173X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Journal of Solid-State Circuits",
+        "raw_type": "journal-article"
+      },
+      {
+        "id": "pmh:oai:repository.hkust.edu.hk:1783.1-172041",
+        "doi": null,
+        "is_oa": false,
+        "landing_page_url": "https://repository.hkust.edu.hk/ir/usage-metrics/download/1783.1-172041",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306401796",
+          "display_name": "Rare & Special e-Zone (The Hong Kong University of Science and Technology)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I200769079",
+          "host_organization_name": "Hong Kong University of Science and Technology",
+          "host_organization_lineage": [
+            "https://openalex.org/I200769079"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Article"
+      }
+    ],
+    "best_oa_location": null
+  }
+]

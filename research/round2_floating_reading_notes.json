@@ -1,0 +1,108 @@
+{
+  "as_of": "2026-12-02",
+  "scope": "第二轮：8篇既有浮点主线的正规公开全文查找；另取得并精读2篇与浮点误差/可综合方法相关的作者预印本。2篇方法补充不属于原71条主台账，不计ISSCC/JSSC硅实测论文完成数。",
+  "papers": [],
+  "supplementary_papers": [
+    {
+      "id": "arxiv:2606.08430",
+      "ieee_id": null,
+      "title": "Accuracy-Configurable Floating-Point Multiplier Design for SRAM-Based Compute-in-Memory",
+      "doi": "10.48550/arXiv.2606.08430",
+      "scope": "methods_supplement_not_main_71",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文作者公开PDF，6页；TableII-IV及Fig4已视觉核对；arXiv页面自述Published on ISEDA2026，本文按作者预印本归档",
+      "source_url": "https://arxiv.org/pdf/2606.08430",
+      "publisher_landing_url": "https://arxiv.org/abs/2606.08430",
+      "path": "library/04_Methods_Supplement/2026/2026_arxiv2606.08430_author.pdf",
+      "locators": ["PDF p3 SecIII-A exact multiplier", "PDF p3-4 Eq5-6 / Fig1-3 segmented approximation", "PDF p5 Fig4 / TableII physical implementation", "PDF p6 SecIV-C / TableIV ResNet18"],
+      "architectures": [
+        "把exact与accuracy-configurable approximate FP multiplier纳入OpenACM。近似路径把尾数分成高/低段；高段乘积AC保持精确，AD/BC依低段有效位选择执行或移位补偿，最低权BD省略；还提供更激进ACL低精度路径。",
+        "精度参数n决定乘积组合窗口与内部累加宽度；本文图中对齐部分积后统一归约，外部仍封装FP格式。变化发生在算子内部，不能只看输出FP32位数判断数值精度。"
+      ],
+      "metrics": [
+        "FreePDK45/OpenROAD后布局估计，统一100MHz/0.5pF输出负载，SRAM组织不变；不是流片测量。TableII 64×32 exact: logic6268um2、SRAM48642um2、total54910um2、2.32mW、5.24ns。",
+        "同表AC4-4: logic1945um2、total50587um2、0.642mW、5.24ns。由原表复算：logic面积减少68.969%，total面积仅减少7.873%，功率减少72.328%；相同时钟/工作量假定下才可讨论相应能量比例。",
+        "TableIV为ResNet18/CIFAR10推理替换算子：exact Top1=0.8715，AC4-4=0.8715，AC5-5=0.8717，AC6-6=0.8715；ACL5=0.8569，相对exact下降1.46个百分点，不能把所有近似模式都表述为无损。"
+      ],
+      "analysis": [
+        "本工作适合支持报告的可执行研究方法：在同一存储阵列下，只改变算术实现，并联合观察数值误差与PPA；logic面积与总宏面积的巨大差别是指标边界的直接案例。",
+        "延迟同为5.24ns是因为SRAM访问为关键路径，不代表所有算子频率下近似逻辑都无时序代价，也不证明宏变成单周期完整高吞吐浮点点积。",
+        "高精度近似与ACL5代表不同精度目标；应在相同精度约束下选择设计点，而不是同时引用ACL5最低功率与AC4-4的网络准确率。"
+      ],
+      "caveats": [
+        "作者将exact路径称为IEEE754 compliant，但p3描述underflow通常置零。完整IEEE754渐进下溢需要subnormal处理及明确舍入/异常规则；本文文字不足以证明所有边界逐位一致，应看RTL和完整向量测试。",
+        "p4关于近似路径规格化的移位方向必须结合内部定点位置和RTL判断，不能直接当通用浮点规范化教材抄写。",
+        "论文图表和公式中部分符号/位宽边界不够完整；报告只总结架构，不声称已经复现RTL、重跑PDK或验证全部浮点异常情况。",
+        "仅有CIFAR10/ResNet18和图像处理验证，不支持对LLM、端到端训练、所有异常值分布或长期累积误差的普适结论。"
+      ]
+    },
+    {
+      "id": "arxiv:2601.11292",
+      "ieee_id": null,
+      "title": "OpenACM: An Open-Source SRAM-Based Approximate CiM Compiler",
+      "doi": "10.48550/arXiv.2601.11292",
+      "scope": "methods_supplement_not_main_71",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已阅读全文作者公开PDF，7页；TableIII-V视觉核对；arXiv页面自述Accepted by DATE2026，按作者预印本归档",
+      "source_url": "https://arxiv.org/pdf/2601.11292",
+      "publisher_landing_url": "https://arxiv.org/abs/2601.11292",
+      "path": "library/04_Methods_Supplement/2026/2026_arxiv2601.11292_author.pdf",
+      "locators": ["PDF p2-3 SecIII / Fig1-2 compiler and approximate compressor", "PDF p3-4 Eq1-3 / Fig3 logarithmic multiplier", "PDF p4-5 SecIV physical-flow limits", "PDF p5 TableII PPA", "PDF p6 TableIV/V accuracy and yield", "PDF p6 SecVI future work"],
+      "architectures": [
+        "PE compiler、multiplier compiler、SRAM macro compiler和flow-script generator组合生成设计。算术库含exact 4:2、低位列可调approximate4:2、带动态补偿的logarithmic multiplier。",
+        "SRAM为bank/subarray组织6T，OpenYield/Xyce处理失配及SRAM表征；OpenROAD使用LEF/LIB抽象集成SRAM与外围逻辑。p5明确当前release不生成实际SRAM GDS，存储内部排除在top-level布线后SPEF/SDF之外。",
+        "对数路径用leading-one及移位加法近似乘积，比较残差并对较大残差作2的幂舍入，用移位构造误差补偿；满足特定位域互斥条件才用OR替代相加。"
+      ],
+      "metrics": [
+        "FreePDK45/OpenROAD后布局、100MHz/0.5pF，SRAM行为Xyce模拟；不是实测芯片。64×32 exact为4.03mW，Log-our1.45mW，按表功率减少64.02%；critical delay均5.24ns，由SRAM主导。",
+        "ResNet18/ILSVRC2012输入与权重先量化为32bit fixed-point。TableIV exact Top1=0.677，Appro4-2=0.668（下降0.9个百分点），Log-our=0.680（提高0.3个百分点）；不能照正文把所有近似配置统称无精度损失。",
+        "TableV的18x/10x/9.7x为MonteCarlo与MNIS仿真样本数比；使用仅2列trimmed SRAM并保留原WL寄生，不是完整任意规模阵列的硅良率验证。"
+      ],
+      "analysis": [
+        "流程的重要价值是暴露算子、阵列、误差和表征的协同选择，而不是一个独立TOPS/W冠军。报告应先确认哪些物理视图是真实生成、哪些是抽象，再讨论可移植性。",
+        "原版只支持整数/定点；原生浮点和自动DSE在p6仍属future work。2606.08430是随后浮点算术补充，应作为同一工具研究族的功能演进，避免重复当作两颗芯片。",
+        "TableIV中不同误差分布产生不同网络结果，可支撑误差偏置比单一平均误差更重要这一研究问题；只有一个网络与单组结果不足以证明零均值噪声普遍改善泛化。"
+      ],
+      "caveats": [
+        "不能将当前release称作已提供可流片的完整SRAM自定义GDS及工艺signoff。外围逻辑后布局与SRAM电路表征是不同证据层。",
+        "TableV同一尺寸MC/MNIS的Pf点估计差别明显：16×2为1.6E-4/3.2E-4，32×2为6.4E-2/1.7E-2，64×2为3.9E-3/1.5E-3。不能仅凭少样本就认定保持同等失效率精度，须核对相同失效事件、重要采样权重和置信区间；这是复现核验项，不先判为作者错误。",
+        "文中references24把Mitchell算法年代列2009，本报告不据此采用历史年份；数值机制和文献年份分别核对。",
+        "公开代码存在不等于本项目已安装、运行或复现；本分工只读论文并核对图表。"
+      ]
+    }
+  ],
+  "primary_source_updates_not_fulltext_read": [
+    {
+      "ieee_id": "10631459",
+      "source_url": "https://archive.vlsisymposium.org/24web/wp-content/uploads/2022/05/AdvanceProgram-6-14-combined.pdf",
+      "source_type": "official_conference_program_not_paper",
+      "locator": "PDF p15 C3.4",
+      "facts": ["官方摘要明确BF16能效65.15TFLOPS/W、面积效率3.04TFLOPS/mm2；4170TFLOPS/W/b与195TFLOPS/mm2/b为标题归一化指标。"],
+      "caveats": ["不把议程PDF计为论文PDF或全文精读；3.04用于修正机构页面304可能丢小数点的线索，不替代原论文测量条件。"]
+    },
+    {
+      "ieee_id": "11577503",
+      "source_url": "https://ic.hust.edu.cn/info/1131/5845.htm",
+      "source_type": "author_institution_report_not_paper",
+      "locator": "2026-06-24 学院科研动态正文",
+      "facts": ["HDEA把普通值对齐到中间指数域、离群值对齐到最大指数域；SMSPA串行流水处理指数查找/差值/尾数移位；SSAT减少符号扩展与无效翻转。", "机构报告0.8-1.1V、100-326MHz、24.85-80.59TFLOPS/W，最高6.66倍比较缺完整原文基线条件。"],
+      "caveats": ["不计全文精读；未据机构摘要自行补猜累加位宽、异常值阈值、精度变化或实测图脚注。"]
+    }
+  ],
+  "failed_or_missing_fulltext": [
+    {"ieee_id":"10067260","status":"no_verified_public_pdf","detail":"OpenAlex只给IEEE DOI、is_oa=false/pdf_url=null；定向作者与SEU公开检索未获作者全文。"},
+    {"ieee_id":"10477933","status":"no_verified_public_pdf","detail":"OpenAlex只给IEEE；CiNii仅有元数据和IEEE staging链接，未使用staging路线替代正常授权访问。"},
+    {"ieee_id":"10529048","status":"no_verified_public_pdf","detail":"Columbia作者实验室列出论文但无下载；OpenAlex只给IEEE。"},
+    {"ieee_id":"11543489","status":"no_verified_public_pdf","detail":"Columbia与SSCS公开页面无作者全文；OpenAlex只给IEEE。"},
+    {"ieee_id":"10631459","status":"no_verified_public_pdf","detail":"OpenAlex另给HKUST repository 1783.1-142306；实际200 HTML页面只有元数据、DOI及download统计入口，无原文文件链接。"},
+    {"ieee_id":"11016687","status":"no_verified_public_pdf","detail":"作者zhutmost网页仅DOI；OpenAlex closed且无仓储全文；未向作者发消息或使用第三方求助服务。"},
+    {"ieee_id":"11577503","status":"no_verified_public_pdf","detail":"HUST机构报道和官方会议摘要可读，无原文PDF；OpenAlex只给IEEE。"},
+    {"ieee_id":"11475654","status":"no_verified_public_pdf","detail":"期刊与作者定向检索未发现正规作者全文；OpenAlex只给IEEE。"}
+  ],
+  "access_audit": [
+    {"source":"OpenAlex DOI locations API","status":"8条正常返回，无OA PDF","local_record":"research/round2_floating_oa_locations.json","caveat":"OA未索引不证明不存在作者稿，更不代表用户IEEE账号无全文权限。"},
+    {"source":"SemanticScholar public batch metadata API","status":"HTTP429","detail":"未重试、未规避限流，不对缺失响应作论文判断。"}
+  ]
+}

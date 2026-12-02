@@ -1,0 +1,433 @@
+{
+  "scope": "2026-12-03补读已归档的10篇正式PDF，共36页。逐篇全文提取、全页渲染并实际查看下列关键原图；阅读标志不由文件存在推定。会议/期刊版本分别记录，不跨版本覆盖测量条件。",
+  "status_updated": "2026-12-03",
+  "papers": [
+    {
+      "ieee_id": "10067260",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部3页；实际查看p2/Fig7.2.2–7.2.6和p3/Fig7.2.7原图、真值与比较表脚注",
+      "locators": [
+        "PDF p1 / 技术及测量完整正文",
+        "PDF p2/Fig7.2.2–4 / DB6T、HFMC/LAMC、预对齐和有符号计算",
+        "PDF p2/Fig7.2.5–6 / 局部仿真与实测结果分列",
+        "PDF p3/Fig7.2.7 / 面积、能效及排除外围条件"
+      ],
+      "architectures": [
+        "64-kb、512×128 SRAM；8个word-MAC单元，每单元4个dual-bit MAC单元。DB6T用两个紧凑split-wordline 6T位构成双位计算，计算域为数字逻辑，不能称电荷累加或SRAM ECC。",
+        "每8b权重高2b走高保真HFMC，低6b走LAMC。Fig7.2.3的2×2 LAMC在11×11时输出111而非1001，即十进制7而非9；这是确定的近似真值，不是随机软错误。",
+        "128项为一组预对齐到共同最大指数，尾数转8b二补码，整数加树输出23b后转BF16；动态输入指数比较及移位不能从FP计算能耗讨论中抹去。无符号4周期、有符号5周期，不等于单周期原生BF16点积。"
+      ],
+      "metrics": [
+        "28nm、64kb；BF16峰值31.6TFLOPS/W@0.6V，面积效率2.05TFLOPS/mm²@0.9V，BF16访问6.8ns@0.9V；INT8相应44TOPS/W、2.57TOPS/mm²。最高能效和最高密度不同电压。",
+        "Fig7.2.7的0.146mm²脚注排除e-comparator和FPQ；性能条件为50%输入稀疏、排除离线计算。不能把该宏面积作为含全部浮点外围的系统面积。",
+        "Fig7.2.6 BF16网络评估：ResNet18/CIFAR100 75.94%对76.11%，YOLO/COCO 52.40对53.91，UNet/VOC 56.49对59.01，分别约−0.17/−1.51/−2.52个百分点；任务指标不可统一叫分类准确率。"
+      ],
+      "analysis": [
+        "至少区分预对齐舍弃尾数和LAMC替代部分积两种误差；高2b精确只保护高权重项，并不恢复被截低位。",
+        "已读10477933期刊提供更长的ShareFloat、电路和算法展开；会议PDF给出其自身PPA及脚注，不能把期刊扩展的所有实验反写成会议已有证据。"
+      ],
+      "caveats": [
+        "局部时序/能耗优化图含仿真；原生宏实测与网络量化评估分开。",
+        "未从会议短文补造IEEE754 NaN/Inf/subnormal与逐位舍入契约。",
+        "LAMC近似不能作为DB6T存储可靠性纠错功能宣传。"
+      ],
+      "title": "A 28nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "doi": "10.1109/isscc42615.2023.10067260",
+      "path": "library/01_ISSCC/2023/02_浮点与新数值格式/2023_10067260_ieee.pdf",
+      "pages": 3,
+      "sha256": "53907dded3cc321d1a6db3632cd558f0308f0471241c79f4ebdbe6b4eab9ea55",
+      "source_url": "https://ieeexplore.ieee.org/document/10067260/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10067260/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10067260/"
+    },
+    {
+      "ieee_id": "10067305",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部3页；实际查看p2/Fig7.3.2–6的动态比较、59→56算例和模型结果及p3/Fig7.3.7比较表/脚注",
+      "locators": [
+        "PDF p1 / L1重写、位串行最小值、激活约束、实测正文",
+        "PDF p2/Fig7.3.2–4 / SRAM与动态比较器、popcount≤3",
+        "PDF p2/Fig7.3.5–6 / 电压/稀疏率及模型结果",
+        "PDF p3/Fig7.3.7 / OP定义与面积/输入稀疏脚注"
+      ],
+      "architectures": [
+        "用AdderNet式负L1距离取代点积；在非负输入/处理后的权重上，以Σx+Σw−2Σmin(x,w)实现距离。WSUM预计算，ACT和跨16bank共享，SRAM只负责逐位比较与min累加。",
+        "16kb、16个紧凑8T bank，128输入/16输出；从MSB至LSB比较。一旦activation更小可停止后续权重读，min路径继续输出activation位；提前停止读出不等于缩短全部8b运算周期。",
+        "动态节点电荷共享导致近似比较，软件将activation中1的数量限制到3，优先清除低位1。Fig7.3.4明确59(00111011)→56(00111000)。输入被修改是独立于L1替代/量化的第二种数值变换。"
+      ],
+      "metrics": [
+        "Fig7.3.7：28nm、16kb、0.028mm²，面积排除I/O SRAM与预计算WSUM模块；8b吞吐0.117TOPS@0.9V230MHz。一次比较+一次累加计2OP，不是IEEE浮点乘加。",
+        "会议摘要/表给38–102TOPS/W；Fig7.3.7最高101.9TOPS/W@0.54V20MHz、90%input-bit sparsity和50%weight sparsity。正文运行频率30–230MHz，表另列20–230MHz，保留差异。",
+        "Fig7.3.6：ResNet20/CIFAR10 91.55%对FP32 91.84%，ResNet50/ImageNet 74.5%对74.9%；图示Energy per Class为1.07/110.02µJ，不能擅自改成整CNN浮点基线相同精度。"
+      ],
+      "analysis": [
+        "比较器错误来自尚未判定时连续高ACT/W对造成的电压衰减，受电压、寄生电容和时序影响。会议正文说3次连续高对可致错；后续期刊图17对旧电路的测试从2起有非零错误，二者不构成通用固定阈值。",
+        "10622078期刊换了ACT/WB晶体管顺序并放宽popcount到5；不能把期刊更低的正则化率和更高精度直接当本会议数据。"
+      ],
+      "caveats": [
+        "L1网络需要相应训练，不能对未经训练的普通乘加CNN直接等价替换。",
+        "会议90%input-bit sparsity与期刊10%input sparsity均按各自原表保留，不能任选有利条件混合。",
+        "准确率损失用百分点说明；能耗OP和计时周期应保留其L1运算语义。"
+      ],
+      "title": "A 28nm 38-to-102-TOPS/W 8b Multiply-Less Approximate Digital SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "doi": "10.1109/isscc42615.2023.10067305",
+      "path": "library/01_ISSCC/2023/01B_近似数字计算/2023_10067305_ieee.pdf",
+      "pages": 3,
+      "sha256": "7927cb27935b079baaaa09dd16e2b29f3b641ab38cb2d166f6a97c21b5c42d26",
+      "source_url": "https://ieeexplore.ieee.org/document/10067305/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10067305/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10067305/"
+    },
+    {
+      "ieee_id": "10454567",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部3页；实际查看p2/Fig34.1.2–6的BRPU/CPCS/CASU及工作负载表、p3/Fig34.1.7曲线和测量脚注",
+      "locators": [
+        "PDF p1 / POSIT编码、BRPU/CPCS/CASU及测量正文",
+        "PDF p2/Fig34.1.2–5 / 格式、重编码、关键位乘法及条件循环加法",
+        "PDF p2/Fig34.1.6 / ResNet18训练及GPT2/ViT推理表",
+        "PDF p3/Fig34.1.7 / 宏与system及电压频率脚注"
+      ],
+      "architectures": [
+        "BRPU把小绝对值regime用thermometer方式重编码以减轻移位/解码，支持P(8,1)、P(16,2)；POSIT useed=2^(2^es)，不是2^(2es)。",
+        "CPCS用关键位关系W1 XOR(W0 AND W2)和备用位重构部分积，CASU在特定位关系下用OR/循环调度替换加法。其有效性依赖编码约束，不应与任意低位OR近似相混。",
+        "16KiB CIM、28KiB片上buffer；POSIT存储位数不等于处处固定同宽的线性尾数，变长regime改变有效精度。"
+      ],
+      "metrics": [
+        "1.41mm²、0.55–1.0V、78–419MHz；Fig34.1.7脚注2及正文标83.23TFLOPS/W为P(8,1)@0.55V78MHz、50%input sparsity；P(16,2)宏38.37，system55.60/27.61TFLOPS/W。",
+        "会议同图电压频率红圈视觉落在0.65V约260MHz，和文字脚注0.55V78MHz不一致；已读10873364期刊明确0.65V260MHz，分版本保留而不静默替换会议脚注。",
+        "Fig34.1.6工作负载表脚注明确1.0V419MHz、排除片外数据访问：ResNet18 P16训练69.7%，宏16.27/system10.45；GPT2 P8推理PPL21.31，34.30/21.79；ViT P8推理80.17%，33.81/21.48。这些数值不应套峰值83.23的工作点。"
+      ],
+      "analysis": [
+        "会议图表区分ResNet18 training与GPT2/ViT inference；不能把介绍中的并列表述扩写成三个模型均完成训练。",
+        "精确重编码减少算术开销不等于转码、校准和片外搬移无能耗；宏/system两个分母必须保留。",
+        "期刊的阶段分解和系统扩展已在原报告记录，本次补充会议原版证据及工作点差异。"
+      ],
+      "caveats": [
+        "会议红圈和脚注的工作点矛盾未自行解消。",
+        "未根据短文补造全训练优化器状态驻留和端到端训练系统实测。",
+        "useed公式为格式定义的数学核对，不代表已复现电路所有特殊码处理。"
+      ],
+      "title": "34.1 A 28nm 83.23TFLOPS/W POSIT-Based Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "doi": "10.1109/isscc49657.2024.10454567",
+      "path": "library/01_ISSCC/2024/02_浮点与新数值格式/2024_10454567_ieee.pdf",
+      "pages": 3,
+      "sha256": "c595674c562b684e2ad7ac5929372d50d8780348d4b847e86ed923a4914ccf3a",
+      "source_url": "https://ieeexplore.ieee.org/document/10454567/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10454567/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10454567/"
+    },
+    {
+      "ieee_id": "10529048",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部2页；实际查看p2全部Fig1–6原图、近似partial-product图、电压曲线/比较表及稀疏率脚注",
+      "locators": [
+        "PDF p1 / STAR完整技术、误差和测量正文",
+        "PDF p2/Fig1–3 / 共享输入、预对齐、流水与近似乘法",
+        "PDF p2/Fig4–6 / clock/data gating、实测、比较脚注及die"
+      ],
+      "architectures": [
+        "16列，每列4个乘法器，输入bit-parallel并共享到16组权重以摊销读取与前处理；存16kb。共享系数的28–90%能量计算权重比最优区间来自模型，不能称所有实测工作负载均最优。",
+        "计算max(ex+ew)，把对齐位移拆到输入与权重侧、各最大8b，再乘法；乘积高有效对角线保留，删10/64个partial products，算术面积减25%、高斯样本RMSE1.32%。",
+        "指数/尾数双流水使用延迟一周期的时钟对齐。输入指数为零时行WL门控；四对操作数每对至少一项为零才整列门控；Δ指数大于15被视为无贡献。"
+      ],
+      "metrics": [
+        "28nm、16kb、0.04mm²、400kb/mm²；43.06TFLOPS/W@0.6V，最高1.89TFLOPS/mm²@1.2V，不能组合成同一工作点。比较表脚注6为90%input-zero measured。",
+        "Fig5曲线图例另写10%/50% input sparsity，和表脚注最高值90%存在标签不一致；不把input sparsity擅自改叫toggle率解决。",
+        "ResNet18/CIFAR100 77.36%对77.49%，相差−0.13个百分点。门控1.26→0.618mW、减51%为0.9V电路评估；12σ读裕量为Monte Carlo仿真，均非额外系统流片测量。"
+      ],
+      "analysis": [
+        "对齐误差与删部分积误差共同决定结果，1.32%分布RMSE不能当每项乘积或任意DNN误差上界。",
+        "JSSC11543489扩展数据重排/写操作和模型评估；会议原版的两页证据不单独证明完整训练路径或所有IEEE BF16特殊值支持。"
+      ],
+      "caveats": [
+        "曲线与表脚注稀疏标签差异须随数据保留。",
+        "RMSE依赖采样和归一化，不能与MRED/NMED直接排名。",
+        "共享输入的最优性分析有访问模式前提。"
+      ],
+      "title": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+      "doi": "10.1109/cicc60959.2024.10529048",
+      "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10529048_ieee.pdf",
+      "pages": 2,
+      "sha256": "46ce5fd078a6bc0350169d9f9a2462e4bfd5e4bdcb446ccca80d7c1c9d246a3e",
+      "source_url": "https://ieeexplore.ieee.org/document/10529048/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10529048/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10529048/"
+    },
+    {
+      "ieee_id": "10631459",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部2页；编码异常文本与重复清晰文本交叉读并以原图核对；实际查看p1全文和p2/Fig1–7/TableI全部电路、误差/BN图、实测和表脚注",
+      "locators": [
+        "PDF p1 / Mitchell完整技术与测量正文",
+        "PDF p2/Fig2–3 / BF16/FP8位宽、Mitchell加法、10T FA、二补码补1合并",
+        "PDF p2/Fig4–5 / RSA门控、原生65.15及3.04实测",
+        "PDF p2/Fig6 / 误差曲面、BN和任务表",
+        "PDF p2/TableI/Fig7 / 原生/归一化、面积与摘要表"
+      ],
+      "architectures": [
+        "16个阵列×32bank×8×4b compact8T，共16kb；使用Mitchell approximate multiplication(MAM)把非线性尾数相乘换成尾数相加及进位控制。FP8的3位fraction和BF16的7位fraction分别映射，BF16跨相邻bank。",
+        "理想归一化正尾数(1+a)(1+b)，a,b∈[0,1)，s=a+b；MAM为s<1时1+s，s≥1时2s。此处s≥1包括指数进位。INT8先经leading-one转换进入同类近似路径，不能标精确整数乘法。",
+        "RSA移位≥N判作窄输出的有效零，N=5(FP8)/10(BF16)，据此禁止RBL预充和冻结4b latch；这不是判定原实数乘积严格为0。",
+        "10T FA依靠pass logic，交替反相输出减少恢复/缓冲开销；产品符号与LSB carry-in合并二补码+1补偿，属于表示等价优化，不能与MAM近似误差混为一谈。"
+      ],
+      "metrics": [
+        "Fig5原生BF16明确65.15TFLOPS/W@0.5V20MHz、3.04TFLOPS/mm²@0.9V260MHz；标题4170/195约为上述值×64，属于8位尾数精度乘积归一化，不是原生BF16吞吐密度。此前304转录与正式PDF不符，应使用3.04。",
+        "Fig7原生吞吐FP8 0.266、BF16 0.133TFLOPS；面积效率6.08/3.04TFLOPS/mm²。其memory size又写0.42×0.12mm²≈0.050mm²，吞吐/密度却隐含约0.04375mm²，正文未充分解释分母区别，保留不一致。",
+        "Fig5在0.9V250MHz去除冗余MAM，在60%FP8/20%BF16有效零情形功耗约减27%/12%，是具体稀疏条件，不是全部输入固定提升。",
+        "Fig6任务表原标签Top-1 Error、但数值呈准确率量级：VGG16/CIFAR10 w/o MAM93.27%、w/MAM92.97%；ResNet20/CIFAR1091.25→91.71%；ResNet50/ImageNet80.86→80.52%。p1另写VGG16 90.07%，与表不一致。不能任选一个作为已消解的统一准确率。"
+      ],
+      "analysis": [
+        "我们推导：精确值减理想MAM值在s<1时为ab，在s≥1时为(1−a)(1−b)，均≥0。因此理想MAM系统性低估乘积幅值；1.5×1.5得到2而非2.25，幅值相对误差−1/9。这不是含有限输出、对齐及累加的整芯片全域误差界。",
+        "作者用BatchNorm解释误差均值补偿，但BN可调整分布不能逐乘积恢复被删ab；无BN或使用RMSNorm的网络不能默认得到相同补偿。",
+        "Mitchell是同一乘积算子的近似；Multiply-Less则把点积模型改为L1距离，二者的网络迁移条件与OP分母不同。"
+      ],
+      "caveats": [
+        "标题归一化与native量必须并列，不得拿4170和其他原生BF16能效直接比较。",
+        "VGG正文/表及面积/密度两处原文不一致未消解。",
+        "任务表的Top-1 Error标签按原文保留，报告解释疑点，不擅改为已确认准确率。",
+        "全精度IEEE特殊值、舍入和饱和处理没有在两页内形成完整可复现契约。"
+      ],
+      "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+      "doi": "10.1109/vlsitechnologyandcir46783.2024.10631459",
+      "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10631459_ieee.pdf",
+      "pages": 2,
+      "sha256": "b4f70dec742a78d1df4668e3ef4cb75059b917c41425b3c16e07f73c612be012",
+      "source_url": "https://ieeexplore.ieee.org/document/10631459/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10631459/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10631459/"
+    },
+    {
+      "ieee_id": "10528985",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部2页；p1完整正文单独复读，实际查看p2/Fig1–6的ParMS、UBF16、ODFC、模型及排除条件",
+      "locators": [
+        "PDF p1 / one-shot、L1计算、UBF16与ODFC完整正文",
+        "PDF p2/Fig2–4 / 三段流水、静态ParMS、逐组权重更新",
+        "PDF p2/Fig5–6 / 实测与模型、ODFC排除脚注"
+      ],
+      "architectures": [
+        "one-shot指将bit-serial min选择/距离核心改成bit-parallel，单cycle接受/完成一组核心点积计算；前处理、核心、格式转换仍为三级流水，不应解释成任何完整神经网络一次时钟完成。",
+        "ParMS静态硬接SRAM，以比较选择实现Σmin，并将输入和/权重和共享预计算以实现L1。tri-state和稳定输出时序门控降低无效翻转，不依赖会议Multiply-Less的动态电荷比较约束。",
+        "UBF16非负输入把原sign位置分配给尾数MSB，按core-wise权重最大指数做共同对齐；BF16容器不代表同一逐位IEEE BF16 MAC。",
+        "ODFC每round处理16权重、128round，每cycle一个1×16梯度组；BF16更新后读/写回。支持具体更新并不证明Adam等所有优化器状态均片上。"
+      ],
+      "metrics": [
+        "128TFLOPS/W@0.55V20MHz、10%input-zero/50%weight-zero；7.02TFLOPS/mm²@0.9V180MHz，同样输入/权重条件；Fig6脚注均排除ODFC，不能称128为训练系统实测能效。",
+        "会议宏面积0.143mm²，期刊10829928比较表0.146mm²；按版本报告，不因版图细分约数而强行一致。",
+        "MNIST预训练99.1%，直接迁移MNIST-M13.8%，十epoch fine-tuning达84.3%。ResNet50 UBF16 75.00%对baseline75.00%、INT8 74.50%；FCOS/COCO mAP36.8对37.0。"
+      ],
+      "analysis": [
+        "单cycle是位并行计算吞吐语义，完整点积覆盖的128输入映射与三级流水延迟需同时保留。",
+        "已读期刊10829928对非负限制、离线重训、ODFC流程及能量估算展开；会议原文只支撑其指定迁移任务和权重更新，不反证任意模型均可无训练转换。"
+      ],
+      "caveats": [
+        "L1模型训练、UBF16对齐及ODFC之外的片外操作均不能从峰值分母中隐去。",
+        "微调epoch与泛化任务范围已明确，未给完整通用优化器状态契约。",
+        "原生宏测量、模型精度和扩展系统估算分开。"
+      ],
+      "title": "A 28nm 128TFLOPS/W Computing-In-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+      "doi": "10.1109/cicc60959.2024.10528985",
+      "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10528985_ieee.pdf",
+      "pages": 2,
+      "sha256": "f9e443314d29313e9d2bcbd603e7e3f0e5e643fb07983b2412882d9167e8b6a5",
+      "source_url": "https://ieeexplore.ieee.org/document/10528985/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10528985/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10528985/"
+    },
+    {
+      "ieee_id": "10904702",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部3页；p1正文单独复读，实际查看p2/Fig14.4.2–6的NIM/AIM、EE和稀疏launcher以及p3/Fig14.4.7完整结果表/脚注",
+      "locators": [
+        "PDF p1 / 全数据通路和指数嵌入完整技术/测量正文",
+        "PDF p2/Fig14.4.2–4 / ME-CIM、AIM、EE、混合符号编码",
+        "PDF p2/Fig14.4.5–6 / 静态/动态稀疏与工作负载",
+        "PDF p3/Fig14.4.7 / 宏/全芯片MAC与accumulation能效、工作点"
+      ],
+      "architectures": [
+        "16core，每core含8个1.375-kb ME-CIM、各0.25-kb NIM和dynamic launcher，另有0.5-kb AIM，总224kb，die2.67mm²。AIM用存储与局部读逻辑支持INT32/FP32部分和累加、对齐和舍入，补齐不止乘法核心。",
+        "Exponent Embedding把指数低2位移入尾数左移量，在有限16b尾数路径内先乘后对齐；指数高位与尾数并行处理。我们用E=4q+r、r∈{0,1,2,3}可解释等价重写m2^E=(m2^r)2^(4q)，但有限输出仍有截断。",
+        "input二补码/weight符号幅值混合编码减少转换及补1活动；NIM的2:4静态路由和Booth pool/launcher利用ID、sign、valid、scale-factor重新分配非零计算。不是任意稀疏图样都自动理想加速。"
+      ],
+      "metrics": [
+        "Fig14.4.7的FP16宏MAC能效15.1–51.6TFLOPS/W，全芯片FP16为4.8–16.2；FP8宏37.4–97.7，全芯片11.7–31.2；FP32累加2.9–9.9。标题51.6不能称全芯片或端到端系统值。",
+        "最高能效脚注0.62V100MHz；工作负载表0.9V500MHz，FP16 ResNet50/Mobile/ViT全芯片能效约9.24/5.55/12.54，输入位稀疏49–71%各异。",
+        "<2^-30对应FP16 MAC对齐精度的指定演示；64×64矩阵SER60.1dB和模型平均误差<0.6%为不同指标。不能把标题loss等同网络Top1损失，更不能当FP32/任意输入误差上界。",
+        "静态2×、动态平均2.65×，合计5.30×、达到所测稀疏速度界92.6%；10T免预充相对8T功耗1.95×改进、面积1.26×，均保留比较边界。"
+      ],
+      "analysis": [
+        "指数嵌入把移位复杂度重新分配到前/后处理，有效提高有限精度窗口，不能由指数恒等式推出整个硬件无误差。",
+        "全数据通路把AIM/NIM/控制也纳入全芯片分母，因此宏与芯片EE差距本身是重要证据；还不能把未纳片外DRAM的芯片值叫完整部署系统能效。",
+        "SER的dB数值不可按十进制数直接做3.14×物理信噪比解释。"
+      ],
+      "caveats": [
+        "不从compound AI任务推断片上训练/optimizer实现。",
+        "稀疏速度界依赖所测模型和调度工作负载。",
+        "<2^-30只按原文特定数值场景报告。"
+      ],
+      "title": "14.4 A 51.6TFLOPs/W Full-Datapath CIM Macro Approaching Sparsity Bound and <2-30 Loss for Compound AI",
+      "doi": "10.1109/isscc49661.2025.10904702",
+      "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904702_ieee.pdf",
+      "pages": 3,
+      "sha256": "aea475cd15a5af16db576bf3f5891dc42aa4ad72d7cc8d67639575c6a231a478",
+      "source_url": "https://ieeexplore.ieee.org/document/10904702/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10904702/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10904702/"
+    },
+    {
+      "ieee_id": "10904659",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部3页；p1完整技术/测量正文复读，实际查看p2/Fig14.5.2–6的CWM、VWPA、BAM/LOA及p3/Fig14.5.7性能和脚注",
+      "locators": [
+        "PDF p1 / CWM、SFME/VWPA、DMBP及测量完整正文",
+        "PDF p2/Fig14.5.2–3 / 两块4×64×64位、循环映射与共享端口",
+        "PDF p2/Fig14.5.4–6 / 对齐、双模电路、50k误差及网络",
+        "PDF p3/Fig14.5.7 / 模式、延迟、toggle、能效、容量"
+      ],
+      "architectures": [
+        "两块各4b×64×64单端口6T CWM-SRAM；row i右循环移i项，FF取行/BP取对角，复用256b读端口及同一MAC；activation rotator补偿循环位置，单端口并非同时两个独立读口。",
+        "SFME把预对齐FP尾数变signed固定点4/8b以复用INT4/8路径；VWPA以向量为单位缩小最大指数差。accurate只关闭额外BAM/LOA近似，预对齐和有限尾数截断仍在。",
+        "approximate模式乘法舍弃右下6项部分积，低位adder以OR替FA并用sparsity-aware bias补偿；这是数值近似。INT4/FP8单cycle，INT8/BF16分两cycle和高低4b组合，不能将BF16都写单cycle。"
+      ],
+      "metrics": [
+        "会议p1明确将5.3%称NMED，定义为mean absolute error distance除最大输出，来自50,000随机input pairs。其英文全称又写mean relative-error distance但缩写/定义为NMED；11475654期刊改称MRED，不能反向把会议改成MRED或把两种归一化混用。",
+        "会议approx INT4速度提高12%、功耗减31%；期刊扩展正文的45%属于另一版本结果，不覆盖会议31%。",
+        "Fig14.5.7 32kb、0.043mm²；FP8 AP平均192.3TFLOPS/W@0.55V、50%weight sparsity、50%input toggle；10%toggle峰值400另列。0.9V AP2.5ns、AC2.7ns。toggle不是input-zero比例。"
+      ],
+      "analysis": [
+        "CWM把存储转置转成访问布线并复用MAC，BP读能力支持梯度向量×转置权重，不等于优化器、梯度归约和权重回写全在宏内。",
+        "会议与已读11475654期刊同族，后者增加长篇数值、训练协同和测量边界；分别保留误差名称/定义及功耗结果才可追溯。"
+      ],
+      "caveats": [
+        "5.3%随机算术误差不等于网络准确率/训练损失。",
+        "不能把accurate标成完整IEEE浮点全精确。",
+        "容量结构及表均为32kb=4KiB；不采用后续期刊正文的32kB笔误。"
+      ],
+      "title": "14.5 A 28nm 192.3TFLOPS/W Accurate/Approximate Dual-Mode-Transpose Digital 6T-SRAM CIM Macro for Floating-Point Edge Training and Inference",
+      "doi": "10.1109/isscc49661.2025.10904659",
+      "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904659_ieee.pdf",
+      "pages": 3,
+      "sha256": "5f0527228797e04757da8965e8c9cd5e0ae21ff00a54bfee3973b32bb3d9ae3d",
+      "source_url": "https://ieeexplore.ieee.org/document/10904659/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10904659/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10904659/"
+    },
+    {
+      "ieee_id": "10982878",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部3页；实际查看p2/Fig2–5的8T读写时序、DLS、RPQ及p3/Fig6–7的宏/系统测量、模型与脚注",
+      "locators": [
+        "PDF p1 / OS-CIM、DLS、RPQ完整技术/测量正文",
+        "PDF p2/Fig2–3 / 两16kb宏、各8kb buffer及8T读写",
+        "PDF p2/Fig4–5 / 4×4 lookahead和行共享指数RPQ",
+        "PDF p3/Fig6–7 / 宏/系统EE、任务、面积及模型脚注"
+      ],
+      "architectures": [
+        "两16-kb OS-CIM宏共32kb，activation/weight buffer各8-kb、合16-kb=2KiB，正文/原图均确认单位为bit。每宏16group，每组4×256b 8T Psum单元。",
+        "8T单元在一个周期的不同相位读旧Psum与写新Psum，RWL/WWL非重叠、写位线需稳定；并非任意地址同时读写的理想双端口。符号幅值activation的零位可跳过局部累加及回写。",
+        "DLS用4×4 mask窥视四个activation和各组当前/后继指针，只有全部组越过首列才推动窗口；示例15→8cycle依赖稀疏布局，不能推广为恒100%利用率。",
+        "RPQ选择8/12/16b Psum尾数与每row共享4b exponent；行溢出时右移整行并调整后续权重scale。指数恢复量级，无法恢复已移除低位；是块/行尺度近似，不是每项原生FP。"
+      ],
+      "metrics": [
+        "0.45–1.0V、33–574MHz；宏20.9dense–137.2TOPS/W@0.45V，其中137.2对应ViT/2:16权重稀疏；全系统6.7–40.2含片上buf/controller，宏排除A/W buffer但含clock/WL。",
+        "宏面积0.317mm²，die660×580µm≈0.3828mm²，两个分母不混合。",
+        "RPQ带来24–28%EE和50–59%吞吐改善来自已校验cycle-accurate simulator上的model evaluation，不是另一个完整系统实测；各层按敏感度选择精度。",
+        "DLS在ViT评估中利用率约1.9–5.4×、吞吐1.3–3.6×；1.39×面积缩放系统比较为模型估算，而非又一流片系统。"
+      ],
+      "analysis": [
+        "output stationary减少PSUM出入宏，代价是每周期局部读/更新/写和行同步缩放，不能将其描述成零搬移或无限精度累加。",
+        "已读11456066期刊扩展到更长模型/量化分析，会议原版已独立核对buffer单位并保留各自测量范围。"
+      ],
+      "caveats": [
+        "本篇主要INT4/8与共享尺度PSUM，不因为名称stationary/scale就标原生BF16宏。",
+        "RPQ准确率来自指定模型与layer-wise选项，不能当任意LLM/diffusion无损结论。",
+        "宏与system仍不自动涵盖片外DRAM或host。"
+      ],
+      "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "doi": "10.1109/cicc63670.2025.10982878",
+      "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10982878_ieee.pdf",
+      "pages": 3,
+      "sha256": "d7d9700b8024a8cb4ead783af63f9f19e0e9ca8d51630f85c3b4eb384f5ea62b",
+      "source_url": "https://ieeexplore.ieee.org/document/10982878/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10982878/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10982878/"
+    },
+    {
+      "ieee_id": "10622078",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次阅读全文IEEE正式PDF全部12页，包括I–VII技术/测量正文、参考和作者信息；全页渲染，实际查看p6/Fig11–13比较器原理/时序、p8/Fig16–18/TableII、p9/TableIII全部表注",
+      "locators": [
+        "PDF p1–3 / Multiply-Less/AdderNet定义和架构",
+        "PDF p4–5/Fig6–10/Eq2 / L1重写、负权重处理、bit-serial min和提前停读",
+        "PDF p6–7/Fig11–14 / 改进比较器、SAEN/RESETB、电荷共享和仿真",
+        "PDF p8/Fig16–18/TableII / 面积能耗分解、实测误码、模型流与精度",
+        "PDF p9/TableIII / OP和最高能效工作点脚注；正文模型结果/结论",
+        "PDF p10–12 / 完整参考与作者信息"
+      ],
+      "architectures": [
+        "运算契约是AdderNet式负L1距离Y=−Σ|x−w|，不是普通Σxw的逐位等价实现。硬件距离恒等式Σx+Σw−2Σmin(x,w)把权重和离线储存、输入和跨16bank共享、仅min逐位比较累加。",
+        "16个8×128b compact8T阵列共16kb，128输入/16输出、2–8b可配置，WSUM每bank15b。MSB-first一旦判activation较小，可停止未来weight读出并从activation取min位；未把完整8b比较/累加周期从8缩短。",
+        "改进动态比较器只交换ACT与WB所接晶体管位置，减轻重复高ACT/W比较时C1+C2电荷共享。RBL预充时SAEN必须低，以免W/WB瞬态误判；RESETB初始化，动态状态跨位保存。",
+        "ReLU非负输入允许负权重截到0并将其距离补偿并入WSUM；共享scale量化activation与weight，不能用彼此独立尺度直接比较min。激活popcount正则化至≤5并清低位1，例63→62；它仍是有意修改输入。"
+      ],
+      "metrics": [
+        "28nm、16kb、0.028mm²；0.54–0.90V、20–240MHz，0.9V240MHz时0.122TOPS。TableIII峰值102TOPS/W@0.54V20MHz、10%input sparsity；正文另明50%weight sparsity。一次比较+一次累加计2OP，8b需8cycle。",
+        "Fig12相对静态数字比较器面积1.7×、能耗4.1×优化为post-layout仿真；Fig16@0.9V50%input/weight含control/clock，L1单元耗能40%、占面积59%。不把局部4.1×叫整宏测量。",
+        "Fig13仿真中旧比较器连续3高对后提前出错、改进可到6；Fig17实测@0.54V从6高对开始有错，>0.65V测试范围无观察错误，旧电路曲线从2起非零。不能将模拟/实测阈值混为硬保证。",
+        "max popcount≤5相比会议≤3，使ResNet20需修改的activation由15%降至0.9%。这只对所述模型分布成立。",
+        "TableII ResNet20/CIFAR10为91.74%(FP32乘法替代网络91.84%)，p9正文却写91.71%；ImageNet/ResNet50为74.8%(vs74.9%)。TableII energy per class2.14/220.04µJ，throughput3019.5/28.21fps，脚注0.9V230MHz、排除片外weights/activations访问。"
+      ],
+      "analysis": [
+        "原文Eq2将Σ|wi|补偿项未显式限定到负权重集合。严格教学式应为对x≥0，令w+=max(w,0)，|x−w|=|x−w+|+max(−w,0)。若额外做上界wmax裁剪还需输入范围条件，不能照抄成对任意正权重也加|w|。",
+        "我们推导：把activation从x降为x−δ时，反三角不等式给单项L1距离变化≤δ，固定权重的整组误差≤Σδ；这是输入正则化的数学边界，不是原Σxw误差或分类精度边界。",
+        "PTQ处理的是已训练的floating-point multiply-less模型，不能理解成普通CNN不经训练即可改为L1。共享scale影响最小值顺序，是算法与硬件契约的一部分。",
+        "会议10067305与期刊在比较器拓扑、popcount约束、模型结果和峰值稀疏表注上均有实质区别，不应机械复制或择高数拼成一个最佳点。"
+      ],
+      "caveats": [
+        "TableII 91.74与正文91.71内部不一致，按表/正文分别保留。",
+        "10%input sparsity是期刊TableIII原表确认值，会议90%input-bit sparsity不同；不假设二者互为补数。",
+        ">0.65V无观察错误仅限测试集，不能证明全PVT/所有码型静态精确。",
+        "能耗排除片外访问，OP不等于一次浮点MAC；实际低位正则化和量化仍有误差。"
+      ],
+      "title": "A Multiply-Less Approximate SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "doi": "10.1109/jssc.2024.3433417",
+      "path": "library/02_JSSC/2025/01B_近似数字计算/2025_10622078_ieee.pdf",
+      "pages": 12,
+      "sha256": "7f32ceb9f933a1c60a5d37e69400757c7bc4b198cf8d53ec99adbe1748311a14",
+      "source_url": "https://ieeexplore.ieee.org/document/10622078/",
+      "source_version": "IEEE正式原版PDF",
+      "read_date": "2026-12-03",
+      "text_artifact": "tmp/floating/final/10622078/fulltext.txt",
+      "rendered_pages": "tmp/floating/final/10622078/"
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+[
+  {
+    "ieee_id": "11409250",
+    "doi": "10.1109/isscc49663.2026.11409250",
+    "title": "A 16nm, 1Mb, 1-to-8b-Configurable 444.21TOPS/W Fully Digital SRAM Compute-in-Memory Macro for Hybrid SNN-CNN Edge Computing",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11409250/",
+    "path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+    "pages": 3,
+    "bytes": 2687815,
+    "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T14:52:12.629203+00:00",
+    "source_path": "D:\\Download\\A_16nm_1Mb_1-to-8b-Configurable_444.21TOPS_W_Fully_Digital_SRAM_Compute-in-Memory_Macro_for_Hybrid_SNN-CNN_Edge_Computing.pdf",
+    "extracted_text": "research/extracted_fulltext/11409250.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/isscc49663.2026.11409250",
+      "first_page_title_overlap": 0.9615,
+      "filename_title_overlap": 1.0,
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Recovery of files left by earlier user-authorized IEEE browser PDF requests which reported a timeout but completed to disk later; no new download was initiated by this recovery task.",
+      "original_file_preserved": true,
+      "selected_variant_policy": "Newest mtime among independently DOI/title/header/page-verified copies of the same article.",
+      "duplicates": [
+        {
+          "source_path": "D:\\Download\\A_16nm_1Mb_1-to-8b-Configurable_444.21TOPS_W_Fully_Digital_SRAM_Compute-in-Memory_Macro_for_Hybrid_SNN-CNN_Edge_Computing.pdf",
+          "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+          "bytes": 2687815,
+          "pages": 3,
+          "mtime": "2026-12-02T14:52:12.629203+00:00",
+          "selected": true
+        }
+      ]
+    },
+    "acquisition": "recovered_delayed_previous_ieee_browser_download"
+  },
+  {
+    "ieee_id": "9373949",
+    "doi": "10.1109/jssc.2021.3061508",
+    "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/9373949/",
+    "path": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+    "pages": 13,
+    "bytes": 4013350,
+    "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T14:51:28.718630+00:00",
+    "source_path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks (1).pdf",
+    "extracted_text": "research/extracted_fulltext/9373949.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/jssc.2021.3061508",
+      "first_page_title_overlap": 0.9375,
+      "filename_title_overlap": 1.0,
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Recovery of files left by earlier user-authorized IEEE browser PDF requests which reported a timeout but completed to disk later; no new download was initiated by this recovery task.",
+      "original_file_preserved": true,
+      "selected_variant_policy": "Newest mtime among independently DOI/title/header/page-verified copies of the same article.",
+      "duplicates": [
+        {
+          "source_path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks (1).pdf",
+          "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+          "bytes": 4013350,
+          "pages": 13,
+          "mtime": "2026-12-02T14:51:28.718630+00:00",
+          "selected": true
+        },
+        {
+          "source_path": "D:\\Download\\Colonnade_A_Reconfigurable_SRAM-Based_Digital_Bit-Serial_Compute-In-Memory_Macro_for_Processing_Neural_Networks.pdf",
+          "sha256": "88535a36497eff978d98c7870b0a20acb38b4d41d3b5464ae513989a046d1642",
+          "bytes": 4013345,
+          "pages": 13,
+          "mtime": "2026-12-02T14:31:04.077771+00:00",
+          "selected": false
+        }
+      ]
+    },
+    "acquisition": "recovered_delayed_previous_ieee_browser_download"
+  },
+  {
+    "ieee_id": "11007640",
+    "doi": "10.1109/jssc.2025.3566283",
+    "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11007640/",
+    "path": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+    "pages": 14,
+    "bytes": 4214527,
+    "sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T14:50:31.936340+00:00",
+    "source_path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction (1).pdf",
+    "extracted_text": "research/extracted_fulltext/11007640.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/jssc.2025.3566283",
+      "first_page_title_overlap": 1.0,
+      "filename_title_overlap": 1.0,
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Recovery of files left by earlier user-authorized IEEE browser PDF requests which reported a timeout but completed to disk later; no new download was initiated by this recovery task.",
+      "original_file_preserved": true,
+      "selected_variant_policy": "Newest mtime among independently DOI/title/header/page-verified copies of the same article.",
+      "duplicates": [
+        {
+          "source_path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction (1).pdf",
+          "sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+          "bytes": 4214527,
+          "pages": 14,
+          "mtime": "2026-12-02T14:50:31.936340+00:00",
+          "selected": true
+        },
+        {
+          "source_path": "D:\\Download\\ETCIM_Error-Tolerant_Digital_CIM_Processor_With_Redundancy-Free_Hard_Error_Repair_and_Run-Time_Soft_Error_Correction.pdf",
+          "sha256": "2983ad9e97be7ef0daa76a361e88ee749664a175822476fc0ddfe2c06e2eb1c7",
+          "bytes": 4214539,
+          "pages": 14,
+          "mtime": "2026-12-02T14:37:27.676826+00:00",
+          "selected": false
+        }
+      ]
+    },
+    "acquisition": "recovered_delayed_previous_ieee_browser_download"
+  },
+  {
+    "ieee_id": "10226612",
+    "doi": "10.1109/jssc.2023.3305663",
+    "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/10226612/",
+    "path": "library/02_JSSC/2024/03_系统与应用加速/2024_10226612_ieee.pdf",
+    "pages": 12,
+    "bytes": 4405043,
+    "sha256": "dd23179115735cc245b2ae985bf00a098a0a29430bada51c82bcb06424648c35",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T14:48:53.460065+00:00",
+    "source_path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity (1).pdf",
+    "extracted_text": "research/extracted_fulltext/10226612.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/jssc.2023.3305663",
+      "first_page_title_overlap": 1.0,
+      "filename_title_overlap": 1.0,
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Recovery of files left by earlier user-authorized IEEE browser PDF requests which reported a timeout but completed to disk later; no new download was initiated by this recovery task.",
+      "original_file_preserved": true,
+      "selected_variant_policy": "Newest mtime among independently DOI/title/header/page-verified copies of the same article.",
+      "duplicates": [
+        {
+          "source_path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity (1).pdf",
+          "sha256": "dd23179115735cc245b2ae985bf00a098a0a29430bada51c82bcb06424648c35",
+          "bytes": 4405043,
+          "pages": 12,
+          "mtime": "2026-12-02T14:48:53.460065+00:00",
+          "selected": true
+        },
+        {
+          "source_path": "D:\\Download\\MulTCIM_Digital_Computing-in-Memory-Based_Multimodal_Transformer_Accelerator_With_Attention-Token-Bit_Hybrid_Sparsity.pdf",
+          "sha256": "712377c3b253909128de6f4643fc92c12d3ad1a8c3b3445613553b1ce5be6d63",
+          "bytes": 4405045,
+          "pages": 12,
+          "mtime": "2026-12-02T14:39:17.770536+00:00",
+          "selected": false
+        }
+      ]
+    },
+    "acquisition": "recovered_delayed_previous_ieee_browser_download"
+  },
+  {
+    "ieee_id": "9731545",
+    "doi": "10.1109/isscc42614.2022.9731545",
+    "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "confirmed_current_ieee_browser_download",
+    "acquisition": "confirmed_successful_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9731545",
+    "path": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+    "pages": 3,
+    "bytes": 1395196,
+    "sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+    "downloaded_date": "2026-12-02",
+    "mtime": "2026-12-02T15:24:49.512812+00:00",
+    "source_path": "D:\\Download\\A_1.041-Mb_mm2_27.38-TOPS_W_Signed-INT8_Dynamic-Logic-Based_ADC-less_SRAM_Compute-in-Memory_Macro_in_28nm_with_Reconfigurable_Bitwise_Operation_for_AI_and_Embedded_Applications.pdf",
+    "extracted_text": "research/extracted_fulltext/9731545.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/isscc42614.2022.9731545",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Root explicitly reported this current-round IEEE browser download as successful and supplied this exact local path and stamp URL. It is separate from recovery of earlier timed-out requests.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "9830438",
+    "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+    "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9830438",
+    "path": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+    "pages": 2,
+    "bytes": 4427801,
+    "sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:24:34.076458+00:00",
+    "source_path": "D:\\Download\\A_12nm_121-TOPS_W_41.6-TOPS_mm2_All_Digital_Full_Precision_SRAM-based_Compute-in-Memory_with_Configurable_Bit-width_For_AI_Edge_Applications.pdf",
+    "extracted_text": "research/extracted_fulltext/9830438.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/vlsitechnologyandcir46769.2022.9830438",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Root reported a current-round IEEE browser PDF request timing out. A later exact-name local check found the completed file. This entry is delayed local recovery of that earlier request; this integration task initiated no download.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "10067555",
+    "doi": "10.1109/isscc42615.2023.10067555",
+    "title": "A 4nm 6163-TOPS/W/b 4790-TOPS/mm2/b SRAM Based Digital-Computing-in-Memory Macro Supporting Bit-Width Flexibility and Simultaneous MAC and Weight Update",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10067555",
+    "path": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+    "pages": 3,
+    "bytes": 1156688,
+    "sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:23:47.779057+00:00",
+    "source_path": "D:\\Download\\A_4nm_6163-TOPS_W_b_mathbf4790-TOPS_mm2_b_SRAM_Based_Digital-Computing-in-Memory_Macro_Supporting_Bit-Width_Flexibility_and_Simultaneous_MAC_and_Weight_Update.pdf",
+    "extracted_text": "research/extracted_fulltext/10067555.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/isscc42615.2023.10067555",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Root reported a current-round IEEE browser PDF request timing out. A later exact-name local check found the completed file. This entry is delayed local recovery of that earlier request; this integration task initiated no download.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "10983358",
+    "doi": "10.1109/cicc63670.2025.10983358",
+    "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_local_ieee_browser_download_request_round_unconfirmed",
+    "source_url": "https://ieeexplore.ieee.org/document/10983358/",
+    "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+    "pages": 3,
+    "bytes": 15106918,
+    "sha256": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:27:22.339043+00:00",
+    "source_path": "D:\\Download\\Pro-Cache-CIM_A_28nm_69.4TOPS_W_Product-Cache-based_Digital-Compute-in-Memory_Macro_Leveraging_Data_Locality_Pattern_in_Vision_AI_Tasks.pdf",
+    "extracted_text": "research/extracted_fulltext/10983358.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/cicc63670.2025.10983358",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Discovered by a later targeted local filename scan while earlier user-authorized IEEE browser requests were completing. This recovery task initiated no download; precise request round was not inferred from file mtime alone. source_url is the matching publisher document record, not a claim that the exact original request URL was recovered.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "10684274",
+    "doi": "10.1109/lssc.2024.3463697",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_local_ieee_browser_download_request_round_unconfirmed",
+    "source_url": "https://ieeexplore.ieee.org/document/10684274/",
+    "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+    "pages": 4,
+    "bytes": 5755516,
+    "sha256": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:26:29.044277+00:00",
+    "source_path": "D:\\Download\\S2D-CIM_SRAM-Based_Systolic_Digital_Compute-in-Memory_Framework_With_Domino_Data_Path_Supporting_Flexible_Vector_Operation_and_2-D_Weight_Update.pdf",
+    "extracted_text": "research/extracted_fulltext/10684274.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/lssc.2024.3463697",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Discovered by a later targeted local filename scan while earlier user-authorized IEEE browser requests were completing. This recovery task initiated no download; precise request round was not inferred from file mtime alone. source_url is the matching publisher document record, not a claim that the exact original request URL was recovered.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "11543489",
+    "doi": "10.1109/jssc.2026.3694927",
+    "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11543489/",
+    "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+    "pages": 13,
+    "bytes": 5915488,
+    "sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:28:31.349563+00:00",
+    "source_path": "D:\\Download\\STAR-SRAM_16-bit_Floating-Point_SRAM-Based_Digital_Computing-in-Memory_Macro_in_a_28_nm.pdf",
+    "extracted_text": "research/extracted_fulltext/11543489.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/jssc.2026.3694927",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Root reported this specific current-round IEEE browser request, with timeout or uncertainty about downloadMedia completion, then delegated local recovery. The exact local file has now been verified by its article DOI and PDF structure; no new download was initiated by this integration task. source_url is the matching publisher record, not a reconstructed network trace.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "9931922",
+    "doi": "10.1109/jssc.2022.3213542",
+    "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/9931922/",
+    "path": "library/02_JSSC/2023/03_系统与应用加速/2023_9931922_ieee.pdf",
+    "pages": 12,
+    "bytes": 4365278,
+    "sha256": "4117a354f60d915fed5115461817a8513d54af4f5a3850f796a9e01b562df11a",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:31:26.447223+00:00",
+    "source_path": "D:\\Download\\TranCIM_Full-Digital_Bitline-Transpose_CIM-based_Sparse_Transformer_Accelerator_With_Pipeline_Parallel_Reconfigurable_Modes.pdf",
+    "extracted_text": "research/extracted_fulltext/9931922.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": "10.1109/jssc.2022.3213542",
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Root reported this specific current-round IEEE browser request, with timeout or uncertainty about downloadMedia completion, then delegated local recovery. The exact local file has now been verified by its article DOI and PDF structure; no new download was initiated by this integration task. source_url is the matching publisher record, not a reconstructed network trace.",
+      "original_file_preserved": true
+    }
+  },
+  {
+    "ieee_id": "11074939",
+    "doi": "10.23919/vlsitechnologyandcir65189.2025.11074939",
+    "title": "LLM-CIM: A 28nm 126.7TOPS/W Input-LUT-Based Digital CIM Macro with Reconfigurable Matrix Multiplication and Nonlinear Operation Modes for LLMs",
+    "version": "ieee",
+    "status": "verified_pdf",
+    "source_type": "recovered_local_ieee_browser_download",
+    "acquisition": "recovered_delayed_current_ieee_browser_download",
+    "source_url": "https://ieeexplore.ieee.org/document/11074939/",
+    "path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_11074939_ieee.pdf",
+    "pages": 3,
+    "bytes": 5180338,
+    "sha256": "8f3969094ea3961ce2ea5a56e34b198c360dc803d2a4c4cf911574b410649eae",
+    "recovered_date": "2026-12-02",
+    "mtime": "2026-12-02T15:33:10.052247+00:00",
+    "source_path": "D:\\Download\\LLM-CIM_A_28nm_126.7TOPS_W_Input-LUT-Based_Digital_CIM_Macro_with_Reconfigurable_Matrix_Multiplication_and_Nonlinear_Operation_Modes_for_LLMs.pdf",
+    "extracted_text": "research/extracted_fulltext/11074939.txt",
+    "identity_validation": {
+      "pdf_signature_valid": true,
+      "article_doi_found_in_first_two_pages": false,
+      "article_doi_verified_in_pdf_metadata_subject": "10.23919/vlsitechnologyandcir65189.2025.11074939",
+      "ieee_article_id_in_pdf_metadata": "11074939",
+      "title_in_pdf_metadata": "LLM-CIM: A 28nm 126.7TOPS/W Input-LUT-Based Digital CIM Macro with Reconfigurable Matrix Multiplication and Nonlinear Operation Modes for LLMs",
+      "first_page_title_and_authors_match": true,
+      "ieee_download_banner": true
+    },
+    "provenance": {
+      "acquisition": "Root explicitly reported the current IEEE browser downloadMedia request timing out, then this exact file appeared locally. This integration task initiated no download. The first two pages print no DOI; identity is instead confirmed by the embedded IEEE Article ID, metadata Subject DOI, metadata title and matching first-page title/authors. source_url is the matching publisher document record.",
+      "original_file_preserved": true
+    }
+  }
+]

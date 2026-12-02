@@ -1,0 +1,176 @@
+{
+  "as_of": "2026-12-03",
+  "agent": "floating_sources",
+  "scope": "Ten specified main-catalogue papers; dedicated temporary IAB tab only; no root tabs, Chrome, accounts, credentials or other UI touched.",
+  "browser_outcome": "unavailable_in_child_agent_runtime",
+  "tab_created": false,
+  "tab_closed": "not_applicable_no_tab_created",
+  "browser_activity_completed": true,
+  "actual_tool_calls": [
+    {
+      "sequence": 1,
+      "api": "cua.createBrowserTab",
+      "browser": "iab",
+      "url": "https://ieeexplore.ieee.org/document/10622078/",
+      "options": {
+        "visible": false
+      },
+      "variable": "floatDownloadTab",
+      "result": "Kernel state was reset after inactivity. This code was not executed. Reinitialize your imports, variables, and browser handles, then retry.",
+      "code_executed": false
+    },
+    {
+      "sequence": 2,
+      "api": "cua.createBrowserTab",
+      "browser": "iab",
+      "url": "https://ieeexplore.ieee.org/document/10622078/",
+      "options": {
+        "visible": false
+      },
+      "variable": "floatDownloadTab",
+      "result": "Browser is not available: iab",
+      "tab_created": false
+    }
+  ],
+  "papers": [
+    {
+      "ieee_id": "10622078",
+      "expected_title_from_catalogue_not_UI": "A Multiply-Less Approximate SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "doi_from_catalogue": "10.1109/jssc.2024.3433417",
+      "document_url": "https://ieeexplore.ieee.org/document/10622078/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10067260",
+      "expected_title_from_catalogue_not_UI": "A 28nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "doi_from_catalogue": "10.1109/isscc42615.2023.10067260",
+      "document_url": "https://ieeexplore.ieee.org/document/10067260/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10067305",
+      "expected_title_from_catalogue_not_UI": "A 28nm 38-to-102-TOPS/W 8b Multiply-Less Approximate Digital SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "doi_from_catalogue": "10.1109/isscc42615.2023.10067305",
+      "document_url": "https://ieeexplore.ieee.org/document/10067305/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10454567",
+      "expected_title_from_catalogue_not_UI": "34.1 A 28nm 83.23TFLOPS/W POSIT-Based Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "doi_from_catalogue": "10.1109/isscc49657.2024.10454567",
+      "document_url": "https://ieeexplore.ieee.org/document/10454567/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10529048",
+      "expected_title_from_catalogue_not_UI": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+      "doi_from_catalogue": "10.1109/cicc60959.2024.10529048",
+      "document_url": "https://ieeexplore.ieee.org/document/10529048/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10631459",
+      "expected_title_from_catalogue_not_UI": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+      "doi_from_catalogue": "10.1109/vlsitechnologyandcir46783.2024.10631459",
+      "document_url": "https://ieeexplore.ieee.org/document/10631459/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10528985",
+      "expected_title_from_catalogue_not_UI": "A 28nm 128TFLOPS/W Computing-In-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+      "doi_from_catalogue": "10.1109/cicc60959.2024.10528985",
+      "document_url": "https://ieeexplore.ieee.org/document/10528985/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10904702",
+      "expected_title_from_catalogue_not_UI": "14.4 A 51.6TFLOPs/W Full-Datapath CIM Macro Approaching Sparsity Bound and <2-30 Loss for Compound AI",
+      "doi_from_catalogue": "10.1109/isscc49661.2025.10904702",
+      "document_url": "https://ieeexplore.ieee.org/document/10904702/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10904659",
+      "expected_title_from_catalogue_not_UI": "14.5 A 28nm 192.3TFLOPS/W Accurate/Approximate Dual-Mode-Transpose Digital 6T-SRAM CIM Macro for Floating-Point Edge Training and Inference",
+      "doi_from_catalogue": "10.1109/isscc49661.2025.10904659",
+      "document_url": "https://ieeexplore.ieee.org/document/10904659/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    },
+    {
+      "ieee_id": "10982878",
+      "expected_title_from_catalogue_not_UI": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "doi_from_catalogue": "10.1109/cicc63670.2025.10982878",
+      "document_url": "https://ieeexplore.ieee.org/document/10982878/",
+      "status": "not_attempted_browser_unavailable",
+      "page_title_observed": null,
+      "pdf_link_observed": null,
+      "pdf_clicked": false,
+      "iframe_downloadMedia_called": false,
+      "confirmed_download": false,
+      "full_text_read_this_task": false
+    }
+  ],
+  "local_delayed_download_inspection": {
+    "command": "recover_ieee_browser_downloads.py --dry-run, restricted to these ten IDs",
+    "new_network_requests": 0,
+    "candidate_files_inspected": 13,
+    "unverified_candidates_skipped": 13,
+    "identity_verified_matches": 0,
+    "archived_files": 0
+  },
+  "caveat": "This is a child-agent browser availability failure, not evidence of IEEE account permissions or lack of paper entitlement. No PDF request was sent and no download timeout was reported."
+}

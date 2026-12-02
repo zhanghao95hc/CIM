@@ -1,0 +1,160 @@
+{
+  "as_of": "2026-12-02",
+  "method": "本轮从会员浏览器早先超时请求的延迟落盘PDF恢复后，按DOI/页数/SHA校验的规范副本进行本地全文阅读与Poppler关键页视觉核验；不把文件恢复计为另一次新请求，不把会议/期刊版本当独立芯片。",
+  "papers": [
+    {
+      "ieee_id": "11007640",
+      "doi": "10.1109/JSSC.2025.3566283",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已读IEEE正式PDF技术正文、实验及结论；参考文献/简介浏览，非逐字校勘；14页原版，关键图表实际渲染核对",
+      "source_url": "https://ieeexplore.ieee.org/document/11007640/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+      "pdf_sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+      "pdf_page_count": 14,
+      "extracted_text_path": "research/extracted_fulltext/11007640.txt",
+      "locators": [
+        "PDF p4-5 / Section III / Fig5: four cores, row organization, bit-cycle read granularity",
+        "PDF p5-6 / Section IV / Figs6-8: FACI mapping, +1 compensation truth table and repair baselines",
+        "PDF p6-7 / Section V / Figs9-11: actual (7,4) illustration, (38,32) block selection, decoder and overhead pies",
+        "PDF p8-9 / Section VI / Figs12-15: PCEC bitmaps, all-zero/all-one gating and fallback, simulation sweeps",
+        "PDF p9-12 / Section VII / Figs16-23 / Table I: macro/system boundaries, injection and comparison footnotes",
+        "PDF p12 / Section VIII: conclusion; p13-14 references and biographies skimmed"
+      ],
+      "architectures": [
+        "4 cores、32KB输入和16KB全局buffer；每宏16个8×281子阵列。每行32个8b权重块共256b、13b checksum、6×2b residue；存128输入通道，每bit周期16行参与当前MAC，每输出块12b当前结果；checksum支路17b。ECC decoder在array adders与macro accumulator之间，先纠正当前bit周期结果再累加。",
+        "Fig7显示FACI整行取反，当前flip与有效input bit均为1时生成+1，将16路补偿先合并到array adder；输入取反配合F=~W及-W=F+1。W与-W不一定在每一位互补，故不能把存储替代表示直接写成-W。",
+        "Fig9四块地址实际为B3=111、B2=110、B1=101、B0=011；P2选择B3/B2/B1，P1选择B3/B2/B0，P0选择B3/B1/B0。A_k是两个模3值不相等时的1bit定位标志，不是未处理的2bit residue值。实际32块采用(38,32) Hamming选择，6组residue各2b。",
+        "Fig12-14用输入有效激活集合缩小PER，只有输入同时含0与1时启用；全零跳过计算及定位，全一不能缩小候选。最终按checksum差的位权/方向、块地址、行地址生成fault bitmap，读出XOR修正再写回；同一行短期记录超过两次时暂停并从片外重载。"
+      ],
+      "metrics": [
+        "Fig16及SectionVII-A：28nm，1.93×1.57mm²，16KB CIM加48KB buffer，0.55-1.0V/50-330MHz，2.13-14.56mW。峰值0.17TOPS INT8、0.04TOPS INT16在1V330MHz；最佳效率点0.65V150MHz。",
+        "完整ETCIM macro/system能效：INT8 27.3/19.5TOPS/W，INT16 6.83/4.87。排除全部三容错特征的基础digital CIM评估为INT8 31.1/21.3，INT16 7.77/5.33；不是同一物理芯片仅切BW-ECC开关的实测证明。",
+        "Fig11a以含ECC完整宏为100%：面积CIM-Base91.7%、checksum/residue7.1%、decoder1.2%；功率91.8%、6.9%、1.3%。因此ECC相关部分占总量8.3%/8.2%，换成相对base新增量为约9.05%/8.93%。Fig19另为整片：FACI0.3%/0.2%、input feeder0.7%/1.1%、PCEC1.4%/1.6%，不能跨分母相加。",
+        "Fig8并行度16为实物，其余32/64/128为模拟。Fig11b SER改善79.8×@0.7V、3138.6×@0.8V来自典型28nm read-critical/22C曲线上的模拟。Fig15 PCEC延迟下降38.62%-96.80%是ResNet50 INT8参数评估，左图SER1E-5，右图并行度16扫SER。",
+        "SectionVII-C按HER概率固定0/1并按每read概率翻转单元，软错模拟低压read disturbance；不是辐照或现场故障统计。Fig20平台含VC709/DDR3/host，芯片效率未自动含这些外围。",
+        "TableI脚注：无错比较移除某些基线ECC/repair，有错比较同时补ECC/repair；某些INT16由INT8投影；某些宏补48KB buffer；最高吞吐与最佳能效使用不同电压频率点。"
+      ],
+      "analysis": [
+        "复算Fig9：两行正确数据(6,1,13,10)/(14,5,3,7)，checksum30/29，residue(2,2,2)/(1,2,0)。第二行B1的3变11后，数据MAC为20/6/24/17，checksum59，差-8；期望residue MAC再mod3为0/1/2，重算数据为2/1/1，比较标志101定位B1，24-8=16。已用Python独立复算。",
+        "13b checksum：32个unsigned8b最大和8160，16行最大130560需17b；signed8b对应32项[-4096,4064]、16行[-65536,65024]，位宽也为13/17。该推导不代表已验证原RTL溢出行为。",
+        "物理校验位额外25/256=9.77%，占281总位25/281=8.90%，与逻辑面积饼图8.3%是不同指标。单个有效bit错误的±2^i mod3非零依赖纠错在bit-cycle当前MAC粒度，不能合并多个输入位或多错误后继续套用。",
+        "Fig14原文+2^3指从MSB侧数第5位，等价LSB零基bit3；按checksum幅度定位时应固定索引方向，不能误写成2^5。",
+        "按显示system值21.3与19.5复算，能效下降8.4507%，每OP能量上升9.2308%；作者概括8.6%与显示值舍入不同，应同时保留定义。"
+      ],
+      "caveats": [
+        "正式PDF已推翻此前仅HTML时的“ECC开/关”简写：without error correction评估排除全部三特征，应改称基础设计对照；没有充分证据将其描述成片上可测ECC开关模式。",
+        "TableI面积效率0.73TOPS/mm²与峰值0.17TOPS、die3.03mm²不能直接相除一致（商约0.0561）；正文/脚注未清楚说明0.73面积分母。保留论文报告值并标分母待核，不宣称整die面积效率，也不武断判定论文数值错。",
+        "checksum/residue/flip/PER元数据单错、组合逻辑瞬态、相关多错及FACI与所有ECC支路组合极性尚需独立RTL/注错覆盖；原文单错数据例不等于所有这些路径已认证。",
+        "PCEC只在有区分力输入更新；持续全零/全一/重复激活没有固定恢复时间保证；多错异常仍有暂停重载，不能无条件no-stall。"
+      ],
+      "visual_review": {
+        "dpi": 140,
+        "pages_actually_viewed": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round3_etcim/page-05.png",
+          "tmp/pdfs/round3_etcim/page-06.png",
+          "tmp/pdfs/round3_etcim/page-07.png",
+          "tmp/pdfs/round3_etcim/page-08.png",
+          "tmp/pdfs/round3_etcim/page-09.png",
+          "tmp/pdfs/round3_etcim/page-10.png",
+          "tmp/pdfs/round3_etcim/page-11.png",
+          "tmp/pdfs/round3_etcim/page-12.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "evidence_upgrade_from": "research/round2_browser_reading_notes.json"
+    },
+    {
+      "ieee_id": "10226612",
+      "doi": "10.1109/JSSC.2023.3305663",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本次已读IEEE正式PDF技术正文、实验及结论；参考文献/简介浏览，非逐字校勘；12页原版，关键图表实际渲染核对",
+      "source_url": "https://ieeexplore.ieee.org/document/10226612/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/02_JSSC/2024/03_系统与应用加速/2024_10226612_ieee.pdf",
+      "pdf_sha256": "dd23179115735cc245b2ae985bf00a098a0a29430bada51c82bcb06424648c35",
+      "pdf_page_count": 12,
+      "extracted_text_path": "research/extracted_fulltext/10226612.txt",
+      "locators": [
+        "PDF p1-3 / Sections I-III / Figs1-5: multimodal attention, sparse opportunities, architecture",
+        "PDF p4-5 / Section IV / Figs6-9: LRES workflow, sorters, threshold cost and reuse distance",
+        "PDF p5-6 / Section V / Figs10-12: CLS-based RTP, median-of-medians, modal allocation and overlap",
+        "PDF p7 / Section VI / Figs13-15: original effective-bit mapping, cross-shift tree and local overhead",
+        "PDF p8-10 / Section VII / Figs16-20 / Tables I-III: VQA metric, measured conditions, task totals, baseline correspondence",
+        "PDF p10-11 / Section VIII: conclusion; p11 references and p12 biographies skimmed"
+      ],
+      "architectures": [
+        "16 cores、每core8个EBB-CIM宏、64KB输入和128KB全局buffer。FC为parallel，attention分StageS静态Q/K/V生成与StageD动态QK^T、A'V。LRES根据RTP更新后的有效attention图先选global-like向量，再做q相似性/k差异排序并生成写入/馈送配置。",
+        "Fig13有效位宽[4,1,4,7]是原文真实教学例：I3[6:4]转入I1的q=3/2/1槽；前3拍用W3替代W1并左移3位，最后拍恢复W1。feeder按MSB-first送位；cross/shift配置与外部位串行2^q累加共同维持值。",
+        "Fig14实际检测窗口8元素，只对邻近long/short有效位配对。每宏32个4×64 6T阵列分8bank，4:1复用逻辑；单例4拍不代表任意向量可实现理想全局均衡。signed/INT16/最坏移位仍需固定参考模型验证。",
+        "RTP用前层CLS注意分数选本层top-n token，median-of-medians线性选择与MACN对称模态重叠是不同优化；后者要求相应权重共存、端口和依赖满足，不表示任意模态输入都可免费重叠。"
+      ],
+      "metrics": [
+        "Fig8指定QK^T层INT16/N4096/dm512/dk32/70%attention稀疏：阈值2048使StageD利用率22.6%→91.9%、延迟9.36→3.92ms、能量343→151μJ；阈值3072利用率94.2%却延迟4.48ms、能量173μJ。排序代价使最大利用率不是最佳系统点。",
+        "Fig12：单模态Y token-pruning延迟/能量2.13/2.10倍；跨模态含对称重叠累计2.67/2.62倍。Fig15 EBB局部Softmax/GELU/整层延迟2.38/2.20/1.58，能量2.19/2.02/1.45，额外功率5.1%、面积4.6%。",
+        "Fig16：28nm、4.46×3.22mm²、128KB CIM+192KB buffer，0.6-1V/85-275MHz；功率29.83-153.62mW。3.55/0.89TOPS INT8/16在1V275MHz，TableIII脚注注明利用固有bit稀疏，不能称无条件dense峰值。101.1/60.3TOPS/W在0.7V160MHz及ViLBERT-base混合稀疏。",
+        "TableI明确VQA v2.0 test-dev score，FP32无稀疏参考；base分数70.23、total loss-0.29（attention/token/bit -0.04/-0.08/-0.17）；large71.48、total loss-0.40（-0.07/-0.10/-0.23）。bit损失来自INT8/16量化，EBB/LRES/对称重叠仅改顺序，不额外损失精度。",
+        "TableI/II在0.7V160MHz，排除offchip memory；base/large整模型能量11461.73/39516.35μJ，输入Nx4096+Ny1024=5120，能量/token约2.2386/7.7180，吻合2.24/7.72。该输入token分母不同于LLM decode生成token。",
+        "Fig19完整柱值：attention10.35→3.66→1.75→1.28μJ/token，累计收益2.83/5.91/8.11；全模型12.55→5.98→3.10→2.24，相邻收益约2.10/1.93/1.38。不能相乘累计值。",
+        "TableIII逐列：ISSCC22-29.2[22]13.23μJ/token、约5.91倍；5nm CIM[6]补192KBbuffer后5.60、2.50倍；TranCIM[20]12.55、约5.60倍（作者表注5.61）；本文2.24、85.75TOPS/W。同页正文对应顺序与表列不一致，应按表值复算。"
+      ],
+      "analysis": [
+        "按照Fig13自选正整数教学复算I=[13,1,9,93]、W=[2,3,5,7]，局部四拍70/9/56/17；乘2^3/2^2/2^1/1相加725，与原点积一致。MSB-first Horner中间值70/149/354/725。只直接相加得152，说明本地左移不能替代全局bit位权。已Python复算，非新增芯片实验。",
+        "TableII base三个encoder总能量2773.28+884.70+7803.76=11461.74μJ，与显示整模型11461.73仅0.01μJ差，属于显示舍入，未认定原表有错误。用原始5120token复算task metric可防止单位/分母混淆。",
+        "LRES阈值说明排序、FIFO与配置生成要和利用率一起计费；RTP改变语义，LRES保留其接收图的有效值，EBB保持已量化数值的位权，是不同层次的准确性契约。"
+      ],
+      "caveats": [
+        "TableIII正文将5.91/2.50/5.61分别对应[6]/[20]/[22]，但实际表列与除法为[22]/[6]/[20]；记录原文内部矛盾，不把正文错位映射带入报告。",
+        "Fig16/SectionVII-A功率29.83-153.62mW，TableIII却28.83-152.75mW；两处不混合或平均，应注明来源差异。",
+        "TableIII面积效率统一工艺、电压、频率和INT8，部分INT8/INT16结果来自其他精度投影；5nm宏追加192KBbuffer是作者比较模型，不是原宏实物的统一系统重测。",
+        "数值725例限定正整数与Fig13路由；负数、INT16拼接、邻居限制、溢出与sign extension不能由这个例子概括。RT token prune/LRES/EBB组合的准确性应分项验证。",
+        "芯片task能耗不含片外memory，不能推断DDR3/FPGA/host整平台收益；LLM是作者未来扩展方向，不把ViLBERT验证扩大为decode验证。"
+      ],
+      "visual_review": {
+        "dpi": 140,
+        "pages_actually_viewed": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "images_actually_viewed": [
+          "tmp/pdfs/round3_multcim/page-04.png",
+          "tmp/pdfs/round3_multcim/page-05.png",
+          "tmp/pdfs/round3_multcim/page-06.png",
+          "tmp/pdfs/round3_multcim/page-07.png",
+          "tmp/pdfs/round3_multcim/page-08.png",
+          "tmp/pdfs/round3_multcim/page-09.png",
+          "tmp/pdfs/round3_multcim/page-10.png"
+        ]
+      },
+      "new_independent_chip": false,
+      "evidence_upgrade_from": "research/round2_browser_reading_notes.json"
+    }
+  ],
+  "chapter_path": "reports/第三轮原版复核与机制补充.md",
+  "summary": {
+    "papers_read_in_full": 2,
+    "new_independent_chip_count": 0,
+    "ETCIM_pdf_pages": 14,
+    "MulTCIM_pdf_pages": 12,
+    "visual_pages_actually_viewed": 15
+  },
+  "download_manifest": "research/round3_recovered_browser_downloads.json",
+  "limits": "本次是正式论文技术/实验内容精读，未声称逐字校勘参考文献/作者简介，也未复现原RTL、工艺PPA或样片。"
+}

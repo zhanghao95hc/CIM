@@ -1,0 +1,329 @@
+{
+  "as_of": "2026-12-03",
+  "method": "user-authorized IEEE browser downloads locally recovered, identity-checked and archived; extracted complete technical text plus actual Poppler image inspection; PDF evidence takes precedence over older HTML typos",
+  "papers": [
+    {
+      "ieee_id": "11456066",
+      "doi": "10.1109/jssc.2026.3675444",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已阅读IEEE正式14页PDF中的完整技术正文PDF p1-12（Sections I-VI），核对Figs2-4/7-16及Tables I-IV；p13-14仅参考文献/简介浏览；关键原图160dpi实际查看，升级此前HTML证据",
+      "source_url": "https://ieeexplore.ieee.org/document/11456066/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+      "pdf_sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "pdf_page_count": 14,
+      "extracted_text_path": "research/extracted_fulltext/11456066.txt",
+      "locators": [
+        "PDF p2/Section II/Fig2: two16-kb PSUM macros, activation8-kb and weight8-kb buffer, chip hierarchy",
+        "PDF p3/Section II-A/Fig3: 8T cell feedback cut, precharge-free single-ended read, RWL/WWL nonoverlap and WBL setup before WWL fall",
+        "PDF p3-4/Section II-B/Figs4-5: bit-serial sign-magnitude activation, sign latch, shared weight, 8/12/16b PSUM and activation-bit gating",
+        "PDF p4-6/Section III/Figs6-8: compressed WS example16->15cycles, DLS16->8cycles, four activation candidates, 4x4 bitmap, current/next pointers, all-group window shifting",
+        "PDF p7-9/Section IV/Figs9-11/Tables I-III: 4bit shared exponent, overflow shifting, heterogeneous layer sensitivity and dense diffusion/LLM RPQ failures",
+        "PDF p9-10/Section V-A/B/Figs12-15: fabricated chip, voltage/frequency/power, macro-only energy, area/power breakdown and uninterrupted-I/O utilization comparison",
+        "PDF p11/Section V-C/Fig16: separate behavioral iso-throughput system; 32KB A&W local+32KB PSUM local+128KB shared; post-layout/synthesis/28nm SRAM compiler energy sources",
+        "PDF p12/Section V-D/TableIV/SectionVI: OP definition, macro/system boundaries, sparse latency numbers and conclusion"
+      ],
+      "architectures": [
+        "物理测试芯片为两个16-kb OS-CIM PSUM宏，8-kb activation buffer及8-kb weight buffer（合16-kb，2KiB）；旧HTML阶段写成各8KB/合16KB是bit/byte错误。Fig16行为仿真的32KB A&W局部、32KB PSUM局部及128KB共享容量另有定义，不能统一改小。",
+        "每宏16组，每组4x256bit PSUM行共享本地乘法/累加逻辑、DLS、RPQ和weight shifter；可配8/12/16b。8T单元在6T基础上控制反馈切断，RWL前半周期读，WWL后半周期写，非重叠且新WBL必须在WWL下降前稳定，不是任意独立地址的同时双端口。",
+        "激活符号先锁存，幅值逐bit参与与权重的乘法，送入补码累加；零幅值bit可跳过局部累加和回写，但不等于压缩整个输入token周期。",
+        "DLS以4x4 bitmap检查4个输出通道x4个embedding候选，current/next pointer低2bit选PSUM行、高2bit选激活；只传非零权重并FIFO读取。不同group独立前进依赖同时广播4个激活候选，需匹配权重和激活索引。所有group均越过首列才动态移窗，保护未完成工作。",
+        "RPQ每行共享4bit指数SExp，溢出时增加指数并把该行所有PSUM右移，未来权重按SExp与输入bit位置对齐；共享指数扩大动态范围，不能恢复已经截断的低位。算术乘加器精确不意味着带RPQ的整个函数逐位精确。"
+      ],
+      "metrics": [
+        "p9/Fig12：28nm，0.45-1.0V，33-574MHz，0.91-68mW；TableIV宏面积0.317mm2，不与660x580um die外框0.3828mm2混用。",
+        "p10/Fig14及p12/TableIV：INT8 ViT-Base/ImageNet1K，dense activation；macro20.9TOPS/W dense至137.2TOPS/W 2:16权重稀疏@0.45V；system6.7-40.2TOPS/W@8A8W。macro排除W&A buffer；system包含所有片上组件，排除片外traffic/testing harness。",
+        "p10/Fig14：multiplier+accumulator占macro面积63.5%/功率73.6%，SRAM及读写/WL驱动20%/11.3%，DLS+RPQ16.5%/15.1%。这不是只按bitcell面积就能估出的宏。",
+        "p5-6/Figs6-8教学映射原图：WS16cycles/48%util，compressedWS15cycles/72%util，DLS8cycles/~96%util；Fig8c在90%unstructured下含动态移窗约59%利用率、5x相对WS，不是100%。",
+        "p9/TableI dense ResNet34：INT8 baseline73.29、RPQ16b72.83。TableII dense ViT-small/base：INT8 79.96/84.85；16b attn+16b mlp79.95/84.84；12b attn+16b mlp78.77/83.92；全12b66.02/68.61。TableII原label不等于每条attention-score支路都可安全12b。",
+        "p9/TableIII dense DiT-XL/2 FID5K、Qwen2.5-1.5B及Llama3-1B WikiText2 ppl：INT8基线11.73/8.83/9.43；RPQ16attn16mlp12.03/8.83/9.54；全12b114.24/11.30/3822.48。FID/ppl均越低越好，不写任务准确率损失。",
+        "p10/Fig15：同peak macro吞吐，持续I/O streaming假设下util提升1.9-5.4x，latency改善1.3-3.6x；p12正文另一比较给2:4/75%unstructured/2:8/3:16/2:16延迟1.85/2.91/3.56/4.09/5.36x，保留各比较口径而不强行统一。",
+        "p11/Fig16是行为仿真，OS-CIM MAC156/135/112fJ对应24/16/12bit PSUM的post-layout模型；WS-CIM103fJ/24b来自文献，阵列/SRAM能量来自综合/编译器；大K部分形状OS相对WS-CIM最高约1.71x省能，小K时WS可更好。"
+      ],
+      "analysis": [
+        "低位丢失作用于同一行所有PSUM，一个异常累加会量化同排其他输出。自设无符号4bit例[15,3]+[1,0]触发右移，得到mantissa[8,1],exp1，重建[16,2]而精确值[16,3]；它仅说明共享缩放的损失，不声称原RTL采用该无符号格式。",
+        "相同稀疏度可有不同最慢组：4组每组8槽，总16非零；均衡[4,4,4,4]理想4轮，失衡[8,4,2,2]需8轮。真实还需4候选可达性、bit串行、load/shift和索引依赖，不能只用总非零除并行度。",
+        "全12bit并非通用无精度损失：DiT FID114.24/11.73约9.739x，Llama ppl3822.48/9.43约405.353x；这些是质量指标比值，不是能效或准确率百分比。",
+        "共享指数在加法顺序改变时可能产生不同舍入路径，强相消分母接近0会令相对误差放大；应比较绝对误差、分位数、最终任务质量，不能仅看一次溢出后未超范围。"
+      ],
+      "caveats": [
+        "历史原始HTML阅读记录保持原状；本正式PDF优先更新OS-CIM buffer单位、system测量边界和RPQ模型结论；CICC10982878与JSSC11456066属同族版本，不增加独立芯片计数。",
+        "RPQ质量来自cycle-accurate软件模型及原量化/剪枝基线，不是所有模型在物理芯片上端到端运行或重新QAT；no extra fine-tuning不等于原模型完全没训练/校准。",
+        "SectionV-C模拟系统和V-A/B物理测试芯片不可混为同一容量/吞吐/能耗样本；TableIV Exact仅指MAC类型，不能掩盖RPQ截断。",
+        "文中Fig15/正文TableIV相关延迟数字的基准呈现并不完全相同，按定位并列保存；不从部分图反推新的统一测量。"
+      ],
+      "visual_review": {
+        "renderer": "Poppler pdftoppm",
+        "dpi": 160,
+        "actually_viewed_pdf_pages": [
+          2,
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "image_paths": [
+          "tmp/pdfs/round4_reuse/11456066/page-02.png",
+          "tmp/pdfs/round4_reuse/11456066/page-03.png",
+          "tmp/pdfs/round4_reuse/11456066/page-05.png",
+          "tmp/pdfs/round4_reuse/11456066/page-06.png",
+          "tmp/pdfs/round4_reuse/11456066/page-08.png",
+          "tmp/pdfs/round4_reuse/11456066/page-09.png",
+          "tmp/pdfs/round4_reuse/11456066/page-10.png",
+          "tmp/pdfs/round4_reuse/11456066/page-11.png",
+          "tmp/pdfs/round4_reuse/11456066/page-12.png"
+        ],
+        "crop_paths": [],
+        "scope": "实际查看所列原始页面及裁切，不声称对参考文献/作者简介逐字校勘；未复现原RTL或重测芯片。"
+      }
+    },
+    {
+      "ieee_id": "10454387",
+      "doi": "10.1109/isscc49657.2024.10454387",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已完整阅读IEEE正式3页PDF技术正文及参考文献，240dpi实际看p2全部Figs30.6.1-6/p3Fig30.6.7，裁切比较表和脚注；此前元数据/HTML证据升级为正式PDF",
+      "source_url": "https://ieeexplore.ieee.org/document/10454387/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/01_ISSCC/2024/03_系统与应用加速/2024_10454387_ieee.pdf",
+      "pdf_sha256": "6c1be4af2bf88dea9e436b3db7c7c4439eb299e2d9cf882219835b418a440624",
+      "pdf_page_count": 3,
+      "extracted_text_path": "research/extracted_fulltext/10454387.txt",
+      "locators": [
+        "PDF p1: complete technical text, Ara-derived RISC-V vector architecture, DBPM, FP support, queues and custom instructions",
+        "PDF p2/Fig30.6.1: CPU implemented in FPGA versus vector coprocessor on chip, four lanes and instruction/memory interfaces",
+        "PDF p2/Fig30.6.2: 8T bitcell, two CIM rows/inverter shifting, staggered partial products and copy/compute waveform",
+        "PDF p2/Fig30.6.3: copy/keep/multiply/add/writeback phases, accessible VRF timing, post-layout PPA footnote and11.4% overhead",
+        "PDF p2/Fig30.6.4: dependence/bank arbitration and extensions vfmaccm8/vmaccm4",
+        "PDF p2/Figs30.6.5-6: matrix-size measured OP/cycle/efficiency, technology normalization and CPU power exclusion",
+        "PDF p3/Fig30.6.7: die2x2mm2, 250MHz1V summary, 4 lanes x8banks x4kb"
+      ],
+      "architectures": [
+        "标量CPU在FPGA，片上是基于Ara的RISC-V vector coprocessor；4lane每lane8bank x4Kb，合128kb=16KiB VRF；物理向量寄存器4Kb=512B，可装512INT8或64double元素。不是每bank4KB。",
+        "保留foundry8T 1R1W VRF位对齐数据布局，增加两CIM行和时钟反相器移位；操作数反向复制后与另一个保持值按位相与，双速DBPM把相邻部分积列错位合并，一轮INT8乘法4cycles。FP16尾数10bit需5cycles，指数/对齐/累加在near-memory逻辑，非全部浮点路径在bitcell内完成。",
+        "MEM/CIM/ARITH三个队列在无数据依赖及端口冲突时并行。CIM具写优先，load可被stall，slide需等可读窗口；原ALU/FPU承接其他算术，不是每条RVV指令都直接在CIM执行。",
+        "vfmaccm8处理8个MVM块，需要连续8个VRF向量预装；vmaccm4把8bit乘法与32bit累加融合。标准ISA/商用编译器兼容性与自定义扩展的代码生成、预装和寄存器生存期要分开评价。"
+      ],
+      "metrics": [
+        "Fig30.6.7/Fig30.6.6：TSMC65nm，1V，4mm2，nominal250MHz，INT8/FP16峰值31.8/25.3G(F)OPS、289.13/230.10G(F)OPS/W、7.95/6.33G(F)OPS/mm2；289.13GOPS/W=0.28913TOPS/W。",
+        "p1称macro在test phase达到500MHz，Fig30.6.3也写at least500MHz；同段~3GHz为65nm nominal下理论timing limit推算。与整coprocessor250MHz汇总表不同，不能称整芯片实测3GHz或峰值表使用500MHz。",
+        "p1及Fig30.6.3：INT8/BF16 MAC合copy/keep/mul/add/writeback8cycles，FP16mul路径9cycles；可重叠时macro ideal16/32/25.6bit/cycle分别INT8/BF16/FP16，系统text512bit results/cycle为另一个聚合口径。",
+        "Fig30.6.5大矩阵约2xINT8/3.1xFP16吞吐；小矩阵基线bank/指令受限时12.7/8.9x，自定义扩展33.9/30x，不能对全部矩阵统一套用最大倍率。Fig30.6.5脚注明确本设计不计CPU功耗。",
+        "11.4%为vector processor面积增量，其中37%来自VRF、55%near-memory adders/control、8%vector sequencer；不能写VRF占总芯片37%或额外面积37%。Fig30.6.3单操作PPA为post-layout TT25C SPICE，不等同全部实测。"
+      ],
+      "analysis": [
+        "将31.8GOPS除289.13GOPS/W得到约109.985mW；FP16 25.3/230.10约109.952mW。两者与coprocessor级边界相容，但不能补入未计CPU/DRAM的整机功率。",
+        "若单发射每输出需要load+address+MAC三条指令，则即使MAC阵列无限快，发射约束仍可能限制为每3条才1次MAC；块扩展是摊薄指令与复用A，不是消除8向量预装及RAW依赖。",
+        "等技术归一化后与CPU/GPU比较不等于同工艺实测。图中power归一化使用power of tech2或tech，另有CPU整系统与coprocessor边界差异，不能作为可购买机器的服务端排名。"
+      ],
+      "caveats": [
+        "正文~20FLOPS/W的局部表述疑缺前缀，未擅自改成GFLOPS/W，也未作为定量结论；优先采用Figs30.6.5-7明示G单位。",
+        "仅3页digest，未提供完整自定义指令编译器和端到端软件栈实现细节、全部异常浮点语义、CPU/外存能量，不能从commercial compiler兼容性推断无需程序修改即可得到全部扩展收益。"
+      ],
+      "visual_review": {
+        "renderer": "Poppler pdftoppm",
+        "dpi": 240,
+        "actually_viewed_pdf_pages": [
+          2,
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/round4_reuse/10454387/page-2.png",
+          "tmp/pdfs/round4_reuse/10454387/page-3.png"
+        ],
+        "crop_paths": [
+          "tmp/pdfs/round4_reuse/10454387/fig30_6_6.png"
+        ],
+        "scope": "实际查看所列原始页面及裁切，不声称对参考文献/作者简介逐字校勘；未复现原RTL或重测芯片。"
+      }
+    },
+    {
+      "ieee_id": "10529063",
+      "doi": "10.1109/cicc60959.2024.10529063",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已完整阅读IEEE正式2页PDF全文；240dpi实际查看p1正文/die及p2Figs1-6，裁切Fig6比较表与全部脚注；不是讲稿或议程",
+      "source_url": "https://ieeexplore.ieee.org/document/10529063/",
+      "source_type": "recovered_local_ieee_browser_download",
+      "local_pdf_path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10529063_ieee.pdf",
+      "pdf_sha256": "85a88d50f64cac15928fe990958de6211d82019fe8aa117e63a22b5a40145ca6",
+      "pdf_page_count": 2,
+      "extracted_text_path": "research/extracted_fulltext/10529063.txt",
+      "locators": [
+        "PDF p1 full technical text and die micrograph: four engines, inter-operator pipeline, SC format, GCN/ViG measured results",
+        "PDF p2/Figs1-2: static/dynamic x dense/sparse taxonomy and hybrid Digital CIM/Digital PE architecture",
+        "PDF p2/Fig3: 64bit VLIW four16bit slots, NOP/LOAD/EXEC/STORE, offchip destination4, Req/Addr/Ack, unified memory pool",
+        "PDF p2/Fig4: SC rearrangement, independently decoded subarrays, four1024x128bit macros and reconfigurable accumulation, transistor denominators",
+        "PDF p2/Fig5: output-stationary8x8 systolic engine, nonlinear/topK, SIMD8x16 and bank-conflict crossbar",
+        "PDF p2/Fig6: TOP-5 classification labels, offchip-excluded latency footnote, scalar/sparse/dense energy and per-engine clock conditions"
+      ],
+      "architectures": [
+        "四类TE：静态dense FWMM用single-address DCIM512x256b；静态稀疏SpFWMM用4个multi-address DCIM1024x128b；动态dense FFMM用8x8 OS systolic array；动态稀疏SpFFMM用SIMD8x16+crossbar。整机含数字PE，不将全部计算叫CIM。",
+        "64bit VLIW含4个16bit TE slot，opcode/source/destination配置并行或pipeline；NoC master/slave Req/Addr/Ack允许直接路由到array或localbuffer，localbuffer可共享成统一池，source/dest编码4明确保留offchip接口。off-chip-less指减少相邻operator物化往返。",
+        "SC格式在相同列内允许非零跨group重排，不同列不允许；携带列索引匹配各subarray不同地址权重。稀疏macro每子阵列128个6T cells扩大存算比到128，dense为16；四macro按特征长度1024/2048/4096组合且有重配置累加。",
+        "SpFFMM稀疏邻接切片分配bank，crossbar匹配feature数据以避免冲突；FFMM含piecewise-linear非线性和FIFO/comparator TopK。ViG图上softmax replaced by TopK是所用模型语义，不能对任意Transformer静默替换。"
+      ],
+      "metrics": [
+        "Fig6：22nm，die5.10mm2，片上buffer506KB，overall0.76-0.92V/75-152MHz/17.13-48.27mW；denseINT8 system4.52TOPS/W@0.8V121MHz，1OP为一次乘或加。",
+        "Fig6：ImageNet PyramidViG-Ti91.672%、ViT-B/16 94.282%、ResNet50 90.890%均明确TOP-5；相对FP32的AccuracyLoss字段2.702/3.228/1.968原标%。GCN PubMed76.0%，原loss1.0。不能把前三项写top1。",
+        "Fig6 model latencies147.96/1374.57/334.54/3.13ms，脚注明确排除offchip memory accesses。GCN PubMed0.09mJ/inference、SpFFMM0.30nJ/Gather为特定任务单位，不是任意ViT每次推理能量。",
+        "Fig4多地址相对单地址Cora/CiteSeer/PubMed速度2.47/2.09/3.31x，正文平均2.62；Fig5避冲突cycle减少69.75/65.55/56.17%，正文平均2.83x。Fig3多发射ViG四stage平均1.22x，NoC/统一池使ViG能效提高31.26%。",
+        "Fig4 decoder开销为全DCIM晶体管数1.98%，或peripheral晶体管数38.82%；peripheral占全macro5.10%。不是宏面积或功率增量1.98%。",
+        "Fig6 per-engine峰值脚注FWMM4.30TOPS/W@0.76V261MHz，FFMM5.42@0.8V156MHz，SpFWMM3.72-31.42@0.76V260MHz，SpFFMM3.80-47.57@0.76V105MHz且高点92%稀疏。与overall75-152MHz不同口径，原样保留，不拼同一整机运行点。"
+      ],
+      "analysis": [
+        "31.26%能效增加对应固定工作能量比例1/1.3126=0.761847，约23.815%能量减少，不是31.26%能量减少。",
+        "以506KiB作纯教学容量上界：一份1024x1024 INT8中间张量1024KiB，即使全池无其他占用也放不下；真实还需weights/input/output/metadata/live tensors与局部寻址约束。图的NoC共享没有把有限SRAM变成无限容量。",
+        "69.75%cycle减少对应1/(1-.6975)=3.3058x，不应把百分数当倍速；动态图数据匹配收益和多发射/NoC收益基准不同，不能2.62*2.83*1.22直接当整模型加速。",
+        "流水稳态周期下界max(各TE服务时间,各cut传输量/带宽)，冷启动仍有填充/排空/外存载入；局部减少buffer或offchip访问不保证四个TE同时满载。"
+      ],
+      "caveats": [
+        "Fig6 top模型延迟有明确offchip-excluded脚注，故不把0.09mJ/inference宣称含DDR/host的端到端整机。短文没有给完整外存功率计量，能量分母需保留片上评估边界。",
+        "正文称die+summary为Fig7，但实际2页PDF是p1无号die图和p2Figs1-6；本记录按实际页与Fig6定位，不虚构第3页或第7图表。",
+        "Fig6 overall频率与per-engine脚注频率差异未在2页解释；不补写未知时钟域/PLL机制。与FP32 GCN基线比较包含精度差异，不把归一化数当同精度实测。"
+      ],
+      "visual_review": {
+        "renderer": "Poppler pdftoppm",
+        "dpi": 240,
+        "actually_viewed_pdf_pages": [
+          1,
+          2
+        ],
+        "image_paths": [
+          "tmp/pdfs/round4_reuse/10529063/page-1.png",
+          "tmp/pdfs/round4_reuse/10529063/page-2.png"
+        ],
+        "crop_paths": [
+          "tmp/pdfs/round4_reuse/10529063/fig6.png"
+        ],
+        "scope": "实际查看所列原始页面及裁切，不声称对参考文献/作者简介逐字校勘；未复现原RTL或重测芯片。"
+      }
+    }
+  ],
+  "teaching_calculations": [
+    {
+      "name": "OS物理SRAM单位",
+      "source": "formal p2/Fig2",
+      "expression": "2*16*1024/8, 2*8*1024/8",
+      "outputs": {
+        "psum_bytes": 4096,
+        "buffers_bytes": 2048
+      },
+      "classification": "unit_conversion_not_new_measurement"
+    },
+    {
+      "name": "OS同排缩放教学例",
+      "source": "self_defined_unsigned_four_bit",
+      "inputs": {
+        "psum": [
+          15,
+          3
+        ],
+        "delta": [
+          1,
+          0
+        ],
+        "max": 15
+      },
+      "outputs": {
+        "exact": [
+          16,
+          3
+        ],
+        "mantissa": [
+          8,
+          1
+        ],
+        "exponent": 1,
+        "reconstructed": [
+          16,
+          2
+        ],
+        "error": [
+          0,
+          -1
+        ]
+      },
+      "classification": "teaching_not_original_experiment"
+    },
+    {
+      "name": "DLS分组负载教学例",
+      "inputs": {
+        "total_slots": 32,
+        "balanced": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "imbalanced": [
+          8,
+          4,
+          2,
+          2
+        ]
+      },
+      "outputs": {
+        "nonzeros": 16,
+        "sparsity": 0.5,
+        "ideal_balanced_cycles": 4,
+        "ideal_imbalanced_cycles": 8
+      },
+      "classification": "teaching_unit_service_not_original_cycles"
+    },
+    {
+      "name": "RPQ任务质量原表派生",
+      "source": "OS p9/TableIII",
+      "expression": "114.24/11.73, 3822.48/9.43",
+      "outputs": {
+        "dit_fid_ratio": 9.739130434782608,
+        "llama_ppl_ratio": 405.35312831389183
+      },
+      "classification": "derived_ratio_not_accuracy_percent"
+    },
+    {
+      "name": "Vecim单位及功率一致性",
+      "source": "Figs30.6.6-7",
+      "outputs": {
+        "vrf_bytes": 16384.0,
+        "int8_Tops_per_W": 0.28913,
+        "int8_derived_mW": 109.98512779718467,
+        "fp16_derived_mW": 109.95219469795742
+      },
+      "classification": "dimensional_conversion_not_whole_system_power"
+    },
+    {
+      "name": "Quartet能效与能耗",
+      "source": "p1 NoC improvement31.26%",
+      "expression": "1-1/(1+.3126)",
+      "outputs": {
+        "energy_reduction": 0.23815328355934784
+      },
+      "classification": "fixed_work_derived_not_new_measurement"
+    },
+    {
+      "name": "Quartet容量反例",
+      "source": "self_defined_int8_tensor; Fig6 buffer506KB interpreted as KiB for generous upper bound",
+      "outputs": {
+        "tensor_bytes": 1048576,
+        "upper_bound_bytes": 518144,
+        "capacity_ratio": 0.494140625
+      },
+      "classification": "teaching_not_source_workload"
+    },
+    {
+      "name": "Quartet周期减少与速度",
+      "source": "Fig5 Cora69.75%",
+      "expression": "1/(1-.6975)",
+      "outputs": {
+        "speedup": 3.3057851239669422
+      },
+      "classification": "derived_not_full_model_speedup"
+    }
+  ]
+}

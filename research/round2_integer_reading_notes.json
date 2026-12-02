@@ -1,0 +1,189 @@
+{
+  "as_of": "2026-12-02",
+  "full_text_review_count": 0,
+  "papers": [
+    {
+      "ieee_id": "9373949",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx7/4/9466892/09373949.pdf?arnumber=9373949",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://sites.google.com/view/mslab/publications",
+          "result": "KAIST作者组网页Colonnade条目PAPER仅指IEEE，没有公开稿文件"
+        },
+        {
+          "url": "https://pure.kaist.ac.kr/en/publications/colonnade-a-reconfigurable-sram-based-digital-bit-serial-compute-/",
+          "result": "机构门户只给DOI和引用，无公开附件"
+        }
+      ]
+    },
+    {
+      "ieee_id": "9830438",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx7/9830116/9830138/09830438.pdf?arnumber=9830438",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": []
+    },
+    {
+      "ieee_id": "10529046",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx7/10528947/10528954/10529046.pdf?arnumber=10529046",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm",
+          "result": "北大机构新闻介绍技术，未给原论文PDF"
+        }
+      ]
+    },
+    {
+      "ieee_id": "10684274",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx8/8011414/10359146/10684274.pdf?arnumber=10684274",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://ir.pku.edu.cn/handle/20.500.11897/725092",
+          "result": "前轮直接HTTP握手超时，机构句柄不是已取得全文，本轮未重复同一路径"
+        }
+      ]
+    },
+    {
+      "ieee_id": "10631443",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx8/10631290/10631310/10631443.pdf?arnumber=10631443",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://researchportal.hkust.edu.hk/en/publications/etcim-an-error-tolerant-digital-cim-processor-with-redundancy-fre-2/",
+          "result": "机构门户仅摘要、DOI及引用，无公开附件"
+        }
+      ]
+    },
+    {
+      "ieee_id": "10982870",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "https://ieeexplore.ieee.org/document/10982870/",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 429: Too Many Requests",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://www.ieee-cicc.org/wp-content/uploads/2025/04/CICC-2025-Program-4-8-25.pdf",
+          "result": "官方会议程序仅列标题、作者、报告时间，不是论文正文"
+        }
+      ]
+    },
+    {
+      "ieee_id": "10983358",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx8/10982532/10982698/10983358.pdf?arnumber=10983358",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://web.ee.tsinghua.edu.cn/lixueqing/zh_CN/lwcg/2036/content/11313.htm",
+          "result": "清华作者页列论文标题与作者，无PDF附件"
+        },
+        {
+          "url": "https://nics.ee.tsinghua.edu.cn/people/Xueqing/",
+          "result": "作者主页与研究组发表列表没有提供该文的公开PDF下载"
+        },
+        {
+          "url": "https://icacworkshop.cn/icac2025_programbook.pdf",
+          "result": "搜索曾列同题海报摘要，实际GET返回HTTP404，未取得文件；不能当论文全文"
+        }
+      ]
+    },
+    {
+      "ieee_id": "11007640",
+      "full_text_read": false,
+      "reading_level": "本轮未取得正文；只作来源可用性审计，不算全文精读",
+      "source_url": "http://xplorestaging.ieee.org/ielx8/4/11368630/11007640.pdf?arnumber=11007640",
+      "locators": [],
+      "architectures": [],
+      "metrics": [],
+      "analysis": [
+        "作者/机构来源、预印本检索及开放索引没有找到身份一致且可正常下载的正规全文。"
+      ],
+      "caveats": [
+        "HTTP Error 418: Unknown Code",
+        "没有阅读全文，因此不新增电路原理、论文图号、测试条件或精度结论。"
+      ],
+      "source_checks": [
+        {
+          "url": "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+          "result": "机构仓储只有Browzine/DOI入口，无公开附件"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-12-02",
+  "scope": "第三轮系统论文正规公开原稿检索；不含主代理会员浏览器后续下载",
+  "papers": [],
+  "summary": {
+    "target_count": 6,
+    "new_pdfs_downloaded": 0,
+    "new_pdfs_read_in_full": 0,
+    "new_pdfs_rendered": 0
+  },
+  "not_read": [
+    {
+      "ieee_id": "9931922",
+      "full_text_read": false,
+      "reading_level": "本轮仅出版身份/摘要与正规公开附件检索，未获得全文",
+      "source_url": "https://repository.hkust.edu.hk/ir/Record/1783.1-127213",
+      "reason": "本轮新增检查HKUST机构存档、FACT Lab条目和作者Fengbin Tu目录：身份、12页与58(6)1798-1809一致，未提供可取得的稿件附件。新查OpenAlex标记closed且两个位置均无pdf_url。正规索引提供的出版社直接PDF链接做一次无凭证公开请求，返回HTTP418；未取得PDF字节，不重试同URL。"
+    },
+    {
+      "ieee_id": "11074939",
+      "full_text_read": false,
+      "reading_level": "本轮仅出版身份/摘要与正规公开附件检索，未获得全文",
+      "source_url": "https://computer-arch-dev.hkust.edu.hk/publication/vlsi25-llmcim/",
+      "reason": "本轮新增检查HKUST作者组专用条目，实际跟随PDF按钮后指向IEEE document/11074939，未发现站内作者PDF。HKUST Research Portal的Access to Document仅DOI，没有稿件附件；未将摘要或IEEE索引片段计作全文。"
+    },
+    {
+      "ieee_id": "10982870",
+      "full_text_read": false,
+      "reading_level": "本轮仅出版身份/摘要与正规公开附件检索，未获得全文",
+      "source_url": "https://doi.org/10.1109/CICC63670.2025.10982870",
+      "reason": "本轮按完整题名、Bo Liu/Xingyu Xu/Hao Cai/Xin Si作者及Southeast University检索，未发现正规作者或机构全文附件。新查OpenAlex仅出版社DOI位置，closed、无pdf_url；官方会议议程和目录可核对身份但不是3页论文，均未归档为原文。"
+    },
+    {
+      "ieee_id": "11509467",
+      "full_text_read": false,
+      "reading_level": "本轮仅机构摘要/出版元数据及搜索可见Introduction片段，未获得全文",
+      "source_url": "https://researchportal.hkust.edu.hk/en/publications/dsup2supcim-a-28nm-533-tflopsw-decoding-digital-cim-macro-for-eff/",
+      "reason": "本轮新增HKUST Research Portal明确记录作者、4页和DOI，但Access to Document仅DOI，无公开稿附件。Fengbin Tu目录亦只链接IEEE。搜索引擎可见xplorestaging的摘要与Introduction片段；未读取完整正文，不计全文。未重复访问前轮已无附件的cicc26-d2cim作者目录，也未对已失败IEEE下载URL重新请求。"
+    },
+    {
+      "ieee_id": "11655557",
+      "full_text_read": false,
+      "reading_level": "本轮仅出版身份/摘要与正规公开附件检索，未获得全文",
+      "source_url": "https://sscs.ieee.org/tag/memory-partition/",
+      "reason": "本轮检索完整题名、DOI及作者Jiaqi Zhou/Tianyu Jia，新增正规IEEE SSCS出版摘要记录，无公开论文附件。搜索结果仍指向前轮已核查的PACIFIC作者目录与同一CSV，未重复打开/克隆；arXiv命中的同名异常检测或强化学习工作身份不同，不取作芯片论文。"
+    },
+    {
+      "ieee_id": "10529063",
+      "full_text_read": false,
+      "reading_level": "本轮仅出版身份/摘要与正规公开附件检索，未获得全文",
+      "source_url": "https://doi.org/10.1109/CICC60959.2024.10529063",
+      "reason": "本轮完整题名与Yikan Qiu/Yufei Ma检索未找到作者/机构完整PDF，主要仍返回官方议程、出版目录和前轮已无附件的作者CSV；未重复下载议程或重查同目录。另见同名TCSI期刊题名，尚无正规公开全文，未作为本CICC两页原文替代或计入阅读。"
+    }
+  ],
+  "boundary": "没有把摘要、Introduction片段、作者CV、讲稿、会议议程、目录或其他同名论文列为全文精读。当前失败仅表示本轮路径未成功，不证明账户无权限或所有公开副本不存在。",
+  "technical_claims_added": false,
+  "download_attempt_evidence": "tmp/round3_system_source_audit.json"
+}

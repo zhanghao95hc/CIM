@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-12-02",
+  "method": "用户本轮重新登录后，主代理在IEEE会员HTML页面读取D2CIM完整Sections I–V及测量讨论，另成功下载并视觉核对原Fig9。Fig10保存未完成，正式PDF两次请求后未检出，不能计作PDF已归档。",
+  "papers": [
+    {
+      "ieee_id": "11509467",
+      "doi": "10.1109/CICC65509.2026.11509467",
+      "full_text_read": true,
+      "reviewed": true,
+      "reading_level": "本轮已读IEEE HTML完整技术与测量正文Sections I–V，并保存/查看测量原图Fig9；正式PDF仍未取得",
+      "source_url": "https://ieeexplore.ieee.org/document/11509467/",
+      "locators": ["Sections I–II：三类解码挑战、AT/ACC架构", "Section III-A / Fig5：LoRA与KV路径调度", "Section III-B / Fig6：row-wise存储与双方向FP8 alignment", "Section III-C / Fig7–8：tiling顺序与OD-SFU", "Section IV / 原Fig9：测量表与单层DeepSeek V3模型评估"],
+      "architectures": [
+        "28nm D2CIM含8个64×512 SRAM bank、NOR数字乘法、AT、512个ACC、OD-SFU、FP alignment scheduler；双WL SRAM允许两权重向量并行读出，权重以bit-serial表示。",
+        "AT路径并行归约512个8b乘积，输出25b；ACC路径以4b广播输入逐周期累积512路PSUM，最大21b而仅保留高16b，再做INT-to-FP，明确存在内部截断。",
+        "LoRA模式采用ACC→AT，KV模式Q×CKV^T→SoftMax→P×CKV采用AT→ACC；这是两个方向的数据通路复用，不等同主机免费转置任意张量。",
+        "CKV按行最大指数预对齐，存8b尾数；AT按输入指数加行最大权重指数动态对齐，ACC依Esum做迭代后对齐。相同尾数矩阵沿正交方向复用，仍需指数调度与有限位宽管理。",
+        "固定CKV tile并循环Q tile以减少重新加载；OD-SFU将超过阈值的score记录后批量rescale，最后全局normalization。阈值减少频繁在线max更新/缩放，不是免除overflow与延迟项恢复。"
+      ],
+      "metrics": [
+        "正文0.6–0.9V、100–600MHz；FP8 VMM最高53.3TFLOPS/W@0.65V，最高2.29TFLOPS/mm²@0.9V，不同运行点。正文复合LoRA-MM与KV-MM均列30.42TFLOPS/W；缺Fig10/PDF，暂不把两个相同数扩成已独立核实的不同细分工作点。",
+        "原Fig9表给257Kb、FP8吞吐0.25TFLOPS、FP8 VMM能效18.2–53.3。吞吐脚注使用0.9V500MHz，能效脚注为扫电压/100MHz；表另给without-SFU条件，需按对应星号解释，不能将53.3当包括所有非线性与外存的系统能效。",
+        "正文明确DeepSeek V3为one-layer估计；Fig9每token能量prefill12.38μJ、decode10.33μJ，不能写成完整671B模型全层实物端到端结果。外存能量边界和模型token/批大小细节尚未充分得到。",
+        "Fig9六个比较对象的prefill/decode分别为9.13/53.84、8.78/51.91、9.18/54.15、7.91/35.02、11.57/51.20、10.82/32.92μJ/token；overall行2.77/2.67/2.79/1.89/2.76/1.93可按两阶段能量相加后比本稿22.71复算。不能据此推断任意prompt/生成长度都有该overall改善。",
+        "正文所称98.5% rescaling可避免、token128–2048计算减少>70%、KV加载参数8×及attention能量3.2×为对应设计/数据流评估条件；无完整图表脚注时不能认作全部系统硅测。"
+      ],
+      "analysis": [
+        "理想行缩放推导：令CKV=C=D M，D为行指数对应的2次幂对角矩阵。则qC^T=(qM^T)D，pC=(pD)M；score侧D必须施于SoftMax前，不能跨过SoftMax交换。若实际C=C0+E、C0=DM，则score误差qE^T，固定p时context局部误差pE；完整attention中p=softmax(qC^T)、p0=softmax(qC0^T)，有Y-Y0=(p-p0)C0+pE，另有概率变化项。这是通用代数，不是重建原电路的逐位规格。",
+        "按原图每阶段能量作条件推导，与表中[6]比较，prefill本稿多1.56μJ/token而decode少22.59。总能量占优需N_decode/N_prefill>1.56/22.59≈0.0691。真实评估要按prompt、生成token、层数和通信重新计量，不能直接照用等权相加的overall表。",
+        "延后SoftMax rescale必须保持归一化分母与输出加权和在同一尺度，并能恢复被延后的项；最终一次除法不能自动修复中间overflow、被丢弃项或有限位宽误差。"
+      ],
+      "caveats": [
+        "FP8的E4M3/E5M2等细分、舍入、异常值和保留窗口边界仍待正式PDF/原Fig6核对，不默认完整IEEE浮点一致性。",
+        "<1.35% MAC accuracy loss、11.47×数值精度改善、1.17×computing accuracy使用不同表述与基准，不能把1.17×改写成任务accuracy增加17个百分点。",
+        "正文提到FlashMLA/LoRA，模型分解的具体张量维度需按论文定义核对；不把所有MLA称为通用LoRA微调训练。",
+        "正式Fig9 EE曲线和表值存在尚待PDF核对的细节，保留表/正文声明53.3及明确运行点，不从图读近似值另造更高峰值。"
+      ],
+      "figures_reviewed": [
+        {"figure": "Fig9", "path": "research/primary_browser/11509467_fig9.gif", "source_url": "https://ieeexplore.ieee.org/mediastore/IEEE/content/media/11509458/11509459/11509467/chen9-p4-chen-large.gif"}
+      ]
+    }
+  ]
+}

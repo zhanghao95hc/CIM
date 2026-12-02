@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-12-02",
+  "reviewer": "independent report_audit sub-agent",
+  "target": "D:/Document/CodexProject/DCIM/output/pdf/SRAM_DCIM_2020-2026_原文深化技术报告.pdf",
+  "target_bytes": 825478,
+  "target_pages": 123,
+  "sha256": "a849f6a6fb426f6da57ef66ce0e01897c387eca15b7c72e4d635104d488ac346",
+  "version_control": "Waited for root ready message for the rebuilt 123-page version. Independently checked file SHA-256 before high-resolution review; did not inspect the earlier 120-page PDF as the final artifact.",
+  "tools": {
+    "python": "D:/Document/CodexProject/DCIM/.venv/Scripts/python.exe",
+    "rendering": "Poppler pdftoppm",
+    "image_composition": "Pillow",
+    "text_structure": "pypdf"
+  },
+  "method": {
+    "all_page_thumbnail_review": "Rendered all 123 pages with pdftoppm -scale-to 360 -png and visually inspected five contact sheets. This checks gross blank pages, page flow, table extent and clipping, not body-text proofreading at thumbnail scale.",
+    "detailed_sample_review": "Rendered 20 selected pages at 110 dpi and visually inspected the actual page PNGs for Chinese glyphs, formulas, tables, margins, cross-page table headers and footer clearance.",
+    "text_map": "Extracted page text once to a local page-text map; all 123 pages have text, minimum 174 extracted characters. This is a structural check and does not replace visual inspection.",
+    "limitations": "Not a word-by-word proofread of every page. No automatic text bounding-box audit was run. Scientific source correctness and current download state are handled by separate source and library checks."
+  },
+  "contact_sheets": [
+    {"pages": "1-30", "image": "tmp/pdfs/final_independent_review/contact_001_030.png", "observation": "Cover, overview, technical principles, floating-point chapter and start of detailed case chapter remain inside page margins; no missing or blank page observed."},
+    {"pages": "31-60", "image": "tmp/pdfs/final_independent_review/contact_031_060.png", "observation": "Detailed cases, comparability tables and transition to per-paper analysis render consistently; no gross table overflow or footer collision observed."},
+    {"pages": "61-90", "image": "tmp/pdfs/final_independent_review/contact_061_090.png", "observation": "Per-paper headings, bullet notes and source links continue normally; no gross clipping or missing page observed."},
+    {"pages": "91-120", "image": "tmp/pdfs/final_independent_review/contact_091_120.png", "observation": "Later paper entries, scope section and download ledger tables render normally; repeated ledger table headers are visible."},
+    {"pages": "121-123", "image": "tmp/pdfs/final_independent_review/contact_121_123.png", "observation": "Ledger concludes with three final rows on page 123; remaining page area is naturally empty after the final table."}
+  ],
+  "detailed_pages": [
+    {"page": 1, "image": "tmp/pdfs/final_independent_review/review_1.png", "focus": "Cover title, date, 73-record/6-PDF/22-review/16-HTML status and footer", "result": "Readable Chinese text and coherent hierarchy; no glyph substitution, clipping or overlap observed."},
+    {"page": 8, "image": "tmp/pdfs/final_independent_review/review_8.png", "focus": "Dense original-source comparison table", "result": "Four-column table wraps within cells and remains inside margins. Footnote lead continues onto the next page; no content cut off."},
+    {"page": 14, "image": "tmp/pdfs/final_independent_review/review_14.png", "focus": "Technical-principle chapter opening, data-path diagram and integer formulas", "result": "Chinese headings, arrows, multiplication and summation symbols are visible; formula notation is plain text and readable."},
+    {"page": 15, "image": "tmp/pdfs/final_independent_review/review_15.png", "focus": "Signed bit-serial and zero-point formulas; execution-organization table", "result": "Equations remain within lines, example values are visible, table cells do not overlap."},
+    {"page": 18, "image": "tmp/pdfs/final_independent_review/review_18.png", "focus": "Floating-point accuracy contract and alignment example", "result": "Delta, exponent notation and prose remain readable; no missing glyph boxes observed."},
+    {"page": 19, "image": "tmp/pdfs/final_independent_review/review_19.png", "focus": "Approximation taxonomy table and timing/bandwidth formulas", "result": "Table and long task-time expression fit within page width; bottom paragraph retains footer clearance."},
+    {"page": 24, "image": "tmp/pdfs/final_independent_review/review_24.png", "focus": "Floating-point numeric-path chapter opening and stage table", "result": "Source links, float equations and six-row stage table render correctly; no clipping observed."},
+    {"page": 27, "image": "tmp/pdfs/final_independent_review/review_27.png", "focus": "Error bounds, cancellation example, evaluation table and training dependencies", "result": "Powers and multiplication symbols are visible; table and subsequent headings retain expected spacing."},
+    {"page": 29, "image": "tmp/pdfs/final_independent_review/review_29.png", "focus": "Original-source technical-case chapter opening and optimization table", "result": "Opening table, source links, section hierarchy and text all remain within margins."},
+    {"page": 30, "image": "tmp/pdfs/final_independent_review/review_30.png", "focus": "POSIT formula and OR example, transpose macro and MX section start", "result": "Exponent syntax, XOR/AND/OR terms and binary examples are legible; no formula clipping or font boxes observed."},
+    {"page": 31, "image": "tmp/pdfs/final_independent_review/review_31.png", "focus": "TCL timing case, Intel zero-point equation and OS case start", "result": "Counting example, zero-point expansion and timing prose render correctly; OS heading stays with its opening paragraph."},
+    {"page": 32, "image": "tmp/pdfs/final_independent_review/review_32.png", "focus": "RPQ example and system-case subsections", "result": "RPQ values, source hyperlinks and subsection headings are readable; no footer overlap."},
+    {"page": 33, "image": "tmp/pdfs/final_independent_review/review_33.png", "focus": "Denim/full-datapath caveats and advanced-process examples", "result": "The <2^-30 discussion and AIM sensing caveat are visible; final experiment paragraphs fit normally."},
+    {"page": 34, "image": "tmp/pdfs/final_independent_review/review_34.png", "focus": "Comparability chapter and research-family mapping table", "result": "Four-column table fits the printable area; long DOI strings wrap within cells."},
+    {"page": 35, "image": "tmp/pdfs/final_independent_review/review_35.png", "focus": "Continuation of research-family table and start of DIMCA table", "result": "Repeated header appears on continued table; row borders and text remain aligned."},
+    {"page": 40, "image": "tmp/pdfs/final_independent_review/review_40.png", "focus": "Per-paper analysis opening and long English paper titles", "result": "Multi-line titles and current/historical evidence labels render legibly with no overlap."},
+    {"page": 79, "image": "tmp/pdfs/final_independent_review/review_79.png", "focus": "Later per-paper entries and detailed PDF figure locators", "result": "Bullets, source links, author-version status and long locators wrap within the page."},
+    {"page": 116, "image": "tmp/pdfs/final_independent_review/review_116.png", "focus": "Download ledger introduction and six-file table", "result": "Counts, distinction between PDF and HTML, file table and pending-download section are readable; no row clipping."},
+    {"page": 117, "image": "tmp/pdfs/final_independent_review/review_117.png", "focus": "Dense pending-download ledger table", "result": "Long titles and state text wrap inside three columns; repeated header and cell borders render correctly."},
+    {"page": 123, "image": "tmp/pdfs/final_independent_review/review_123.png", "focus": "Final ledger rows and document ending", "result": "Last three rows and page number are visible; document ends naturally after the table."}
+  ],
+  "nonblocking_observations": [
+    {"pages": [13, 23], "observation": "Short continuation tails leave substantial whitespace before the next major chapter starts on a new page. These pages contain visible text (203 and 174 extracted characters respectively) and are not blank or clipped.", "repair_required": false},
+    {"pages": [8], "observation": "A footnote lead sentence sits at the end of the page, with its numbered explanations on the next page. This is a minor pagination choice, not a clipped-content defect.", "repair_required": false},
+    {"pages": [123], "observation": "The final table occupies only the upper page area because only three records remain.", "repair_required": false}
+  ],
+  "blocking_visual_issues": [],
+  "result": "passed_sampled_visual_review",
+  "result_zh": "全页缩略检查及20页重点视觉抽查通过；未见缺字黑框、内容裁切、表格越界或页脚重叠。未宣称123页逐字校勘。"
+}

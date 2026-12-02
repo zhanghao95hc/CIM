@@ -1,0 +1,156 @@
+{
+  "checked_at": "2026-12-02T16:57:43.084546+00:00",
+  "scope": "Only the nine root-assigned IEEE recent-conference IDs; download/acquisition only, no new full-text reading claims.",
+  "browser_attempts": [
+    {
+      "action": "createBrowserTab",
+      "browser": "iab",
+      "url": "https://ieeexplore.ieee.org/document/11409100/",
+      "visible": false,
+      "result": "Kernel state was reset after inactivity. This code was not executed.",
+      "network_download_request_initiated": false
+    },
+    {
+      "action": "createBrowserTab",
+      "browser": "iab",
+      "url": "https://ieeexplore.ieee.org/document/11409100/",
+      "visible": false,
+      "result": "Browser is not available: iab",
+      "tab_created": false,
+      "network_download_request_initiated": false
+    }
+  ],
+  "browser_access_status": "unavailable_to_subagent",
+  "browser_tabs_modified": [],
+  "browser_tabs_closed": [],
+  "root_or_other_agent_tabs_touched": false,
+  "download_requests_initiated": 0,
+  "confirmed_successful_downloads": 0,
+  "local_recovery_scan": {
+    "directory": "D:/Download",
+    "method": "existing scripts/recover_ieee_browser_downloads.py --dry-run --include-archived with --ieee-id repeated for exactly the nine IDs",
+    "candidate_files_inspected": 12,
+    "unverified_candidates_skipped": 12,
+    "manual_version_candidates": 0,
+    "verified_matches": 0,
+    "archived_files": 0,
+    "new_network_requests": 0,
+    "reason": "No local PDF passed DOI/title plus IEEE-original identity verification for any of the nine IDs at this scan."
+  },
+  "requests": [
+    {
+      "ieee_id": "11409100",
+      "title": "18.2 A 22nm 1.87ms/Frame Streaming Multi-Speaker ASR Accelerator Leveraging Contextual-Aware Redundancy Skipping with 2D-Writable Microscaling Compute-in-Memory and Similarity-Aware TCAM Design",
+      "doi": "10.1109/isscc49663.2026.11409100",
+      "source_url": "https://ieeexplore.ieee.org/document/11409100/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "11409034",
+      "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+      "doi": "10.1109/isscc49663.2026.11409034",
+      "source_url": "https://ieeexplore.ieee.org/document/11409034/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "11409281",
+      "title": "30.4 A 28nm 106.85TOPS/W and 77.68TFLOPS/W CIM Macro with Stage-Wise-Enabled Lossless Compressors Based on Sign-Bit-Embedded Transition-Counting-Lines for Edge-AI Devices",
+      "doi": "10.1109/isscc49663.2026.11409281",
+      "source_url": "https://ieeexplore.ieee.org/document/11409281/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "11409207",
+      "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+      "doi": "10.1109/isscc49663.2026.11409207",
+      "source_url": "https://ieeexplore.ieee.org/document/11409207/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "11074897",
+      "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+      "doi": "10.23919/vlsitechnologyandcir65189.2025.11074897",
+      "source_url": "https://ieeexplore.ieee.org/document/11074897/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "10904805",
+      "title": "14.7 NeuroPilot: A 28nm, 69.4fJ/node and 0.22ns/node, 32×32 Mimetic-Path-Searching CIM-Macro with Dynamic-Logic Pilot PE and Dual-Direction Searching",
+      "doi": "10.1109/isscc49661.2025.10904805",
+      "source_url": "https://ieeexplore.ieee.org/document/10904805/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "10904573",
+      "title": "37.6 A 22nm 60.81TFLOPS/W Diffusion Accelerator with Bandwidth-Aware Memory Partition and BL-Segmented Compute-in-Memory for Efficient Multi-Task Content Generation",
+      "doi": "10.1109/isscc49661.2025.10904573",
+      "source_url": "https://ieeexplore.ieee.org/document/10904573/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "10631443",
+      "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+      "doi": "10.1109/vlsitechnologyandcir46783.2024.10631443",
+      "source_url": "https://ieeexplore.ieee.org/document/10631443/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    },
+    {
+      "ieee_id": "10529046",
+      "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+      "doi": "10.1109/cicc60959.2024.10529046",
+      "source_url": "https://ieeexplore.ieee.org/document/10529046/",
+      "status": "blocked_browser_unavailable",
+      "pdf_link_viewed": false,
+      "downloadMedia_called": false,
+      "download_request_initiated": false,
+      "local_verified_pdf_found": false,
+      "new_full_text_read": false
+    }
+  ],
+  "caveats": [
+    "No browser tab was successfully created, so there was no owned tab to close. A standalone browser-complete marker was emitted after the failed entry point.",
+    "No failed navigation or timeout is counted as a successful download. This audit reports one bounded local scan, not a claim that no matching file can arrive later.",
+    "No Chrome/native-window fallback or sign-in was attempted; root and other-agent tabs were not selected.",
+    "The twelve broad filename candidates failed identity checks; none were archived or counted for the assigned group."
+  ]
+}
