@@ -1,0 +1,1721 @@
+{
+  "scope": "2020–2026 ISSCC主线的JSSC扩展及关键VLSI/CICC补充；本文件为补充组，不代表所有场合的数字CIM穷尽列表。",
+  "as_of": "2026-12-02",
+  "record_count": 37,
+  "records": [
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2021_9373949",
+      "year": 2021,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+      "doi": "10.1109/JSSC.2021.3061508",
+      "ieee_id": "9373949",
+      "url": "https://ieeexplore.ieee.org/document/9373949/",
+      "authors": [],
+      "category": "整数/位串行/可重构",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 65,
+        "capacity_kb": 16,
+        "input_weight_bits": "1–16 / 1–16",
+        "energy_efficiency": "117.3 TOPS/W @1b; 2.06 TOPS/W @16b"
+      },
+      "analysis": "Colonnade 是理解数字位串行架构的基础。128×128 bitcell 阵列用数字运算保留可扩展精度，精度降低可减少运算周期；它展示位宽灵活性与数字精确运算的价值，但高位宽端的吞吐/能效成本必须纳入。",
+      "caveats": [
+        "117.3 与2.06分别属于1b和16b，不能把低位宽峰值移植到INT8。",
+        "容量以作者机构摘要128×128=16Kb为准；部分二手对比表写64Kb，未采用。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://pure.kaist.ac.kr/en/publications/colonnade-a-reconfigurable-sram-based-digital-bit-serial-compute-/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2021
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2023_9968289",
+      "year": 2023,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "ReDCIM: Reconfigurable Digital Computing- In -Memory Processor With Unified FP/INT Pipeline for Cloud AI Acceleration",
+      "doi": "10.1109/JSSC.2022.3222059",
+      "ieee_id": "9968289",
+      "url": "https://ieeexplore.ieee.org/document/9968289/",
+      "authors": [
+        "Fengbin Tu",
+        "Yiqi Wang",
+        "Zihan Wu",
+        "Ling Liang",
+        "Yufei Ding",
+        "Bongjin Kim",
+        "Leibo Liu",
+        "Shaojun Wei",
+        "Yuan Xie",
+        "Shouyi Yin"
+      ],
+      "category": "浮点/统一 FP-INT/系统处理器",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "BF16 / INT8",
+        "energy_efficiency": "29.2 TFLOPS/W BF16; 36.5 TOPS/W INT8"
+      },
+      "analysis": "ReDCIM 将指数预对齐、可重构阵列内累加和逐位 Booth 乘法组织为统一FP/INT流水线。意义在于把DCIM从低精度推理宏推进到兼顾高精度与格式灵活性的处理器。研究时应拆开预对齐误差、乘法跳过与流水线利用率的贡献。",
+      "caveats": [
+        "BF16标称支持不自动等于IEEE浮点逐位一致；需检查指数预对齐、截断及舍入。",
+        "论文定位云端应用；单芯片能效不能等同完整云端系统含外存能效。"
+      ],
+      "conference_journal_relation": "作者明确标注 ISSCC 2022 扩展版；对应ISSCC29.2/IEEE9731762。",
+      "primary_sources": [
+        "https://pure.kaist.ac.kr/en/publications/redcim-reconfigurable-digital-computing-in-memory-processor-with-/",
+        "https://fengbintu.github.io/publications/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "58",
+      "issue": "1",
+      "pages": "243-255",
+      "formal_publication_date_parts": [
+        2023,
+        1
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2023_9931922",
+      "year": 2023,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+      "doi": "10.1109/JSSC.2022.3213542",
+      "ieee_id": "9931922",
+      "url": "https://ieeexplore.ieee.org/document/9931922/",
+      "authors": [
+        "Fengbin Tu",
+        "Zihan Wu",
+        "Yiqi Wang",
+        "Ling Liang",
+        "Liu Liu",
+        "Yufei Ding",
+        "Leibo Liu",
+        "Shaojun Wei",
+        "Yuan Xie",
+        "Shouyi Yin"
+      ],
+      "category": "Transformer/转置/可重构数据流",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "reported_conference_energy": "15.59 µJ/token（ISSCC版题名指标，JSSC需复核）"
+      },
+      "analysis": "TranCIM 以全数字位线转置支持Transformer动态矩阵计算，并在流水与并行执行模式之间切换。相比仅提高宏峰值，它面向QK/AV等操作的数据布局和层间依赖，是研究注意力算子映射的重要主线。",
+      "caveats": [
+        "每token能量须固定模型、序列长度、batch、精度和是否含非线性算子。",
+        "不可直接把会议版题名数字视为期刊版所有配置下的结果。"
+      ],
+      "conference_journal_relation": "作者明确标注 ISSCC 2022 扩展；会议IEEE9731645。",
+      "primary_sources": [
+        "https://fengbintu.github.io/publications/",
+        "https://ieeexplore.ieee.org/document/9931922/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "58",
+      "issue": "6",
+      "pages": "1798-1809",
+      "formal_publication_date_parts": [
+        2023,
+        6
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2024_10226612",
+      "year": 2024,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+      "doi": "10.1109/JSSC.2023.3305663",
+      "ieee_id": "10226612",
+      "url": "https://ieeexplore.ieee.org/document/10226612/",
+      "authors": [
+        "Fengbin Tu",
+        "Zihan Wu",
+        "Yiqi Wang",
+        "Weiwei Wu",
+        "Leibo Liu",
+        "Yang Hu",
+        "Shaojun Wei",
+        "Shouyi Yin"
+      ],
+      "category": "Transformer/多模态/多级稀疏",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy": "2.24 µJ/token on ViLBERT-base",
+        "relative_energy": "2.50–5.91× lower than compared accelerators"
+      },
+      "analysis": "MulTCIM 联合利用attention、token与bit稀疏；长距离复用消除、运行时token剪枝、模态自适应网络和有效位宽平衡缓解不规则稀疏造成的阵列空闲。其核心贡献是让稀疏收益兑现到实际执行时间，适合分析稀疏调度的代价。",
+      "caveats": [
+        "token裁剪是算法与硬件共同优化，需同步报告精度变化。",
+        "2.24µJ/token对应ViLBERT-base；不能直接与自回归LLM解码每token比较。"
+      ],
+      "conference_journal_relation": "作者明确标注 ISSCC 2023 16.1 扩展；会议IEEE10067842。",
+      "primary_sources": [
+        "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/",
+        "https://fengbintu.github.io/publications/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "59",
+      "issue": "1",
+      "pages": "90-101",
+      "formal_publication_date_parts": [
+        2024,
+        1
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2025_10555118",
+      "year": 2025,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "TensorCIM: Digital Computing-in-Memory Tensor Processor With Multichip-Module-Based Architecture for Beyond-NN Acceleration",
+      "doi": "10.1109/JSSC.2024.3406569",
+      "ieee_id": "10555118",
+      "url": "https://ieeexplore.ieee.org/document/10555118/",
+      "authors": [
+        "Yiqi Wang",
+        "Zihan Wu",
+        "Weiwei Wu",
+        "Leibo Liu",
+        "Yang Hu",
+        "Shaojun Wei",
+        "Fengbin Tu",
+        "Shouyi Yin"
+      ],
+      "category": "Beyond-NN/Gather/多芯粒/FP32",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "conference_metrics": "3.7 nJ/Gather; 8.3 TFLOPS/W FP32（会议版，期刊逐项复核）"
+      },
+      "analysis": "TensorCIM 将CIM拓展到推荐与图神经网络中的gather/reduction等不规则访存。REGM消除重复gather和归约，EOCI平衡子阵列工作量，ILA-CIM前瞻输入以提高利用率。其价值是说明计算密集宏仍需配合访存管理才能处理内存受限算子。",
+      "caveats": [
+        "多芯粒结构中的链路、主机和外存是否计入能量必须确认。",
+        "这里的FP32和gather指标不能与整数矩阵乘法峰值混合排名。"
+      ],
+      "conference_journal_relation": "作者明确标注 ISSCC 2023 16.4 扩展；会议IEEE10067285。",
+      "primary_sources": [
+        "https://computer-arch-dev.hkust.edu.hk/publication/jssc25-tensorcim/",
+        "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "60",
+      "issue": "2",
+      "pages": "734-747",
+      "formal_publication_date_parts": [
+        2025,
+        2
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2024_10266328",
+      "year": 2024,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "DIMCA: An Area-Efficient Digital In-Memory Computing Macro Featuring Approximate Arithmetic Hardware in 28 nm",
+      "doi": "10.1109/JSSC.2023.3313519",
+      "ieee_id": "10266328",
+      "url": "https://ieeexplore.ieee.org/document/10266328/",
+      "authors": [
+        "Chuan-Tung Lin",
+        "Dewei Wang",
+        "Bo Zhang",
+        "Gregory K. Chen",
+        "Phil C. Knag",
+        "Ram Kumar Krishnamurthy",
+        "Mingoo Seok"
+      ],
+      "category": "近似整数/近似压缩器/建模",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "capacity_kb": "16Kb each",
+        "macro_area_mm2": "DIMCA1 0.049; DIMCA2 0.033",
+        "input_weight_bits": "DIMCA1 1–4 /1; DIMCA2 1/1",
+        "energy_efficiency": "DIMCA2 2219TOPS/W @0.5V,1b/1b,25% input TR; DIMCA1 native248TOPS/W @0.5V,4b/1b; normalized≈990TOPS/W @1b/1b",
+        "compute_density": "DIMCA2 607TOPS/mm² @1b/1b; DIMCA1 98TOPS/mm² @4b/1b",
+        "accuracy": "CIFAR10: DIMCA1 90.41%; DIMCA2 86.96%",
+        "measurement": "five-chip PPA distribution @0.9V; voltage0.5–1.1V, temperature sweep"
+      },
+      "analysis": "DIMCA 以单重/双重近似压缩器减少累加逻辑面积，并用近似感知训练和MB-XNOR编码补偿确定性误差。数字电路避免模拟累加漂移，但这里主动采用近似运算，不能称无损。原文能量分解显示DIMCA1加法树与压缩器合计约81%，bitcell仅约1.2%，说明DCIM优化重点往往在逻辑而非存储节点。另建面积、吞吐、能效、NRMSE参数模型，给出近似级别/位宽/复用之间的取舍。",
+      "caveats": [
+        "2219是低位宽并有25%输入翻转率条件的宏峰值。",
+        "DIMCA1摘要990是1b/1b归一化值，TableII的4b/1b原生值为248。",
+        "文中设计空间外推属于校准模型预测，不能全部当实测。",
+        "高温泄漏升高会改变能效趋势；源表和实测曲线需同时阅读。"
+      ],
+      "conference_journal_relation": "对应ISSCC2022 DIMC IEEE9731659；原文引用[37]并基于同系列prototype展开。",
+      "primary_sources": [
+        "https://par.nsf.gov/servlets/purl/10526027"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": true,
+      "download_status": "downloaded_public_repository",
+      "local_pdf": "research/primary_companions/JSSC2024_10266328_DIMCA.pdf",
+      "volume": "59",
+      "issue": "3",
+      "pages": "960-971",
+      "reviewed_pdf_pages": [
+        1,
+        2,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "visual_checked_pages": [
+        7
+      ],
+      "full_text_review_scope": "原文技术与测量段落检查，表II和图15/16视觉核对；非每页逐字精读",
+      "formal_publication_date_parts": [
+        2024,
+        3
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2024_10477933",
+      "year": 2024,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "A 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "doi": "10.1109/JSSC.2024.3375359",
+      "ieee_id": "10477933",
+      "url": "https://ieeexplore.ieee.org/document/10477933/",
+      "authors": [
+        "An Guo",
+        "Chen Xi",
+        "Fangyuan Dong",
+        "Xingyu Pu",
+        "Dongqi Li",
+        "Jingmin Zhang",
+        "Xueshan Dong",
+        "Hui Gao",
+        "Yiran Zhang",
+        "Bo Wang",
+        "Jun Yang",
+        "Xin Si"
+      ],
+      "category": "浮点/BF16/数字6T宏",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "capacity_kb": 64,
+        "energy_efficiency": "31.6 TFLOPS/W（题名指标）"
+      },
+      "analysis": "该工作结合数字域浮点运算单元与double-bit 6T SRAM宏，是从整数DCIM迁移到浮点CNN的重要样本。与ReDCIM并读，可对照指数预处理、尾数乘加结构与存储组织的不同选择；应重点核实double-bit结构如何降低乘法与数据通路开销。",
+      "caveats": [
+        "目前题名/DOI与机构元数据确认；位宽详细格式、供电、稀疏率与误差要从全文核实。"
+      ],
+      "conference_journal_relation": "与ISSCC2023 7.2 IEEE10067260题名和指标对应；属同系列期刊版，扩展范围待全文核对。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/10477933/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "59",
+      "issue": "9",
+      "pages": "3032-3044",
+      "formal_publication_date_parts": [
+        2024,
+        9
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2025_10622078",
+      "year": 2025,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "A Multiply-Less Approximate SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "doi": "10.1109/JSSC.2024.3433417",
+      "ieee_id": "10622078",
+      "url": "https://ieeexplore.ieee.org/document/10622078/",
+      "authors": [
+        "Haikang Diao",
+        "Yifan He",
+        "Xuan Li",
+        "Chen Tang",
+        "Wenbin Jia",
+        "Jinshan Yue",
+        "Haoyang Luo",
+        "Jiahao Song",
+        "Xueqing Li",
+        "Huazhong Yang",
+        "Hongyang Jia",
+        "Yongpan Liu",
+        "Yuan Wang",
+        "Xiyuan Tang"
+      ],
+      "category": "近似整数/无乘法网络/算法电路协同",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "precision": "2-to-8b scalable approximate DCIM"
+      },
+      "analysis": "利用multiply-less神经网络减少数字乘加电路的开销。研究价值是把原本在电路层寻找的面积收益转移到算子形式选择，适合与DIMCA近似压缩器比较误差来源；也必须考虑重训、模型替换与对任务泛化的代价。",
+      "caveats": [
+        "属于算法-电路共同近似，不能与无损INT8在同一精度标签下直接比。",
+        "会议题名38–102TOPS/W不能未经核查直接充当期刊版完整条件。"
+      ],
+      "conference_journal_relation": "对应ISSCC2023 7.3 IEEE10067305同系列；作者资料确认期刊发表。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/10622078/",
+        "https://nics-aim.ee.tsinghua.edu.cn/research/publications"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "60",
+      "issue": "2",
+      "pages": "695-706",
+      "formal_publication_date_parts": [
+        2025,
+        2
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2024_10436137",
+      "year": 2024,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "iMCU: A 28-nm Digital In-Memory Computing-Based Microcontroller Unit for TinyML",
+      "doi": "10.1109/JSSC.2024.3362274",
+      "ieee_id": "10436137",
+      "url": "https://ieeexplore.ieee.org/document/10436137/",
+      "authors": [
+        "Chuan-Tung Lin",
+        "Paul Xuanyuanliang Huang",
+        "Jonghyun Oh",
+        "Dewei Wang",
+        "Mingoo Seok"
+      ],
+      "category": "TinyML/数字宏+MCU/软硬件协同",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "chip_area_mm2": 2.73,
+        "end_to_end": "ResNetv1 102.18µJ/inference and60.9ms @0.7V",
+        "accelerator": "8.86TOPS/W and29.4GOPS @0.6V",
+        "MCU_energy_efficiency": "7.26TOPS/W @0.6V (OP_IMC /total MCU energy)",
+        "accuracy": "ResNetv1 CIFAR10 86.96%; tiny-conv four-keyword GSCD91.34%",
+        "measurement": "15 dies @0.7V; −15 to75°C; macro energy tested with50% sparsity"
+      },
+      "analysis": "iMCU 用较少的数字IMC硬件加速主要卷积/加法，权重主要存于高密度foundry SRAM，并以小块分组流水线协同scratchpad、DMA和主机。支持TFLite-micro/MLPerf-Tiny路径，展示了宏PPA以外的软件部署和存储组织问题。原文总能量中加速器约59%，未加速算子在加速后仍占约13%延迟。",
+      "caveats": [
+        "8.86为加速器能量分母，7.26为全MCU能量分母，但运算分子仍只统计OP_IMC，二者均须说明。",
+        "102.18µJ@0.7V与8.86TOPS/W@0.6V属于不同工作点。",
+        "p9正文出现MCU compute density4.11TOPS/mm²，与吞吐/面积及结论的层级不自洽，本报告不采用该项。",
+        "部分speedup数字来自SPIKE功能仿真；不能写成整芯片实测。"
+      ],
+      "conference_journal_relation": "CICC2023 iMCU IEEE10121221的JSSC展开；会议与期刊系统指标一致。",
+      "primary_sources": [
+        "https://par.nsf.gov/servlets/purl/10526028"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": true,
+      "download_status": "downloaded_public_repository",
+      "local_pdf": "research/primary_companions/JSSC2024_10436137_iMCU.pdf",
+      "volume": "59",
+      "issue": "8",
+      "pages": "2684-2693",
+      "reviewed_pdf_pages": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visual_checked_pages": [
+        9
+      ],
+      "full_text_review_scope": "原文架构、软件和测量段落检查，p9视觉核对；非每页逐字精读",
+      "formal_publication_date_parts": [
+        2024,
+        8
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2026_11316899",
+      "year": 2026,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+      "doi": "10.1109/JSSC.2025.3646072",
+      "ieee_id": "11316899",
+      "url": "https://ieeexplore.ieee.org/document/11316899/",
+      "authors": [
+        "Haruki Mori",
+        "Je-Min Hung",
+        "Wei-Chang Zhao",
+        "Kinshuk Khare",
+        "Brian Crafton",
+        "Hiroaki Ishii",
+        "Cheng-En Lee",
+        "Xiaochen Peng",
+        "Xiaoyu Sun",
+        "Yorinobu Fujino",
+        "Chia-Jung Tsen",
+        "Vineet Joshi",
+        "Chao-Kai Chuang",
+        "Takeshi Hashizume",
+        "Chia-Fu Lee",
+        "Tan-Li Chou",
+        "Kerem Akarvardar",
+        "Saman Adham",
+        "Yih Wang",
+        "Hidehiro Fujiwara",
+        "Yu-Der Chih",
+        "Yen-Huei Chen",
+        "Hung-Jen Liao",
+        "Tsung-Yung Jonathan Chang"
+      ],
+      "category": "先进工艺/Compiler/精确浮点路径",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 3,
+        "format": "INT8 / FP16",
+        "energy_efficiency": "INT8 124.6TOPS/W @0.5V; FP16 28.6TFLOPS/W @0.5V",
+        "area_efficiency": "INT8 90.2TOPS/mm² @1.1V; FP16 17.4TFLOPS/mm² @1.1V"
+      },
+      "analysis": "该compiler以leaf-cell拼接生成灵活宏配置，并用multiplication-first浮点流程提高算术精度。与早期定制单宏相比，主要进步是可集成的配置生成、格式支持和每周期多权重更新。它适合评估DCIM能否形成可复用IP，而不仅是测试芯片记录。",
+      "caveats": [
+        "最大能效在0.5V，最大面积效率在1.1V，不是同一同时成立工作点。",
+        "FP16与BF16、POSIT的尾数/指数精度和误差语义不同。",
+        "early access2025-12-29，正式卷期2026年61(4)，不可误标为2025卷期。"
+      ],
+      "conference_journal_relation": "VLSI2025 C1-1/IEEE11074897对应扩展；不是ISSCC2024 INT12宏的同一题目。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/11316899/",
+        "https://www.vlsisymposium.org/wp-content/uploads/VLSI2025_Advanceprogram0422.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "61",
+      "issue": "4",
+      "pages": "1502-1512",
+      "formal_publication_date_parts": [
+        2026,
+        4
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "first_online_date_parts": [
+        2025,
+        12,
+        29
+      ],
+      "first_online_date_source": "https://ieeexplore.ieee.org/document/11316899/",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2026_11007640",
+      "year": 2026,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+      "doi": "10.1109/JSSC.2025.3566283",
+      "ieee_id": "11007640",
+      "url": "https://ieeexplore.ieee.org/document/11007640/",
+      "authors": [
+        "Yiqi Wang",
+        "Zhen He",
+        "Chenggang Zhao",
+        "Zihan Wu",
+        "Mingyu Gao",
+        "Huiming Han",
+        "Shaojun Wei",
+        "Yang Hu",
+        "Fengbin Tu",
+        "Shouyi Yin"
+      ],
+      "category": "可靠性/ECC/硬错误与软错误",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "format": "INT8",
+        "energy_efficiency": "19.5TOPS/W with error correction",
+        "circuit_gains": "hard repair up to8.47× power and18.16× area savings; cell correction latency up to96.8% lower"
+      },
+      "analysis": "ETCIM指出数字计算路径准确仍不能消除SRAM单元硬错误和翻转。FACI/输入馈送适应故障分布，BW-ECC面向多权重块并纠正MAC错误，PCEC在计算时隐藏单元纠错延迟。这条路线把关注点从标称PPA推进到可制造性、成品率与运行可靠性。",
+      "caveats": [
+        "需核实错误注入模型、可纠错位数、覆盖率和ECC使能状态。",
+        "不能拿含ECC的19.5TOPS/W与未含可靠性开销的峰值宏作等口径结论。"
+      ],
+      "conference_journal_relation": "作者明确标注VLSI2024扩展（IEEE10631443）；正式JSSC2026年61(2)。",
+      "primary_sources": [
+        "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+        "https://fengbintu.github.io/research/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "61",
+      "issue": "2",
+      "pages": "763-776",
+      "formal_publication_date_parts": [
+        2026,
+        2
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "first_online_date_parts": [
+        2025,
+        5,
+        20
+      ],
+      "first_online_date_source": "https://repository.hkust.edu.hk/ir/Record/1783.1-170203",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2026_11456066",
+      "year": 2026,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "doi": "10.1109/JSSC.2026.3675444",
+      "ieee_id": "11456066",
+      "url": "https://ieeexplore.ieee.org/document/11456066/",
+      "authors": [
+        "Xiaofeng Hu",
+        "HanGyeol Mun",
+        "Yifan He",
+        "Jian Meng",
+        "Yuan Liao",
+        "Jae-sun Seo"
+      ],
+      "category": "数据流/Output-stationary/部分和本地化",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "precision": "INT8",
+        "energy_efficiency": "20.9 dense→137.2TOPS/W at2:16 weight sparsity;0.45V;ViT-Base",
+        "relative": "1.29× macro EE;1.39× system EE vs compared DCIM"
+      },
+      "analysis": "OS-CIM用可单周期读写的定制8T单元存储部分和，让累加留在宏内，缓解传统WS中高精度部分和反复读写缓冲的能耗。动态前瞻零权重跳过适配OS数据流并缓解负载失衡，运行时部分和量化降低累加器成本。该工作说明最优驻留对象不一定是权重。",
+      "caveats": [
+        "137.2为2:16稀疏点；dense只有20.9，同一论文内部已相差6.56倍。",
+        "RPQ引入精度处理，须结合ViT任务精度结果，不宜泛称完全精确INT8 MAC。"
+      ],
+      "conference_journal_relation": "CICC2025 IEEE10982878明确同系列扩展；作者chip gallery同时列出两版。",
+      "primary_sources": [
+        "https://xplorestaging.ieee.org/document/11456066",
+        "https://seo.ece.cornell.edu/chip-gallery/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "61",
+      "issue": "8",
+      "pages": "4489-4502",
+      "formal_publication_date_parts": [
+        2026,
+        8
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "first_online_date_parts": [
+        2026,
+        3,
+        25
+      ],
+      "first_online_date_source": "https://xplorestaging.ieee.org/document/11456066",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2026_11543489",
+      "year": 2026,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+      "doi": "10.1109/JSSC.2026.3694927",
+      "ieee_id": "11543489",
+      "url": "https://ieeexplore.ieee.org/document/11543489/",
+      "authors": [
+        "Chuan-Tung Lin",
+        "Jonghyun Oh",
+        "Mingoo Seok"
+      ],
+      "category": "浮点/BF16/近似乘法/联合PPA优化",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "BF16",
+        "energy_efficiency": "up to43.06TFLOPS/W",
+        "compute_density": "up to1.89TFLOPS/mm²",
+        "weight_density": "400Kb/mm²"
+      },
+      "analysis": "STAR-SRAM以模型先确定宏参数，再结合预乘法对称对齐、近似乘法与稀疏门控，联合优化能效、计算密度和权重密度。它强调多目标FoM，能避免单纯堆高TOPS/W而牺牲存储密度。适合与TSMC multiplication-first精度路径及Mitchell近似宏并读。",
+      "caveats": [
+        "BF16格式并不意味着硬件乘法无近似。",
+        "三项up-to指标未证实同一V/f/数据点，不能直接相乘宣称同时达成FoM。"
+      ],
+      "conference_journal_relation": "与CICC2024 STAR-SRAM IEEE10529048同系列；JSSC2026年61(9)。",
+      "primary_sources": [
+        "https://sscs.ieee.org/tag/sram/",
+        "https://ieeexplore.ieee.org/document/11543489/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "61",
+      "issue": "9",
+      "pages": "5169-5181",
+      "formal_publication_date_parts": [
+        2026,
+        9
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "available_before_cutoff_evidence": {
+        "official_IEEE_SSCS_notice": "2026-06-02",
+        "url": "https://sscs.ieee.org/category/ieee-journal-of-solid-state-circuits/ieee-journal-of-solid-state-circuits-early-access/page/16/"
+      },
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2026_11016687",
+      "year": 2026,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+      "doi": "10.1109/JSSC.2025.3571315",
+      "ieee_id": "11016687",
+      "url": "https://ieeexplore.ieee.org/document/11016687/",
+      "authors": [
+        "Siqi He",
+        "Haozhe Zhu",
+        "Hongyi Zhang",
+        "Yujie Ma",
+        "Zexing Chen",
+        "Mengjie Li",
+        "Danfeng Zhai",
+        "Chixiao Chen",
+        "Qi Liu",
+        "Xiaoyang Zeng",
+        "Ming Liu"
+      ],
+      "category": "LLM/Outlier-aware/混合FP-INT",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 22,
+        "format": "BF16 outliers +INT4 normal values",
+        "energy_efficiency": "109.3–249.5TFLOPS/W（范围条件待原文）"
+      },
+      "analysis": "OA-CIM专门处理LLM异常值与普通值的逐元素混合精度。作者说明支持INT4+浮点MAC，数字兼容的LUT算术可避免把全部参数提高位宽。关键是联合优化异常值保留、指数处理和读出编码，而非只追求低位宽峰值。",
+      "caveats": [
+        "指标上下界对应的稀疏/数据格式/电压条件需全文核实。",
+        "作者news将格式写FP16，摘要描述BF16异常值，报告采用摘要描述并保留待全文核对。",
+        "正式卷期是JSSC2026年61(2)，2025是接收/early access年。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://zhutmost.com/news",
+        "https://ieeexplore.ieee.org/document/11016687/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "61",
+      "issue": "2",
+      "pages": "736-749",
+      "formal_publication_date_parts": [
+        2026,
+        2
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2026_11113258",
+      "year": 2026,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "A 28-nm 88.3-TFLOPS/W POSIT-Approximate-Calculation-Based Digital Computing-in-Memory Macro Incorporating Final-Cycle Fusion and Joint Skipping",
+      "doi": "10.1109/JSSC.2025.3590632",
+      "ieee_id": "11113258",
+      "url": "https://ieeexplore.ieee.org/document/11113258/",
+      "authors": [
+        "Hao Wu",
+        "Yong Chen",
+        "Ming Li",
+        "Bingxin Zhang",
+        "Rui Zhang",
+        "Yiyang Yuan",
+        "Yiming Yang",
+        "Jinshan Yue",
+        "Xinghua Wang",
+        "Xiaoran Li",
+        "Feng Zhang"
+      ],
+      "category": "POSIT/近似数字宏",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "POSIT approximate",
+        "energy_efficiency": "88.3TFLOPS/W（题名）"
+      },
+      "analysis": "该工作将POSIT格式的可变尾数精度与近似计算结合，并引入末周期融合和联合跳过。它说明新数制并非只换编码：可变字段解析、对齐及执行周期同样影响面积/能效。应比较相同误差约束下的POSIT与BF16，而不是只比标称位宽。",
+      "caveats": [
+        "作者与ISSCC2024 34.1的清华POSIT团队不同，未证实扩展关系，不应误连。",
+        "POSIT是独立数制，其TFLOPS计数和误差需说明。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/11113258/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "61",
+      "issue": "4",
+      "pages": "1682-1696",
+      "formal_publication_date_parts": [
+        2026,
+        4
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems_2024_10318181",
+      "year": 2024,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+      "title": "Efficient Processing of MLPerf Mobile Workloads Using Digital Compute-In-Memory Macros",
+      "doi": "10.1109/TCAD.2023.3333290",
+      "ieee_id": "10318181",
+      "url": "https://ieeexplore.ieee.org/document/10318181/",
+      "authors": [
+        "Xiaoyu Sun",
+        "Weidong Cao",
+        "Brian Crafton",
+        "Kerem Akarvardar",
+        "Haruki Mori",
+        "Hidehiro Fujiwara",
+        "Hiroki Noguchi",
+        "Yu-Der Chih",
+        "Meng-Fan Chang",
+        "Yih Wang",
+        "Tsung-Yung Jonathan Chang"
+      ],
+      "category": "系统评估/MLPerf/宏到系统落差",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "macro_process_nm": 4,
+        "evaluation": "accelerator simulation calibrated from fabricated4nm macro",
+        "results": "macro utilization3.04×; EDP0.34× vs original configuration on MLPerf Mobile"
+      },
+      "analysis": "基于4nm宏特征研究数据流、宏维度与多宏组合对MLPerf Mobile的影响。它是本综述比较方法的重要补充：宏峰值很好，实际网络仍可能因映射尺寸、内存访问和利用率而显著损失。其结果支持用端到端工作负载评估配置，而不直接推断芯片能效。",
+      "caveats": [
+        "文中系统改进来自加速器仿真，不能标成整系统流片测量。",
+        "3.04×和0.34×相对论文原始配置，不是跨产品绝对排名。"
+      ],
+      "conference_journal_relation": "与TSMC ISSCC2023 4nm数字宏主线相接；属TCAD系统评估补充。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/abstract/document/10318181"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "43",
+      "issue": "4",
+      "pages": "1191-1205",
+      "formal_publication_date_parts": [
+        2024,
+        4
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2022 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)_2022_9830438",
+      "year": 2022,
+      "venue": "2022 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+      "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+      "doi": "10.1109/VLSITechnologyandCir46769.2022.9830438",
+      "ieee_id": "9830438",
+      "url": "https://ieeexplore.ieee.org/document/9830438/",
+      "authors": [
+        "Chia-Fu Lee",
+        "Cheng-Han Lu",
+        "Cheng-En Lee",
+        "Haruki Mori",
+        "Hidehiro Fujiwara",
+        "Yi-Chun Shih",
+        "Tan-Li Chou",
+        "Yu-Der Chih",
+        "Tsung-Yung Jonathan Chang"
+      ],
+      "category": "整数/全精度/先进工艺",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 12,
+        "energy_efficiency": "121TOPS/W",
+        "compute_density": "41.6TOPS/mm²",
+        "format": "configurable bit-width full precision"
+      },
+      "analysis": "TSMC在12nm展示全数字全精度及可配置位宽，适合补齐22nm/5nm/4nm主线之间的结构对照。研究重点应从工艺优势分离位宽配置、累加器共享和宏密度的贡献。",
+      "caveats": [
+        "题名未给121对应位宽/V/f/翻转率，本记录不补猜。",
+        "需原文核对容量与4b/4b条件后才可归一化。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/9830438/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "24-25",
+      "formal_publication_date_parts": [
+        2022,
+        6,
+        12
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2024 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)_2024_10631459",
+      "year": 2024,
+      "venue": "2024 IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+      "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+      "doi": "10.1109/VLSITechnologyandCir46783.2024.10631459",
+      "ieee_id": "10631459",
+      "url": "https://ieeexplore.ieee.org/document/10631459/",
+      "authors": [
+        "Ruiqi Guo",
+        "Xiaofeng Chen",
+        "Lei Wang",
+        "Fengbin Tu",
+        "Shaojun Wei",
+        "Yang Hu",
+        "Shouyi Yin"
+      ],
+      "category": "浮点/无乘法/Mitchell近似",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "BF16",
+        "energy_efficiency": "65.15TFLOPS/W BF16; title4170TFLOPS/W/b normalized",
+        "compute_density": "title195TFLOPS/mm²/b; institution abstract rendered304TFLOPS/mm²(疑有小数点缺失，未采用)"
+      },
+      "analysis": "通过Mitchell近似将浮点乘法转为位并行加法，配合优化FA/加法树/二补码单元和稀疏结果门控。它通过算法误差换取数字计算逻辑减少，适合与DIMCA和multiply-less网络区分近似发生在算子、位运算还是网络训练层。",
+      "caveats": [
+        "65.15→4170恰为约64倍，但/b具体归一化规则仍应查原文，不能假设通用乘全位宽。",
+        "机构摘要面积数出现304、题名归一化195，可能原生应为3.04；未在表中采用未经原文核实的猜值。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://researchportal.hkust.edu.hk/en/publications/a-28nm-4170-tflopswb-and-195-tflopsmmsup2supb-multiply-free-fully-2/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "1-2",
+      "formal_publication_date_parts": [
+        2024,
+        6,
+        16
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2024 IEEE Custom Integrated Circuits Conference (CICC)_2024_10529048",
+      "year": 2024,
+      "venue": "2024 IEEE Custom Integrated Circuits Conference (CICC)",
+      "title": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+      "doi": "10.1109/CICC60959.2024.10529048",
+      "ieee_id": "10529048",
+      "url": "https://ieeexplore.ieee.org/document/10529048/",
+      "authors": [
+        "Chuan-Tung Lin",
+        "Jonghyun Oh",
+        "Kevin Lee",
+        "Mingoo Seok"
+      ],
+      "category": "浮点/BF16/数字宏",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_efficiency": "43.06TFLOPS/W",
+        "compute_density": "1.89TFLOPS/mm²",
+        "weight_density": "400Kb/mm²"
+      },
+      "analysis": "STAR-SRAM会议版是28nm BF16数字宏的重要基准；建议与2026期刊版作为同一研究族保留两份原文，详细实现与误差分析优先阅读期刊。",
+      "caveats": [
+        "不要将会议与期刊版统计为两次独立架构突破。",
+        "近似运算与供电条件从期刊和会议原文一起核对。"
+      ],
+      "conference_journal_relation": "后续JSSC2026 IEEE11543489。",
+      "primary_sources": [
+        "https://www.ieee-cicc.org/wp-content/uploads/2024/04/CICC-2024-Program-4-20-24.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "1-2",
+      "formal_publication_date_parts": [
+        2024,
+        4,
+        21
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2023 IEEE Custom Integrated Circuits Conference (CICC)_2023_10121221",
+      "year": 2023,
+      "venue": "2023 IEEE Custom Integrated Circuits Conference (CICC)",
+      "title": "iMCU: A 102-μJ, 61-ms Digital In-Memory Computing-based Microcontroller Unit for Edge TinyML",
+      "doi": "10.1109/CICC57935.2023.10121221",
+      "ieee_id": "10121221",
+      "url": "https://ieeexplore.ieee.org/document/10121221/",
+      "authors": [
+        "Chuan-Tung Lin",
+        "Paul Xuanyuanliang Huang",
+        "Jonghyun Oh",
+        "Dewei Wang",
+        "Mingoo Seok"
+      ],
+      "category": "TinyML/数字宏+MCU",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_latency": "102µJ,61ms（题名）"
+      },
+      "analysis": "iMCU会议版以完整推理能量和延迟呈现系统收益，值得作为宏到产品化部署的实例；JSSC版提供更完整的软件框架、微架构与多芯片测试细节。",
+      "caveats": [
+        "必须说明模型及供电，端到端能量不能与macro TOPS/W互换。"
+      ],
+      "conference_journal_relation": "后续JSSC2024 IEEE10436137。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/10121221/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "1-2",
+      "formal_publication_date_parts": [
+        2023,
+        4
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2025 IEEE Custom Integrated Circuits Conference (CICC)_2025_10982878",
+      "year": 2025,
+      "venue": "2025 IEEE Custom Integrated Circuits Conference (CICC)",
+      "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "doi": "10.1109/CICC63670.2025.10982878",
+      "ieee_id": "10982878",
+      "url": "https://ieeexplore.ieee.org/document/10982878/",
+      "authors": [
+        "Xiaofeng Hu",
+        "HanGyeol Mun",
+        "Jian Meng",
+        "Yuan Liao",
+        "Amitesh Sridharan",
+        "Jae-sun Seo"
+      ],
+      "category": "数据流/Output-stationary/部分和本地化",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_efficiency": "20.9–137.2TOPS/W"
+      },
+      "analysis": "OS-CIM会议版把部分和放在宏内存储累加；与JSSC2026联合阅读，可观察论文从宏结构到稀疏调度和系统评估的展开。",
+      "caveats": [
+        "范围上限来自稀疏配置；条件参见期刊版记录。"
+      ],
+      "conference_journal_relation": "后续JSSC2026 IEEE11456066。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/document/10982878/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "1-3",
+      "formal_publication_date_parts": [
+        2025,
+        4,
+        13
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2025 IEEE Custom Integrated Circuits Conference (CICC)_2025_10983358",
+      "year": 2025,
+      "venue": "2025 IEEE Custom Integrated Circuits Conference (CICC)",
+      "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+      "doi": "10.1109/CICC63670.2025.10983358",
+      "ieee_id": "10983358",
+      "url": "https://ieeexplore.ieee.org/document/10983358/",
+      "authors": [
+        "Wenbin Jia",
+        "Yifan He",
+        "Xiang Li",
+        "Yixuan Xie",
+        "Zongle Huang",
+        "Wenxun Wang",
+        "Boju Chen",
+        "Yaolei Li",
+        "Jinshan Yue",
+        "Xueqing Li",
+        "Huazhong Yang",
+        "Hongyang Jia",
+        "Yongpan Liu"
+      ],
+      "category": "LUT/Product-cache/视觉局部性",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_efficiency": "69.4TOPS/W（题名）"
+      },
+      "analysis": "Pro-Cache-CIM把视觉任务中反复出现的数据局部性转化为乘积复用，减少重复计算。对LUT数字CIM而言，预计算本身是否值得取决于复用次数；因此应计入cache填充、替换和命中率，分析跨模型/跨层收益。",
+      "caveats": [
+        "数据局部性依赖任务，不能把题名峰值当随机输入下普遍能效。",
+        "完整测量供电、位宽、cache开销需原文核实。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://www.ieee-cicc.org/wp-content/uploads/2025/04/CICC-2025-Program-4-8-25.pdf",
+        "https://nics-aim.ee.tsinghua.edu.cn/research/publications"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "1-3",
+      "formal_publication_date_parts": [
+        2025,
+        4,
+        13
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "2025 IEEE Custom Integrated Circuits Conference (CICC)_2025_10982870",
+      "year": 2025,
+      "venue": "2025 IEEE Custom Integrated Circuits Conference (CICC)",
+      "title": "A 52.03TOPS/W DCIM-Based Accelerator with FlashAttention and Sparsity-Aware Alignment for LLMs",
+      "doi": "10.1109/CICC63670.2025.10982870",
+      "ieee_id": "10982870",
+      "url": "https://ieeexplore.ieee.org/document/10982870/",
+      "authors": [
+        "Bo Liu",
+        "Xingyu Xu",
+        "Yang Zhang",
+        "Xilong Kang",
+        "Qingwen Wei",
+        "Zihan Zou",
+        "Jun Yang",
+        "Hao Cai",
+        "Xin Si"
+      ],
+      "category": "LLM/FlashAttention/稀疏对齐",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "energy_efficiency": "52.03TOPS/W（题名）"
+      },
+      "analysis": "将FlashAttention与稀疏感知对齐集成到DCIM加速器，针对注意力中间矩阵、数据转置和稀疏不规则性的系统开销。需检验softmax、KV更新与非矩阵算子是否在端到端能量中，以避免把算法减少访存与宏PPA混为一项。",
+      "caveats": [
+        "题名叫LLM，但应逐项确认测试模型、序列长度与prefill/decode；仅凭题名不能推断大模型整模型演示。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://www.ieee-cicc.org/wp-content/uploads/2025/04/CICC-2025-Program-4-8-25.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "pages": "1-3",
+      "formal_publication_date_parts": [
+        2025,
+        4,
+        13
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Solid-State Circuits Letters_2024_10684274",
+      "year": 2024,
+      "venue": "IEEE Solid-State Circuits Letters",
+      "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+      "doi": "10.1109/LSSC.2024.3463697",
+      "ieee_id": "10684274",
+      "url": "https://ieeexplore.ieee.org/document/10684274/",
+      "authors": [
+        "Meng Wu",
+        "Wenjie Ren",
+        "Peiyu Chen",
+        "Wentao Zhao",
+        "Tianyu Jia",
+        "Le Ye"
+      ],
+      "category": "脉动/混合数据流/二维权重更新",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 22,
+        "precision": "8b input,8b weight,21b output",
+        "energy_efficiency": "systolic9.19;broadcast24.4TOPS/W",
+        "write_bandwidth": "1.187Tb/s"
+      },
+      "analysis": "S2D-CIM用domino数据通路、可配置异步时序和二维burst写入适应向量级运算。它牺牲部分广播峰值以获得更灵活映射，再用脉动/广播混合模式提高任务有效能效。新意在于把权重更新也视为CIM的第一类成本。",
+      "caveats": [
+        "9.19与24.4为不同数据流模式；较低峰值可对应更高实际利用率。",
+        "写带宽是阵列内接口能力，不等同芯片外部持续带宽。"
+      ],
+      "conference_journal_relation": "CICC2024 S2D-CIM IEEE10529046的SSCL主题论文。",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/abstract/document/10684274",
+        "https://ir.pku.edu.cn/handle/20.500.11897/725092"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "7",
+      "pages": "291-294",
+      "formal_publication_date_parts": [
+        2024
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "VLSI_2024_10631443",
+      "year": 2024,
+      "venue": "VLSI",
+      "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+      "doi": "10.1109/VLSITechnologyandCir46783.2024.10631443",
+      "ieee_id": "10631443",
+      "url": "https://ieeexplore.ieee.org/document/10631443/",
+      "authors": [],
+      "category": "可靠性/ECC",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "journal": "JSSC2026 IEEE11007640"
+      },
+      "analysis": "VLSI2024可靠性原型，是ETCIM期刊版的会议源头。",
+      "caveats": [
+        "作者明确标注VLSI扩展关系。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://researchportal.hkust.edu.hk/en/publications/etcim-an-error-tolerant-digital-cim-processor-with-redundancy-fre-2/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2024
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "VLSI_2025_11074897",
+      "year": 2025,
+      "venue": "VLSI",
+      "title": "A 3nm 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm2-17 TFLOPS/mm2 SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+      "doi": "10.23919/VLSITechnologyandCir65189.2025.11074897",
+      "ieee_id": "11074897",
+      "url": "https://ieeexplore.ieee.org/document/11074897/",
+      "authors": [],
+      "category": "先进工艺/Compiler",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 3,
+        "energy_efficiency": "124.6TOPS/W INT8,28.6TFLOPS/W FP16@0.5V",
+        "compute_density": "90.2TOPS/mm² INT8,17.4TFLOPS/mm² FP16@1.1V"
+      },
+      "analysis": "TSMC数字CIM compiler会议源头，支持leaf-cell拼接、多权重更新及INT8/FP16。",
+      "caveats": [
+        "后续JSSC2026 IEEE11316899；最大能效与最大面积效率属于不同供电。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://www.vlsisymposium.org/wp-content/uploads/VLSI2025_Advanceprogram0422.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2025
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "VLSI_2025_11074939",
+      "year": 2025,
+      "venue": "VLSI",
+      "title": "LLM-CIM: A 28nm 126.7TOPS/W Input-LUT-Based Digital CIM Macro with Reconfigurable Matrix Multiplication and Nonlinear Operation Modes for LLMs",
+      "doi": "10.23919/VLSITechnologyandCir65189.2025.11074939",
+      "ieee_id": "11074939",
+      "url": "https://ieeexplore.ieee.org/document/11074939/",
+      "authors": [],
+      "category": "LLM/Input-LUT/非线性重构",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_efficiency": "126.7TOPS/W onLLaMA2-7B",
+        "resource_utilization": "95.6–98.7%"
+      },
+      "analysis": "以共享输入LUT提高复用，异常值重排平衡INT8/INT4位宽，再将矩阵和非线性计算资源重构匹配。它把DCIM从只做GEMM推进到全算子资源分配，是研究LLM端到端瓶颈的关键补充。",
+      "caveats": [
+        "峰值能效与利用率都依赖映射和任务配置；片上完整模型存储范围要看原文。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://xplorestaging.ieee.org/document/11074939"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2025
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "VLSI_2026_11577204",
+      "year": 2026,
+      "venue": "VLSI",
+      "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+      "doi": "10.1109/VLSITechnologyandCir65830.2026.11577204",
+      "ieee_id": "11577204",
+      "url": "https://ieeexplore.ieee.org/document/11577204/",
+      "authors": [],
+      "category": "先进工艺/Compiler/权重复用",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 2,
+        "Vmin": "<0.38V",
+        "energy_efficiency": "234.4TOPS/W@0.5V",
+        "compute_density": "511.9TOPS/mm²@1.2V"
+      },
+      "analysis": "每个权重配多个MAC单元，配合多格式和多宏配置，进一步提高利用率和吞吐。研究时应将2nm工艺、权重复用度和外围复制的贡献分开。",
+      "caveats": [
+        "不同供电峰值不能同时相乘；位宽与翻转率需全文核实。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2026
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "VLSI_2026_11577409",
+      "year": 2026,
+      "venue": "VLSI",
+      "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+      "doi": "10.1109/VLSITechnologyandCir65830.2026.11577409",
+      "ieee_id": "11577409",
+      "url": "https://ieeexplore.ieee.org/document/11577409/",
+      "authors": [],
+      "category": "可靠性/浮点/联合对齐",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_efficiency": "44.15TFLOPS/W",
+        "compute_density": "1.57TFLOPS/mm²",
+        "fault_coverage": "99.50%（论文指标）"
+      },
+      "analysis": "指数-尾数联合对齐复用无效位减少截断，混合加法树共享XOR，统一解码器保护最终MAC结果。说明误差精度和故障覆盖可联合设计。",
+      "caveats": [
+        "ASIL-D表述为论文报告的设计/故障覆盖水平，不能直接当完整汽车产品认证；需复核故障模型。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2026
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "VLSI_2026_11577503",
+      "year": 2026,
+      "venue": "VLSI",
+      "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+      "doi": "10.1109/VLSITechnologyandCir65830.2026.11577503",
+      "ieee_id": "11577503",
+      "url": "https://ieeexplore.ieee.org/document/11577503/",
+      "authors": [],
+      "category": "浮点/FP8/异常值分级对齐",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 40,
+        "format": "FP8",
+        "energy_efficiency": "24.85–80.59TFLOPS/W"
+      },
+      "analysis": "双指数分级对齐分离异常值，sign-magnitude串行流水对齐和拼接型反号加法树减少对齐/累加成本。适合与OA-CIM比较异常值在格式、对齐和电路层的处理。",
+      "caveats": [
+        "能效范围和任务准确率仍需原文条件；不能与BF16按同浮点精度直接排名。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2026
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "CICC_2026_11509467",
+      "year": 2026,
+      "venue": "CICC",
+      "title": "D2CIM: A 28nm 53.3 TFLOPS/W Decoding Digital CIM Macro for Efficient FlashMLA-based LLM Inference",
+      "doi": "10.1109/CICC65509.2026.11509467",
+      "ieee_id": "11509467",
+      "url": "https://ieeexplore.ieee.org/document/11509467/",
+      "authors": [],
+      "category": "LLM/解码/FlashMLA/FP8",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "energy_efficiency": "up to53.3TFLOPS/W",
+        "comparison": "1.93–2.79× decoding EE improvement;2.57× latency improvement onDeepSeekV3 evaluation"
+      },
+      "analysis": "针对逐token解码中的权重/KV不易长期驻留、低利用率和对齐冲突，结合AT-ACC MAC、免转置FP8对齐与FlashAttention数据流。它把prefill优化与decode优化明确区分，是最新重要补充。",
+      "caveats": [
+        "模型评估不等于完整DeepSeekV3模型全部装入28nm芯片；实测宏与系统外推边界需全文核实。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://researchportal.hkust.edu.hk/en/publications/dsup2supcim-a-28nm-533-tflopsw-decoding-digital-cim-macro-for-eff/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2026
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "CICC_2026_11509500",
+      "year": 2026,
+      "venue": "CICC",
+      "title": "TOKCIM: A 65nm All-Digital Compute-in-Memory Transformer Accelerator with Advanced Weight Sparsity Handling and SoftMax Acceleration",
+      "doi": "10.1109/CICC65509.2026.11509500",
+      "ieee_id": "11509500",
+      "url": "https://ieeexplore.ieee.org/document/11509500/",
+      "authors": [],
+      "category": "Transformer/稀疏/Softmax",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 65
+      },
+      "analysis": "把全零初始化、分组剪枝与Softmax筛选相结合，改善权重载入和计算成本。作为成熟工艺的系统对照有价值，应把算法裁剪与硬件改进分离。",
+      "caveats": [
+        "当前一手来源只确认题目、作者和会议；5.73TOPS/W等二手摘要数字未纳入主比较，待原文。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://hongwujiang.github.io/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2026
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "CICC_2024_10529046",
+      "year": 2024,
+      "venue": "CICC",
+      "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+      "doi": "10.1109/CICC60959.2024.10529046",
+      "ieee_id": "10529046",
+      "url": "https://ieeexplore.ieee.org/document/10529046/",
+      "authors": [],
+      "category": "脉动/二维更新",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 22,
+        "capacity_kb": 128
+      },
+      "analysis": "向量级脉动输入提高模型映射灵活性，二维burst复用数据通路减少更新代价。与SSCL版作为一族保存。",
+      "caveats": [
+        "SSCL2024 IEEE10684274给出更完整模式能效条件。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2024
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "CICC_2024_10529063",
+      "year": 2024,
+      "venue": "CICC",
+      "title": "Quartet: A 22nm 0.09mJ/Inference Digital Compute-in-Memory Versatile AI Accelerator with Heterogeneous Tensor Engines and Off-Chip-Less Dataflow",
+      "doi": "10.1109/CICC60959.2024.10529063",
+      "ieee_id": "10529063",
+      "url": "https://ieeexplore.ieee.org/document/10529063/",
+      "authors": [],
+      "category": "系统/四象限异构/动态图",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 22,
+        "energy": "0.09mJ/inference onGCN-PubMed"
+      },
+      "analysis": "按照矩阵稀疏性与动态性划分四种张量引擎，并以统一存储池/多发射提高利用率。说明DCIM的通用性来自数据流和异构资源而非单宏无限适配。",
+      "caveats": [
+        "0.09mJ对应GCN-PubMed，不适用于所有AI模型；off-chip-less须限定模型与工作集。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2024
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "CICC_2024_10529079",
+      "year": 2024,
+      "venue": "CICC",
+      "title": "A 1-TFLOPS/W, 28-nm Deep Neural Network Accelerator Featuring Online Compression and Decompression and BF16 Digital In-Memory-Computing Hardware",
+      "doi": "10.1109/CICC60959.2024.10529079",
+      "ieee_id": "10529079",
+      "url": "https://ieeexplore.ieee.org/document/10529079/",
+      "authors": [],
+      "category": "系统/BF16/在线压缩",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "BF16",
+        "energy_efficiency": "1TFLOPS/W（题名，系统级待原文确认）"
+      },
+      "analysis": "把在线压缩/解压与BF16数字IMC结合，补齐单宏能效和完整DNN资源的差距。重点是解压吞吐、模型压缩率和中间特征流量。",
+      "caveats": [
+        "题名1TFLOPS/W需核实统计边界和模型，不与STAR43.06宏级数值混比。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://www.engineering.columbia.edu/sites/default/files/2025-09/mingooseok.pdf"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2024
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "CICC_2024_10528985",
+      "year": 2024,
+      "venue": "CICC",
+      "title": "A 28nm 128TFLOPS/W Computing-In-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+      "doi": "10.1109/CICC60959.2024.10528985",
+      "ieee_id": "10528985",
+      "url": "https://ieeexplore.ieee.org/document/10528985/",
+      "authors": [],
+      "category": "浮点/One-shot/片上微调",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "BF16",
+        "energy_efficiency": "128TFLOPS/W（会议原始题名）"
+      },
+      "analysis": "无乘法卷积核与输入-权重联合对齐共同实现单周期浮点计算，再加入片上微调。适合对照通用精确BF16与近似专用网络之间的取舍。",
+      "caveats": [
+        "后续JSSC2025 IEEE10829928；完整微调范围、模型改变及误差从原文核实。"
+      ],
+      "conference_journal_relation": "",
+      "primary_sources": [
+        "https://ieeexplore.ieee.org/abstract/document/10528985"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "formal_publication_date_parts": [
+        2024
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    },
+    {
+      "key": "IEEE Journal of Solid-State Circuits_2025_10829928",
+      "year": 2025,
+      "venue": "IEEE Journal of Solid-State Circuits",
+      "title": "A Computing-in-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+      "doi": "10.1109/JSSC.2024.3522304",
+      "ieee_id": "10829928",
+      "url": "https://ieeexplore.ieee.org/document/10829928/",
+      "authors": [
+        "Haikang Diao",
+        "Haoyang Luo",
+        "Jiahao Song",
+        "Bocheng Xu",
+        "Runsheng Wang",
+        "Yuan Wang",
+        "Xiyuan Tang"
+      ],
+      "category": "浮点/One-shot/片上微调",
+      "priority": "重点补充",
+      "reported_metrics": {
+        "process_nm": 28,
+        "format": "BF16",
+        "conference_metrics": "128TFLOPS/W;7.02TOPS/mm²（北大官方CICC2024介绍，期刊待复核）"
+      },
+      "analysis": "用无乘法卷积核定制单周期浮点计算，并联合输入-权重对齐降低移位复杂度，配合轻量片上微调。它是浮点无乘法/可训练DCIM的重要支线，需要把模型算子变化与电路效率分开理解。",
+      "caveats": [
+        "原始模型是否必须替换/重训、片上微调范围和精度损失应阅读全文。",
+        "不等同通用BF16乘法器无损执行任意预训练模型。"
+      ],
+      "conference_journal_relation": "作者简历确认JSSC论文；与CICC2024 one-shot FP128引擎同系列，待原文引用明确扩展范围。",
+      "primary_sources": [
+        "https://ic.pku.edu.cn/kxyj/kydt/8e779a76169c4495b0e801d4ad2c025c.htm",
+        "https://haikangdiao.github.io/"
+      ],
+      "metadata_source": "Crossref DOI registration; primary conference/IEEE/institution sources as cited",
+      "full_text_read": false,
+      "download_status": "pending",
+      "local_pdf": null,
+      "volume": "60",
+      "issue": "9",
+      "pages": "3403-3415",
+      "formal_publication_date_parts": [
+        2025,
+        9
+      ],
+      "year_basis": "formal_volume_issue_or_conference_year",
+      "published_by_2026_12_02": true
+    }
+  ],
+  "important_exclusions": [
+    {
+      "title": "A Floating-Point 6T SRAM In-Memory-Compute Macro Using Hybrid-Domain Structure for Advanced AI Edge Chips",
+      "reason": "Hybrid-domain，非纯数字；对应ISSCC2023 7.1，宜单独边界对照。"
+    },
+    {
+      "title": "A 16nm 96Kb Integer/Floating-Point Dual-Mode-Gain-Cell-Computing-in-Memory Macro (ISSCC2024 34.2)",
+      "reason": "Gain-cell动态存储而非SRAM；不能列入SRAM DCIM核心统计。"
+    },
+    {
+      "title": "An Area-Efficient Lookup-Table-Based eDRAM Digital CIM Macro for Neural Network Inference",
+      "reason": "虽digital，但eDRAM存储，单列技术边界。"
+    },
+    {
+      "title": "A 22-nm Delta–Sigma Computing-In-Memory SRAM Macro With Near-Zero-Mean Outputs and LSB-First ADCs",
+      "reason": "ADC/模拟累加体系，不因数字接口或SRAM存储而归为DCIM。"
+    },
+    {
+      "title": "68.22 TOPS/W Full Boolean Logic Supportable eDRAM-Based Digital CIM (CICC2026)",
+      "reason": "eDRAM数字CIM，非SRAM。"
+    },
+    {
+      "title": "A 0.0257mm² 1.16µW KWS SoC with Hybrid Cap-ROM-IMC/SRAM-NMC (VLSI2026 C8.2)",
+      "reason": "ROM模拟IMC+SRAM近存混合系统，非SRAM DCIM宏。"
+    },
+    {
+      "title": "3D Digital Compute-in-Memory Benchmark with A5 CFET Technology",
+      "reason": "TCAD/NeuroSim预测，不是流片实测；如补充，只放仿真展望。"
+    }
+  ],
+  "date_audit": {
+    "as_of": "2026-12-02",
+    "record_count_verified": 37,
+    "unique_ieee_ids": 37,
+    "future_items": 0,
+    "formal_year_and_online_year_separated": true
+  }
+}

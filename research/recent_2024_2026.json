@@ -1,0 +1,983 @@
+{
+  "scope": "2024–2026 ISSCC SRAM DCIM, with matched JSSC and essential related industrial follow-up",
+  "papers": [
+    {
+      "id": "ISSCC2024_34.1",
+      "year": 2024,
+      "venue": "ISSCC",
+      "session": "34.1",
+      "title": "34.1 A 28nm 83.23TFLOPS/W POSIT-Based Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "ieee_id": "10454567",
+      "doi": "10.1109/ISSCC49657.2024.10454567",
+      "url": "https://ieeexplore.ieee.org/document/10454567/",
+      "authors": [
+        "Yang Wang",
+        "Xiaolong Yang",
+        "Yubin Qin",
+        "Zhiren Zhao",
+        "Ruiqi Guo",
+        "Zhiheng Yue",
+        "Huiming Han",
+        "Shaojun Wei",
+        "Yang Hu",
+        "Shouyi Yin"
+      ],
+      "evidence": "parent read publisher full text in authenticated browser; author slides downloaded; digest original PDF pending",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10454567/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "FP_POSIT",
+      "scope": "core_sram_dcim",
+      "institutions": "Tsinghua University; Shanghai AI Laboratory",
+      "process_nm": 28,
+      "precision": "POSIT8/16; peak POSIT(8,1)",
+      "metrics": "83.23 TFLOPS/W (peak POSIT8) @0.55V,78MHz;1.41mm² (parent read publisher full text in browser)",
+      "architecture": "POSIT动态regime编码；双向regime处理BRPU，关键位预计算存储CPCS，循环交替调度CASU",
+      "analysis": [
+        "把低位宽数字格式的收益与格式编解码成本一起优化；动态尾数造成的空闲SRAM位置用于预存关键位，属于存储布局与算术协同。",
+        "可借鉴regime codec与OR替代部分对齐加法的思想，但POSIT8接近FP16精度是应用条件下结果，不能等价为所有模型均无损。",
+        "部署成本取决于软件量化/格式转换以及与外部FP16/BF16张量接口的衔接，峰值需要同时看模型与POSIT参数。"
+      ],
+      "reading": "parent read publisher full text in authenticated browser; author webinar slides downloaded; original digest PDF download still pending",
+      "primary_path": "research/primary_recent/ISSCC2024_POSIT_author_talk.pdf",
+      "primary_kind": "author presentation; NOT original paper",
+      "jssc_doi": "10.1109/JSSC.2025.3532654",
+      "reading_status": "publisher_full_text_browser_read_by_parent_and_author_slides_read",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2024_34.4",
+      "year": 2024,
+      "venue": "ISSCC",
+      "session": "34.4",
+      "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+      "ieee_id": "10454556",
+      "doi": "10.1109/ISSCC49657.2024.10454556",
+      "url": "https://ieeexplore.ieee.org/document/10454556/",
+      "authors": [
+        "Hidehiro Fujiwara",
+        "Haruki Mori",
+        "Wei-Chang Zhao",
+        "Kinshuk Khare",
+        "Cheng-En Lee",
+        "Xiaochen Peng",
+        "Vineet Joshi",
+        "Chao-Kai Chuang",
+        "Shu-Huan Hsu",
+        "Takeshi Hashizume",
+        "Toshiaki Naganuma",
+        "Chen-Hung Tien",
+        "Yao-Yi Liu",
+        "Yen-Chien Lai",
+        "Chia-Fu Lee",
+        "Tan-Li Chou",
+        "Kerem Akarvardar",
+        "Saman Adham",
+        "Yih Wang",
+        "Yu-Der Chih",
+        "Yen-Huei Chen",
+        "Hung-Jen Liao",
+        "Tsung-Yung Jonathan Chang"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10454556/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "industrial_integer_parallel",
+      "scope": "core_sram_dcim",
+      "institutions": "TSMC (Taiwan, USA, Canada, Japan)",
+      "process_nm": 3,
+      "precision": "INT12 × INT12",
+      "metrics": "32.5 TOPS/W; 55.0 TOPS/mm²; 3.78 Mb/mm² (headline maxima)",
+      "architecture": "foundry 6T SRAM + parallel MAC; LUT-based shared weight-sum computation",
+      "analysis": [
+        "对工业实现最有参考价值的是标准foundry 6T存储密度与高位宽并行数字MAC的结合。需区分SRAM阵列、权重暂存以及外围MAC的边界。",
+        "并行输入保留不同样本MSB之间的相关性，减少bit-serial按位输入引发的翻转；高位宽密集推理更有吸引力。",
+        "32.5 TOPS/W不能直接和1bit或按bit归一化的数千TOPS/W相比；原文含不同SRAM访问条件，必须逐档记录后比较。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2024_20.1",
+      "year": 2024,
+      "venue": "ISSCC",
+      "session": "20.1",
+      "title": "20.1 NVE: A 3nm 23.2TOPS/W 12b-Digital-CIM-Based Neural Engine for High-Resolution Visual-Quality Enhancement on Smart Devices",
+      "ieee_id": "10454482",
+      "doi": "10.1109/ISSCC49657.2024.10454482",
+      "url": "https://ieeexplore.ieee.org/document/10454482/",
+      "authors": [
+        "Ming-En Shih",
+        "Shih-Wei Hsieh",
+        "Ping-Yuan Tsai",
+        "Ming-Hung Lin",
+        "Pei-Kuei Tsung",
+        "En-Jui Chang",
+        "Jenwei Liang",
+        "Shu-Hsin Chang",
+        "Chung-Lun Huang",
+        "You-Yu Nian",
+        "Zhe Wan",
+        "Sushil Kumar",
+        "Cheng-Xin Xue",
+        "Gajanan Jedhe",
+        "Hidehiro Fujiwara",
+        "Haruki Mori",
+        "Chih-Wei Chen",
+        "Po-Hua Huang",
+        "Chih-Feng Juan",
+        "Chung-Yi Chen",
+        "Tsung-Yao Lin",
+        "Ch Wang",
+        "Chih-Cheng Chen",
+        "Kevin Jou"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://www.mediatek.com/tek-talk-blogs/mediatek-at-isscc-2024",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf",
+        "https://ieeexplore.ieee.org/document/10454482/"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "system_vision",
+      "scope": "core_sram_dcim_system",
+      "institutions": "MediaTek; TSMC",
+      "process_nm": 3,
+      "precision": "12b inference, dense feature maps/weights",
+      "metrics": "23.2 TOPS/W end-to-end @0.46V; 12.0 TOPS/mm² @1.0V; 400MHz@0.46V to 1300MHz@1.0V; 1.37 mm² core",
+      "architecture": "weight-reload-free DCIM engine; convolution-element fusion; adaptive traversal/striping for strided and transposed convolutions",
+      "analysis": [
+        "这是宏单元到真实图像系统的关键证据：针对生产级AISR/AINR网络以及4K视频工作负载。",
+        "优化从减少权重切换扩展到流水级负载均衡和中间激活的数据移动。对系统设计，访存与层融合的重要性可能超过单个MAC门数。",
+        "最高能效与最高面积效率来自不同电压，不应拼成同一工作点；TOPS/W仍需要确认外部DRAM与系统I/O计入范围。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2024_20.2",
+      "year": 2024,
+      "venue": "ISSCC",
+      "session": "20.2",
+      "title": "20.2 A 28nm 74.34TFLOPS/W BF16 Heterogeneous CIM-Based Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+      "ieee_id": "10454308",
+      "doi": "10.1109/ISSCC49657.2024.10454308",
+      "url": "https://ieeexplore.ieee.org/document/10454308/",
+      "authors": [
+        "Ruiqi Guo",
+        "Lei Wang",
+        "Xiaofeng Chen",
+        "Hao Sun",
+        "Zhiheng Yue",
+        "Yubin Qin",
+        "Huiming Han",
+        "Yang Wang",
+        "Fengbin Tu",
+        "Shaojun Wei",
+        "Yang Hu",
+        "Shouyi Yin"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://researchportal.hkust.edu.hk/en/publications/202-a-28nm-7434tflopsw-bf16-heterogenous-cim-based-accelerator-ex/",
+        "https://fengbintu.github.io/publications/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "system_diffusion",
+      "scope": "digital_cim_system",
+      "institutions": "Tsinghua University; HKUST; Shanghai AI Laboratory",
+      "process_nm": 28,
+      "precision": "FP16/BF16; dense INT differences + sparse FP differences",
+      "metrics": "74.34 TFLOPS/W BF16 and 67.89 TFLOPS/W FP16 system peak @0.65V,120MHz; 3.66 mm²",
+      "architecture": "sign-magnitude radix-8 Booth CIM; four-operand exponent CIM; sparse FP detection via reconfigurable binary CAM; differential inputs between denoising steps",
+      "analysis": [
+        "核心贡献是利用扩散相邻步差异，而非仅更换MAC电路。把差分张量拆为密集整数与稀疏浮点两路，避免全张量按高精度处理。",
+        "系统能效与网络、相似性、采样器和量化策略绑定；应同时报告最终图像质量和实际生成延迟，不能把跳过的计算都当成等价物理MAC。",
+        "异构描述指INT/FP计算路径，须以原文电路确认数字/模拟域；JSSC扩展作者页面明确对应ISSCC2024。"
+      ],
+      "jssc_doi": "10.1109/JSSC.2026.3684745",
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2025_14.3",
+      "year": 2025,
+      "venue": "ISSCC",
+      "session": "14.3",
+      "title": "14.3 A 28nm 17.83-to-62.84TFLOPS/W Broadcast-Alignment Floating-Point CIM Macro with Non-Two's-Complement MAC for CNNs and Transformers",
+      "ieee_id": "10904738",
+      "doi": "10.1109/ISSCC49661.2025.10904738",
+      "url": "https://ieeexplore.ieee.org/document/10904738/",
+      "authors": [
+        "Xing Wang",
+        "Tianhui Jiao",
+        "Yi Yang",
+        "Shaochen Li",
+        "Dongqi Li",
+        "An Guo",
+        "Yuhui Shi",
+        "Yuchen Tang",
+        "Jinwu Chen",
+        "Zhican Zhang",
+        "Zhichao Liu",
+        "Bo Liu",
+        "Weiwei Shan",
+        "Xin Wang",
+        "Hao Cai",
+        "Wenwu Zhu",
+        "Jun Yang",
+        "Xin Si"
+      ],
+      "evidence": "author-hosted original paper text read in full (4 pages); chip table visually inspected, source figure saved",
+      "sources": [
+        "https://mn.cs.tsinghua.edu.cn/xinwang/PDF/papers/2025_A%2028-nm%2017.83-62.84%20TFLOPSW%20Broadcast-Alignment%20Floating-Point%20CIM%20Macro%20with%20Non-2s-Complement%20MAC%20for%20CNNs%20and%20Transformers.pdf",
+        "https://ieeexplore.ieee.org/document/10904738/"
+      ],
+      "unknowns": [
+        "作者稿图表已视觉核验；比较基线的技术归一化公式需保留原文定义"
+      ],
+      "category": "FP_alignment_signed",
+      "scope": "core_sram_dcim",
+      "institutions": "Southeast University; National Center of Technology Innovation for EDA; Tsinghua University",
+      "process_nm": 28,
+      "capacity": "64 kb (16 arrays, each 16×256 6T SRAM cells)",
+      "precision": "INT8; BF16A preserved mantissa10b/BF16B8b; FP32 output",
+      "metrics": "macro0.136mm²;64Kb;470.59Kb/mm²;BF16 17.83–62.84TFLOPS/W;INT8 25.47–90.15TOPS/W;peak real-case@0.55V,80%input sparsity,10%toggle,real weights(ResNet50/ViT);BF16 max0.69717TFLOPS/mm²;access INT8 4.8ns,BF16 5.4/6.8ns@0.9V,worst-case25%input sparsity,50%toggle,15%weight sparsity;300K",
+      "architecture": "hierarchical broadcast input; embedded serial input converters; adaptive 2b serial alignment; mixed representation (2C inputs, sign-magnitude weights); shared weight-dependent correction in accumulator",
+      "primary_path": "research/primary_recent/ISSCC2025_14_3_author.pdf",
+      "primary_kind": "author-hosted original paper",
+      "analysis": [
+        "全局指数8bit并行、尾数2bit串行输入，在16输出通道复用；每通道以轻量寄存器链做本地对齐，降低外围减法器和barrel shifter开销。",
+        "负权重用符号幅值存储，避免小负数在二补码里大量1造成动态能耗；把带符号操作拆成无符号MAC和仅依赖权重的补偿，后者可离线预置或用两个周期计算后复用。",
+        "BF16A/B的保留尾数不同，需同时比较推理精度；支持BF16格式并不意味着完整IEEE浮点逐位等价。",
+        "原文图14.3.5的电路面积/功耗收益是仿真对比，图14.3.6为实测；FoM包含工艺归一化、输出比率、存储密度等乘积，不能作为独立通用性能排名。"
+      ],
+      "reading_status": "original_full_text_and_figures_read",
+      "download_status": "author_original_pdf_verified"
+    },
+    {
+      "id": "ISSCC2025_14.4",
+      "year": 2025,
+      "venue": "ISSCC",
+      "session": "14.4",
+      "title": "14.4 A 51.6TFLOPs/W Full-Datapath CIM Macro Approaching Sparsity Bound and <2-30 Loss for Compound AI",
+      "ieee_id": "10904702",
+      "doi": "10.1109/ISSCC49661.2025.10904702",
+      "url": "https://ieeexplore.ieee.org/document/10904702/",
+      "authors": [
+        "Zhiheng Yue",
+        "Xujiang Xiang",
+        "Yang Wang",
+        "Ruiqi Guo",
+        "Huiming Han",
+        "Shaojun Wei",
+        "Yang Hu",
+        "Shouyi Yin"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10904702/",
+        "https://newetds.lib.tsinghua.edu.cn/qh/paper/summary?dbCode=ETDQH&sysId=297469",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f41498b09f01a5864a5fc/1748975949054/ISSCC2025PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "FP_postalignment_full_datapath_sparsity",
+      "scope": "core_sram_dcim",
+      "institutions": "Tsinghua University",
+      "process_nm": 28,
+      "precision": "FP16 (headline)",
+      "metrics": "51.6 TFLOPS/W; headline <2^-30 loss (error metric definition pending original)",
+      "architecture": "parallel mantissa multiply and exponent accumulation; post-product alignment; in-memory partial-sum/residual datapath; network-in-memory static and dynamic sparsity scheduling",
+      "analysis": [
+        "相比只加速乘累加，工作将部分和/残差搬移也纳入优化，适合结构和稀疏模式多样的compound AI。",
+        "后乘积对齐有助于减小先对齐再截断的精度损失，但代价是更宽中间量、对齐与累加数据通路。",
+        "<2^-30必须保留为论文定义的数值损失，不能翻译成所有网络准确率损失低于2^-30；稀疏加速应比较实际周期与理论1/(1-s)上界。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2025_14.5",
+      "year": 2025,
+      "venue": "ISSCC",
+      "session": "14.5",
+      "title": "14.5 A 28nm 192.3TFLOPS/W Accurate/Approximate Dual-Mode-Transpose Digital 6T-SRAM CIM Macro for Floating-Point Edge Training and Inference",
+      "ieee_id": "10904659",
+      "doi": "10.1109/ISSCC49661.2025.10904659",
+      "url": "https://ieeexplore.ieee.org/document/10904659/",
+      "authors": [
+        "Yiyang Yuan",
+        "Bingxin Zhang",
+        "Yiming Yang",
+        "Yishan Luo",
+        "Qirui Chen",
+        "Shidong Lv",
+        "Hao Wu",
+        "Cailian Ma",
+        "Ming Li",
+        "Jinshan Yue",
+        "Xinghua Wang",
+        "Guozhong Xing",
+        "Pui-In Mak",
+        "Xiaoran Li",
+        "Feng Zhang"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10904659/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f41498b09f01a5864a5fc/1748975949054/ISSCC2025PressKit.pdf",
+        "https://www.ime.ac.cn/kygz/kydt/202502/t20250214_7527355.html"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "FP_transpose_training_approximation",
+      "scope": "core_sram_dcim",
+      "institutions": "IME-CAS; UCAS; Beijing Institute of Technology; University of Macau",
+      "process_nm": 28,
+      "capacity": "JSSC:32 kB macro",
+      "precision": "INT4/INT8/FP8/BF16; accurate/approximate modes",
+      "metrics": "192.3TFLOPS/W headline =FP8 average;FP8 peak400TFLOPS/W;BF16 average48TFLOPS/W,peak100TFLOPS/W (official IME report);JSSC average12.8–48BF16;precise definitions require original table",
+      "architecture": "cyclic weight mapping for FF/BP transpose using shared MAC hardware; vector-wise pre-alignment; accurate/approximate dual-mode bit-parallel MAC",
+      "analysis": [
+        "训练侧价值在于同一权重阵列支持W和W转置，并复用MAC，不必为前向与反向另建完整计算单元。",
+        "训练支持应拆分为矩阵乘、转置、误差回传和实际权重更新；宏支持FF/BP并不等同于已经完成整网端到端片上训练。",
+        "FP8均值192.3与BF16均值约48不能混列，官方IME报告还列FP8峰值400/BF16峰值100；近似MAC与预对齐的误差需分别评估。"
+      ],
+      "jssc_doi": "10.1109/JSSC.2026.3679560",
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2025_37.6",
+      "year": 2025,
+      "venue": "ISSCC",
+      "session": "37.6",
+      "title": "37.6 A 22nm 60.81TFLOPS/W Diffusion Accelerator with Bandwidth-Aware Memory Partition and BL-Segmented Compute-in-Memory for Efficient Multi-Task Content Generation",
+      "ieee_id": "10904573",
+      "doi": "10.1109/ISSCC49661.2025.10904573",
+      "url": "https://ieeexplore.ieee.org/document/10904573/",
+      "authors": [
+        "Yiqi Jing",
+        "Jiaqi Zhou",
+        "Yiyang Sun",
+        "Siyuan He",
+        "Peiyu Chen",
+        "Ru Huang",
+        "Le Ye",
+        "Tianyu Jia"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10904573/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f41498b09f01a5864a5fc/1748975949054/ISSCC2025PressKit.pdf",
+        "https://github.com/pku-pacific-lab/pku-pacific-lab.github.io/blob/master/data/publications.csv"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "system_diffusion_memory_balance",
+      "scope": "core_sram_dcim_system",
+      "institutions": "Peking University",
+      "process_nm": 22,
+      "capacity": "864 kb digital-CIM SRAM +3 Mb eDRAM storage +RISC-V (official press)",
+      "precision": "FP workload (exact mode pending original)",
+      "metrics": "60.81 TFLOPS/W headline",
+      "architecture": "bandwidth-aware memory partition; bitline-segmented digital SRAM CIM for multi-task image/3D/video diffusion",
+      "analysis": [
+        "明确包含eDRAM储存与数字SRAM计算两部分，不能因带eDRAM就排除整篇；也不能把全部存储容量写成SRAM DCIM容量。",
+        "研究问题是带宽、片上存储划分与跨生成任务适配，适合与2024 Denim比较系统瓶颈，而非只按峰值能效排名。",
+        "需要读取原文确认浮点格式、任务质量、有效吞吐与外部访存边界后再做系统比较。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending",
+      "jssc_doi": "10.1109/JSSC.2026.3718715"
+    },
+    {
+      "id": "ISSCC2026_30.1",
+      "year": 2026,
+      "venue": "ISSCC",
+      "session": "30.1",
+      "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+      "ieee_id": "11409034",
+      "doi": "10.1109/ISSCC49663.2026.11409034",
+      "url": "https://ieeexplore.ieee.org/document/11409034/",
+      "authors": [
+        "Xing Wang",
+        "Yucheng Du",
+        "Tianhui Jiao",
+        "Defa Wu",
+        "Xi Chen",
+        "Miaoyu Tang",
+        "Yi Yang",
+        "Zhichao Liu",
+        "An Guo",
+        "Gaoming Fu",
+        "Peng Li",
+        "Jun Dong",
+        "Bo Liu",
+        "Xinning Liu",
+        "Weiwei Shan",
+        "Hao Cai",
+        "Guangyu Sun",
+        "Lin Tong",
+        "Jun Yang",
+        "Xin Si"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/11409034/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "MXFP_adaptive_precision",
+      "scope": "sram_dcim_candidate_fulltext_required",
+      "institutions": "Southeast University; EDA National Center; Peking University; related authors",
+      "process_nm": 28,
+      "precision": "MXFP6/6; MXFP8",
+      "metrics": "127.54 TFLOPS/W MXFP6;117.42 TFLOPS/W MXFP8;4.44 TFLOPS/mm² MXFP6/6 (official press)",
+      "architecture": "adaptive preserved bit width; serial dual-bit sliding; hierarchical hidden-bit decoder; twin-stage precision allocation",
+      "analysis": [
+        "微缩浮点把共享指数与低位尾数结合，适合减少数据和算术开销。贡献集中在可调保留位宽，而非固定一次量化选择。",
+        "保留位宽根据工作负载调节时，需要看控制/缩放开销和误差曲线；MXFP6与BF16不能把TFLOPS/W直接作同精度对比。",
+        "目前IEEE摘要证明MXFP宏与数字式串行位操作；存储bitcell和是否含模拟计算应由原文核准后最终归类。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2026_30.4",
+      "year": 2026,
+      "venue": "ISSCC",
+      "session": "30.4",
+      "title": "30.4 A 28nm 106.85TOPS/W and 77.68TFLOPS/W CIM Macro with Stage-Wise-Enabled Lossless Compressors Based on Sign-Bit-Embedded Transition-Counting-Lines for Edge-AI Devices",
+      "ieee_id": "11409281",
+      "doi": "10.1109/ISSCC49663.2026.11409281",
+      "url": "https://ieeexplore.ieee.org/document/11409281/",
+      "authors": [
+        "Lichen Feng",
+        "Yunlong Liu",
+        "Lin Wu",
+        "Dong Li",
+        "Zhangming Zhu"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/11409281/",
+        "https://jcdlyjy.xidian.edu.cn/info/1009/1592.htm",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "unknowns": [
+        "作者机构明确称TCL为混合信号，应读原文后决定是否纳入严格纯数字SRAM DCIM主集",
+        "峰值能效、峰值面积效率与4.1ns不一定同一电压/稀疏率工作点"
+      ],
+      "category": "integer_FP_parallel_lossless_compression",
+      "scope": "sram_transition_counting_digital_mixed_boundary",
+      "institutions": "Xidian University",
+      "process_nm": 28,
+      "capacity": "32 kb (JSSC)",
+      "precision": "INT8/BF16",
+      "metrics": "106.85 TOPS/W INT8;77.68 TFLOPS/W BF16;1.73 TOPS/mm² INT8,1.24 TFLOPS/mm² BF16;0.072 mm²;64 inputs;4.1ns@0.9V (JSSC/institution)",
+      "architecture": "full-swing transition-counting lines compress partial products without precision loss; bus-based embedded sign extension; stage-wise enables suppress glitches",
+      "analysis": [
+        "关注比特并行CIM物理实现的瓶颈：部分积的连线密集、符号扩展与组合逻辑毛刺，而非通过舍弃结果位提升能效。",
+        "官方西电报道明确称TCL为混合信号电路；全摆幅翻转经计数器无损计数，并非据此就能断言纯标准门DCIM或传统ADC量化ACIM，需读原文确定边界。",
+        "64部分积压缩成15路位列信号，降低4.27倍局部布线；bus-TCL符号扩展约3%额外面积、无额外周期；分阶段使能以6%面积换1.42倍能效，整套约9%面积换1.35倍能效（官方机构报道，不能混为同一基线）。",
+        "分阶段使能采用多块共享局部十相时钟发生器，收益依赖时钟生成、路由与毛刺基线；JSSC详述后更适合电路复现。"
+      ],
+      "jssc_doi": "10.1109/JSSC.2026.3718075",
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2026_30.8",
+      "year": 2026,
+      "venue": "ISSCC",
+      "session": "30.8",
+      "title": "A 16nm, 1Mb, 1-to-8b-Configurable 444.21TOPS/W Fully Digital SRAM Compute-in-Memory Macro for Hybrid SNN-CNN Edge Computing",
+      "ieee_id": "11409250",
+      "doi": "10.1109/ISSCC49663.2026.11409250",
+      "url": "https://ieeexplore.ieee.org/document/11409250/",
+      "authors": [
+        "Yao-Kai Yeh",
+        "Jian-Wei Su",
+        "Ting-Hao Hsu",
+        "Mai Tseng",
+        "Jen-Chun Tien",
+        "Ko-Chi Chen",
+        "Chih-Yen Yue",
+        "Yu-En Lin",
+        "Yu-Jia Hu",
+        "Le-Jung Hsieh",
+        "Jyun-Cheng Bai",
+        "Yu-Sheng Kao",
+        "Tsung-Han Lou",
+        "Hung-Hsi Hsu",
+        "De-Qi You",
+        "Sheu Shyh-Shyuan",
+        "Wei-Chung Lo",
+        "Shih-Chieh Chang",
+        "Ya-Tang Yang",
+        "Chung-Chuan Lo",
+        "Ren-Shuo Liu",
+        "Chih-Cheng Hsieh",
+        "Kea-Tiong Tang",
+        "Meng-Fan Chang"
+      ],
+      "evidence": "IEEE original downloaded by parent and full text read locally (3 pages); figure30.8.3–30.8.7 visually inspected including table footnotes",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/11409250/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "unknowns": [
+        "图表标出的Peak与Average脚注供电/稀疏条件应原样保留，勿按常识对调",
+        "图中2×2mm为含test-mode的die，宏面积不能直接填4mm²",
+        "不同网络的实际时间步数及系统外部存储成本未量化"
+      ],
+      "category": "SNN_CNN_reconfigurable_mapping",
+      "scope": "core_sram_dcim",
+      "institutions": "National Tsing Hua University; ITRI",
+      "process_nm": 16,
+      "capacity": "1 Mb =16×64 kb banks; each bank32 reconfigurable inference blocks, each2 kb SRAM",
+      "precision": "1bIN×8bW×14bOUT SNN;8bIN×8bW×22bOUT CNN;INT4/8 weights;1–8b input",
+      "metrics": "headline average444.21TOPS/W SNN1×8,62.84TOPS/W CNN8×8,table footnote@0.6V90%input sparsity;peak586.36/76.35TOPS/W respectively@0.8V50%input sparsity;throughput12.60/1.58TOPS@0.8V;TMAC1.3ns@0.8V;area efficiency1.69–26.99TOPS/mm²;2×2mm die includes test-mode",
+      "architecture": "shared SNN/CNN MAC; MUX multipliers +INT8 toggle reducer; digital IF/LIF/IQIF membrane-potential unit; timestep-blocked mapping balances PSUM storage and weight reuse",
+      "primary_path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+      "analysis": [
+        "同一数字MAC硬件支持SNN的单bit脉冲和CNN的多bit输入；共享神经元膜电位运算避免两套独立计算通路的面积成本。",
+        "分块时间步映射是本篇最可迁移的系统思想：时间步优先省PSUM却反复载权重，权重复用优先增加PSUM，分块在两者间折中。",
+        "444.21是1bit输入SNN，公平INT8比较应使用62.84；SNN还要计时间步数、脉冲率和膜电位运算，不能只看每次MAC。",
+        "33%面积下降、2.31×能效和多个乘积FoM提升出现在图30.8.5模拟方案对比；芯片Shmoo与能效实测在图30.8.6，须区分。"
+      ],
+      "reading_status": "original_full_text_and_figures_read",
+      "download_status": "publisher_original_pdf_verified_by_parent"
+    },
+    {
+      "id": "ISSCC2026_30.9",
+      "year": 2026,
+      "venue": "ISSCC",
+      "session": "30.9",
+      "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+      "ieee_id": "11409207",
+      "doi": "10.1109/ISSCC49663.2026.11409207",
+      "url": "https://ieeexplore.ieee.org/document/11409207/",
+      "authors": [
+        "Amit Agarwal",
+        "Steven K. Hsu",
+        "Mark A. Anders",
+        "Arnab Raha",
+        "Deepak A. Mathaikutty",
+        "Ram Krishnamurthy"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/11409207/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "industrial_synthesizable",
+      "scope": "related_digital_cim_bitcell_boundary",
+      "institutions": "Intel",
+      "process_nm": "Intel18A (do not replace process marketing name with literal2nm)",
+      "precision": "INT8×INT8 with zero-point quantization",
+      "metrics": "128input×32output×2weightsets;0.0856mm²;2.62GHz@1.1V25°C,250TOPS/mm²;147TOPS/W@0.4V25°C25%inputactivity,power6.1mW (IEEE abstract)",
+      "architecture": "fully synthesizable digital CIM accelerator; exact storage cell structure pending original",
+      "analysis": [
+        "全可综合路径针对设计移植、规模化集成和EDA流程，评价应加入编译时间、支持配置、时序签核与存储密度。",
+        "零点量化意味着需要处理输入/权重偏置校正，真实部署时比只支持对称定点更完整。",
+        "其存储可能为逻辑型12T单元；在原文确认前，单独保留可综合DCIM组，避免错误等同于foundry6T SRAM宏。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2026_18.2",
+      "year": 2026,
+      "venue": "ISSCC",
+      "session": "18.2",
+      "title": "18.2 A 22nm 1.87ms/Frame Streaming Multi-Speaker ASR Accelerator Leveraging Contextual-Aware Redundancy Skipping with 2D-Writable Microscaling Compute-in-Memory and Similarity-Aware TCAM Design",
+      "ieee_id": "11409100",
+      "doi": "10.1109/ISSCC49663.2026.11409100",
+      "url": "https://ieeexplore.ieee.org/document/11409100/",
+      "authors": [
+        "Wenjie Ren",
+        "Mingxuan Li",
+        "Zhenghao Jin",
+        "Yifan Ding",
+        "Ruohuang Xu",
+        "Xiangjun Ye",
+        "Yufei Ma",
+        "Tianyu Jia",
+        "Le Ye"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/11409100/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "system_ASR_MX_transpose",
+      "scope": "core_sram_dcim_system_candidate",
+      "institutions": "Peking University",
+      "process_nm": 22,
+      "precision": "MXFP8",
+      "metrics": "1.87ms/frame;10.24TFLOPS/W MXFP8 system@582MHz1.0V;5.33mm² (official press)",
+      "architecture": "3 CIM clusters, similarity-aware TCAM, RISC-V,VPU;2D-writable microscaling transpose; context-aware token/blank redundancy skipping",
+      "analysis": [
+        "把数字CIM、相似性搜索和流式语音时间冗余统一优化；二维可写使转置从离线重排转为阵列能力。",
+        "TCAM用于说话人相似性匹配，属于与SRAM DCIM配套的关联存储模块，应分列各自面积和能耗。",
+        "1.87ms/frame需要结合帧长、说话人数、流式约束和识别错误率；跳过比例变化时峰值能效与延迟会变。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2025_14.7",
+      "year": 2025,
+      "venue": "ISSCC",
+      "session": "14.7",
+      "title": "14.7 NeuroPilot: A 28nm, 69.4fJ/node and 0.22ns/node, 32×32 Mimetic-Path-Searching CIM-Macro with Dynamic-Logic Pilot PE and Dual-Direction Searching",
+      "ieee_id": "10904805",
+      "doi": "10.1109/ISSCC49661.2025.10904805",
+      "url": "https://ieeexplore.ieee.org/document/10904805/",
+      "authors": [
+        "An Guo",
+        "Jingmin Zhang",
+        "Xingyu Pu",
+        "Yi Yang",
+        "Defa Wu",
+        "Yuchen Tang",
+        "Yuhui Shi",
+        "Yinghai Gao",
+        "Zhichao Liu",
+        "Bo Wang",
+        "Tianzhu Xiong",
+        "Zhaoyang Zhang",
+        "Xi Chen",
+        "Jinwu Chen",
+        "Feiran Liu",
+        "Xing Wang",
+        "Xinning Liu",
+        "Weiwei Shan",
+        "Bo Liu",
+        "Hao Cai",
+        "Xin Si",
+        "Jun Yang"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10904805/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f41498b09f01a5864a5fc/1748975949054/ISSCC2025PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "digital_non_MAC_pathfinding",
+      "scope": "related_SRAM_non_MAC",
+      "institutions": "Southeast University; EDA National Center",
+      "process_nm": 28,
+      "precision": "32×32 map; non-MAC path searching",
+      "metrics": "69.4 fJ/node;0.22 ns/node headline;3.670G nodes/s official press (metric relationship needs original)",
+      "architecture": "SRAM in PE array; dynamic-logic pilot PE; dual-direction path search; three-step coarse/fine path flow",
+      "analysis": [
+        "属于存内图搜索应用，展示数字逻辑与嵌入式SRAM协同的新任务。",
+        "fJ/node和TOPS/W没有统一操作等价性，应单列，比较地图规模、障碍密度、路径最优性和总查询能量。",
+        "动态逻辑仍是数字计算，但电路时序、泄漏与预充电开销需要原文确认。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2024_30.6",
+      "year": 2024,
+      "venue": "ISSCC",
+      "session": "30.6",
+      "title": "30.6 Vecim: A 289.13GOPS/W RISC-V Vector Co-Processor with Compute-in-Memory Vector Register File for Efficient High-Performance Computing",
+      "ieee_id": "10454387",
+      "doi": "10.1109/ISSCC49657.2024.10454387",
+      "url": "https://ieeexplore.ieee.org/document/10454387/",
+      "authors": [
+        "Yipeng Wang",
+        "Mengtian Yang",
+        "Chieh-Pu Lo",
+        "Jaydeep P. Kulkarni"
+      ],
+      "evidence": "official program/press plus author-hosted42page conference slides(36main slides +appendix); original digest pending",
+      "sources": [
+        "https://sites.utexas.edu/CRL/pub/",
+        "https://sites.utexas.edu/CRL/wp-content/uploads/sites/4417/2024/02/0221ISSCC2024_30.6_Vecim.pdf",
+        "https://ieeexplore.ieee.org/document/10454387/"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "system_general_purpose_vector",
+      "scope": "core_sram_dcim_system",
+      "institutions": "University of Texas at Austin",
+      "process_nm": 65,
+      "capacity": "4 lanes ×8 banks ×4 kb VRF =128 kb",
+      "precision": "general RVV; in-memory INT8/BF16/FP16 multiply; near-memory FP add",
+      "metrics": "INT8:31.8GOPS,289.13GOPS/W,7.95GOPS/mm²;FP16:25.3GFLOPS,230.10GFLOPS/W,6.33GFLOPS/mm²;250MHz,1V,2×2mm² die;CPU power excluded in author slides",
+      "architecture": "foundry8T 1R1W SRAM vector register file;all-digital in-memory multiplication;near-memory adders;RISC-V vector ISA and compiler integration",
+      "primary_kind": "author slides; NOT original digest",
+      "primary_path": "research/primary_recent/ISSCC2024_30_6_Vecim_author_talk.pdf",
+      "analysis": [
+        "最重要的是将数字CIM接入CPU内存层次与RISC-V向量编程模型，减少VRF和ALU/FPU间搬移；它与只执行固定MVM的神经网络宏设计目标不同。",
+        "混合in-memory乘法和near-memory加法仍属于全数字路径，不能因标题通用向量而漏掉。性能受bank冲突和指令供给限制，小矩阵与大矩阵的收益显著不同。",
+        "作者明确CPU功耗未计入；GOPS/W为实际协处理器工作负载均值，与神经宏TOPS/W边界不同，不宜按数字大小否定其架构价值。",
+        "官方press将FP16面积效率错写7.95GOPS/mm²；作者chip-summary为6.33，应优先采用原文/作者图表并留纠错说明。"
+      ],
+      "reading_status": "author_conference_slides_read_original_digest_pending",
+      "download_status": "original_pdf_pending"
+    },
+    {
+      "id": "ISSCC2024_30.3",
+      "year": 2024,
+      "venue": "ISSCC",
+      "session": "30.3",
+      "title": "30.3 VIP-Sat: A Boolean Satisfiability Solver Featuring 5×12 Variable In-Memory Processing Elements with98% Solvability for50-Variables218-Clauses3-SAT Problems",
+      "ieee_id": "10454397",
+      "doi": "10.1109/ISSCC49657.2024.10454397",
+      "url": "https://ieeexplore.ieee.org/document/10454397/",
+      "authors": [
+        "Chaeyun Shim",
+        "Jooyoung Bae",
+        "Bongjin Kim"
+      ],
+      "evidence": "primary publisher metadata and official program/press; full text pending unless specified",
+      "sources": [
+        "https://ieeexplore.ieee.org/document/10454397/",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/683f410397a851776dcd8fe3/1748975883344/ISSCC2024PressKit.pdf"
+      ],
+      "unknowns": [
+        "原文图表中的供电/频率/稀疏率/面积边界须逐项复核"
+      ],
+      "category": "digital_non_MAC_SAT",
+      "scope": "related_SRAM_non_MAC_candidate",
+      "institutions": "University of California Santa Barbara",
+      "process_nm": 65,
+      "precision": "Boolean SAT,not MAC",
+      "metrics": "98% solvability on50variable218clause3SAT;18.7µs;20.8nJ (official press)",
+      "architecture": "variable in-memory processing elements;digital SAT solver",
+      "analysis": [
+        "应作为非神经网络数字CIM应用保留，但操作单位是变量/子句求解，不能转成TOPS/W排名。",
+        "可满足率是特定题目集和运行次数的统计，98%不能解释成算法对任意3SAT都有98%正确率。",
+        "存储单元和数字计算细节尚未读原文，保留边界状态，下载后再确认为SRAM主集。"
+      ],
+      "reading_status": "metadata_official_program_or_abstract_only",
+      "download_status": "original_pdf_pending"
+    }
+  ],
+  "jssc": [
+    {
+      "venue": "JSSC",
+      "year": 2025,
+      "title": "An Energy-Efficient POSIT Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "doi": "10.1109/JSSC.2025.3532654",
+      "ieee_id": "10873364",
+      "url": "https://ieeexplore.ieee.org/document/10873364/",
+      "relation": "ISSCC2024_34.1",
+      "evidence": "Crossref publisher-deposited metadata; IEEE/SSCS/institutional abstract, original PDF pending",
+      "unknowns": [
+        "扩展版与会议版的新增内容必须阅读全文后确认，不能把两篇算独立流片"
+      ]
+    },
+    {
+      "venue": "JSSC",
+      "year": 2026,
+      "title": "A 28-nm Digital Transpose SRAM Compute-in-Memory Macro With Accurate/Approximate Dual Mode for Floating-Point Edge Training and Inference",
+      "doi": "10.1109/JSSC.2026.3679560",
+      "ieee_id": "11475654",
+      "url": "https://ieeexplore.ieee.org/document/11475654/",
+      "relation": "ISSCC2025_14.5",
+      "evidence": "Crossref publisher-deposited metadata; IEEE/SSCS/institutional abstract, original PDF pending",
+      "unknowns": [
+        "扩展版与会议版的新增内容必须阅读全文后确认，不能把两篇算独立流片"
+      ]
+    },
+    {
+      "venue": "JSSC",
+      "year": 2026,
+      "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+      "doi": "10.1109/JSSC.2026.3718075",
+      "ieee_id": "11641834",
+      "url": "https://ieeexplore.ieee.org/document/11641834/",
+      "relation": "ISSCC2026_30.4",
+      "evidence": "Crossref publisher-deposited metadata; IEEE/SSCS/institutional abstract, original PDF pending",
+      "unknowns": [
+        "扩展版与会议版的新增内容必须阅读全文后确认，不能把两篇算独立流片"
+      ]
+    },
+    {
+      "venue": "JSSC",
+      "year": 2026,
+      "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm\n                    2\n                    -17 TFLOPS/mm\n                    2\n                    SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+      "doi": "10.1109/JSSC.2025.3646072",
+      "ieee_id": "11316899",
+      "url": "https://ieeexplore.ieee.org/document/11316899/",
+      "relation": "VLSI2025_C1-1",
+      "evidence": "Crossref publisher-deposited metadata; IEEE/SSCS/institutional abstract, original PDF pending",
+      "unknowns": [
+        "扩展版与会议版的新增内容必须阅读全文后确认，不能把两篇算独立流片"
+      ]
+    },
+    {
+      "venue": "JSSC",
+      "year": 2026,
+      "title": "MTDiff\n                    : A Multi-Task Diffusion Accelerator With Bandwidth-Aware Memory Partition and Efficient Digital Compute-in-Memory",
+      "doi": "10.1109/JSSC.2026.3718715",
+      "ieee_id": "11655557",
+      "url": "https://ieeexplore.ieee.org/document/11655557/",
+      "relation": "ISSCC2025_37.6",
+      "evidence": "Crossref publisher-deposited metadata; IEEE/SSCS/institutional abstract, original PDF pending",
+      "unknowns": [
+        "扩展版与会议版的新增内容必须阅读全文后确认，不能把两篇算独立流片"
+      ]
+    },
+    {
+      "venue": "JSSC",
+      "year": 2026,
+      "title": "Denim: Heterogeneous Compute-in-Memory Accelerator Exploiting Denoising-Similarity for Diffusion Models",
+      "doi": "10.1109/JSSC.2026.3684745",
+      "ieee_id": "11495425",
+      "url": "https://ieeexplore.ieee.org/document/11495425/",
+      "relation": "ISSCC2024_20.2",
+      "evidence": "IEEE abstract and corresponding author publication list explicitly calls ISSCC2024 extension"
+    }
+  ],
+  "supplemental": [
+    {
+      "venue": "VLSI",
+      "year": 2025,
+      "session": "C1-1",
+      "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+      "doi": "10.23919/VLSITechnologyandCir65189.2025.11074897",
+      "ieee_id": "11074897",
+      "relation": "JSSC.2025.3646072",
+      "sources": [
+        "https://www.vlsisymposium.org/wp-content/uploads/VLSI2025_Advanceprogram0422.pdf"
+      ],
+      "metrics": "124.6TOPS/W INT8@0.5V;90.2TOPS/mm²@1.1V;28.6TFLOPS/W FP16@0.5V;17.4TFLOPS/mm²@1.1V",
+      "analysis": "compiler自动拼接leaf cell, INT/FP格式支持与多权重更新；注意最高能效/密度不同电压；并非ISSCC2024_34.4的同一篇期刊扩展，属于同技术路线的VLSI2025后续。"
+    }
+  ],
+  "excluded_or_boundary": [
+    {
+      "id": "ISSCC2024_34.2",
+      "reason": "gain-cell dynamic memory, not SRAM",
+      "title": "16nm96Kb integer/FP dual-mode gain-cell CIM"
+    },
+    {
+      "id": "ISSCC2024_34.3",
+      "reason": "hybrid analog/digital SRAM CIM with analog-storage quantizers",
+      "ieee_id": "10454278"
+    },
+    {
+      "id": "ISSCC2024_34.5",
+      "reason": "analog capacitor-reconfigured CIM, not pure DCIM",
+      "ieee_id": "10454489"
+    },
+    {
+      "id": "ISSCC2024_34.6",
+      "reason": "hybrid-domain outer-product SRAM CIM with ADC"
+    },
+    {
+      "id": "ISSCC2024_34.7",
+      "reason": "eDRAM LUT DCIM, digital but not SRAM",
+      "ieee_id": "10454323"
+    },
+    {
+      "id": "ISSCC2024_34.8",
+      "reason": "ReRAM CIM"
+    },
+    {
+      "id": "ISSCC2024_34.9",
+      "reason": "flash-SRAM-ADC fusion, hybrid technology/analog quantization",
+      "ieee_id": "10454372"
+    },
+    {
+      "id": "ISSCC2025_14.1",
+      "reason": "STT-MRAM CIM",
+      "ieee_id": "10904540"
+    },
+    {
+      "id": "ISSCC2025_14.2",
+      "reason": "gain-cell CIM, not SRAM"
+    },
+    {
+      "id": "ISSCC2025_14.6",
+      "reason": "hybrid analog/digital SRAM CIM with cooperative quantizer",
+      "ieee_id": "10904646"
+    },
+    {
+      "id": "ISSCC2026_30.2",
+      "reason": "charge-trap transistor memory, not SRAM"
+    },
+    {
+      "id": "ISSCC2026_30.3",
+      "reason": "ReRAM CIM"
+    },
+    {
+      "id": "ISSCC2026_30.5",
+      "reason": "gain-cell CIM",
+      "ieee_id": "11409052"
+    },
+    {
+      "id": "ISSCC2026_30.6",
+      "reason": "FeNAND near-memory phase domain"
+    },
+    {
+      "id": "ISSCC2026_30.7",
+      "reason": "DRAM near-memory3D integration",
+      "ieee_id": "11409184"
+    },
+    {
+      "id": "ISSCC2026_18.3",
+      "reason": "SMoLPU author/demo specifies reconfigurable DRAM-based LUT CIM; not SRAM DCIM"
+    },
+    {
+      "id": "ISSCC2026_18.4",
+      "reason": "SpikeRAM charge-domain neuromorphic candidate; hold for original verification, do not auto-include by SRAM-like name"
+    },
+    {
+      "id": "ISSCC2024_30.2",
+      "reason": "spike-driven SNN sparsity-adaptive IMC;linear/quantized conversion evidence means signal domain unresolved,hold for original",
+      "ieee_id": "10454472"
+    },
+    {
+      "id": "ISSCC2024_30.1",
+      "reason": "RRAM-main VLIW system with10T SRAM state-update accelerator;hybrid-system boundary,not pureSRAMDCIM core"
+    },
+    {
+      "id": "ISSCC2024_15.6",
+      "reason": "e-Chimera SRAM Ising macro;non-MAC/possiblymixed signal,hold for original"
+    }
+  ],
+  "coverage_notes": [
+    "Official ISSCC2025/2026 complete advance programs searched for CIM/DCIM outside memory session.",
+    "2024 full official program now downloaded and searched;added30.6Vecim plus30.3VIP-Sat and30.2/30.1/e-Chimera boundary notes;unadvertised SRAM DCIM may still require reference sweep.",
+    "14.3 author original and30.8 IEEE original full text read; others use explicit source grades."
+  ]
+}

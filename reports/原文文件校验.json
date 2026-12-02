@@ -1,0 +1,72 @@
+[
+  {
+    "ieee_id": "9365766",
+    "version": "ieee",
+    "path": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+    "bytes": 398088,
+    "pages": 3,
+    "sha256": "067889be49aa00bb3790da237d66070cef63382f4d28748b82e302a5a7dcc3d0",
+    "source_url": "https://ieeexplore.ieee.org/document/9365766/",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "ieee_id": "9731754",
+    "version": "ieee",
+    "path": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+    "bytes": 755384,
+    "pages": 3,
+    "sha256": "5288e26f2757fae5c21000296f58add4fd1057817d7f04e474728235d58922e4",
+    "source_url": "https://ieeexplore.ieee.org/document/9731754/",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "ieee_id": "11409250",
+    "version": "ieee",
+    "path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+    "bytes": 2687816,
+    "pages": 3,
+    "sha256": "4c3b94c6865e431a473bff5e431395e5c0d9e7136f9e83b68fe7935a86d1dd77",
+    "source_url": "https://ieeexplore.ieee.org/document/11409250/",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "ieee_id": "9731659",
+    "version": "author",
+    "path": "library/01_ISSCC/2022/01B_近似数字计算/2022_9731659_author.pdf",
+    "bytes": 1100481,
+    "pages": 3,
+    "sha256": "0bdf67eaf3018f47109c836dd3a2f843926efa9e5a8942752068102f8fcfa260",
+    "source_url": "https://par.nsf.gov/servlets/purl/10342205",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "ieee_id": "10266328",
+    "version": "repository",
+    "path": "library/02_JSSC/2024/01B_近似数字计算/2024_10266328_repository.pdf",
+    "bytes": 3144374,
+    "pages": 12,
+    "sha256": "bc9cea93e9704772e56ee936d8efb1d5209d79c5bff02e5260d7235e6e2b7841",
+    "source_url": "https://par.nsf.gov/servlets/purl/10526027",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "ieee_id": "10436137",
+    "version": "repository",
+    "path": "library/02_JSSC/2024/03_系统与应用加速/2024_10436137_repository.pdf",
+    "bytes": 2091099,
+    "pages": 10,
+    "sha256": "ecc9fc6a6b07953634cd6c92b183877279829aa39faf161899693ce7dd7f958e",
+    "source_url": "https://par.nsf.gov/servlets/purl/10526028",
+    "downloaded_date": "2026-12-02"
+  },
+  {
+    "ieee_id": "10904738",
+    "version": "author",
+    "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904738_author.pdf",
+    "bytes": 3958093,
+    "pages": 4,
+    "sha256": "0df1bcdfdcb3390154b8246c49c9329896105436b7ebb6680fe82a9746c204a6",
+    "source_url": "https://mn.cs.tsinghua.edu.cn/xinwang/PDF/papers/2025_A%2028-nm%2017.83-62.84%20TFLOPSW%20Broadcast-Alignment%20Floating-Point%20CIM%20Macro%20with%20Non-2s-Complement%20MAC%20for%20CNNs%20and%20Transformers.pdf",
+    "downloaded_date": "2026-12-02"
+  }
+]

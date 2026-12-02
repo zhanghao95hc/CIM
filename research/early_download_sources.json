@@ -1,0 +1,16 @@
+[
+  {
+    "path": "library\\ISSCC2022_16.1_DIMC_9731659_author.pdf",
+    "source_url": "https://par.nsf.gov/servlets/purl/10342205",
+    "source_type": "public author-deposited publisher PDF in NSF PAR",
+    "sha256": "0bdf67eaf3018f47109c836dd3a2f843926efa9e5a8942752068102f8fcfa260",
+    "bytes": 1100481
+  },
+  {
+    "path": "library\\JSSC2024_DIMCA_3313519_author.pdf",
+    "source_url": "https://par.nsf.gov/servlets/purl/10526027",
+    "source_type": "public author-deposited publisher PDF in NSF PAR",
+    "sha256": "bc9cea93e9704772e56ee936d8efb1d5209d79c5bff02e5260d7235e6e2b7841",
+    "bytes": 3144374
+  }
+]

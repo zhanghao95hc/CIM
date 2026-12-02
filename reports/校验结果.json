@@ -1,0 +1,10 @@
+{
+  "record_count": 71,
+  "downloaded_papers": 7,
+  "pdf_files": 7,
+  "report_pages": 87,
+  "local_links_checked": 11,
+  "checks": "DOI/IEEE deduplication; PDF signature, SHA256, byte size and page count; catalogue cards and local targets; report text and blank-page scan; Git exclusions",
+  "browser_verification": "未完成浏览器渲染与交互验证；浏览器调用未能执行。",
+  "issues": []
+}

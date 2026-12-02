@@ -3,6 +3,7 @@
 /downloads/
 *.pdf
 /research/primary_*/
+/research/extracted_fulltext/
 /research/*_local.txt
 /research/*_program.txt
 /research/official_program_*.txt

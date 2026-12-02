@@ -1,0 +1,507 @@
+{
+  "scope": "2020—2023 ISSCC SRAM DCIM；补充直接相关的 JSSC 扩展版和基础 DCIM 文献。metadata 表示仅核实官方会议材料、作者主页或 IEEE 摘要，不能声称已通读原文。",
+  "cutoff": "2026-12-02",
+  "papers": [
+    {
+      "id": "ISSCC2021_16.4",
+      "year": 2021,
+      "venue": "ISSCC",
+      "paper_no": "16.4",
+      "title": "An 89TOPS/W and 16.3TOPS/mm2 All-Digital SRAM-Based Full-Precision Compute-In Memory Macro in 22nm for Machine-Learning Edge Applications",
+      "authors": "Yu-Der Chih, Po-Hao Lee, Hidehiro Fujiwara, Yi-Chun Shih, Chia-Fu Lee, Rawan Naous, Yu-Lin Chen, Chieh-Pu Lo, Cheng-Han Lu, Haruki Mori, Wei-Chang Zhao, Dar Sun, Mahmut E. Sinangil, Yen-Huei Chen, Tan-Li Chou, Kerem Akarvardar, Hung-Jen Liao, Yih Wang, Meng-Fan Chang, Tsung-Yung Jonathan Chang",
+      "affiliations": [
+        "TSMC"
+      ],
+      "doi": "10.1109/ISSCC42613.2021.9365766",
+      "ieee_id": "9365766",
+      "category": "exact_integer_macro",
+      "scope_status": "core",
+      "process_nm": 22,
+      "capacity_kbit": 64,
+      "precision": "1—8b input (signed/unsigned), 4/8/12/16b weight；256项累加；4b input×4b weight产生16b结果；8b input×4b weight产生20b结果",
+      "headline_metrics": "89TOPS/W at0.72V,25C,18% input toggle/50% weight ones; dense(50% toggle)52TOPS/W; throughput3.3TOPS;16.3TOPS/mm2",
+      "reading_status": "full_text_downloaded_ieee",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9365766",
+        "https://research.tsmc.com/english/collaborations/events/event/conferences-5.html",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/616c79ed5a30e36825f47818/1634499069232/isscc2021.press_kit_110620.pdf"
+      ],
+      "analysis": "6T+NOR把权重存储与位乘法紧密结合，输入按位串行，列内并行加法树保持256项累加的完整位宽。4b输入需4个计算周期与1个输出周期，位宽可扩展但吞吐随周期增加。最值得复用的是NCHW接口一致、signed/unsigned列组合及混合14T/28T加法器；不要把独立位单元的6T密度当整个CIM宏密度。实测89TOPS/W依赖18%输入toggle，50%toggle下仅52TOPS/W，说明即使无ADC仍存在数据相关功耗。",
+      "architecture": "6T SRAM (0.379um2, non-push-rule) +4T NOR; 256×64×4b weights; input bit-serial, parallel adder tree, 14T/28T mixed full adders; 4b input MAC output latency5cycles",
+      "measurement_caveats": [
+        "97TOPS/W at0.68V是simulation，不是89TOPS/W measured条件",
+        "5nm的2.8×能效/19×面积效率是design assessment，不是本文5nm实测",
+        "并发权重更新图包含多宏配置，应核对与后续1R1W同宏并发的区别",
+        "图16.4.6给INT8×INT8 24.7TOPS/W及917GOPS带星号，属于估算，不是本文直接测得的4b峰值",
+        "图16.4.4并发基于input activation=0局部权重更新，非独立1R1W异步同时访问；2022图11.6.6将2021 simultaneous MAC+write列No"
+      ],
+      "local_text": "research/primary_early/ieee_9365766.txt",
+      "macro_area_mm2": 0.202
+    },
+    {
+      "id": "ISSCC2022_11.6",
+      "year": 2022,
+      "venue": "ISSCC",
+      "paper_no": "11.6",
+      "title": "A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing-in-Memory Macro Supporting Wide-Range Dynamic-Voltage-Frequency Scaling and Simultaneous MAC and Write Operations",
+      "authors": "Hidehiro Fujiwara, Haruki Mori, Wei-Chang Zhao et al.",
+      "affiliations": [
+        "TSMC"
+      ],
+      "doi": "10.1109/ISSCC42614.2022.9731754",
+      "ieee_id": "9731754",
+      "category": "exact_integer_custom_latch_macro",
+      "scope_status": "core_with_cell_type_caveat",
+      "process_nm": 5,
+      "capacity_kbit": 64,
+      "precision": "4b input/4b weight baseline, 64项累加；higher precision via signed/unsigned partition plus external control",
+      "headline_metrics": "253.5TOPS/W at0.5V, input-bit ones density10%, weight-bit ones density50%;221.2TOPS/mm2 at0.9V;55.3TOPS/mm2 at0.5V;fmax0.36/0.96/1.44GHz at0.5/0.7/0.9V",
+      "reading_status": "full_text_downloaded_ieee",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731754",
+        "https://www.isscc.org/s/ISSCC2022PressKit.pdf",
+        "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/66db0f34cefda9125669e357/1725632309244/ISSCC2022AdvanceProgram%2B2-3-2022.pdf"
+      ],
+      "analysis": "12T单元的CMOS读端口避免重复RBL预充电，读/MAC与写时钟独立；在不同地址上支持计算与权重更新并发。按标准单元规则混排存储和逻辑，减小边界空白并用反极性全加器降低面积/功耗，宏面积0.0133mm2。但全精度不意味着零系统代价：64项4b MAC有5周期输出延迟，更高位宽依赖宏外拼接控制。253.5TOPS/W在0.5V，221.2TOPS/mm2在0.9V，峰值不能同时成立；图11.6.5明确输入比特1占比10%，勿直接称为10%网络稀疏率。",
+      "architecture": "64 MAC arrays×1kb 1R1W12T; 64 parallel inputs; each array64banks of4rows×4cols; standard-cell rules; readout reused adder tree; reversed-polarity full adders",
+      "macro_area_mm2": 0.0133,
+      "measurement_caveats": [
+        "253.5TOPS/W和221.2TOPS/mm2不是同一个VDD工作点",
+        "Vmin低于0.5V在-40C测量，对应95%yield，非所有芯片无条件低压通过",
+        "MAC+write并发要求读计算地址与写地址不同",
+        "高于4b的格式需要宏外控制；4b输出latency5read cycles",
+        "与5nm ACIM >1.3×energy和>1.4×throughput/area比较是design benchmark，非同片实测对照",
+        "视觉核对图11.6.5标为Input bit=1 w/10%,25%,50%，是1比特占比，不是网络零权重稀疏率；图11.6.6 INT8的63TOPS/W、55TOPS/mm2带星号估算"
+      ],
+      "local_text": "research/primary_early/ieee_9731754.txt"
+    },
+    {
+      "id": "ISSCC2022_11.7",
+      "year": 2022,
+      "venue": "ISSCC",
+      "paper_no": "11.7",
+      "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+      "authors": "Bonan Yan, Jeng-Long Hsu, Pang-Cheng Yu, Chia-Chi Lee, Yaojun Zhang, Wenshuo Yue, Guoqiang Mei, Yuchao Yang, Yue Yang, Hai Li, Yiran Chen, Ru Huang",
+      "affiliations": [
+        "Peking University",
+        "NeoNexus",
+        "Pimchip Technology",
+        "Duke University"
+      ],
+      "doi": "10.1109/ISSCC42614.2022.9731545",
+      "ieee_id": "9731545",
+      "category": "exact_integer_dynamic_logic_macro",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": 32,
+      "precision": "signed INT8 input/weight；8—21b output",
+      "headline_metrics": "27.38 TOPS/W；1.041 Mb/mm2 storage density；DNN utilization >98% claim",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731545",
+        "https://www.ai.pku.edu.cn/en/info/1191/1371.htm",
+        "https://bonany.cc/",
+        "https://www.isscc.org/s/ISSCC2022PressKit.pdf"
+      ],
+      "analysis": "采用dynamic logic和可重构局部处理单元完成AND/OR/XOR及有符号INT8计算，去除ADC，post-summation电路改善不同网络映射的利用率。适合作为较成熟工艺下数字宏的基准，重点看精确输出、可变累加长度和普通存储功能的整合。1.041Mb/mm2是存储密度，不是TOPS/mm2；>98%利用率需逐网络及定义核对。动态逻辑仍需评估预充电能量、时钟约束、泄漏和低压时序，不能把ADC-less等同于没有电路风险。"
+    },
+    {
+      "id": "ISSCC2022_16.1",
+      "year": 2022,
+      "venue": "ISSCC",
+      "paper_no": "16.1",
+      "title": "DIMC: 2219TOPS/W 2569F2/b Digital In-Memory Computing Macro in 28nm Based on Approximate Arithmetic Hardware",
+      "authors": "Dewei Wang, Chuan-Tung Lin, Gregory K. Chen, Phil Knag, Ram K. Krishnamurthy, Mingoo Seok",
+      "affiliations": [
+        "Columbia University",
+        "Intel"
+      ],
+      "doi": "10.1109/ISSCC42614.2022.9731659",
+      "ieee_id": "9731659",
+      "category": "approximate_integer_macro",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": 16,
+      "precision": "DIMC-D: 1b activation/1b weight；DIMC-S: 4b activation/1b weight；multi-cycle input bit-serial",
+      "headline_metrics": "DIMC-D 932—2219 TOPS/W / 14.4—607 TOPS/mm2 / 0.033mm2；DIMC-S 458—990 TOPS/W normalized to 1b/1b / 0.049mm2；0.5—1.1V, 25°C",
+      "reading_status": "full_text_public_author_copy",
+      "local_pdf": "research/primary_early/isscc2022_DIMC_author.pdf",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731659",
+        "https://par.nsf.gov/servlets/purl/10342205"
+      ],
+      "analysis": "256×64 bitcells中每列集成256个二值乘法单元、16个近似压缩器、16输入加法树和11b移位累加器；用AND/OR替代部分全加器，降低器件数，再用近似感知训练补偿。DIMC-D与DIMC-S的CIFAR-10精度分别86.96%和90.41%；训练补偿之前误差会严重损害精度。MB-XNOR数制改善多bit激活，但不能表示0，因而不能直接沿用ReLU。2219TOPS/W是二值峰值，S版结果还做了1b/1b归一化。实验仅给5芯片0.9V及25°C测量，PVT鲁棒性的部分比较来自模拟，不能混写为全PVT实测。16kb全权重更新在0.9V需256周期约340ns。",
+      "journal_extension_doi": "10.1109/JSSC.2023.3313519"
+    },
+    {
+      "id": "ISSCC2022_15.5",
+      "year": 2022,
+      "venue": "ISSCC",
+      "paper_no": "15.5",
+      "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+      "authors": "Fengbin Tu, Yiqi Wang, Zihan Wu, Ling Liang, Yufei Ding, Bongjin Kim, Leibo Liu, Shaojun Wei, Yuan Xie, Shouyi Yin",
+      "affiliations": [
+        "Tsinghua University",
+        "University of California, Santa Barbara"
+      ],
+      "doi": "10.1109/ISSCC42614.2022.9731762",
+      "ieee_id": "9731762",
+      "category": "floating_point_system",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": null,
+      "precision": "BF16 / INT8",
+      "headline_metrics": "29.2 TFLOPS/W BF16；36.5 TOPS/W INT8",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731762",
+        "https://fengbintu.github.io/publications/",
+        "https://researchportal.hkust.edu.hk/en/publications/a-28nm-292tflopsw-bf16-and-365topsw-int8-reconfigurable-digital-c/",
+        "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf"
+      ],
+      "analysis": "ReDCIM把浮点指数预对齐、可重构存内累加与Booth乘法统一在FP/INT流水线，回应云端AI对格式灵活性和精度的要求。应将浮点格式支持与严格IEEE逐操作舍入分开；指数预对齐的截断/动态范围、部分和位宽及层级精度须看原文。29.2TFLOPS/W与36.5TOPS/W属于不同格式，不能用数字大小判断BF16比INT8更高效；需对照等效运算定义和测量范围。系统价值还取决于非MAC算子、权重加载和外部访存。",
+      "journal_extension_doi": "10.1109/JSSC.2022.3222059",
+      "journal_extension_ieee_id": "9968289"
+    },
+    {
+      "id": "ISSCC2022_29.3",
+      "year": 2022,
+      "venue": "ISSCC",
+      "paper_no": "29.3",
+      "title": "A 28nm 15.59μJ/Token Full-Digital Bitline-Transpose CIM-Based Sparse Transformer Accelerator with Pipeline/Parallel Reconfigurable Modes",
+      "authors": "Fengbin Tu, Zihan Wu, Yiqi Wang, Ling Liang, Liu Liu, Yufei Ding, Leibo Liu, Shaojun Wei, Yuan Xie, Shouyi Yin",
+      "affiliations": [
+        "Tsinghua University",
+        "University of California, Santa Barbara"
+      ],
+      "doi": "10.1109/ISSCC42614.2022.9731645",
+      "ieee_id": "9731645",
+      "category": "transformer_system",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": 192,
+      "precision": "INT16 attention / INT8 FC；CIM size 24KB and buffer 192KB in author slides",
+      "headline_metrics": "BERT-base 15.59 μJ/token；BERT-large 55.10 μJ/token；die 2.14×3.19mm2；0.6—1.0V, 80—240MHz in author slides",
+      "reading_status": "metadata_and_author_slides",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/9731645",
+        "https://ieeexplore.ieee.org/document/9931922",
+        "https://fengbintu.github.io/publications/",
+        "https://www.icacworkshop.cn/2022/slides/ICAC_2022_4.3_Tu_Fengbin.pdf"
+      ],
+      "analysis": "TranCIM处理Transformer动态矩阵：Q、K、V在运行时生成，K转置方向与传统CIM写入方向不匹配，bitline-transpose缓解额外转置缓冲。attention使用流水线模式降低中间数据搬运，FC使用并行模式增加计算并行度，稀疏注意力调度减少无效计算。它展示了数字CIM对数据流的适应能力，μJ/token更接近系统决策；但BERT token能耗不可直接和ViLBERT/LLM解码token比较，必须固定模型、序列长度、精度与片外存储统计口径。",
+      "journal_extension_doi": "10.1109/JSSC.2022.3213542",
+      "journal_extension_ieee_id": "9931922"
+    },
+    {
+      "id": "ISSCC2023_7.2",
+      "year": 2023,
+      "venue": "ISSCC",
+      "paper_no": "7.2",
+      "title": "A 28nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "authors": "An Guo, Xin Si, Xi Chen et al.",
+      "affiliations": [
+        "Southeast University"
+      ],
+      "doi": "10.1109/ISSCC42615.2023.10067260",
+      "ieee_id": "10067260",
+      "category": "floating_point_approximate_macro",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": 64,
+      "precision": "BF16；JSSC扩展摘要也描述INT支持、ShareFloatv2及低位近似",
+      "headline_metrics": "31.6 TFLOPS/W；JSSC版 2.05 TFLOPS/mm2",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067260",
+        "https://ieeexplore.ieee.org/document/10477933",
+        "https://doi.org/10.1109/JSSC.2024.3375359"
+      ],
+      "analysis": "double-bit 6T存储与FCU配合，把高位全精度乘法和低位近似计算放在同一数字浮点宏中，缓解浮点指数对齐与规则阵列映射之间的矛盾。它应放在数字浮点/近似计算交叉类，不能因为digital-domain或BF16字样就等同于每次MAC严格无损。对研究的价值在于位重要性差异化分配逻辑和训练补偿，评估应同时看CIFAR100分类、COCO检测、VOC2012分割，比较误差和面积节省，而非只看TFLOPS/W。",
+      "journal_extension_doi": "10.1109/JSSC.2024.3375359",
+      "journal_extension_ieee_id": "10477933"
+    },
+    {
+      "id": "ISSCC2023_7.3",
+      "year": 2023,
+      "venue": "ISSCC",
+      "paper_no": "7.3",
+      "title": "A 28nm 38-to-102-TOPS/W 8b Multiply-Less Approximate Digital SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "authors": "Yifan He, Haikang Diao, Chen Tang, Wenbin Jia, Xiyuan Tang, Yuan Wang, Jinshan Yue, Xueqing Li, Huazhong Yang, Hongyang Jia, Yongpan Liu",
+      "affiliations": [
+        "Tsinghua University",
+        "Peking University",
+        "Chinese Academy of Sciences"
+      ],
+      "doi": "10.1109/ISSCC42615.2023.10067305",
+      "ieee_id": "10067305",
+      "category": "approximate_integer_algorithm_codesign_macro",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": null,
+      "precision": "2—8b configurable；headline 8b",
+      "headline_metrics": "38—102 TOPS/W at 8b；JSSC reports peak MAC-level 102 TOPS/W",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/abstract/document/10067305/",
+        "https://ieeexplore.ieee.org/abstract/document/10622078/authors",
+        "https://doi.org/10.1109/JSSC.2024.3433417"
+      ],
+      "analysis": "用multiply-less NN与dynamic approximate logic协同降低乘法及规则内存布局下的逻辑开销。关键不是用精确硬件更便宜地完成同一个MAC，而是改变算子并重新训练，使其接近所需网络功能；因而必须把替代算子的等效MAC计数与精确INT8计算分开。适合误差可容忍的边缘分类，移植到无需重训的通用模型、长累加或精确算术时应谨慎。JSSC扩展在CIFAR-10和ImageNet给模型精度，宏级峰值不能代表整网能效。",
+      "journal_extension_doi": "10.1109/JSSC.2024.3433417",
+      "journal_extension_ieee_id": "10622078"
+    },
+    {
+      "id": "ISSCC2023_7.4",
+      "year": 2023,
+      "venue": "ISSCC",
+      "paper_no": "7.4",
+      "title": "A 4nm 6163-TOPS/W/b 4790-TOPS/mm2/b SRAM Based Digital-Computing-in-Memory Macro Supporting Bit-Width Flexibility and Simultaneous MAC and Weight Update",
+      "authors": "Haruki Mori, Wei-Chang Zhao, Cheng-En Lee, Chia-Fu Lee, Yu-Hao Hsu, Chao-Kai Chuang, Takeshi Hashizume, Hao-Chun Tung, Yao-Yi Liu, Shin-Rung Wu, Kerem Akarvardar, Tan-Li Chou, Hidehiro Fujiwara, Yih Wang, Yu-Der Chih, Yen-Huei Chen, Hung-Jen Liao, Tsung-Yung Jonathan Chang",
+      "affiliations": [
+        "TSMC"
+      ],
+      "doi": "10.1109/ISSCC42615.2023.10067555",
+      "ieee_id": "10067555",
+      "category": "exact_integer_bitwidth_flexible_macro",
+      "scope_status": "core",
+      "process_nm": 4,
+      "capacity_kbit": null,
+      "precision": "single macro flexible weight/input bit widths；exact supported sets待全文核对",
+      "headline_metrics": "6163 TOPS/W/bit；4790 TOPS/mm2/bit；minimum VDD 0.32V",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067555",
+        "https://research.tsmc.com/chinese/collaborations/events/event/conferences-9.html"
+      ],
+      "analysis": "新的bitcell和multiplier拓扑在同一宏内支持输入及权重位宽可调，保持MAC和权重更新并发，并把低压边界推进到0.32V。它沿2022并发写入主线改善可配置性和PPA，适合分析数字CIM如何兼顾可扩展低压操作与高吞吐。标题的每bit归一化指标不能去掉/b后与INT8 TOPS/W比较；必须从原文找其归一化公式、输出累加位宽、位串行周期及实际INT8数据。0.32V可运行也不意味着0.32V达到最高面积吞吐。"
+    },
+    {
+      "id": "ISSCC2023_16.1",
+      "year": 2023,
+      "venue": "ISSCC",
+      "paper_no": "16.1",
+      "title": "MulTCIM: A 28nm 2.24μJ/Token Attention-Token-Bit Hybrid Sparse Digital CIM-Based Accelerator for Multimodal Transformers",
+      "authors": "Fengbin Tu, Zihan Wu, Yiqi Wang, Weiwei Wu, Leibo Liu, Yang Hu, Shaojun Wei, Shouyi Yin",
+      "affiliations": [
+        "Tsinghua University"
+      ],
+      "doi": "10.1109/ISSCC42615.2023.10067842",
+      "ieee_id": "10067842",
+      "category": "transformer_sparse_system",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": null,
+      "precision": "attention-token-bit hybrid sparsity；exact operand/output widths待原文核对",
+      "headline_metrics": "ViLBERT-base 2.24 μJ/token；die14.36mm2（official press kit）",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067842",
+        "https://ieeexplore.ieee.org/document/10226612",
+        "https://fengbintu.github.io/publications/",
+        "https://researchportal.hkust.edu.hk/en/publications/multcim-digital-computing-in-memory-based-multimodal-transformer-/"
+      ],
+      "analysis": "三类稀疏同时带来省算机会与不规则利用率问题。MulTCIM用long-reuse elimination重整注意力模式，用runtime token pruner和modal-adaptive CIM network减少无意义token与模态空闲，再用effective bitwidth-balanced CIM分配有效位，避免只增加零跳过却使阵列失衡。它比单纯稀疏率更强调调度和有效利用率，是多模态系统论文。2.24μJ/token针对ViLBERT-base，与BERT-base或自回归LLM的token不等价，需固定任务、长度及剪枝精度损失。",
+      "journal_extension_doi": "10.1109/JSSC.2023.3305663",
+      "journal_extension_ieee_id": "10226612"
+    },
+    {
+      "id": "ISSCC2023_16.2",
+      "year": 2023,
+      "venue": "ISSCC",
+      "paper_no": "16.2",
+      "title": "A 28nm 53.8TOPS/W 8b Sparse Transformer Accelerator with In-Memory Butterfly Zero Skipper for Unstructured-Pruned NN and CIM-Based Local-Attention-Reusable Engine",
+      "authors": "Shiwei Liu, Peizhe Li, Jinshan Zhang, Yunzhengmao Wang, Haozhe Zhu, Wenning Jiang, Shan Tang, Chixiao Chen, Qi Liu, Ming Liu",
+      "affiliations": [
+        "Fudan University",
+        "BIRENTECH",
+        "Peng Cheng Laboratory"
+      ],
+      "doi": "10.1109/ISSCC42615.2023.10067360",
+      "ieee_id": "10067360",
+      "category": "transformer_sparse_system",
+      "scope_status": "core_system_digital_component",
+      "process_nm": 28,
+      "capacity_kbit": null,
+      "precision": "8b",
+      "headline_metrics": "53.8 TOPS/W；3.93mm2 die（official press kit）",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067360",
+        "https://www.isscc.org/s/ISSCC2023-PressKit.pdf"
+      ],
+      "analysis": "官方材料明确数字CIM的local-attention-reusable engine，配合butterfly网络做非结构剪枝的零跳过。关注点是把不规则稀疏数据导入规则计算阵列时的重排开销和局部注意力重用，属于系统/映射类，不能只把53.8TOPS/W录成独立宏的固有能效。原文需核实稀疏率、有效/物理操作计数、局部注意力窗口、CIM容量及是否含片外访存；这类控制与互连开销决定稀疏收益能否落到端到端。"
+    },
+    {
+      "id": "ISSCC2023_16.4",
+      "year": 2023,
+      "venue": "ISSCC",
+      "paper_no": "16.4",
+      "title": "TensorCIM: A 28nm 3.7nJ/Gather and 8.3TFLOPS/W FP32 Digital-CIM Tensor Processor for MCM-CIM-Based Beyond-NN Acceleration",
+      "authors": "Fengbin Tu, Yiqi Wang, Zihan Wu, Weiwei Wu, Leibo Liu, Yang Hu, Shaojun Wei, Shouyi Yin",
+      "affiliations": [
+        "Tsinghua University"
+      ],
+      "doi": "10.1109/ISSCC42615.2023.10067285",
+      "ieee_id": "10067285",
+      "category": "floating_point_sparse_tensor_system",
+      "scope_status": "core",
+      "process_nm": 28,
+      "capacity_kbit": null,
+      "precision": "FP32",
+      "headline_metrics": "3.7nJ/gather；8.3 TFLOPS/W FP32；12.42mm2 processor chiplet（official press kit）",
+      "reading_status": "metadata",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/document/10067285",
+        "https://ieeexplore.ieee.org/document/10555118",
+        "https://fengbintu.github.io/publications/",
+        "https://researchportal.hkust.edu.hk/en/publications/tensorcim-digital-computing-in-memory-tensor-processor-with-multi/"
+      ],
+      "analysis": "把CIM从稠密神经网络推广到稀疏gather和algebra。REGM维护常访问特征及归约结果，减少重复搬运/归约；EOCI按有效MAC而非固定形状平衡宏间工作；ILA-CIM前瞻后续输入提升宏内利用率。系统面向多芯粒MCM设想，但不能由processor-chiplet演示直接推断完整MCM带宽、互连功耗和多芯粒实测已完成。3.7nJ/gather与8.3TFLOPS/W衡量不同内核，需分别记录任务和测量边界。",
+      "journal_extension_doi": "10.1109/JSSC.2024.3406569",
+      "journal_extension_ieee_id": "10555118"
+    }
+  ],
+  "related_papers": [
+    {
+      "id": "ISSCC2020_31.2",
+      "year": 2020,
+      "venue": "ISSCC",
+      "paper_no": "31.2",
+      "title": "CIM-Spin: A 0.5-to-1.2V Scalable Annealing Processor Using Digital Compute-In-Memory Spin Operators and Register-Based Spins for Combinatorial Optimization Problems",
+      "doi": "10.1109/ISSCC19947.2020.9062938",
+      "ieee_id": "9062938",
+      "authors": "Yuqi Su, Hyunjoon Kim, Bongjin Kim",
+      "affiliations": [
+        "Nanyang Technological University"
+      ],
+      "category": "ising_digital_cim_adjacent",
+      "scope_status": "related_pending_sram_weight_storage_verification",
+      "source_urls": [
+        "https://pure.kaist.ac.kr/en/publications/cim-spin-a-05-to-12v-scalable-annealing-processor-using-digital-c/",
+        "https://sites.google.com/view/mslab/publications"
+      ],
+      "note": "数字CIM算子与register-based spin。不是神经网络MAC，是否归入严格SRAM DCIM核心需核实权重/耦合系数存储单元。对应JSSC2022=9683989。"
+    },
+    {
+      "id": "JSSC2021_Colonnade",
+      "year": 2021,
+      "venue": "JSSC",
+      "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+      "doi": "10.1109/JSSC.2021.3061508",
+      "ieee_id": "9373949",
+      "authors": "Hyunjoon Kim, Taegeun Yoo, Tony Tae-Hyoung Kim, Bongjin Kim",
+      "category": "bitserial_integer_foundation",
+      "process_nm": 65,
+      "capacity_kbit": 16,
+      "precision": "1—16b input/weight",
+      "headline_metrics": "117.3TOPS/W at1b；2.06TOPS/W at16b；128×128 array",
+      "source_urls": [
+        "https://pure.kaist.ac.kr/en/publications/colonnade-a-reconfigurable-sram-based-digital-bit-serial-compute-/",
+        "https://sites.google.com/view/mslab/publications"
+      ],
+      "note": "关键基础，源于ESSCIRC2019系列，不应错误标成ISSCC会议扩展版。数字bit-serial可重配路线可作对照。"
+    },
+    {
+      "id": "VLSI2022_12nm_Digital",
+      "year": 2022,
+      "venue": "VLSI Technology and Circuits",
+      "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+      "doi": "10.1109/VLSITechnologyandCir46769.2022.9830438",
+      "ieee_id": "9830438",
+      "authors": "Chia-Fu Lee, Cheng-Han Lu, Cheng-En Lee, Haruki Mori, Hidehiro Fujiwara, Yi-Chun Shih, Tan-Li Chou, Yu-Der Chih, Tsung-Yung Jonathan Chang",
+      "affiliations": [
+        "TSMC"
+      ],
+      "process_nm": 12,
+      "category": "exact_integer_macro",
+      "source_urls": [
+        "https://www.vlsisymposium.org/wp-content/uploads/2022/04/22-program-rev6.pdf",
+        "https://ieeexplore.ieee.org/document/9830438"
+      ],
+      "note": "TSMC全数字/全精度支线，121TOPS/W和41.6TOPS/mm2；后续原文核对位宽和电压后再横向比较。"
+    },
+    {
+      "id": "JSSC2024_DIMCA",
+      "year": 2024,
+      "early_access_year": 2023,
+      "venue": "JSSC",
+      "title": "DIMCA: An Area-Efficient Digital In-Memory Computing Macro Featuring Approximate Arithmetic Hardware in 28 nm",
+      "doi": "10.1109/JSSC.2023.3313519",
+      "ieee_id": "10266328",
+      "authors": "Chuan-Tung Lin, Dewei Wang, Bo Zhang, Gregory K. Chen, Phil C. Knag, Ram Kumar Krishnamurthy, Mingoo Seok",
+      "category": "conference_extension",
+      "extends": "ISSCC2022_16.1",
+      "local_pdf": "research/primary_early/jssc2024_DIMC_author.pdf",
+      "reading_status": "full_text_public_author_copy",
+      "source_urls": [
+        "https://par.nsf.gov/servlets/purl/10526027",
+        "https://doi.org/10.1109/JSSC.2023.3313519"
+      ],
+      "note": "JSSC59(3),960—971,2024；更名DIMCA，DIMCA1/2分别对应single/double approximate。含数值误差、面积模型与测量细节，不能把2023 early access和2024卷期算成两篇。"
+    }
+  ],
+  "exclusions_or_boundaries": [
+    {
+      "id": "ISSCC2020_15.2",
+      "doi": "10.1109/ISSCC19947.2020.9062949",
+      "reason": "SRAM-CIM inference/training transpose，但属模拟/混合域，非纯数字MAC核心表。"
+    },
+    {
+      "id": "ISSCC2020_15.3",
+      "reason": "TSMC 7nm 351TOPS/W采用Flash ADC；模拟域乘加，不能因SRAM或先进工艺误标DCIM。"
+    },
+    {
+      "id": "ISSCC2020_15.5",
+      "doi": "10.1109/ISSCC19947.2020.9062995",
+      "reason": "6T SRAM bitwise并不等于数字累加，属于模拟/混合域。"
+    },
+    {
+      "id": "ISSCC2021_16.3",
+      "doi": "10.1109/ISSCC42613.2021.9365984",
+      "reason": "segmented-BL charge-sharing/source-injection/ADC，模拟域SRAM-CIM。"
+    },
+    {
+      "id": "ISSCC2022_11.8",
+      "doi": "10.1109/ISSCC42614.2022.9731681",
+      "reason": "time-domain accumulation + TDC；数字输出不等于纯数字计算。"
+    },
+    {
+      "id": "ISSCC2023_7.1",
+      "reason": "明确hybrid-domain浮点SRAM-CIM，单列边界对照。"
+    },
+    {
+      "id": "ISSCC2023_7.5",
+      "doi": "10.1109/ISSCC42615.2023.10067526",
+      "reason": "暂列待全文核实计算域；标题Horizontal/Vertical Shift和Separate-WL不足以判定纯DCIM，不据标题纳入或排除。"
+    },
+    {
+      "id": "ISSCC2023_7.6",
+      "doi": "10.1109/ISSCC42615.2023.10067335",
+      "reason": "明确ACIM。"
+    },
+    {
+      "id": "ISSCC2023_7.7_CV-CIM",
+      "reason": "对应JSSC题名明确Hybrid Domain，XOR算子不代表整个归约通路纯数字。"
+    },
+    {
+      "id": "ISSCC2023_7.8",
+      "reason": "Delta-sigma/LSB-first ADC，混合信号，不归纯数字核心表。"
+    },
+    {
+      "id": "ISSCC2023_7.9",
+      "reason": "continuous-time latch Ising，不是SRAM数字MAC宏。"
+    },
+    {
+      "id": "ISSCC2023_16.3",
+      "reason": "Intensive-CIM Sparse-Digital hybrid系统；digital字样不能证明其CIM域全数字，暂列待原文核实。"
+    }
+  ],
+  "methodology_notes": [
+    "press kit/advance program可能为预告版本；最终题名、作者、指标优先IEEE正式版本及实测图表。",
+    "不要把SRAM DCIM、12T latch/standard-cell DCIM、eDRAM/gain-cell DCIM、混合域CIM和near-memory系统混成单一榜单。",
+    "保留MAC=1或2OP定义、输入/权重/输出位宽、累加长度、VDD/频率、输入toggle rate、稀疏度、峰值点是否相同、宏级或系统级测量边界。",
+    "TOPS/W/bit与normalized-to-1b/1b不是INT8 TOPS/W；存储密度Mb/mm2也不是TOPS/mm2。",
+    "全文下载状态由根agent统一校验；此文件中的reading_status只描述本agent已读证据。"
+  ]
+}

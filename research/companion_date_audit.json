@@ -1,0 +1,413 @@
+[
+  {
+    "ieee_id": "9373949",
+    "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+    "formal_date_parts": [
+      2021
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "9968289",
+    "title": "ReDCIM: Reconfigurable Digital Computing- In -Memory Processor With Unified FP/INT Pipeline for Cloud AI Acceleration",
+    "formal_date_parts": [
+      2023,
+      1
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "9931922",
+    "title": "TranCIM: Full-Digital Bitline-Transpose CIM-based Sparse Transformer Accelerator With Pipeline/Parallel Reconfigurable Modes",
+    "formal_date_parts": [
+      2023,
+      6
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10226612",
+    "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+    "formal_date_parts": [
+      2024,
+      1
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10555118",
+    "title": "TensorCIM: Digital Computing-in-Memory Tensor Processor With Multichip-Module-Based Architecture for Beyond-NN Acceleration",
+    "formal_date_parts": [
+      2025,
+      2
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10266328",
+    "title": "DIMCA: An Area-Efficient Digital In-Memory Computing Macro Featuring Approximate Arithmetic Hardware in 28 nm",
+    "formal_date_parts": [
+      2024,
+      3
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10477933",
+    "title": "A 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+    "formal_date_parts": [
+      2024,
+      9
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10622078",
+    "title": "A Multiply-Less Approximate SRAM Compute-In-Memory Macro for Neural-Network Inference",
+    "formal_date_parts": [
+      2025,
+      2
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10436137",
+    "title": "iMCU: A 28-nm Digital In-Memory Computing-Based Microcontroller Unit for TinyML",
+    "formal_date_parts": [
+      2024,
+      8
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11316899",
+    "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+    "formal_date_parts": [
+      2026,
+      4
+    ],
+    "online_date_parts": [
+      2025,
+      12,
+      29
+    ],
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11007640",
+    "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+    "formal_date_parts": [
+      2026,
+      2
+    ],
+    "online_date_parts": [
+      2025,
+      5,
+      20
+    ],
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11456066",
+    "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "formal_date_parts": [
+      2026,
+      8
+    ],
+    "online_date_parts": [
+      2026,
+      3,
+      25
+    ],
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11543489",
+    "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+    "formal_date_parts": [
+      2026,
+      9
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11016687",
+    "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+    "formal_date_parts": [
+      2026,
+      2
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11113258",
+    "title": "A 28-nm 88.3-TFLOPS/W POSIT-Approximate-Calculation-Based Digital Computing-in-Memory Macro Incorporating Final-Cycle Fusion and Joint Skipping",
+    "formal_date_parts": [
+      2026,
+      4
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10318181",
+    "title": "Efficient Processing of MLPerf Mobile Workloads Using Digital Compute-In-Memory Macros",
+    "formal_date_parts": [
+      2024,
+      4
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "9830438",
+    "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+    "formal_date_parts": [
+      2022,
+      6,
+      12
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10631459",
+    "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+    "formal_date_parts": [
+      2024,
+      6,
+      16
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10529048",
+    "title": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+    "formal_date_parts": [
+      2024,
+      4,
+      21
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10121221",
+    "title": "iMCU: A 102-μJ, 61-ms Digital In-Memory Computing-based Microcontroller Unit for Edge TinyML",
+    "formal_date_parts": [
+      2023,
+      4
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10982878",
+    "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+    "formal_date_parts": [
+      2025,
+      4,
+      13
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10983358",
+    "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+    "formal_date_parts": [
+      2025,
+      4,
+      13
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10982870",
+    "title": "A 52.03TOPS/W DCIM-Based Accelerator with FlashAttention and Sparsity-Aware Alignment for LLMs",
+    "formal_date_parts": [
+      2025,
+      4,
+      13
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10684274",
+    "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+    "formal_date_parts": [
+      2024
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10631443",
+    "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+    "formal_date_parts": [
+      2024
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11074897",
+    "title": "A 3nm 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm2-17 TFLOPS/mm2 SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+    "formal_date_parts": [
+      2025
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11074939",
+    "title": "LLM-CIM: A 28nm 126.7TOPS/W Input-LUT-Based Digital CIM Macro with Reconfigurable Matrix Multiplication and Nonlinear Operation Modes for LLMs",
+    "formal_date_parts": [
+      2025
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "11577204",
+    "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+    "formal_date_parts": [
+      2026
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Official VLSI June2026/CICC April2026 conference program or author record"
+  },
+  {
+    "ieee_id": "11577409",
+    "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+    "formal_date_parts": [
+      2026
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Official VLSI June2026/CICC April2026 conference program or author record"
+  },
+  {
+    "ieee_id": "11577503",
+    "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+    "formal_date_parts": [
+      2026
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Official VLSI June2026/CICC April2026 conference program or author record"
+  },
+  {
+    "ieee_id": "11509467",
+    "title": "D2CIM: A 28nm 53.3 TFLOPS/W Decoding Digital CIM Macro for Efficient FlashMLA-based LLM Inference",
+    "formal_date_parts": [
+      2026
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Official VLSI June2026/CICC April2026 conference program or author record"
+  },
+  {
+    "ieee_id": "11509500",
+    "title": "TOKCIM: A 65nm All-Digital Compute-in-Memory Transformer Accelerator with Advanced Weight Sparsity Handling and SoftMax Acceleration",
+    "formal_date_parts": [
+      2026
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Official VLSI June2026/CICC April2026 conference program or author record"
+  },
+  {
+    "ieee_id": "10529046",
+    "title": "S2D-CIM: A 22nm 128Kb Systolic Digital Compute-in-Memory Macro with Domino Data Path for Flexible Vector Operation and 2-D Weight Update in Edge AI Applications",
+    "formal_date_parts": [
+      2024
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10529063",
+    "title": "Quartet: A 22nm 0.09mJ/Inference Digital Compute-in-Memory Versatile AI Accelerator with Heterogeneous Tensor Engines and Off-Chip-Less Dataflow",
+    "formal_date_parts": [
+      2024
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10529079",
+    "title": "A 1-TFLOPS/W, 28-nm Deep Neural Network Accelerator Featuring Online Compression and Decompression and BF16 Digital In-Memory-Computing Hardware",
+    "formal_date_parts": [
+      2024
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10528985",
+    "title": "A 28nm 128TFLOPS/W Computing-In-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+    "formal_date_parts": [
+      2024
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  },
+  {
+    "ieee_id": "10829928",
+    "title": "A Computing-in-Memory Engine Supporting One-Shot Floating-Point NN Inference and On-Device Fine-Tuning for Edge AI",
+    "formal_date_parts": [
+      2025,
+      9
+    ],
+    "online_date_parts": null,
+    "published_by_cutoff": true,
+    "evidence": "Publisher-registered Crossref published date (formal volume/issue)"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "pages": 87,
+  "text_out_of_bounds": [],
+  "short_pages": [],
+  "MTDiff_pages": [
+    76,
+    87
+  ],
+  "high_resolution_samples": [
+    2,
+    8,
+    12,
+    76,
+    87
+  ],
+  "renderer": "PyMuPDF; initial report also checked with Poppler"
+}

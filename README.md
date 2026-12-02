@@ -4,6 +4,18 @@
 
 当前正在进行全文下载、分类、逐篇分析和指标核对。检索记录不等于已取得全文；以文献台账中的下载状态和证据等级为准。
 
+## 阅读入口
+
+- [可检索分类目录](reports/分类目录.html)：按年份、分类和全文状态筛选。
+- [技术综述](reports/技术综述_2020-2026.md)：演进路线、关键取舍和可执行研究方向。
+- [逐篇文献分析](reports/逐篇文献分析.md)：架构、指标条件、技术评析、未知项和来源。
+- [补充文献与指标可比性](reports/补充文献与指标可比性.md)：会议 / 期刊关系及原文指标核对。
+- [全文下载台账](reports/全文下载台账.md)：已下载文件和待补全文。
+- [文献范围与排除清单](reports/文献范围与排除清单.md)：检索边界和容易误收的论文。
+- [BibTeX](reports/references.bib) 与 [结构化总台账](reports/文献总台账.json)。
+
+本地合订 PDF 位于 `output/pdf/`。本轮原文下载尚未全部完成，不能把有索引记录理解为已取得或已精读全文。
+
 ## 整理原则
 
 - 区分精确整数、近似数字、浮点 / POSIT / 微缩格式、数据流与系统应用。
@@ -26,6 +38,18 @@
 ## 全文校验
 
 每篇成功归档的 PDF 应记录来源 URL、文件大小、页数及 SHA-256。HTML 登录页或错误页不能记为成功下载。讲稿与 press kit 不能记为论文原文。
+
+## 重建与检查
+
+使用安装了 `pypdf`、`reportlab` 的 Python；PDF 合订脚本使用 Windows 宋体。
+
+```powershell
+python scripts/build_library.py
+python scripts/render_report.py
+python scripts/validate_library.py
+```
+
+`build_library.py` 合并人工核验的记录并保留来源，不会自动补猜缺失值。原文下载仍通过用户已授权的 IEEE 会话或明确公开的作者 / 机构来源取得。
 
 ## Git
 
