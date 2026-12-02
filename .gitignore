@@ -12,6 +12,11 @@
 /research/*crossref*.json
 /research/dblp*.html
 /research/public_probe_*
+/research/*.html
+/research/*.py
+/research/isscc_2020_2023_titles.json
+/research/public_companion_links.json
+/research/tu_primary_publications.json
 /tmp/
 /output/
 /outputs/
