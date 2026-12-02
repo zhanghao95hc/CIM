@@ -1,0 +1,48 @@
+# Local paper originals and extracted copyrighted full text
+/library/
+/downloads/
+*.pdf
+/research/primary_*/
+/research/*_local.txt
+/research/*_program.txt
+/research/official_program_*.txt
+
+# Raw crawls, publisher metadata responses, intermediate generation files
+/research/*crossref*.json
+/research/dblp*.html
+/research/public_probe_*
+/tmp/
+/output/
+/outputs/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.zip
+
+# Local Python / Node environment and caches
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Credentials, session state, and local configuration
+.env
+.env.*
+!.env.example
+*cookies*.json
+*storage-state*.json
+*.log
+
+# OS and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.tmp
+*.part
+*.crdownload
