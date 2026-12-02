@@ -2,6 +2,7 @@
 /library/
 /downloads/
 *.pdf
+!/reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.pdf
 /research/primary_*/
 /research/extracted_fulltext/
 /research/*_local.txt

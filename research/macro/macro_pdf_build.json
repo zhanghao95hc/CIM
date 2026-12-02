@@ -1,0 +1,15 @@
+{
+  "pdf": "output/pdf/SRAM_DCIM_MACRO_技术总结与详细分析.pdf",
+  "tracked_pdf": "reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.pdf",
+  "bytes": 1416075,
+  "sha256": "16d5b03afb2881c356c99a4d6ae6e4375a3efb62cd44dcab67ccc1d9945e76f6",
+  "embedded_fonts": {
+    "MacroCN": "C:\\Windows\\Fonts\\simsun.ttc",
+    "MacroLatin": "C:\\Windows\\Fonts\\arial.ttf",
+    "MacroSymbols": "C:\\Windows\\Fonts\\seguisym.ttf"
+  },
+  "character_fallbacks": {
+    "ŵ": "MacroLatin",
+    "ŷ": "MacroLatin"
+  }
+}

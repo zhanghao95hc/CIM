@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img">
+<title>位串行宏：完整向量的发起间隔与单拍部分和不同</title><desc>自设16路输入、16路输出、INT8输入、200MHz；三拍尾部仅为教学假设。</desc>
+<rect width="900" height="440" fill="white"/>
+<text x="28" y="36" text-anchor="start" font-size="23" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">位串行宏：完整向量的发起间隔与单拍部分和不同</text>
+<text x="28" y="62" text-anchor="start" font-size="12" fill="#5e7379" font-family="SimSun, Noto Serif CJK SC, serif">自设16路输入、16路输出、INT8输入、200MHz；三拍尾部仅为教学假设。</text>
+<rect x="28" y="97" width="235" height="66" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="145.5" y="125.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">一组完整向量：256 MAC</text>
+<text x="145.5" y="145.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">8个输入位周期，共512 OP</text>
+<rect x="330" y="97" width="235" height="66" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="447.5" y="125.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">流水：首结果11拍</text>
+<text x="447.5" y="145.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">下一组每8拍完成</text>
+<rect x="632" y="97" width="235" height="66" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="749.5" y="125.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">稳态：12.8 GOPS</text>
+<text x="749.5" y="145.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">10组：83拍 = 415ns</text>
+<line x1="263" y1="130" x2="330" y2="130" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="322.97933950487703" y1="126.16459569116637" x2="330" y2="130" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="322.97933950487703" y1="133.83540430883363" x2="330" y2="130" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="565" y1="130" x2="632" y2="130" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="624.979339504877" y1="126.16459569116637" x2="632" y2="130" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="624.979339504877" y1="133.83540430883363" x2="632" y2="130" stroke="#176d6a" stroke-width="1.5"/>
+<text x="30" y="202" text-anchor="start" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">输入组A</text>
+<text x="30" y="248" text-anchor="start" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">输入组B</text>
+<rect x="115" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="132.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">7</text>
+<rect x="403" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="420.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">7</text>
+<rect x="151" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="168.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">6</text>
+<rect x="439" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="456.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">6</text>
+<rect x="187" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="204.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">5</text>
+<rect x="475" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="492.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">5</text>
+<rect x="223" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="240.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">4</text>
+<rect x="511" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="528.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">4</text>
+<rect x="259" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="276.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">3</text>
+<rect x="547" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="564.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">3</text>
+<rect x="295" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="312.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">2</text>
+<rect x="583" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="600.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">2</text>
+<rect x="331" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="348.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">1</text>
+<rect x="619" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="636.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">1</text>
+<rect x="367" y="192" width="34" height="28" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="384.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">0</text>
+<rect x="655" y="238" width="34" height="28" rx="7" fill="#f1f3f7" stroke="#176d6a"/>
+<text x="672.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">0</text>
+<rect x="403" y="192" width="106" height="28" rx="7" fill="#f4efe7" stroke="#176d6a"/>
+<text x="456.0" y="211.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">尾部3拍</text>
+<rect x="691" y="238" width="106" height="28" rx="7" fill="#f4efe7" stroke="#176d6a"/>
+<text x="744.0" y="257.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">尾部3拍</text>
+<text x="115" y="291" text-anchor="start" font-size="12" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">绝对时刻0</text>
+<text x="403" y="291" text-anchor="start" font-size="12" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">8拍：B发起</text>
+<text x="691" y="291" text-anchor="start" font-size="12" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">16拍</text>
+<text x="30" y="327" text-anchor="start" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">绝对时间轴：A使用前8个位时隙，B随后使用8个位时隙；A的尾部可与B前端重叠。</text>
+<text x="30" y="360" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">不能把16×16个一位部分积/拍直接当成256个完整INT8 MAC/拍。</text>
+<text x="30" y="393" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">若位宽改为4b、权重分片合并或多发起通路改变，必须重新求II，而非沿用8拍。</text>
+</svg>

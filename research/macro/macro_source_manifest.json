@@ -1,0 +1,774 @@
+{
+  "title": "SRAM DCIM MACRO专题来源清单",
+  "as_of": "2026-12-03",
+  "new_downloads": 0,
+  "evidence_matrix_records": 22,
+  "cited_article_records": 42,
+  "base_catalogue_records": 73,
+  "base_local_pdf_records": 72,
+  "source_components": [
+    {
+      "path": "reports/macro/SRAM_DCIM_MACRO_范围与结构总览.md",
+      "sha256": "3fb7d01631db4167ec4ab5a2b0948cb19f9486f48b07649c99c66b8a42699dd7",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/macro/SRAM_DCIM_MACRO_位单元与整数数据通路.md",
+      "sha256": "c0ab0821ce40969db9cae2cfa3e6e5a6c71db7ab0e85ad03cdab8d11913de616",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/macro/SRAM_DCIM_MACRO_浮点与数值精度.md",
+      "sha256": "7dd0f4eef22e75825ad6e145d9571496311a856ccc92d46fc43f6729eb068ace",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/macro/SRAM_DCIM_MACRO_阵列映射复用与设计取舍.md",
+      "sha256": "2e6694bae00e137066496263dcf76107ec296416571d6b876194887d8d6f1b27",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/macro/SRAM_DCIM_MACRO_评估时序与可靠性.md",
+      "sha256": "07c50e22a744dc4548fa0543f17219605f7e7391c73eba2e10f7b86bae7ecb4a",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/macro/SRAM_DCIM_MACRO_设计方法与技术结论.md",
+      "sha256": "76eaff5c00b510ec8386867a86eae5d6bebef7d17aa179d2122e08ad5d9f7894",
+      "sha256_scope": "utf8_lf"
+    }
+  ],
+  "sources": [
+    {
+      "ieee_id": "10067260",
+      "title": "A 28nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10067260/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2023/02_浮点与新数值格式/2023_10067260_ieee.pdf",
+          "version": "ieee",
+          "sha256": "53907dded3cc321d1a6db3632cd558f0308f0471241c79f4ebdbe6b4eab9ea55",
+          "pages": 3,
+          "bytes": 1375050,
+          "source_url": "https://ieeexplore.ieee.org/document/10067260/"
+        }
+      ],
+      "related_publication_ids": [
+        "10477933"
+      ]
+    },
+    {
+      "ieee_id": "10067305",
+      "title": "A 28nm 38-to-102-TOPS/W 8b Multiply-Less Approximate Digital SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10067305/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2023/01B_近似数字计算/2023_10067305_ieee.pdf",
+          "version": "ieee",
+          "sha256": "7927cb27935b079baaaa09dd16e2b29f3b641ab38cb2d166f6a97c21b5c42d26",
+          "pages": 3,
+          "bytes": 1210982,
+          "source_url": "https://ieeexplore.ieee.org/document/10067305/"
+        }
+      ],
+      "related_publication_ids": [
+        "10622078"
+      ]
+    },
+    {
+      "ieee_id": "10067555",
+      "title": "A 4nm 6163-TOPS/W/b 4790-TOPS/mm2/b SRAM Based Digital-Computing-in-Memory Macro Supporting Bit-Width Flexibility and Simultaneous MAC and Weight Update",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10067555/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+          "version": "ieee",
+          "sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+          "pages": 3,
+          "bytes": 1156688,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10067555"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "10226612",
+      "title": "MulTCIM: Digital Computing-in-Memory-Based Multimodal Transformer Accelerator With Attention-Token-Bit Hybrid Sparsity",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10226612/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2024/03_系统与应用加速/2024_10226612_ieee.pdf",
+          "version": "ieee",
+          "sha256": "dd23179115735cc245b2ae985bf00a098a0a29430bada51c82bcb06424648c35",
+          "pages": 12,
+          "bytes": 4405043,
+          "source_url": "https://ieeexplore.ieee.org/document/10226612/"
+        }
+      ],
+      "related_publication_ids": [
+        "10067842"
+      ]
+    },
+    {
+      "ieee_id": "10268725",
+      "title": "D6CIM: 60.4-TOPS/W, 1.46-TOPS/mm2, 1005-Kb/mm2 Digital 6T-SRAM-Based Compute-in-Memory Macro Supporting 1-to-8b Fixed-Point Arithmetic in 28-nm CMOS",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10268725/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+          "version": "repository",
+          "sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+          "pages": 4,
+          "bytes": 1140748,
+          "source_url": "https://par.nsf.gov/servlets/purl/10526026"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "10454556",
+      "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10454556/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+          "version": "ieee",
+          "sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+          "pages": 3,
+          "bytes": 505538,
+          "source_url": "https://ieeexplore.ieee.org/document/10454556/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "10454567",
+      "title": "34.1 A 28nm 83.23TFLOPS/W POSIT-Based Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10454567/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2024/02_浮点与新数值格式/2024_10454567_ieee.pdf",
+          "version": "ieee",
+          "sha256": "c595674c562b684e2ad7ac5929372d50d8780348d4b847e86ed923a4914ccf3a",
+          "pages": 3,
+          "bytes": 1409886,
+          "source_url": "https://ieeexplore.ieee.org/document/10454567/"
+        }
+      ],
+      "related_publication_ids": [
+        "10873364"
+      ]
+    },
+    {
+      "ieee_id": "10477933",
+      "title": "A 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10477933/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+          "version": "ieee",
+          "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+          "pages": 13,
+          "bytes": 3024066,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10477933"
+        }
+      ],
+      "related_publication_ids": [
+        "10067260"
+      ]
+    },
+    {
+      "ieee_id": "10529048",
+      "title": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10529048/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10529048_ieee.pdf",
+          "version": "ieee",
+          "sha256": "46ce5fd078a6bc0350169d9f9a2462e4bfd5e4bdcb446ccca80d7c1c9d246a3e",
+          "pages": 2,
+          "bytes": 602547,
+          "source_url": "https://ieeexplore.ieee.org/document/10529048/"
+        }
+      ],
+      "related_publication_ids": [
+        "11543489"
+      ]
+    },
+    {
+      "ieee_id": "10622078",
+      "title": "A Multiply-Less Approximate SRAM Compute-In-Memory Macro for Neural-Network Inference",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10622078/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2025/01B_近似数字计算/2025_10622078_ieee.pdf",
+          "version": "ieee",
+          "sha256": "7f32ceb9f933a1c60a5d37e69400757c7bc4b198cf8d53ec99adbe1748311a14",
+          "pages": 12,
+          "bytes": 3324798,
+          "source_url": "https://ieeexplore.ieee.org/document/10622078/"
+        }
+      ],
+      "related_publication_ids": [
+        "10067305"
+      ]
+    },
+    {
+      "ieee_id": "10631443",
+      "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10631443/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2024/05_可靠性与容错/2024_10631443_ieee.pdf",
+          "version": "ieee",
+          "sha256": "25b6fdff258c2271f57dc5f931282f730c7186e3395c8e5a9b2f13fdd8eee943",
+          "pages": 2,
+          "bytes": 835362,
+          "source_url": "https://ieeexplore.ieee.org/document/10631443/"
+        }
+      ],
+      "related_publication_ids": [
+        "11007640"
+      ]
+    },
+    {
+      "ieee_id": "10631459",
+      "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10631459/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10631459_ieee.pdf",
+          "version": "ieee",
+          "sha256": "b4f70dec742a78d1df4668e3ef4cb75059b917c41425b3c16e07f73c612be012",
+          "pages": 2,
+          "bytes": 640081,
+          "source_url": "https://ieeexplore.ieee.org/document/10631459/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "10684274",
+      "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10684274/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+          "version": "ieee",
+          "sha256": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+          "pages": 4,
+          "bytes": 5755516,
+          "source_url": "https://ieeexplore.ieee.org/document/10684274/"
+        }
+      ],
+      "related_publication_ids": [
+        "10529046"
+      ]
+    },
+    {
+      "ieee_id": "10873364",
+      "title": "An Energy-Efficient POSIT Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10873364/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+          "version": "ieee",
+          "sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+          "pages": 14,
+          "bytes": 7252921,
+          "source_url": "https://ieeexplore.ieee.org/document/10873364/"
+        }
+      ],
+      "related_publication_ids": [
+        "10454567"
+      ]
+    },
+    {
+      "ieee_id": "10904659",
+      "title": "14.5 A 28nm 192.3TFLOPS/W Accurate/Approximate Dual-Mode-Transpose Digital 6T-SRAM CIM Macro for Floating-Point Edge Training and Inference",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10904659/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904659_ieee.pdf",
+          "version": "ieee",
+          "sha256": "5f0527228797e04757da8965e8c9cd5e0ae21ff00a54bfee3973b32bb3d9ae3d",
+          "pages": 3,
+          "bytes": 1565992,
+          "source_url": "https://ieeexplore.ieee.org/document/10904659/"
+        }
+      ],
+      "related_publication_ids": [
+        "11475654"
+      ]
+    },
+    {
+      "ieee_id": "10904702",
+      "title": "14.4 A 51.6TFLOPs/W Full-Datapath CIM Macro Approaching Sparsity Bound and <2-30 Loss for Compound AI",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10904702/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904702_ieee.pdf",
+          "version": "ieee",
+          "sha256": "aea475cd15a5af16db576bf3f5891dc42aa4ad72d7cc8d67639575c6a231a478",
+          "pages": 3,
+          "bytes": 1358874,
+          "source_url": "https://ieeexplore.ieee.org/document/10904702/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "10982878",
+      "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10982878/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10982878_ieee.pdf",
+          "version": "ieee",
+          "sha256": "d7d9700b8024a8cb4ead783af63f9f19e0e9ca8d51630f85c3b4eb384f5ea62b",
+          "pages": 3,
+          "bytes": 974144,
+          "source_url": "https://ieeexplore.ieee.org/document/10982878/"
+        }
+      ],
+      "related_publication_ids": [
+        "11456066"
+      ]
+    },
+    {
+      "ieee_id": "10983358",
+      "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+      "publisher_url": "https://ieeexplore.ieee.org/document/10983358/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+          "version": "ieee",
+          "sha256": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+          "pages": 3,
+          "bytes": 15106918,
+          "source_url": "https://ieeexplore.ieee.org/document/10983358/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11007640",
+      "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11007640/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+          "version": "ieee",
+          "sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+          "pages": 14,
+          "bytes": 4214527,
+          "source_url": "https://ieeexplore.ieee.org/document/11007640/"
+        }
+      ],
+      "related_publication_ids": [
+        "10631443"
+      ]
+    },
+    {
+      "ieee_id": "11016687",
+      "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11016687/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+          "version": "ieee",
+          "sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+          "pages": 14,
+          "bytes": 6499621,
+          "source_url": "https://ieeexplore.ieee.org/document/11016687/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11074897",
+      "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11074897/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2025/06_先进工艺与可综合设计/2025_11074897_ieee.pdf",
+          "version": "ieee",
+          "sha256": "d9a9dfd80697b1b1220d0f6517e6d9534e65b95dda896f651e6f944451542482",
+          "pages": 3,
+          "bytes": 1113245,
+          "source_url": "https://ieeexplore.ieee.org/document/11074897/"
+        }
+      ],
+      "related_publication_ids": [
+        "11316899"
+      ]
+    },
+    {
+      "ieee_id": "11074939",
+      "title": "LLM-CIM: A 28nm 126.7TOPS/W Input-LUT-Based Digital CIM Macro with Reconfigurable Matrix Multiplication and Nonlinear Operation Modes for LLMs",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11074939/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2025/03_系统与应用加速/2025_11074939_ieee.pdf",
+          "version": "ieee",
+          "sha256": "8f3969094ea3961ce2ea5a56e34b198c360dc803d2a4c4cf911574b410649eae",
+          "pages": 3,
+          "bytes": 5180338,
+          "source_url": "https://ieeexplore.ieee.org/document/11074939/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11113258",
+      "title": "A 28-nm 88.3-TFLOPS/W POSIT-Approximate-Calculation-Based Digital Computing-in-Memory Macro Incorporating Final-Cycle Fusion and Joint Skipping",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11113258/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+          "version": "ieee",
+          "sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+          "pages": 15,
+          "bytes": 5785581,
+          "source_url": "https://ieeexplore.ieee.org/document/11113258/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11316899",
+      "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11316899/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+          "version": "ieee",
+          "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+          "pages": 11,
+          "bytes": 2497023,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11316899"
+        }
+      ],
+      "related_publication_ids": [
+        "11074897"
+      ]
+    },
+    {
+      "ieee_id": "11409034",
+      "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11409034/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+          "version": "ieee",
+          "sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+          "pages": 3,
+          "bytes": 3010262,
+          "source_url": "https://ieeexplore.ieee.org/document/11409034/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11409207",
+      "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11409207/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+          "version": "ieee",
+          "sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+          "pages": 3,
+          "bytes": 2320390,
+          "source_url": "https://ieeexplore.ieee.org/document/11409207/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11409250",
+      "title": "A 16nm, 1Mb, 1-to-8b-Configurable 444.21TOPS/W Fully Digital SRAM Compute-in-Memory Macro for Hybrid SNN-CNN Edge Computing",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11409250/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+          "version": "ieee",
+          "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+          "pages": 3,
+          "bytes": 2687815,
+          "source_url": "https://ieeexplore.ieee.org/document/11409250/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11409281",
+      "title": "30.4 A 28nm 106.85TOPS/W and 77.68TFLOPS/W CIM Macro with Stage-Wise-Enabled Lossless Compressors Based on Sign-Bit-Embedded Transition-Counting-Lines for Edge-AI Devices",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11409281/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409281_ieee.pdf",
+          "version": "ieee",
+          "sha256": "95431573f3036e50a26b327da15849cb59f099b3efc7bc5f9aa93d8e49eb1630",
+          "pages": 3,
+          "bytes": 2911014,
+          "source_url": "https://ieeexplore.ieee.org/document/11409281/"
+        }
+      ],
+      "related_publication_ids": [
+        "11641834"
+      ]
+    },
+    {
+      "ieee_id": "11456066",
+      "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11456066/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+          "version": "ieee",
+          "sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+          "pages": 14,
+          "bytes": 4214315,
+          "source_url": "https://ieeexplore.ieee.org/document/11456066/"
+        }
+      ],
+      "related_publication_ids": [
+        "10982878"
+      ]
+    },
+    {
+      "ieee_id": "11475654",
+      "title": "A 28-nm Digital Transpose SRAM Compute-in-Memory Macro With Accurate/Approximate Dual Mode for Floating-Point Edge Training and Inference",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11475654/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11475654_ieee.pdf",
+          "version": "ieee",
+          "sha256": "a480575b67b15fa1cff41d9ae35b4eac5712be2e34720a237ede633591f00459",
+          "pages": 13,
+          "bytes": 3613976,
+          "source_url": "https://ieeexplore.ieee.org/document/11475654/"
+        }
+      ],
+      "related_publication_ids": [
+        "10904659"
+      ]
+    },
+    {
+      "ieee_id": "11543489",
+      "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11543489/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+          "version": "ieee",
+          "sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+          "pages": 13,
+          "bytes": 5915488,
+          "source_url": "https://ieeexplore.ieee.org/document/11543489/"
+        }
+      ],
+      "related_publication_ids": [
+        "10529048"
+      ]
+    },
+    {
+      "ieee_id": "11577204",
+      "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11577204/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+          "version": "ieee",
+          "sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+          "pages": 3,
+          "bytes": 432402,
+          "source_url": "https://ieeexplore.ieee.org/document/11577204/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11577409",
+      "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11577409/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+          "version": "ieee",
+          "sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+          "pages": 3,
+          "bytes": 12001950,
+          "source_url": "https://ieeexplore.ieee.org/document/11577409/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11577503",
+      "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11577503/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+          "version": "ieee",
+          "sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+          "pages": 3,
+          "bytes": 5748290,
+          "source_url": "https://ieeexplore.ieee.org/document/11577503/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "11641834",
+      "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+      "publisher_url": "https://ieeexplore.ieee.org/document/11641834/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+          "version": "ieee",
+          "sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+          "pages": 14,
+          "bytes": 4340113,
+          "source_url": "https://ieeexplore.ieee.org/document/11641834/"
+        }
+      ],
+      "related_publication_ids": [
+        "11409281"
+      ]
+    },
+    {
+      "ieee_id": "9365766",
+      "title": "An 89TOPS/W and 16.3TOPS/mm2 All-Digital SRAM-Based Full-Precision Compute-In Memory Macro in 22nm for Machine-Learning Edge Applications",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9365766/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+          "version": "ieee",
+          "sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+          "pages": 3,
+          "bytes": 398093,
+          "source_url": "https://ieeexplore.ieee.org/document/9365766/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "9373949",
+      "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9373949/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+          "version": "ieee",
+          "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+          "pages": 13,
+          "bytes": 4013350,
+          "source_url": "https://ieeexplore.ieee.org/document/9373949/"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "9731545",
+      "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9731545/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+          "version": "ieee",
+          "sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+          "pages": 3,
+          "bytes": 1395196,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9731545"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "9731754",
+      "title": "A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing-in-Memory Macro Supporting Wide-Range Dynamic-Voltage-Frequency Scaling and Simultaneous MAC and Write Operations",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9731754/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+          "version": "ieee",
+          "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+          "pages": 3,
+          "bytes": 755384,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9731754"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "9731762",
+      "title": "A 28nm 29.2TFLOPS/W BF16 and 36.5TOPS/W INT8 Reconfigurable Digital CIM Processor with Unified FP/INT Pipeline and Bitwise In-Memory Booth Multiplication for Cloud Deep Learning Acceleration",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9731762/",
+      "files": [
+        {
+          "path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf",
+          "version": "ieee",
+          "sha256": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+          "pages": 3,
+          "bytes": 1793589,
+          "source_url": "https://ieeexplore.ieee.org/document/9731762/"
+        }
+      ],
+      "related_publication_ids": [
+        "9968289"
+      ]
+    },
+    {
+      "ieee_id": "9830438",
+      "title": "A 12nm 121-TOPS/W 41.6-TOPS/mm2 All Digital Full Precision SRAM-based Compute-in-Memory with Configurable Bit-width For AI Edge Applications",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9830438/",
+      "files": [
+        {
+          "path": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+          "version": "ieee",
+          "sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+          "pages": 2,
+          "bytes": 4427801,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9830438"
+        }
+      ],
+      "related_publication_ids": []
+    },
+    {
+      "ieee_id": "9968289",
+      "title": "ReDCIM: Reconfigurable Digital Computing- In -Memory Processor With Unified FP/INT Pipeline for Cloud AI Acceleration",
+      "publisher_url": "https://ieeexplore.ieee.org/document/9968289/",
+      "files": [
+        {
+          "path": "library/02_JSSC/2023/03_系统与应用加速/2023_9968289_ieee.pdf",
+          "version": "ieee",
+          "sha256": "598d1dd587b86b6878cb57ec649f2a35fb12dbd691281c03623f20d88af60290",
+          "pages": 13,
+          "bytes": 5041058,
+          "source_url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9968289"
+        }
+      ],
+      "related_publication_ids": [
+        "9731762"
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "ieee_id": "POSIT_2022",
+      "version": "official_standard",
+      "path": "library/00_Standards/Posit_Standard_2022.pdf",
+      "bytes": 138415,
+      "pages": 12,
+      "sha256": "ac844cb993d74af29b0fd5eed3e4e2b60240d77b3df348dec3a9574e00c0026b",
+      "source_url": "https://posithub.org/docs/posit_standard-2.pdf",
+      "downloaded_date": "2026-12-02",
+      "status": "verified_pdf",
+      "acquisition": "public_author_or_official_source_no_browser_session"
+    }
+  ],
+  "analysis_scope": "既有全文的宏层综合；来源文件存在与SHA校验不等于新增本轮全文阅读声明。"
+}

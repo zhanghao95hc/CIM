@@ -1,0 +1,2875 @@
+{
+  "title": "SRAM DCIM MACRO宏层证据矩阵：22个代表设计家族",
+  "as_of": "2026-12-03",
+  "scope": {
+    "unit": "一个design_family一行；同族论文保留versions，不重复计算设计",
+    "selection": "精确/近似整数、浮点与POSIT、先进工艺、output-stationary和保护型宏；不做system榜单",
+    "record_count": 22,
+    "version_count": 30,
+    "all_primary_source_pdfs_rehashed": true,
+    "current_source_image_pages_actually_viewed": 30,
+    "missing_value_policy": "null/NR为原文或当前定向复核未明确；不是0，不是未下载；每条limitations或字段reason解释。",
+    "out_of_scope_boundary_reference": "10904702已查看p3异构full-datapath规格；仅正文解释ME-CIM/AIM/全片分母，不列入22个纯数字宏家族。",
+    "new_chip_or_paper_claim": false
+  },
+  "records": [
+    {
+      "ieee_id": "9365766",
+      "title": "An 89TOPS/W and 16.3TOPS/mm2 All-Digital SRAM-Based Full-Precision Compute-In Memory Macro in 22nm for Machine-Learning Edge Applications",
+      "design_family": "chih_2021_22nm_fullprecision",
+      "source_pdf": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+      "source_sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+      "source_locators": [
+        "PDF p1 complete technical/measurement text; p2 Figs16.4.1–2: 6T+4T bit multiplier, 256×64×4bit weights, MSB-first timing and signed accumulator",
+        "PDF p2 Fig16.4.3: DVS and14T/28T FA simulation; Fig16.4.4: input-activation-zero conditional weight update and signed/unsigned column fusion",
+        "PDF p2 Figs16.4.5–6: measured toggle/voltage sweep and8b estimation stars; table enlarged to verify18ns/917GOPS/24.7TOPS/W all estimated",
+        "PDF p3 Fig16.4.7: feature summary and die photograph"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/9365766/",
+      "process": "22nm",
+      "cell": "6T SRAM + 4T NOR位乘法",
+      "capacity_bits": 65536,
+      "capacity_scope": "256输入×64输出×4bit权重；64Kib物理权重",
+      "formats": {
+        "input": "1-8bit signed/unsigned",
+        "weight": "4/8/12/16bit列融合",
+        "output": "4×4配置16bit；8×4配置20bit；8×8估计24bit"
+      },
+      "operator": "整数点积；1乘和1加各1OP",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 5,
+        "ii_cycles": 5,
+        "condition": "4bit输入，Fig16.4.2的1-5重复时序；4计算+1累加输出；表列完整任务10ns",
+        "ii_evidence": "waveform_and_throughput_crosscheck"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.202,
+        "includes": "64Kib阵列及宏内计算/外围；不含完整测试SoC"
+      },
+      "working_points": [
+        {
+          "mode": "4b×4b",
+          "vdd_v": 0.72,
+          "frequency_hz": null,
+          "temperature_c": 25,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 89,
+            "throughput_TOPS": 3.3,
+            "compute_density_TOPS_mm2": 16.3
+          },
+          "data_conditions": "input toggle18%；weight bit-one50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Figs16.4.5-6",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "4b×4b",
+          "vdd_v": 0.72,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 52
+          },
+          "data_conditions": "input toggle50%；weight bit-one50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p1-2",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "toggle与weight-one比例，不是网络元素零比例",
+      "measure_scope": "芯片原生4b宏；8b峰值带estimation星号；5nm缩放是设计估计",
+      "limitations": [
+        "89与97不可混用，97@0.68V为仿真。",
+        "activation=0时局部更新权重，非任意1R1W并发。",
+        "8b×8b 917GOPS/24.7TOPS/W为估计，未列为实测工作点。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "9365766",
+          "title": "An 89TOPS/W and 16.3TOPS/mm2 All-Digital SRAM-Based Full-Precision Compute-In Memory Macro in 22nm for Machine-Learning Edge Applications",
+          "source_pdf": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+          "source_sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/9365766/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_final_early_reading_notes.json",
+        "pages_actually_viewed": [
+          2
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/9365766-p2.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "9373949",
+      "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+      "design_family": "colonnade_65nm",
+      "source_pdf": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+      "source_sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+      "source_locators": [
+        "PDF p5 / 印刷p2225 / Fig7及SectionIV-A：6T+XNOR+2MUX+FA单元及Type-A/Type-B。",
+        "PDF p6 / 印刷p2226 / Figs8-10、TableI：输入的±1位编码、首进位补偿、权重/输出二补码、并行输出数。",
+        "PDF p7 / 印刷p2227 / Fig11：9b权重、16b partial sum及24b post-accumulator例；SectionsIV-B/C：数值与稀疏流水。",
+        "PDF p8 / 印刷p2228 / Figs12-15、TableII：示例(-3)*(-1)+6*(+1)=9；1/2/4/8/16列寄存器；TableII明确Simulated。",
+        "PDF p9 / 印刷p2229 / Fig16、Fig17、TableIII：室温测量、面积与功耗分解的Post Accumulator not included及Simulated脚注。",
+        "PDF p10-11 / 印刷p2230-2231 / Figs18-21、TableIV：4096×256晶体管级模拟、模型映射、位宽与模型时延/能量评估。",
+        "PDF p12 / 印刷p2232 / SectionVII：结论复述吞吐与能效；其测量概括与前述TableII仿真标记需分开保留。"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/9373949/",
+      "process": "65nm",
+      "cell": "6T SRAM + XNOR/FA/两个MUX定制数字bitcell",
+      "capacity_bits": 16384,
+      "capacity_scope": "128×128物理bitcell",
+      "formats": {
+        "input": "1-16bit",
+        "weight": "1-16bit",
+        "output": null
+      },
+      "operator": "可重构bit-serial整数MAC",
+      "evidence_kind": [
+        "silicon_measured",
+        "transistor_level_simulated"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "Fig16实测16个pipeline列；输入位数决定1-16个bit计算周期，但整dot-product首结果延迟不可只用位数代替",
+        "simulation_latency_us": [
+          0.12,
+          3.59
+        ]
+      },
+      "area_boundary": {
+        "core_mm2": 0.2272,
+        "die_mm2": 1.0,
+        "limitation": "Fig17分解不含post-accumulator且标Simulated；不能把该排除条件自动移给Fig16全部实测能效"
+      },
+      "working_points": [
+        {
+          "mode": "1b/1b",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 117.3
+          },
+          "data_conditions": "室温；16 pipeline stages",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig16",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "8b/8b",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 6.87
+          },
+          "data_conditions": "同宽输入/权重；16 pipeline stages",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig16",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "16b/16b",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 2.06
+          },
+          "data_conditions": "同宽输入/权重；16 pipeline stages",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig16",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "1b/1b",
+          "vdd_v": 0.8,
+          "frequency_hz": 138000000.0,
+          "temperature_c": 50,
+          "metrics": {
+            "throughput_GOPS": 567,
+            "energy_efficiency_TOPS_W": 156
+          },
+          "data_conditions": "TT/50C，TableII整表Simulated",
+          "measure_scope": "macro",
+          "evidence_kind": "transistor_level_simulated",
+          "source_locator": "PDF p8/TableII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "本次未找到Fig16与每个实测点配对的元素零比例，NR",
+      "measure_scope": "Fig16为实测EE；TableII吞吐/延迟为仿真；4096×256扩展另为模型",
+      "limitations": [
+        "输出位宽配置相关，本矩阵不猜固定值。",
+        "117.3不可移作INT8；567GOPS不能因结论复述就升级为独立实测。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "9373949",
+          "title": "Colonnade: A Reconfigurable SRAM-Based Digital Bit-Serial Compute-In-Memory Macro for Processing Neural Networks",
+          "source_pdf": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+          "source_sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+          "pdf_pages": 13,
+          "ieee_url": "https://ieeexplore.ieee.org/document/9373949/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round3_ieee_integer_reading_notes.json",
+        "pages_actually_viewed": [
+          9
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/9373949-p9.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "9731754",
+      "title": "A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing-in-Memory Macro Supporting Wide-Range Dynamic-Voltage-Frequency Scaling and Simultaneous MAC and Write Operations",
+      "design_family": "tsmc_5nm_12t_1r1w",
+      "source_pdf": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+      "source_sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+      "source_locators": [
+        "PDF p1，印刷页186：整体架构、标准单元规则布局、并发异地址条件、高位宽拼接、测量条件。",
+        "PDF p2，印刷页187，图11.6.1：5nm DCIM与charge-injection ACIM的设计PPA benchmark，不是同片实测对比。",
+        "PDF p2，图11.6.2：64个MAC arrays、每阵列1kb、64个4b输入与4b权重、64个14b输出。",
+        "PDF p2，图11.6.3：反极性全加器、standard-cell-rule12T bitcell、interleaved WWL布局。",
+        "PDF p2，图11.6.4：读/MAC时钟CLKR与写时钟CLKW独立，图中蓝色写位置与红色MAC位置不同；8b拼接需要宏外电路。",
+        "PDF p2，图11.6.5：Input bit=1 w/10%、25%、50%；Weight bit=1 w/50%；VMIN、fMAX及能效-密度曲线。",
+        "PDF p2，图11.6.6：8b*的63TOPS/W和55TOPS/mm²标(*)Estimated value；4b结果为254和221。",
+        "PDF p3，图11.6.7：8个宏的芯片照片，单宏109×122µm，4b/4b/14b配置，10%和25%输入1占比的能效汇总。"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/9731754/",
+      "process": "5nm HKMG FinFET",
+      "cell": "标准单元规则1R1W12T SRAM",
+      "capacity_bits": 65536,
+      "capacity_scope": "64个MAC array×1Kib",
+      "formats": {
+        "input": "基准4bit signed/unsigned",
+        "weight": "基准4bit signed/unsigned",
+        "output": "14bit"
+      },
+      "operator": "整数MAC；高位宽由外部拼接/控制",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 5,
+        "ii_cycles": 4,
+        "condition": "4bit输入；四个CLKR完成计算，第五拍首结果；CLKW独立且读写地址不同"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.0133,
+        "includes": "单宏12T阵列+MAC；8个宏测试芯片不是面积分母"
+      },
+      "working_points": [
+        {
+          "mode": "4b/4b",
+          "vdd_v": 0.5,
+          "frequency_hz": 360000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 253.5,
+            "throughput_TOPS": 0.74,
+            "compute_density_TOPS_mm2": 55.3
+          },
+          "data_conditions": "input bit=1比例10%；weight bit=1比例50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Fig11.6.5、p3/Fig11.6.7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "4b/4b",
+          "vdd_v": 0.9,
+          "frequency_hz": 1440000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 69.9,
+            "throughput_TOPS": 2.95,
+            "compute_density_TOPS_mm2": 221.2
+          },
+          "data_conditions": "input bit=1比例10%；weight bit=1比例50%；EE依据曲线/summary，正文列序有误",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2-3/Figs11.6.5-7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "图中Input bit=1占比，不能改叫toggle或元素稀疏",
+      "measure_scope": "异地址MAC+write及宏测量；8b结果为估计",
+      "limitations": [
+        "低于0.5V的VMIN为-40C/95%yield，非全PVT承诺。",
+        "原文0.9V能效顺序与图表不一致，保留差异。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "9731754",
+          "title": "A 5-nm 254-TOPS/W 221-TOPS/mm2 Fully-Digital Computing-in-Memory Macro Supporting Wide-Range Dynamic-Voltage-Frequency Scaling and Simultaneous MAC and Write Operations",
+          "source_pdf": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+          "source_sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/9731754/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round2_ieee_integer_reading_notes.json",
+        "pages_actually_viewed": [
+          2
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/9731754-p2.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "9731545",
+      "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+      "design_family": "yan_2022_dynamic_dcc",
+      "source_pdf": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+      "source_sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+      "source_locators": [
+        "PDF p1 / 印刷p188：RLPU/DCC、MSB-first、16b VHP结果、Σ9重组及测量条件正文。",
+        "PDF p2 / 印刷p189 / Fig11.7.2：32 compartments、4T RLPU/16bitcells及4路复用。",
+        "PDF p2 / Fig11.7.3：DLO预充电/求值/DFF、AND结果反相、OR/XOR极性及配置真值表。",
+        "PDF p2 / Fig11.7.4：Σ4/Σ9/Σ32、三个Σ9加额外Σ4、31/32利用率及Hamming应用。",
+        "PDF p2 / Fig11.7.5：333MHz@0.8V、25°C shmoo、data reload not included、DCC0.5%功耗、tC<600ns及BER测试说明。",
+        "PDF p2 / Fig11.7.6：0.030mm²、1067Kb/mm²、平均27.38TOPS/W、SWaP位长归一化脚注；VHP输出标8b与正文16b存在差异。",
+        "PDF p3 / Fig11.7.7：实物照片、32Kb、signed INT8、3ns/input bit、19.21-35.55TOPS/W汇总。"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/9731545/",
+      "process": "28nm",
+      "cell": "compact6T SRAM；4T RLPU由16bitcell共享；动态DCC",
+      "capacity_bits": 32768,
+      "capacity_scope": "32Kib阵列",
+      "formats": {
+        "input": "signed INT4/8，MSB-first",
+        "weight": "signed INT4/8",
+        "output": "VMM21bit；VHP正文16bit/比较表8bit冲突"
+      },
+      "operator": "VHP/VMM及AND/OR/XOR；平均EE为8bit MAC",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 8,
+        "ii_cycles": null,
+        "condition": "8bit需8个input-bit周期；3ns/input bit；不把3ns写成完整8bit VMM延迟"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.03,
+        "includes": "32Kib阵列+RLPU/DCC/数字post-sum；reload不计"
+      },
+      "working_points": [
+        {
+          "mode": "INT8",
+          "vdd_v": 0.8,
+          "frequency_hz": 333333333.3333333,
+          "temperature_c": 25,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 27.38
+          },
+          "data_conditions": "量化ResNet34/MobileNet conv/fc平均；data reload not included；25C",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Figs11.7.5-6",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "no sparsity technique employed；均匀0/1仅用于指定功率分解",
+      "measure_scope": "DCC结果全摆幅数字输出，非ADC；memory与CIM模式分开",
+      "limitations": [
+        "不含high keeper；实测求值窗口tC<600ns，再慢可能泄漏失效。",
+        "BER标签与10^4inputs停止条件不足以给全寿命失效率界。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "9731545",
+          "title": "A 1.041-Mb/mm2 27.38-TOPS/W Signed-INT8 Dynamic-Logic-Based ADC-less SRAM Compute-In-Memory Macro in 28nm with Reconfigurable Bitwise Operation for AI and Embedded Applications",
+          "source_pdf": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+          "source_sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/9731545/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round3_ieee_integer_reading_notes.json",
+        "pages_actually_viewed": [
+          2
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/9731545-p2.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "10454556",
+      "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+      "design_family": "tsmc_3nm_int12_parallel",
+      "source_pdf": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+      "source_sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+      "source_locators": [
+        "p1全文；p2/Figs34.4.1-4 双电源6T/flyingBL/LUT/RSW；Figs34.4.5-6 SSwafer/-40C/INT4normalized；p3/Fig34.4.7原生summary"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/10454556/",
+      "process": "3nm",
+      "cell": "foundry6T SRAM，VDDM/VDD双电源",
+      "capacity_bits": 62208,
+      "capacity_scope": "18×18×192bit=60.75Kib",
+      "formats": {
+        "input": "INT12",
+        "weight": "INT12",
+        "output": null
+      },
+      "operator": "72输入×4输出并行整数MAC",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 3,
+        "ii_cycles": 1,
+        "condition": "1阵列访问+2MAC流水阶段；权重驻留稳态每拍接受向量；RSW另计"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.0157,
+        "includes": "本会议原稿dimensions与Fig6/7；后续论文引用.0167不可覆盖此值"
+      },
+      "working_points": [
+        {
+          "mode": "native INT12",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 32.5
+          },
+          "data_conditions": "input toggle25%；weight-one50%；无SRAM访问",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p1-3/Figs34.4.4/7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "native INT12",
+          "vdd_v": 0.9,
+          "frequency_hz": 1500000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "compute_density_TOPS_mm2": 55.0
+          },
+          "data_conditions": "MAC峰值；同点EE未在本记录补猜",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p1-3",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "native INT12 + RSW/4cycles",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 22.9
+          },
+          "data_conditions": "input toggle25%；正文22.5与图约22.9差异保留",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Fig34.4.4",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "input toggle/weight-one；INT4 normalized与native INT12分开",
+      "measure_scope": "宏PPA；BIST>99%为gate-level fault simulation",
+      "limitations": [
+        "输出固定宽度本次未直接由主原稿表复核，NR。",
+        "VMIN .36V为fixed VDDM、-40C、95%yield；不代表整SRAM均.36V。",
+        "484/293EE和495.3density按INT4归一化，不能作INT4原生实测。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "10454556",
+          "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+          "source_pdf": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+          "source_sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10454556/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_final_recent_reading_notes.json",
+        "pages_actually_viewed": [
+          2
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/10454556-p2.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11316899",
+      "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+      "design_family": "tsmc_3nm_int8_fp16_compiler",
+      "source_pdf": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+      "source_sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+      "source_locators": [
+        "PDF p2 / 印刷p1503 / Fig4 AF与MF数据路径、TableI推理准确率",
+        "PDF p3 / 印刷p1504 / Fig5平均SQNR与16b对齐位宽、TableII编译器范围",
+        "PDF p4 / 印刷p1505 / Fig6-8 INT8/FP16流水与LV12T bitcell",
+        "PDF p5 / 印刷p1506 / Fig9-10 EMAX与STA、Fig11-12权重更新与Llama2带宽模型",
+        "PDF p6 / 印刷p1507 / Fig13-15全加器、leaf-cell tiling与芯片配置",
+        "PDF p7 / 印刷p1508 / Fig16-19 VMIN、fMAX、输入活动及RSW能效",
+        "PDF p8 / 印刷p1509 / TableIII脚注、Fig20配置PPA权衡"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11316899/",
+      "process": "3nm FinFET",
+      "cell": "LV12T SRAM bitcell",
+      "capacity_bits": 156672,
+      "capacity_scope": "主选最大FP16宏153Kib；INT8专宏72Kib=73728bit另实例",
+      "formats": {
+        "input": "FP16或INT8；INT8专宏与FP16宏两种实例",
+        "weight": "对应FP16或INT8",
+        "output": "FP32或INT22"
+      },
+      "operator": "multiply-first FP16 MAC或INT8 MAC",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 3,
+        "ii_cycles": 1,
+        "condition": "1阵列读取+2MAC流水；缓存权重稳态M个向量约Mcycle；2-weight更新整套IN_CH/2cycle"
+      },
+      "area_boundary": {
+        "fp16_macro_mm2": 0.04274,
+        "int8_only_macro_mm2": 0.01749,
+        "configuration": "64in×8out×18rows；不能把两类实例的最大PPA拼成一种宏"
+      },
+      "working_points": [
+        {
+          "mode": "INT8专宏",
+          "vdd_v": 0.5,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 124.6
+          },
+          "data_conditions": "toggle10%；weight-one50%；w/o RSW",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p7/Fig18",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP16宏/FP16模式",
+          "vdd_v": 0.5,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 28.6
+          },
+          "data_conditions": "toggle10%；weight-one50%；w/o RSW",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p7/Fig18",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP16宏/INT8模式",
+          "vdd_v": 0.5,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 53.2
+          },
+          "data_conditions": "toggle10%；weight-one50%；w/o RSW",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p7/Fig19",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8专宏",
+          "vdd_v": 1.1,
+          "frequency_hz": 1540000000.0,
+          "temperature_c": -40,
+          "metrics": {
+            "compute_density_TOPS_mm2": 90.2
+          },
+          "data_conditions": "-40C、最大配置",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p7-8/Fig17/TableIII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP16宏/FP16",
+          "vdd_v": 1.1,
+          "frequency_hz": 720000000.0,
+          "temperature_c": -40,
+          "metrics": {
+            "compute_density_TFLOPS_mm2": 17.4
+          },
+          "data_conditions": "-40C、最大配置",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p7-8/Fig17/TableIII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "明确toggle与RSW；不同于weight/element sparsity",
+      "measure_scope": "macro测量；Llama decode带宽图为模型，不填入宏实测点",
+      "limitations": [
+        ".30V VMIN只对应5MHz/-40C/95%yield；160MHz为.37/.41V。",
+        "MF保留16bit尾数后输出FP32；不是逐位IEEE无损。",
+        "未见全部rail同步降压的完整证据，不搬用另一宏fixed-rail条件。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11316899",
+          "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+          "source_pdf": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+          "source_sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+          "pdf_pages": 11,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11316899/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补完整compiler/RSW/PVT；会议11074897仍另留版本。"
+        },
+        {
+          "ieee_id": "11074897",
+          "title": "A 3nm 125 TOPS/W-29 TFLOPS/W,90 TOPS/mm²-17 TFLOPS/mm² SRAM-Based INT8 and FP16 Digital-CIM Compiler with Multi-Weight Update/Cycle",
+          "source_pdf": "library/03_其他会议期刊/2025/06_先进工艺与可综合设计/2025_11074897_ieee.pdf",
+          "source_sha256": "d9a9dfd80697b1b1220d0f6517e6d9534e65b95dda896f651e6f944451542482",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11074897/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补完整compiler/RSW/PVT；会议11074897仍另留版本。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round2_ieee_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          7,
+          8
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11316899-p7.png",
+          "tmp/pdfs/macro_review/11316899-p8.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11409207",
+      "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+      "design_family": "intel_18a_booth_latch",
+      "source_pdf": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+      "source_sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+      "source_locators": [
+        "p1-2完整技术/测量；p2/Figs30.9.1-2 organization/Booth/12T latch；p3/Fig30.9.3 zero-point展开；Figs30.9.4-7面积/实测/对照与chip"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11409207/",
+      "process": "Intel18A（工艺商品名，不转成等效nm）",
+      "cell": "interruptible12T multibit standard-cell latch",
+      "capacity_bits": 98304,
+      "capacity_scope": "推导物理Booth选择位=128×32×2×12；原8bit权重payload=65536bit；不是6T SRAM容量",
+      "formats": {
+        "input": "signed/unsigned INT8，含zero-point量化",
+        "weight": "8bit预编码12bitBooth selects",
+        "output": null
+      },
+      "operator": "128way INT8点积+zero-point补偿",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 4,
+        "ii_cycles": 1,
+        "condition": "四stage128wayMAC；32cycle装一套32列权重，双缓冲须复用周期足够；compute-after-write约束另计"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.0856,
+        "includes": "全可综合latch数字CIM；与foundry6T bitcell密度不同"
+      },
+      "working_points": [
+        {
+          "mode": "INT8",
+          "vdd_v": 0.4,
+          "frequency_hz": null,
+          "temperature_c": 25,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 147,
+            "compute_power_mW": 6.1
+          },
+          "data_conditions": "25C，activation toggle25%；weight-one50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Figs30.9.5-7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8",
+          "vdd_v": 0.4,
+          "frequency_hz": null,
+          "temperature_c": 25,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 254,
+            "compute_power_mW": 3.5
+          },
+          "data_conditions": "25C，activation toggle10%；weight-one50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Figs30.9.5-7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8",
+          "vdd_v": 1.1,
+          "frequency_hz": 2620000000.0,
+          "temperature_c": 25,
+          "metrics": {
+            "throughput_TOPS": 21.5,
+            "compute_density_TOPS_mm2": 250
+          },
+          "data_conditions": "25C；与.4V EE不同点",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "activation toggle，非元素zero ratio",
+      "measure_scope": "latch CIM宏；write amortization依赖复用，非系统全模型",
+      "limitations": [
+        "容量98304为结构推导，物理编码存储与65536payload分开。",
+        "INT9 zero-point展开回8×8加补偿，输出位宽NR，不用格式名补猜。",
+        "引言/正文zero-point功耗与面积比例略冲突。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11409207",
+          "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+          "source_pdf": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+          "source_sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11409207/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_final_recent_reading_notes.json",
+        "pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11409207-p3.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11577204",
+      "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+      "design_family": "tsmc_2nm_multi_mac_compiler",
+      "source_pdf": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+      "source_sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+      "source_locators": [
+        "p1全文与p2/Fig2–4 双MAC、INT4/8/16与12T leaf",
+        "p2/Fig1映射利用率与Fig5 RSW对照",
+        "p3/Fig7–10 PVT、分布与比较表"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11577204/",
+      "process": "2nm",
+      "cell": "12T latch bitcell，0.0437um2",
+      "capacity_bits": null,
+      "capacity_scope": "compiler范围2-18weightsets；本矩阵未把范围强行当一个已测固定容量",
+      "formats": {
+        "input": "INT4/INT8/INT16",
+        "weight": "INT4/INT8",
+        "output": null
+      },
+      "operator": "Compiler-A每weight1MAC；B每weight2MAC；INT16组合后独立MAC减半",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "4weights/cycle更新；首结果与完整宏II本记录NR；不能把更新率当MAC率"
+      },
+      "area_boundary": {
+        "macro_mm2": null,
+        "reason": "Fig10为compiler不同配置；主测配置面积与全范围不能补猜"
+      },
+      "working_points": [
+        {
+          "mode": "Compiler-B INT8,18sets",
+          "vdd_v": 0.5,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 88.8
+          },
+          "data_conditions": "input toggle25%，wide distribution，MAC-only",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Fig5、p3/Fig9-10",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "Compiler-B INT4,18sets",
+          "vdd_v": 0.5,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 234.4
+          },
+          "data_conditions": "input toggle25%，wide distribution",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig9-10",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "Compiler-B INT4",
+          "vdd_v": 1.2,
+          "frequency_hz": null,
+          "temperature_c": -40,
+          "metrics": {
+            "compute_density_TOPS_mm2": 511.9
+          },
+          "data_conditions": "Fmax曲线在-40C；不与.5V峰值拼点",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig8",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "Compiler-B INT8 + RSW/cycle",
+          "vdd_v": 0.5,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 47.3
+          },
+          "data_conditions": "64in×8out，Fig5对照",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Fig5",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "toggle相同也有wide/narrow分布差异，88.8/145.6与234.4/324.4不是同一数据",
+      "measure_scope": "compiler宏实测/映射评估分开",
+      "limitations": [
+        "容量和输出宽度NR；6T FA不是bitcell。",
+        "A的174.2与B的511.9不能作一个compiler同格式配对。",
+        "-40C/95%yield的VMIN不保证全温；VDD<.3V未测。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11577204",
+          "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+          "source_pdf": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+          "source_sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11577204/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_root_reading_notes.json",
+        "pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11577204-p3.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11577409",
+      "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+      "design_family": "joint_alignment_residue_protected",
+      "source_pdf": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+      "source_sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+      "source_locators": [
+        "p1技术正文",
+        "p2/Fig4–5 leading-one与hidden compensation",
+        "p2–3/Fig6–7 XNOR共享",
+        "p3/Fig8–9 residue码例、Fig10/TableI原始测量脚注"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11577409/",
+      "process": "28nm",
+      "cell": null,
+      "capacity_bits": 140288,
+      "capacity_scope": "137Kib编码CIM；128Kib净operand+9Kib residue；global48KB不计",
+      "formats": {
+        "input": "BF16/INT8",
+        "weight": "BF16/INT8编码权重",
+        "output": null
+      },
+      "operator": "joint alignment MAC+最终CodeMAC residue检测/恢复",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "bit-serial counter+hidden补偿；最终modulus/lookup恢复；未给完整受保护II合同"
+      },
+      "area_boundary": {
+        "die_mm2": 1.92,
+        "reported_macro_density_TFLOPS_mm2": 1.57,
+        "reason": "1.57为宏，system .24；不得以1.92die解释同一密度"
+      },
+      "working_points": [
+        {
+          "mode": "BF16 macro",
+          "vdd_v": 0.62,
+          "frequency_hz": 150000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 44.15
+          },
+          "data_conditions": "dense mode；保护开启",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig10/TableI",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8 macro",
+          "vdd_v": 0.62,
+          "frequency_hz": 150000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 59.16
+          },
+          "data_conditions": "dense mode；保护开启",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig10/TableI",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "BF16 macro",
+          "vdd_v": 1.0,
+          "frequency_hz": 500000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "compute_density_TFLOPS_mm2": 1.57
+          },
+          "data_conditions": "最高性能点，非最高EE点",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig10/TableI",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "TableI dense；模型内bit activity未给完整一一配对",
+      "measure_scope": "protected macro与片上system分别报告；矩阵只存macro点",
+      "limitations": [
+        "bitcell晶体管数/输出固定宽度NR，不能由6T/10T FA数量推断SRAM单元。",
+        "128b+9b冗余7.03125%不等宏area8.41%。",
+        "平均SDC .50%不等全部任务上界，Fig10有.65%。",
+        "ASIL-D为论文评估，未见第三方产品认证及全生命周期证据。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11577409",
+          "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+          "source_pdf": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+          "source_sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11577409/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_root_reading_notes.json",
+        "pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11577409-p3.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11409034",
+      "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+      "design_family": "mxfp_sdbs_adaptive_pbw",
+      "source_pdf": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+      "source_sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+      "source_locators": [
+        "p1-2全文；p2/Fig30.1.2配置；p3/Fig30.1.3 SDBS/C2MOS/PC；Fig30.1.4 HDM/hidden-bit/CGA/FGA；Fig30.1.5仿真；Figs30.1.6-7测量/全脚注"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11409034/",
+      "process": "28nm",
+      "cell": "split-WL6T SRAM",
+      "capacity_bits": 55296,
+      "capacity_scope": "24bank×18×128bit=54Kib",
+      "formats": {
+        "input": "MXFP8(E4M3)/MXFP6(E2M3)",
+        "weight": "MXFP8/6；32元素共享E8M0 scale",
+        "output": "FP32"
+      },
+      "operator": "serial dual-bit sliding FP MAC；动态保留PBW",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "8/8:PBW3-27→2-14计算cycles；8/6:3-23→2-12；6/6:3-17→2-9；不能用最低PBW推全部高质量工作点"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.144,
+        "capacity_excludes": "外部scale/边界与调度元数据不能仅按6/8bit元素估算"
+      },
+      "working_points": [
+        {
+          "mode": "MXFP8/8 PBW3",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 117.42
+          },
+          "data_conditions": "input toggle20%；weight sparsity50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Figs30.1.6-7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "MXFP6/6 PBW3",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 127.54
+          },
+          "data_conditions": "input toggle20%；weight sparsity50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Figs30.1.6-7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "MXFP8/8 PBW3",
+          "vdd_v": 0.9,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "compute_density_TFLOPS_mm2": 4.44,
+            "clock_period_ns": 1.2
+          },
+          "data_conditions": "原图峰值；与真实网络平均2.06不同",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig30.1.6",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "weight sparsity、input toggle、PBW分列；不是同一种压缩率",
+      "measure_scope": "宏实测；Fig30.1.5训练曲线/吞吐明确Simulation",
+      "limitations": [
+        "FP32输出不补回PBW丢位。",
+        "All GEMMs included不证明优化器/DDR/host全包含。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11409034",
+          "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+          "source_pdf": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+          "source_sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11409034/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_final_recent_reading_notes.json",
+        "pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11409034-p3.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11641834",
+      "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+      "design_family": "tcl_sign_embedded_lossless",
+      "source_pdf": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+      "source_sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "source_locators": [
+        "PDF p1-3/Sections I-II/Figs1-5:32-kb,4banks x4blocks x16cells,64input broadcast,4x22bit MACVs,INT8 and BF16 pipeline",
+        "PDF p4-6/SectionIII-A/B/Figs6-12/Eqs1-3:15 weighted TCL columns, MMU transitions, tgen+7tpass+tCNT+tmargin, Ph9 adder-settling window and post-layout/10k simulation",
+        "PDF p7/SectionIII-C/D/Figs13-14:dual-edge counters, per-column count widths and unsigned7x5=35 weighted reconstruction",
+        "PDF p8/SectionIV-A/Figs15-16:bus sign-extension reuse, invert-bit MMUs, TCL7 initialized to XIN7, signed14tpass constraint and 10k MonteCarlo",
+        "PDF p9/SectionIV-B/Figs17-19:Ph8/Ph9 isolation,2stage tradeoff,1.42xEE plus sign overhead net1.35x",
+        "PDF p10-12/SectionV/Figs20-27/TableI:measured macro/shmoo/activity conditions, integer versus prealigned BF16, exponent inclusion and simulated weight-conversion energy"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11641834/",
+      "process": "28nm",
+      "cell": "6T SRAM+全摆幅MMU/dual-edge counter",
+      "capacity_bits": 32768,
+      "capacity_scope": "4bank×4block×16×128bit=32Kib",
+      "formats": {
+        "input": "INT8；BF16片上预对齐",
+        "weight": "INT8；BF16权重先转换",
+        "output": "四个22bit整数MACV或FP32"
+      },
+      "operator": "按位权TCL计数精确整数乘加；BF16数值另有预对齐误差",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": 1,
+        "condition": "稳态cached weight每cycle输出；BF16 prealign/MAC/postprocess三级；10phase在一个cycle内，首结果非一拍"
+      },
+      "area_boundary": {
+        "int_macro_mm2": 0.072,
+        "bf16_macro_mm2": null,
+        "reason": "BF16密度含exponent circuitry；不可直接沿用.072分母"
+      },
+      "working_points": [
+        {
+          "mode": "INT8",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 106.85
+          },
+          "data_conditions": "A zero90%、A toggle10%、W zero50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p11/Figs23/26",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "BF16",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 77.68
+          },
+          "data_conditions": "A zero90%、A toggle10%、W zero50%；不含完整外部权重转换系统",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p11/Fig26",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8",
+          "vdd_v": 0.9,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "compute_density_TOPS_mm2": 1.73,
+            "clock_period_ns": 4.1
+          },
+          "data_conditions": "对应shmoo测量",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p11/Fig25-26",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "元素零比例与toggle同时给定；不能互换",
+      "measure_scope": "核心MAC硅测；10k MonteCarlo与stage enable收益为仿真",
+      "limitations": [
+        "signed phase间隔需覆盖tgen+14tpass+tCNT,out+tmargin，另加后级归约窗口。",
+        "BF16转换能量补偿为模拟加到测量，不等整板实测。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11641834",
+          "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+          "source_pdf": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+          "source_sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+          "pdf_pages": 14,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11641834/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补signed14t_pass、counter及BF16预对齐开销；会议同芯片主峰值相同。"
+        },
+        {
+          "ieee_id": "11409281",
+          "title": "30.4 A 28nm 106.85TOPS/W and 77.68TFLOPS/W CIM Macro with Stage-Wise-Enabled Lossless Compressors Based on Sign-Bit-Embedded Transition-Counting-Lines for Edge-AI Devices",
+          "source_pdf": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409281_ieee.pdf",
+          "source_sha256": "95431573f3036e50a26b327da15849cb59f099b3efc7bc5f9aa93d8e49eb1630",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11409281/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补signed14t_pass、counter及BF16预对齐开销；会议同芯片主峰值相同。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_numeric_reading_notes.json",
+        "pages_actually_viewed": [
+          8,
+          11
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11641834-p8.png",
+          "tmp/pdfs/macro_review/11641834-p11.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11007640",
+      "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+      "design_family": "etcim_faci_bw_ecc_pcec",
+      "source_pdf": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+      "source_sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+      "source_locators": [
+        "PDF p4-5 / Section III / Fig5: four cores, row organization, bit-cycle read granularity",
+        "PDF p5-6 / Section IV / Figs6-8: FACI mapping, +1 compensation truth table and repair baselines",
+        "PDF p6-7 / Section V / Figs9-11: actual (7,4) illustration, (38,32) block selection, decoder and overhead pies",
+        "PDF p8-9 / Section VI / Figs12-15: PCEC bitmaps, all-zero/all-one gating and fallback, simulation sweeps",
+        "PDF p9-12 / Section VII / Figs16-23 / Table I: macro/system boundaries, injection and comparison footnotes",
+        "PDF p12 / Section VIII: conclusion; p13-14 references and biographies skimmed"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11007640/",
+      "process": "28nm",
+      "cell": "SRAM，单元T数本次NR；数字NOR/adder/decoder",
+      "capacity_bits": 32768,
+      "capacity_scope": "每protected macro净权重16×8×256=32768bit；物理含25b/row冗余为35968bit；全片4macro净16KiB",
+      "formats": {
+        "input": "INT8/16",
+        "weight": "INT8；INT16拼接两块",
+        "output": "每bit周期块12bit；checksum17bit；最终输出宽度NR"
+      },
+      "operator": "bit-cycle整数MAC，先BW-ECC纠正再macro accumulator累加",
+      "evidence_kind": [
+        "implementation_baseline_evaluation",
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "当前bit周期16行并行；PCEC取决于后续激活可观测性，有多错重载回退"
+      },
+      "area_boundary": {
+        "macro_mm2": null,
+        "die_mm2": 3.0301,
+        "reason": "TableI .73TOPS/mm2与.17TOPS/3.03不相等，宏面积分母未明；不猜单macro面积"
+      },
+      "working_points": [
+        {
+          "mode": "protected INT8 macro",
+          "vdd_v": 0.65,
+          "frequency_hz": 150000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 27.3
+          },
+          "data_conditions": "全部FACI/BW-ECC/PCEC保护设计",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig16",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "base INT8 macro",
+          "vdd_v": 0.65,
+          "frequency_hz": 150000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 31.1
+          },
+          "data_conditions": "评估时去掉三项feature；不是仅BW-ECC硬开关",
+          "measure_scope": "macro",
+          "evidence_kind": "implementation_baseline_evaluation",
+          "source_locator": "PDF p9/Fig16/正文",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "PCEC零/全一/混合输入影响可观测性；不是无条件no-stall",
+      "measure_scope": "芯片测量与macro分拆/特性模拟；不含VC709/DDR/host",
+      "limitations": [
+        "单cell错可能传播到多个MAC输出位；BW-ECC按块整数和校验。",
+        "Fig11 SER改进基于典型BER模型仿真；Fig15延迟为参数评估。",
+        "checksum/residue/控制的共同模式错误及多错超出示例覆盖。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11007640",
+          "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+          "source_pdf": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+          "source_sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+          "pdf_pages": 14,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11007640/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补BW-ECC码组、PCEC回退和基准定义。"
+        },
+        {
+          "ieee_id": "10631443",
+          "title": "ETCIM: An Error-Tolerant Digital-CIM Processor with Redundancy-Free Repair and Run-Time MAC and Cell Error Correction",
+          "source_pdf": "library/03_其他会议期刊/2024/05_可靠性与容错/2024_10631443_ieee.pdf",
+          "source_sha256": "25b6fdff258c2271f57dc5f931282f730c7186e3395c8e5a9b2f13fdd8eee943",
+          "pdf_pages": 2,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10631443/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补BW-ECC码组、PCEC回退和基准定义。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round3_ieee_system_reading_notes.json",
+        "pages_actually_viewed": [
+          7,
+          8,
+          9,
+          12
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11007640-p7.png",
+          "tmp/pdfs/macro_review/11007640-p8.png",
+          "tmp/pdfs/macro_review/11007640-p9.png",
+          "tmp/pdfs/macro_review/11007640-p12.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      },
+      "capacity_physical_bits_per_macro": 35968
+    },
+    {
+      "ieee_id": "11456066",
+      "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "design_family": "os_cim_dls_rpq",
+      "source_pdf": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+      "source_sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "source_locators": [
+        "PDF p2/Section II/Fig2: two16-kb PSUM macros, activation8-kb and weight8-kb buffer, chip hierarchy",
+        "PDF p3/Section II-A/Fig3: 8T cell feedback cut, precharge-free single-ended read, RWL/WWL nonoverlap and WBL setup before WWL fall",
+        "PDF p3-4/Section II-B/Figs4-5: bit-serial sign-magnitude activation, sign latch, shared weight, 8/12/16b PSUM and activation-bit gating",
+        "PDF p4-6/Section III/Figs6-8: compressed WS example16->15cycles, DLS16->8cycles, four activation candidates, 4x4 bitmap, current/next pointers, all-group window shifting",
+        "PDF p7-9/Section IV/Figs9-11/Tables I-III: 4bit shared exponent, overflow shifting, heterogeneous layer sensitivity and dense diffusion/LLM RPQ failures",
+        "PDF p9-10/Section V-A/B/Figs12-15: fabricated chip, voltage/frequency/power, macro-only energy, area/power breakdown and uninterrupted-I/O utilization comparison",
+        "PDF p11/Section V-C/Fig16: separate behavioral iso-throughput system; 32KB A&W local+32KB PSUM local+128KB shared; post-layout/synthesis/28nm SRAM compiler energy sources",
+        "PDF p12/Section V-D/TableIV/SectionVI: OP definition, macro/system boundaries, sparse latency numbers and conclusion"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11456066/",
+      "process": "28nm",
+      "cell": "反馈切断8T PSUM SRAM，免预充单端读取",
+      "capacity_bits": 32768,
+      "capacity_scope": "测试芯片两个16-kb PSUM宏合计；另A/W buffer各8-kb，不是各8KB",
+      "formats": {
+        "input": "INT4/8，sign-magnitude bit-serial",
+        "weight": "INT4/8",
+        "output": "PSUM8/12/16bit及每行4bit共享指数"
+      },
+      "operator": "output-stationary整数MAC；RPQ溢出时有损缩放",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "8bit激活常规8cycle/向量贡献；DLS跳零改变调度；reset/readout/修复另计，不报固定full-dot II"
+      },
+      "area_boundary": {
+        "reported_macro_mm2": 0.317,
+        "die_rectangle_mm2": 0.3828,
+        "limitation": "宏对照面积不能与660×580um测试die外框互换；不凭未说明的归并方式反推单16kb宏density"
+      },
+      "working_points": [
+        {
+          "mode": "INT8 dense",
+          "vdd_v": 0.45,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 20.9
+          },
+          "data_conditions": "ViT-Base/ImageNet1k，dense activation，dense W；macro excluding W&A buffer",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p12/TableIV",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8 W2:16",
+          "vdd_v": 0.45,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 137.2
+          },
+          "data_conditions": "相同评估网络与dense A；W2:16；排除W&A buffer",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p12/TableIV",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "dense到多种N:M/unstructured W稀疏分列",
+      "measure_scope": "macro测量排除W&A buffer；RPQ精度cycle-accurate模型；system另计且不入本矩阵PPA点",
+      "limitations": [
+        "RWL/WWL必须不重叠，WBL在WWL下降前稳定，非任意双端口。",
+        "RPQ 12bit可能严重损害dense DiT/LLM，Exact标签不证明完整数值无损。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11456066",
+          "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+          "source_pdf": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+          "source_sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+          "pdf_pages": 14,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11456066/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补完整8T非重叠时序及RPQ敏感模型。"
+        },
+        {
+          "ieee_id": "10982878",
+          "title": "A 28nm 20.9-137.2 TOPS/W Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+          "source_pdf": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10982878_ieee.pdf",
+          "source_sha256": "d7d9700b8024a8cb4ead783af63f9f19e0e9ca8d51630f85c3b4eb384f5ea62b",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10982878/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补完整8T非重叠时序及RPQ敏感模型。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_reuse_reading_notes.json",
+        "pages_actually_viewed": [
+          3,
+          12
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11456066-p3.png",
+          "tmp/pdfs/macro_review/11456066-p12.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11016687",
+      "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+      "design_family": "oa_cim_mixed_int4_bf16",
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+      "source_sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+      "source_locators": [
+        "PDF p1–3 / 印刷736–738 / DOI身份、前言、Fig1异常值示例并非实际阈值、Fig2问题分解、Fig3 ONAQ存储重用",
+        "PDF p4 / 印刷739 / TableI四个OPT模型×三个语料PPL；ONAQ敏感度、GPTQ迭代、每32最多1outlier约束、Fig4完整架构",
+        "PDF p5 / 印刷740 / Fig5 6bit index与mode/activation selector；Fig6 BF16隐藏1与不支持subnormal；3.82×压缩及0.4%面积/0.2%功耗解码开销",
+        "PDF p6 / 印刷741 / Fig7 FIC-LUT两模式、Eq1–3、乘积对齐参考；4.76/2.64/2.45/1.93×局部能耗对照",
+        "PDF p7–8 / 印刷742–743 / Fig8–10 XOR-SEP比较/减法共享XOR，9位指数和、同周期组合展开，仿真速度/面积；Fig11稀疏读出电路、Eq4/ Fig12 DOWE补偿",
+        "PDF p9 / 印刷744 / Fig13 OPT读出功耗评估、LayerNorm抵消共同平移、Fig14 FPGA辅助模块、Fig15 die/Array area/512Kb/三模式BF16输出和脚注",
+        "PDF p10 / 印刷745 / Fig16 shmoo、Fig17 90%稀疏峰值、Fig18 .8V/130MHz稀疏扫描、Fig19 post-layout功耗拆分；混合TFLOPS OP包含victim weights的明确正文",
+        "PDF p11 / 印刷746 / TableII 512Kb、90% input sparsity峰值、FP/INT OP定义；Fig20技术分解；FoM1/2混合宏对比边界",
+        "PDF p12–14 / 印刷747–749 / 结论、参考文献与作者信息"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11016687/",
+      "process": "22nm",
+      "cell": "8T SRAM数字读出+FIC-LUT",
+      "capacity_bits": 524288,
+      "capacity_scope": "64×512×16=512Kib；摘要512kB与结构/表冲突，采用512Kb",
+      "formats": {
+        "input": "部署为INT4；选中激活无损扩展BF16",
+        "weight": "四INT4 normal或一BF16 outlier+三个victim置零",
+        "output": "BF16接口"
+      },
+      "operator": "混合INT4/BF16点积；victim原位置仍计dense-equivalent OP",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": 1,
+        "condition": "3.7-18.1ns access；指数bit-serial为组合展开，不是9个时钟；完整latency合同NR"
+      },
+      "area_boundary": {
+        "one_array_um2": 33514.7,
+        "array_count": 64,
+        "aggregate_array_mm2": 2.1449408,
+        "die_mm2": 6.8376,
+        "density_basis": "4.42368TOPS/64arrays≈2.0624；非全die"
+      },
+      "working_points": [
+        {
+          "mode": "Outlier",
+          "vdd_v": 0.6,
+          "frequency_hz": 55000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 249.5
+          },
+          "data_conditions": "90% input zero；含victim positions的等效OP",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9-11/Figs15-18/TableII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "BF16-only",
+          "vdd_v": 0.6,
+          "frequency_hz": 55000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 74.9
+          },
+          "data_conditions": "90% input zero",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9-11",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "Outlier/INT4",
+          "vdd_v": 1.1,
+          "frequency_hz": 270000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "throughput_TOPS": 4.4,
+            "compute_density_TOPS_mm2": 2.06
+          },
+          "data_conditions": "原位置计数；不是4.4T实做BF16非零MAC",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig15",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "50% Average与90% Peak；input zero不等toggle；outlier比例另为.8-3.1%",
+      "measure_scope": "macro数字MAC；FPGA承担LayerNorm/Softmax等辅助，不含完整FPGA/host/DDR",
+      "limitations": [
+        "不支持subnormal；完整IEEE舍入/特殊值NR。",
+        "DOWE共同平移只有条件满足时可被LayerNorm抵消。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11016687",
+          "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+          "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+          "source_sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+          "pdf_pages": 14,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11016687/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          11
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11016687-p11.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "10873364",
+      "title": "An Energy-Efficient POSIT Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "design_family": "pd_cim_posit_exact_rewrite",
+      "source_pdf": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+      "source_sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+      "source_locators": [
+        "PDF p1–3 / 印刷2981–2983 / 格式背景、host按数据分布选(8,1)/(8,2)/(16,2)/(16,3)、宏及转换器架构",
+        "PDF p4–6 / Fig5–7 / BRPU shift-OR、小绝对regime解码/大regime移位、同号/异号方向、merged leading0/1",
+        "PDF p6–7 / Fig8–10 / CPCS critical bit、2–4bit association、3bit priority partition、load/update阶段预计算",
+        "PDF p8–9 / Fig11–13 / OR替换条件、overlap检测、cyclic bit schedule及ADD回退",
+        "PDF p9 / Fig14高分辨率及Fig15 / .65V260MHz/50%input sparsity，宏与system及codec/buffer分母",
+        "PDF p10 / Fig16/TableI / 真芯片平台与16宏系统仿真；三模型训练/推理、系统含片上组件排除片外数据访问",
+        "PDF p11–12 / TableII/III / baseline比较、格式/稀疏脚注、discussion，宏能效83.23/38.37",
+        "PDF p13–14 / 参考文献与作者 / 会议10454567扩展关系"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/10873364/",
+      "process": "28nm",
+      "cell": "数字SRAM；cell transistor count NR",
+      "capacity_bits": 131072,
+      "capacity_scope": "片上16KiB CIM mantissa数据；global28KB另计",
+      "formats": {
+        "input": "POSIT(8,1)/(8,2)/(16,2)/(16,3)",
+        "weight": "同参数化POSIT；需预计算critical bit/关联",
+        "output": "POSIT接口；完整quire/舍入合同NR"
+      },
+      "operator": "POSIT MAC；BRPU/CPCS/CASU按条件等价重排，不等全部Posit标准认证",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "按mantissa有效长度bit-serial；P8示例平均3.55cycle，非固定II；load/update重算critical bits"
+      },
+      "area_boundary": {
+        "die_mm2": 1.41,
+        "macro_mm2": null,
+        "density_basis": "原图P8 3.86/1.41≈2.74；宏与system能效分开，不能由die反推更小阵列面积"
+      },
+      "working_points": [
+        {
+          "mode": "P(8,1) macro",
+          "vdd_v": 0.65,
+          "frequency_hz": 260000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 83.23
+          },
+          "data_conditions": "50% input sparsity",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig14",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "P(16,2) macro",
+          "vdd_v": 0.65,
+          "frequency_hz": 260000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 38.37
+          },
+          "data_conditions": "50% input sparsity",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig14",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "P8 maximum throughput",
+          "vdd_v": 1.0,
+          "frequency_hz": 419000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "throughput_TOPS": 3.86
+          },
+          "data_conditions": "数据相关bit cycles；不要与.65V EE拼点",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p9/Fig14",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "期刊peak含50%input sparsity；后续approx论文对照去element sparse后的41.6/19.2为另一口径",
+      "measure_scope": "宏EE单列；codec/BRPU/buffer有片上breakdown；不称外部转码免费",
+      "limitations": [
+        "64BIT/32BITIEEE传统浮点OP与POSIT OP不能仅按名称互换。",
+        "16宏LPDDR3扩展是仿真；不入macro工作点。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "10873364",
+          "title": "An Energy-Efficient POSIT Compute-in-Memory Macro for High-Accuracy AI Applications",
+          "source_pdf": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+          "source_sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+          "pdf_pages": 14,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10873364/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊83.23能效点为0.65V260MHz；会议正文/图脚注存在电压频率差异。"
+        },
+        {
+          "ieee_id": "10454567",
+          "title": "34.1 A 28nm 83.23TFLOPS/W POSIT-Based Compute-in-Memory Macro for High-Accuracy AI Applications",
+          "source_pdf": "library/01_ISSCC/2024/02_浮点与新数值格式/2024_10454567_ieee.pdf",
+          "source_sha256": "c595674c562b684e2ad7ac5929372d50d8780348d4b847e86ed923a4914ccf3a",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10454567/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊83.23能效点为0.65V260MHz；会议正文/图脚注存在电压频率差异。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          9
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/10873364-p9.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11113258",
+      "title": "A 28-nm 88.3-TFLOPS/W POSIT-Approximate-Calculation-Based Digital Computing-in-Memory Macro Incorporating Final-Cycle Fusion and Joint Skipping",
+      "design_family": "posit_approx_fcf_macc_amas",
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+      "source_sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+      "source_locators": [
+        "PDF p1–4 / 印刷1682–1685 / motivation、Eq1 POSIT说明、Fig7架构与两精度复用",
+        "PDF p5 / 印刷1686 / Fig8局部近似MAPE、TableI完整准确率与基线脚注",
+        "PDF p6–7 / Fig9–11 / unsigned Radix8表、2/5/8/11bit mask、FCF 3b+6b融合最后PP、周期与对照",
+        "PDF p7–8 / Fig12–14 / 16乘法共同MACC控制、平均向下取整、ResNet/ViT的MAPE与speed曲线",
+        "PDF p8–9 / Fig15–16 / Ca/Ci min与四行alignment/skip、AMAS收益及开销",
+        "PDF p10 / Fig17–20 / die/宏面积、片上FP-POSIT转换单元、shmoo、含三feature性能、宏功耗拆分",
+        "PDF p11 / Fig21–23 / NEG1111零唯一修正、INT part≥1修正、区间MAPE及算法结果正文",
+        "PDF p12 / TableII全部脚注 / dense元素数据但包括mantissa bit sparsity；TableI与正文准确率差异",
+        "PDF p13–15 / 结论、参考与作者 / 不是片上训练演示"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11113258/",
+      "process": "28nm",
+      "cell": "数字SRAM；bitcell0.414um2，T数NR",
+      "capacity_bits": 24576,
+      "capacity_scope": "16×32×48bit=24Kib",
+      "formats": {
+        "input": "POSIT(8,2)/(16,2)",
+        "weight": "POSIT(8,2)/(16,2)",
+        "output": "对应POSIT格式；特殊值完整合同NR"
+      },
+      "operator": "截断部分积+共同MACC周期近似+AMAS跳周期",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "TableII P8=1cycle、P16=1-4cycles；MACC/AMAS使周期数据相关；非固定浮点II"
+      },
+      "area_boundary": {
+        "one_macro_mm2": 0.127,
+        "macro_count": 16,
+        "aggregate_macro_mm2": 2.032,
+        "die_mm2": 3.88
+      },
+      "working_points": [
+        {
+          "mode": "P8 approximate macro",
+          "vdd_v": 0.55,
+          "frequency_hz": 70000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 88.3
+          },
+          "data_conditions": "dense元素数据，仍含mantissa bit sparsity；FCF/MACC/AMAS启用",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p12/TableII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "P16 approximate macro",
+          "vdd_v": 0.55,
+          "frequency_hz": 70000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 22.8
+          },
+          "data_conditions": "dense元素数据；同feature条件",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p12/TableII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "去除element-wise sparsity收益，保留mantissa sparse bit收益",
+      "measure_scope": "macro峰值；offchip I/O power与latency排除",
+      "limitations": [
+        "round-down共享周期有数值误差；不能当精确跳零。",
+        "TableII电压到1.0V，Fig17吞吐标1.1V；本矩阵不拼端点。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11113258",
+          "title": "A 28-nm 88.3-TFLOPS/W POSIT-Approximate-Calculation-Based Digital Computing-in-Memory Macro Incorporating Final-Cycle Fusion and Joint Skipping",
+          "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+          "source_sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+          "pdf_pages": 15,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11113258/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          12
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11113258-p12.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11475654",
+      "title": "A 28-nm Digital Transpose SRAM Compute-in-Memory Macro With Accurate/Approximate Dual Mode for Floating-Point Edge Training and Inference",
+      "design_family": "transpose_cwm_dualmode",
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11475654_ieee.pdf",
+      "source_sha256": "a480575b67b15fa1cff41d9ae35b4eac5712be2e34720a237ede633591f00459",
+      "source_locators": [
+        "PDF p1–3 / 印刷5098–5100 / 训练动机、准确FP与预对齐限制、两块宏总架构",
+        "PDF p4–5 / Fig4–7 / 每块64×256b、CWM cyclic mapping/diagonal BP、256b共享端口、precharge/WL/sense时序、金属布线与46.5%阵列面积代价",
+        "PDF p5–6 / Fig8–10/Eq1–2 / SFME signed4/8b、格式共享指数、四类signed/unsigned乘法、64个VWPA weight-exponent RF",
+        "PDF p6–7 / Fig11–14 / 下六部分积BAM、LOA低位OR/accurate旁路、近似bias、50k random MRED5.3%、层级adder tree",
+        "PDF p8 / Fig15–18 / VGG19 CIFAR100分析、100点dotproduct仿真、host参与loss/gradient的训练框架",
+        "PDF p9 / TableI–II及正文 / FF/BP模式限制、.9V50%sparsity50%toggle、ViTS inference65.2/training10.5宏EE，排除片外和onchip control",
+        "PDF p10–11 / Fig19–23/TableIII / .55V/50%toggle192.3与10%toggle400、AP/AC shmoo、32Kb正式表、容量和访问时间正文冲突",
+        "PDF p12–13 / 参考文献和作者信息"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11475654/",
+      "process": "28nm",
+      "cell": "两块6T CWM-SRAM；共享256bit端口",
+      "capacity_bits": 32768,
+      "capacity_scope": "两块4×64×64=32Kib；摘要32kB与结构/TableIII冲突",
+      "formats": {
+        "input": "INT4/8、FP8、BF16",
+        "weight": "同精度；shared exponent预对齐",
+        "output": "对应INT/FP端口；内部signed4/8bit+有限PSUM"
+      },
+      "operator": "FF/BP转置整数/FP MAC；AP有BAM/LOA近似，AC仍有预对齐量化",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "TableIII .9V AP/AC access：FP8 2.5/2.7ns，BF16 5.1/5.3ns；不由access直接推训练迭代时延"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.043,
+        "die_mm2": 3.24,
+        "includes": "macro与RISC-V SoC/test/globalSRAM分开"
+      },
+      "working_points": [
+        {
+          "mode": "FP8 AP",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 192.3
+          },
+          "data_conditions": "W zero50%、input toggle50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p11/TableIII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP8 AC",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 145.8
+          },
+          "data_conditions": "同W zero50%、toggle50%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p11/TableIII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP8 AP",
+          "vdd_v": 0.55,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 400
+          },
+          "data_conditions": "W zero50%、toggle10%，不是input zero10%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p11/TableIII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "weight zero与input toggle分别报告",
+      "measure_scope": "macro EE；training结果排除offchip和onchip control，未列成整训练系统点",
+      "limitations": [
+        "AP与AC必须分列；BP不填AP推理峰值。",
+        "访问时间正文与表有互换；按TableIII记录并留冲突。",
+        "会议NMED与期刊MRED不合并。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11475654",
+          "title": "A 28-nm Digital Transpose SRAM Compute-in-Memory Macro With Accurate/Approximate Dual Mode for Floating-Point Edge Training and Inference",
+          "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11475654_ieee.pdf",
+          "source_sha256": "a480575b67b15fa1cff41d9ae35b4eac5712be2e34720a237ede633591f00459",
+          "pdf_pages": 13,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11475654/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。会议NMED与期刊MRED名称/定义、AP/AC功耗等分开保留。"
+        },
+        {
+          "ieee_id": "10904659",
+          "title": "14.5 A 28nm 192.3TFLOPS/W Accurate/Approximate Dual-Mode-Transpose Digital 6T-SRAM CIM Macro for Floating-Point Edge Training and Inference",
+          "source_pdf": "library/01_ISSCC/2025/02_浮点与新数值格式/2025_10904659_ieee.pdf",
+          "source_sha256": "5f0527228797e04757da8965e8c9cd5e0ae21ff00a54bfee3973b32bb3d9ae3d",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10904659/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。会议NMED与期刊MRED名称/定义、AP/AC功耗等分开保留。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          11
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11475654-p11.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11577503",
+      "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+      "design_family": "fp8_hdea_smspa_ssat",
+      "source_pdf": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+      "source_sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "source_locators": [
+        "PDF p1 complete technical text: HDEA/SMSPA/SSAT and measured voltage/frequency range",
+        "PDF p2/Figs3-4:16x64x4bit6T subarrays,FP8(E4M3),Emid=Emax-DeltaE,FA/FW and product shifts0/DeltaE/2DeltaE;DeltaE2 design sweep",
+        "PDF p2/Figs5-6:serial masked Emax/difference accumulation,SM temporal shift and saturation/gating,4cycle versus5cycle interface",
+        "PDF p3/Figs7-8:shift-concat overlap addition,sign inversion and exact4bit7+(-2)=5 example",
+        "PDF p3/Fig9:separate energy/area breakdown, task quality table and post/prealignment comparison",
+        "PDF p3/Fig10/TableI:die/active rectangle dimensions,shmoo,power/activity footnotes and different precision/nodes comparison"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11577503/",
+      "process": "40nm",
+      "cell": "standard6T SRAM",
+      "capacity_bits": 4096,
+      "capacity_scope": "16×64×4bit=4Kib",
+      "formats": {
+        "input": "FP8 E4M3；内部5bit sign-magnitude",
+        "weight": "FP8 E4M3；内部4bit二补码尾数",
+        "output": null
+      },
+      "operator": "分层双指数预对齐FP8 MAC+shift-concat精确局部加法",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "alignment_compute_cycles": 4,
+        "ii_cycles": null,
+        "condition": "SMSPA对照4cycle vs parallel-prealign+2C基线5cycle；不是整模型或完整首load latency"
+      },
+      "area_boundary": {
+        "reported_die_mm2": 1.28,
+        "observed_active_rectangle_mm2": 0.4484,
+        "density_implied_mm2": 0.44892473118279574,
+        "density_area_status": "活动区匹配仅为结构推断；原文TableI把1.28与.372并列但未解释面积分母"
+      },
+      "working_points": [
+        {
+          "mode": "FP8",
+          "vdd_v": null,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 24.85
+          },
+          "data_conditions": "A zero50%、toggle50%；原图未将EE端点V逐项配对，V NR",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig10",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP8",
+          "vdd_v": null,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 80.59
+          },
+          "data_conditions": "A zero80%、toggle10%；不得当仅电压扫描",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig10",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "FP8 maximum throughput",
+          "vdd_v": 1.1,
+          "frequency_hz": 326000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "throughput_TFLOPS": 0.167,
+            "compute_density_TFLOPS_mm2": 0.372
+          },
+          "data_conditions": "V/F端点由shmoo与summary；OP配方另为结构核算",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3/Fig10",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "两种EE对应不同zero/toggle；不是一个固定精度无损点",
+      "measure_scope": "宏测量/任务质量评估；未证实host/DDR全计入",
+      "limitations": [
+        "内部局部shift/符号处理可准确，但分层预对齐先有量化损失。",
+        "输出固定格式NR；不凭FP8入口推断全IEEE语义。",
+        "Fig9能效1.50×/面积效率1.71×与正文顺序相反，保留原图坐标。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11577503",
+          "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+          "source_pdf": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+          "source_sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11577503/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_numeric_reading_notes.json",
+        "pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11577503-p3.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "10631459",
+      "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+      "design_family": "mitchell_multiplyfree_8t",
+      "source_pdf": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10631459_ieee.pdf",
+      "source_sha256": "b4f70dec742a78d1df4668e3ef4cb75059b917c41425b3c16e07f73c612be012",
+      "source_locators": [
+        "PDF p1 / Mitchell完整技术与测量正文",
+        "PDF p2/Fig2–3 / BF16/FP8位宽、Mitchell加法、10T FA、二补码补1合并",
+        "PDF p2/Fig4–5 / RSA门控、原生65.15及3.04实测",
+        "PDF p2/Fig6 / 误差曲面、BN和任务表",
+        "PDF p2/TableI/Fig7 / 原生/归一化、面积与摘要表"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/10631459/",
+      "process": "28nm",
+      "cell": "compact8T SRAM+Mitchell approximate adder MAC",
+      "capacity_bits": 16384,
+      "capacity_scope": "16array×32bank×8×4bit=16Kib",
+      "formats": {
+        "input": "FP8/BF16/INT8映射",
+        "weight": "FP8/BF16/INT8映射",
+        "output": "Fig7 FP8/BF16局部5/10bit，累加15/19bit；不能当完整IEEE尾数位数"
+      },
+      "operator": "近似尾数乘法改为分支加法/移位；非逐位普通BF16乘法",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "Fig3 bit-parallel BF16，whole operation latency/II未完整报告"
+      },
+      "area_boundary": {
+        "reported_macro_mm2": 0.05,
+        "reported_dimensions_mm": [
+          0.42,
+          0.12
+        ],
+        "throughput_density_implied_mm2": 0.043750000000000004,
+        "limitation": "实物图/打印.050与吞吐密度隐含.04375不一致，不擅自修正"
+      },
+      "working_points": [
+        {
+          "mode": "native BF16",
+          "vdd_v": 0.5,
+          "frequency_hz": 20000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 65.15
+          },
+          "data_conditions": "native BF16；不是标题4170/b",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Fig5及TableI",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "native BF16",
+          "vdd_v": 0.9,
+          "frequency_hz": 260000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "throughput_TFLOPS": 0.133,
+            "compute_density_TFLOPS_mm2": 3.04
+          },
+          "data_conditions": "密度高性能点；与.5VEE分开",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p2/Figs5/7",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "RSA有效零由移位窗口决定；60%/20% gated比较属指定FP8/BF16条件",
+      "measure_scope": "硅macro与MAM误差/BatchNorm任务分析分开",
+      "limitations": [
+        "标题4170及195约按尾数精度乘积归一化，不与nativeBF16排序。",
+        "面积/密度和VGG精度标签有原文内部矛盾；不补造解释。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "10631459",
+          "title": "A 28nm 4170-TFLOPS/W/b and 195-TFLOPS/mm2/b Multiply-Free Fully-Digital Floating-Point Compute-In-Memory Macro with Mitchell's Approximation",
+          "source_pdf": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10631459_ieee.pdf",
+          "source_sha256": "b4f70dec742a78d1df4668e3ef4cb75059b917c41425b3c16e07f73c612be012",
+          "pdf_pages": 2,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10631459/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round4_final_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          2
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/10631459-p2.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "10477933",
+      "title": "A 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "design_family": "db6t_sharefloat_v2",
+      "source_pdf": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+      "source_sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+      "source_locators": [
+        "PDF p3 / 印刷p3034 / Fig3宏结构、512×128阵列、8WMAU和DBcell",
+        "PDF p4-5 / 印刷p3035-3036 / Fig4-6存储/计算时序、HFMC/LAMC真值表、CAT/WAT/FAT",
+        "PDF p5-6 / 印刷p3036-3037 / Fig7 ShareFloatv2、Fig8 FP/INT signed/unsigned周期",
+        "PDF p6-7 / 印刷p3037-3038 / Fig9 FPQ和离线/片上预处理、Fig10 LUT Tensorflow训练",
+        "PDF p7-8 / 印刷p3038-3039 / Fig11-15模拟比较、11×11分布、Fig16准确率图例",
+        "PDF p8-9 / 印刷p3039-3040 / Fig17-20实测翻转/稀疏、功耗/面积拆分",
+        "PDF p9 / 印刷p3040 / Table I及软件基线脚注（高分辨率原图核对）",
+        "PDF p10-11 / 印刷p3041-3042 / Table II Digital分类、Fig22 shmoo及0.6V未画访问时间"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/10477933/",
+      "process": "28nm",
+      "cell": "DBcell=两compact split-WL6T；高位HFMC/低位近似LAMC",
+      "capacity_bits": 65536,
+      "capacity_scope": "512×128bit=64Kib",
+      "formats": {
+        "input": "INT8/BF16预对齐",
+        "weight": "INT8/BF16预对齐",
+        "output": "INT23或BF16"
+      },
+      "operator": "数字MAC；低6bit 2×2部分积近似，11×11→7而非9",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "BF16 access .9V6.8ns、.6V22.8ns；INT8 .9V5.5ns、.6V18.2ns；不是同点峰值"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.146,
+        "includes": "64Kib+数字FCU；片外/片上预处理额外边界分开"
+      },
+      "working_points": [
+        {
+          "mode": "BF16",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 31.6
+          },
+          "data_conditions": "W zero0%；feature zero50%；feature toggle30%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p10-11/Fig20/TableII",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "INT8",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 44
+          },
+          "data_conditions": "同W0%/A50%/toggle30%",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p10-11",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "BF16",
+          "vdd_v": 0.9,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "compute_density_TFLOPS_mm2": 2.05,
+            "access_time_ns": 6.8
+          },
+          "data_conditions": "BF16 IN/W/OUT",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p10/Fig22",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "各图all-weights-one、feature零比例及toggle条件不同，不混称一个稀疏点",
+      "measure_scope": "Digital domain已由TableII确认；模型质量/预处理模拟另列",
+      "limitations": [
+        "BF16格式不能掩盖LAMC与预对齐误差。",
+        "0.6V access在正文未画入shmoo，不由图空白断言不支持。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "10477933",
+          "title": "A 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+          "source_pdf": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+          "source_sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+          "pdf_pages": 13,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10477933/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补近似真值、预处理、检测/分割质量及shmoo。"
+        },
+        {
+          "ieee_id": "10067260",
+          "title": "A 28nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+          "source_pdf": "library/01_ISSCC/2023/02_浮点与新数值格式/2023_10067260_ieee.pdf",
+          "source_sha256": "53907dded3cc321d1a6db3632cd558f0308f0471241c79f4ebdbe6b4eab9ea55",
+          "pdf_pages": 3,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10067260/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补近似真值、预处理、检测/分割质量及shmoo。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round2_ieee_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          10,
+          11
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/10477933-p10.png",
+          "tmp/pdfs/macro_review/10477933-p11.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "11543489",
+      "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+      "design_family": "star_sram_symmetric_prealign",
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+      "source_sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+      "source_locators": [
+        "PDF p1-3 / 印刷p5169-5171 / 三作者、CICC扩展关系、Fig1-4建模探索及归一化脚注",
+        "PDF p4-6 / 印刷p5172-5174 / Fig5-9架构、symmetric pre-multiply alignment、10项partial-product消除",
+        "PDF p5-7 / 印刷p5173-5175 / Fig10-11 WL/clock/data gating与SPICE实验",
+        "PDF p7-8 / 印刷p5175-5176 / Fig12 depthwise映射、Fig13 die尺寸/面积/FP32输出shmoo",
+        "PDF p8 / 印刷p5176 / Fig14实测VDD/温度/10样片/标准与DW卷积能效",
+        "PDF p9 / 印刷p5177 / TableI脚注6输入90%稀疏、输出FP32、0.04mm2；Fig15四CIFAR100模型",
+        "PDF p10-12 / 印刷p5178-5180 / Appendix Eq1-31 ECWP/面积/动态能量/关键路径、Eq29相对误差RMSE",
+        "PDF p13 / 印刷p5181 / 参考[19]明确CICC2024 STAR-SRAM前版"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/11543489/",
+      "process": "28nm",
+      "cell": "split-WL6T SRAM，静态单端读出",
+      "capacity_bits": 16384,
+      "capacity_scope": "16Kib宏",
+      "formats": {
+        "input": "BF16",
+        "weight": "BF16",
+        "output": "FP32"
+      },
+      "operator": "对称乘前对齐+删10个1bit部分积的近似FP MAC",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": null,
+        "ii_cycles": null,
+        "condition": "EXP/MTS两级流水；每列4乘法器、16cycle处理64对；不能把16cycle当单乘法延迟"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.04,
+        "dimension_product_mm2": 0.0401100928,
+        "conflict": "正文.049与TableI/243.86×164.48um不一致，采用表/尺寸保留冲突"
+      },
+      "working_points": [
+        {
+          "mode": "standard convolution BF16",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": 25,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 43.06,
+            "compute_density_TFLOPS_mm2": 0.297
+          },
+          "data_conditions": "A zero90%、W zero50%；25C",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p8-9/Fig14/TableI",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "standard convolution BF16",
+          "vdd_v": 1.2,
+          "frequency_hz": null,
+          "temperature_c": 25,
+          "metrics": {
+            "energy_efficiency_TFLOPS_W": 12.79,
+            "compute_density_TFLOPS_mm2": 1.89
+          },
+          "data_conditions": "A zero90%、W zero50%；25C",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p8-9/Fig14/TableI",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "input zero90%与50%分别给曲线；DW利用率与标准卷积不同",
+      "measure_scope": "macro实测；gating51%为SPICE、RMSE1.32%为Gaussian软件模型",
+      "limitations": [
+        "43.06@.6V不能与1.89@1.2V拼同点FoM。",
+        "12sigma read-upset分析与十芯片统计不是12sigma规模实测。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "11543489",
+          "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+          "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+          "source_sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+          "pdf_pages": 13,
+          "ieee_url": "https://ieeexplore.ieee.org/document/11543489/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补误差推导、SPICE门控与10芯片统计。"
+        },
+        {
+          "ieee_id": "10529048",
+          "title": "STAR-SRAM: 43.06-TFLOPS/W, 1.89-TFLOPS/mm 2 , 400-Kb/mm 2 Floating-Point SRAM-Based Digital Computing-in-Memory Macro in 28-nm CMOS",
+          "source_pdf": "library/03_其他会议期刊/2024/02_浮点与新数值格式/2024_10529048_ieee.pdf",
+          "source_sha256": "46ce5fd078a6bc0350169d9f9a2462e4bfd5e4bdcb446ccca80d7c1c9d246a3e",
+          "pdf_pages": 2,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10529048/",
+          "role": "related_version_not_a_second_design",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。期刊补误差推导、SPICE门控与10芯片统计。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/round3_ieee_floating_reading_notes.json",
+        "pages_actually_viewed": [
+          9
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/11543489-p9.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    },
+    {
+      "ieee_id": "10268725",
+      "title": "D6CIM: 60.4-TOPS/W, 1.46-TOPS/mm2, 1005-Kb/mm2 Digital 6T-SRAM-Based Compute-in-Memory Macro Supporting 1-to-8b Fixed-Point Arithmetic in 28-nm CMOS",
+      "design_family": "d6cim_static_dual_wl",
+      "source_pdf": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+      "source_sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+      "source_locators": [
+        "PDF p1-3技术正文/Figs1-8；p4/TableI/Figs9-11测量与脚注"
+      ],
+      "ieee_url": "https://ieeexplore.ieee.org/document/10268725/",
+      "process": "28nm",
+      "cell": "6T SRAM+每bit约0.5T共享NOR；静态双WL",
+      "capacity_bits": 16384,
+      "capacity_scope": "128×128bit=16Kib",
+      "formats": {
+        "input": "1-8bit signed/unsigned",
+        "weight": "8bit",
+        "output": "23bit×16维"
+      },
+      "operator": "整数128×16 VMM；bit-first累加与传输门压缩树",
+      "evidence_kind": [
+        "silicon_measured"
+      ],
+      "cycles_or_ii": {
+        "latency_cycles": 64,
+        "ii_cycles": null,
+        "condition": "8bit 128×16 VMM完成需64cycle；完整独立任务II未额外报告，不由1-8bit支持猜测"
+      },
+      "area_boundary": {
+        "macro_mm2": 0.0159,
+        "includes": "16Kib、HCA/BFA、行列外围；TableI宏面积栏单位误写um2但正文/尺寸为mm2"
+      },
+      "working_points": [
+        {
+          "mode": "8bit",
+          "vdd_v": 0.6,
+          "frequency_hz": null,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 60.4,
+            "compute_density_TOPS_mm2": 0.12
+          },
+          "data_conditions": "Fig10标input sparsity10%，不擅改成toggle或元素零比例",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p4/Fig10",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        },
+        {
+          "mode": "8bit",
+          "vdd_v": 1.1,
+          "frequency_hz": 360000000.0,
+          "temperature_c": null,
+          "metrics": {
+            "energy_efficiency_TOPS_W": 22.4,
+            "compute_density_TOPS_mm2": 1.46
+          },
+          "data_conditions": "Fig10同label input sparsity10%；Fmax360MHz",
+          "measure_scope": "macro",
+          "evidence_kind": "silicon_measured",
+          "source_locator": "PDF p3-4",
+          "missing_condition_policy": "null表示本次核对未找到与该指标明确配对的条件；不由其他峰值拼接"
+        }
+      ],
+      "sparsity": "采用作者input sparsity原标签，定义不够明确；不和toggle字段合并",
+      "measure_scope": "静态双WL读出硅测；FoM含节点/位宽归一化",
+      "limitations": [
+        "传输门链需恢复slew并保持反相极性；不意味着任意长链无时序代价。",
+        "Poppler源稿渲染提示Symbol/ArialUnicode字体替代；本次查看Fig9-11数字/条件可读，未据缺失符号补写公式。"
+      ],
+      "versions": [
+        {
+          "ieee_id": "10268725",
+          "title": "D6CIM: 60.4-TOPS/W, 1.46-TOPS/mm2, 1005-Kb/mm2 Digital 6T-SRAM-Based Compute-in-Memory Macro Supporting 1-to-8b Fixed-Point Arithmetic in 28-nm CMOS",
+          "source_pdf": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+          "source_sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+          "pdf_pages": 4,
+          "ieee_url": "https://ieeexplore.ieee.org/document/10268725/",
+          "role": "primary",
+          "conditions_and_differences": "以本记录primary版本为准；会议和期刊条件不能互相回填。"
+        }
+      ],
+      "current_original_pdf_check": {
+        "technical_text": "本模块重新抽取并定向核读技术/测量页；既有全文精读记录单列，不将本模块定向复核称整篇新增精读。",
+        "prior_fulltext_reading_record": "research/integer_reading_notes.json",
+        "pages_actually_viewed": [
+          3,
+          4
+        ],
+        "image_paths": [
+          "tmp/pdfs/macro_review/10268725-p3.png",
+          "tmp/pdfs/macro_review/10268725-p4.png"
+        ],
+        "renderer": "Poppler pdftoppm",
+        "dpi": {
+          "default": 140,
+          "additional_pages_11007640_p8_10268725_p4_10477933_p10": 160
+        }
+      }
+    }
+  ],
+  "calculations": [
+    {
+      "label": "教学流水首延迟与II",
+      "inputs": {
+        "K": 64,
+        "N": 16,
+        "f_hz": 500000000.0,
+        "pipeline_stages": 4,
+        "ii_cycles": 1,
+        "vectors": 100
+      },
+      "equations": [
+        "OP/vector=2KN",
+        "peak_OP_s=2KN*f/II",
+        "cycles=L+(V-1)II",
+        "effective_OP_s=V*2KN/cycles*f"
+      ],
+      "outputs": {
+        "op_per_vector": 2048,
+        "peak_TOPS": 1.024,
+        "first_latency_ns": 8,
+        "batch_cycles": 103,
+        "batch_latency_ns": 206,
+        "batch_TOPS": 0.9941747572815535
+      },
+      "kind": "self_defined_teaching"
+    },
+    {
+      "label": "INT8有符号点积位宽",
+      "inputs": {
+        "K": 256,
+        "largest_positive_product": 16384
+      },
+      "equations": [
+        "max_positive_sum=256*128*128",
+        "signed_width_min=24; 23b max=2^22-1"
+      ],
+      "outputs": {
+        "max_positive_sum": 4194304,
+        "signed_23b_max": 4194303,
+        "signed_24b_max": 8388607
+      },
+      "kind": "generic_exact_arithmetic"
+    },
+    {
+      "label": "动态节点泄漏窗口",
+      "inputs": {
+        "C_F": 5e-15,
+        "I_leak_A": 2e-09,
+        "voltage_budget_V": 0.15
+      },
+      "equations": [
+        "t_max=C*deltaV/I"
+      ],
+      "outputs": {
+        "t_max_ns": 375
+      },
+      "kind": "self_defined_teaching_not_fitted_to_paper"
+    },
+    {
+      "label": "时序双向边界",
+      "inputs": {
+        "t_read_ns": 1.0,
+        "t_mac_ns": 1.8,
+        "t_write_setup_ns": 0.7,
+        "guard_ns": 0.5
+      },
+      "equations": [
+        "T>=1+1.8+.7+.5"
+      ],
+      "outputs": {
+        "T_min_ns": 4.0,
+        "f_max_MHz": 250
+      },
+      "kind": "self_defined_teaching"
+    },
+    {
+      "label": "5nm原生throughput复算",
+      "inputs": {
+        "in": 64,
+        "out": 64,
+        "op_per_mac": 2,
+        "II_cycles": 4,
+        "f_hz": 1440000000.0,
+        "area_mm2": 0.0133
+      },
+      "equations": [
+        "P=64*64*2*1.44e9/4",
+        "D=P/1e12/.0133"
+      ],
+      "outputs": {
+        "throughput_TOPS": 2.94912,
+        "density_TOPS_mm2": 221.73834586466168
+      },
+      "kind": "paper_structure_crosscheck"
+    },
+    {
+      "label": "3nm INT12 density",
+      "inputs": {
+        "in": 72,
+        "out": 4,
+        "op_per_mac": 2,
+        "f_hz": 1500000000.0,
+        "area_mm2": 0.0157
+      },
+      "equations": [
+        "P=72*4*2*1.5e9",
+        "D=P/1e12/.0157"
+      ],
+      "outputs": {
+        "throughput_TOPS": 0.864,
+        "density_TOPS_mm2": 55.031847133757964
+      },
+      "kind": "paper_structure_crosscheck"
+    },
+    {
+      "label": "单bit存储错误向多output-bit传播",
+      "inputs": {
+        "weights_before": [
+          3,
+          5
+        ],
+        "weights_after": [
+          2,
+          5
+        ],
+        "active_bits": [
+          1,
+          1
+        ]
+      },
+      "equations": [
+        "before=3+5=8",
+        "after=2+5=7",
+        "Hamming(1000,0111)=4"
+      ],
+      "outputs": {
+        "delta": -1,
+        "output_hamming_distance": 4
+      },
+      "kind": "self_defined_teaching"
+    },
+    {
+      "label": "PCEC候选集合",
+      "inputs": {
+        "initial_error_active_rows": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "next_error_active_rows": [
+          0,
+          2,
+          4,
+          7
+        ],
+        "next_correct_active_rows": [
+          0,
+          3,
+          4
+        ]
+      },
+      "equations": [
+        "PER={0,1,3,7} intersect {0,2,4,7}={0,7}",
+        "PER={0,7} minus {0,3,4}={7}"
+      ],
+      "outputs": {
+        "located_row": 7
+      },
+      "kind": "self_defined_teaching_same_set_principle"
+    },
+    {
+      "label": "N29 syndrome共同模式反例",
+      "inputs": {
+        "N": 29,
+        "legal_result": 116,
+        "error": 29
+      },
+      "equations": [
+        "116 mod29=0",
+        "(116+29)mod29=0"
+      ],
+      "outputs": {
+        "detection_syndrome": 0
+      },
+      "kind": "self_defined_teaching_not_claimed_actual_fault_distribution"
+    },
+    {
+      "label": "能效量纲",
+      "inputs": {
+        "EE_TOPS_W": 32.5,
+        "area_mm2": 0.0157,
+        "P_TOPS": 0.864
+      },
+      "equations": [
+        "pJ/OP=1/EE",
+        "pJ/MAC=2/EE only if1MAC=2OP"
+      ],
+      "outputs": {
+        "pJ_per_OP": 0.03076923076923077,
+        "pJ_per_MAC": 0.06153846153846154,
+        "density_TOPS_mm2": 55.031847133757964
+      },
+      "kind": "unit_check_not_same_operating_point_claim"
+    },
+    {
+      "label": "可靠性观察样本",
+      "inputs": {
+        "independent_bernoulli_trials": 10000,
+        "observed_errors": 0,
+        "confidence": 0.95
+      },
+      "equations": [
+        "p_upper=1-0.05^(1/n)"
+      ],
+      "outputs": {
+        "p_upper": 0.00029952835977664627
+      },
+      "kind": "generic_binomial_bound_only_under_independence"
+    },
+    {
+      "label": "容量单位/编码开销",
+      "inputs": {
+        "bits": 65536,
+        "payload_bits": 128,
+        "residue_bits": 9
+      },
+      "equations": [
+        "65536bit=8192byte=8KiB",
+        "overhead=9/128",
+        "fraction_total=9/137"
+      ],
+      "outputs": {
+        "KiB": 8,
+        "redundancy_over_payload_percent": 7.03125,
+        "redundancy_fraction_total_percent": 6.569343065693431
+      },
+      "kind": "unit_check"
+    }
+  ],
+  "source_quality_review": {
+    "required_fields_present": true,
+    "family_dedup_pass": true,
+    "source_files_and_sha256_pass": true,
+    "working_points_separate_ee_and_density_voltage": true,
+    "primary_key_pages_reextracted_and_actually_viewed": true,
+    "technical_scope": "定向复核，不称22篇本轮重新逐字阅读全文或RTL/硅测试复现",
+    "script": "tmp/write_macro_evidence.py",
+    "report": "reports/macro/SRAM_DCIM_MACRO_评估时序与可靠性.md",
+    "self_review_completed": true,
+    "self_review_issues": [],
+    "report_characters": 14446,
+    "report_cjk_characters": 7037,
+    "math_crosschecks_passed": true,
+    "review_notes": [
+      "所有指定字段存在，primary与version原文SHA复算通过；30张入表原页均已实际查看。",
+      "22设计家族与30版本分别计数，未新增原始论文或芯片计数。",
+      "FP8 HDEA四cycle只表示alignment/compute对照；首结果latency和II保留NR。",
+      "无原始LaTeX定界符/命令；公式使用可渲染文本与明确括号。",
+      "中文汉字数与包含术语、代码、公式、URL的混排字符数分别由上方字段自动记录。"
+    ]
+  }
+}

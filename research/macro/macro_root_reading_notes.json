@@ -1,0 +1,98 @@
+{
+  "title": "MACRO专题根代理定向原文复核",
+  "as_of": "2026-12-03",
+  "records": [
+    {
+      "ieee_id": "10684274",
+      "source_pdf": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+      "sha256": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+      "technical_text_pages_reextracted_and_read": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "figure_pages_actually_viewed": [
+        3
+      ],
+      "figure_images": [
+        "tmp/pdfs/macro_primary_root/10684274-p3.png"
+      ],
+      "review_kind": "targeted_original_recheck_with_prior_fulltext_reading",
+      "new_download": false
+    },
+    {
+      "ieee_id": "10983358",
+      "source_pdf": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+      "sha256": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+      "technical_text_pages_reextracted_and_read": [
+        1,
+        2,
+        3
+      ],
+      "figure_pages_actually_viewed": [
+        2,
+        3
+      ],
+      "figure_images": [
+        "tmp/pdfs/macro_primary_root/10983358-p2.png",
+        "tmp/pdfs/macro_primary_root/10983358-p3.png"
+      ],
+      "review_kind": "targeted_original_recheck_with_prior_fulltext_reading",
+      "new_download": false
+    },
+    {
+      "ieee_id": "10067555",
+      "source_pdf": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+      "sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+      "technical_text_pages_reextracted_and_read": [
+        1,
+        2,
+        3
+      ],
+      "figure_pages_actually_viewed": [
+        2
+      ],
+      "figure_images": [
+        "tmp/pdfs/macro_primary_root/10067555-p2.png"
+      ],
+      "review_kind": "targeted_original_recheck_with_prior_fulltext_reading",
+      "new_download": false
+    },
+    {
+      "ieee_id": "11409250",
+      "source_pdf": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+      "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+      "technical_text_pages_reextracted_and_read": [
+        1,
+        2,
+        3
+      ],
+      "figure_pages_actually_viewed": [
+        2,
+        3
+      ],
+      "figure_images": [
+        "tmp/pdfs/macro_primary_root/11409250-p2.png",
+        "tmp/pdfs/macro_primary_root/11409250-p3.png"
+      ],
+      "review_kind": "targeted_original_recheck_with_prior_fulltext_reading",
+      "new_download": false
+    }
+  ],
+  "additional_standard": {
+    "source": "library/00_Standards/Posit_Standard_2022.pdf",
+    "text_pages_read": [
+      6,
+      12
+    ]
+  },
+  "scope_note": "本轮为技术页与所列关键图定向复核，不把重新抽取或文件存在当作新增整篇精读；既有72篇全文阅读证据不改写。",
+  "independent_model_review": {
+    "reviewer": "floating_sources",
+    "fixed_issues": [
+      "有符号低分片进位条件补充 low_unsigned>=8",
+      "双缓冲推广为load+compute+(tiles-1)*max(load,compute)，保留复用门槛"
+    ]
+  }
+}

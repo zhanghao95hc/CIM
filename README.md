@@ -6,6 +6,7 @@
 
 ## 阅读入口
 
+- [SRAM DCIM MACRO专项总结与详细分析](reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.md)：专门分析宏级位单元、整数/浮点通路、精度、复用/端口、时序与可靠性；附代表宏证据表和可复算教学模型。[PDF版](reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.pdf)。
 - [可检索分类目录](reports/分类目录.html)：按年份、分类和全文状态筛选。
 - [技术综述](reports/技术综述_2020-2026.md)：演进路线、关键取舍和可执行研究方向。
 - [技术原理与评估方法](reports/技术原理与评估方法.md)：逐步解释二进制乘加、精确累加、端口时序、稀疏调度和系统评估。
@@ -65,6 +66,30 @@
 | `scripts/` | 目录构建、文献校验和报告生成脚本 |
 
 原始 PDF、全文提取文本、浏览器下载文件和运行环境由 `.gitignore` 排除。Git 主要保存索引、分析、来源链接和可复现脚本。
+
+## SRAM DCIM MACRO专题
+
+宏层专题是独立综合，不把系统应用综述重新当成宏的性能排名。六个章节分别讨论范围与结构、位单元与整数数据通路、浮点与数值精度、阵列映射与复用、评估时序与可靠性、设计方法与结论。内容区分精确整数MAC、浮点对齐/截断、近似乘法及L1/min替代算子；将输入、权重、PSUM、更新端口和控制开销放回明确的宏边界。
+
+2026-12-03版为65页，引用42条原文记录并补充1份既有官方POSIT标准；宏证据矩阵选取22个代表家族、保留30个对应版本。正文有3张原创机制图，独立脚本保存9组教学模型，矩阵另附12项位宽、周期、量纲与故障例子的复算。两类复算均不冒充原芯片复现。
+
+- [结构化宏证据矩阵](research/macro/macro_evidence_matrix.json)与[CSV](research/macro/macro_evidence_matrix.csv)：同族版本关联，每个工作点绑定电压/频率/活动、证据性质、测量范围及原文页图；未知项保留null。
+- [来源清单](research/macro/macro_source_manifest.json)：本专题引用的原文版本、SHA与模块源稿哈希。
+- [教学复算记录](research/macro/macro_calculation_review.json)：有符号位串行、位片、II、双缓冲、容量/活动、稀疏、cache服务和单位换算；不冒充原RTL或样片复现。
+- [最终校验记录](research/macro/macro_validation.json)及[PDF视觉复核](research/macro/macro_pdf_visual_review.json)：文件身份、链接、目录、嵌入字体与明确的视觉检查范围。
+
+本专题PDF为本项目原创综合，单独纳入Git；原始论文全文仍被忽略。三张原创机制图同时保留可编辑SVG源文件。重新生成宏层专题可运行：
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 scripts/macro_calculations.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_macro_figures.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_macro_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/render_macro_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/validate_macro_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/review_macro_pdf.py --high-pages 1,2
+```
+
+PDF内容改动后需重新渲染并实际查看页面，更新视觉记录，再运行 `scripts/validate_macro_report.py --require-visual`。该检查不会把旧SHA的视觉核验转移给新PDF。
 
 ## 全文校验
 

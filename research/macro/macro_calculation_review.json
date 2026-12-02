@@ -1,0 +1,288 @@
+{
+  "title": "SRAM DCIM MACRO 教学模型复算",
+  "as_of": "2026-12-03",
+  "scope": "可复算的代数、位宽、端口和调度模型；非原芯片RTL/PDK/样片复现",
+  "calculator_sha256": "7d6b2868ce19edc6fe8a4436b20b6ec6dcbdbac17644a08df6024b0c3254d624",
+  "catalogue_sha256": "21a17558f310027a375299835f51acbf61a361b652cd4dbee6e06b4e50e61e71",
+  "calculations": [
+    {
+      "id": "signed_bit_serial",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "input": [
+          -3,
+          5,
+          -8,
+          7
+        ],
+        "weights": [
+          6,
+          -2,
+          -1,
+          3
+        ],
+        "input_bits": 4,
+        "weight_bits": 4
+      },
+      "equations": [
+        "q_b = sum_i bit_b(x_i) * w_i",
+        "y = q_0 + 2q_1 + 4q_2 - 8q_3",
+        "acc = -q_3; acc = 2acc + q_b for b=2,1,0"
+      ],
+      "outputs": {
+        "products": [
+          -18,
+          -10,
+          8,
+          21
+        ],
+        "bit_plane_sums_lsb_first": [
+          7,
+          3,
+          7,
+          5
+        ],
+        "msb_first_accumulators": [
+          -5,
+          -3,
+          -3,
+          1
+        ],
+        "result": 1,
+        "safe_signed_accumulator_bits": 10
+      },
+      "assumptions": [
+        "Four-bit two's-complement inputs/weights; sign plane is subtracted.",
+        "Ten bits cover all four-product sums, not just the displayed result."
+      ]
+    },
+    {
+      "id": "signed_weight_slices",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "weight": -21,
+        "encoded_unsigned": 235,
+        "slice_bits": 4
+      },
+      "equations": [
+        "w = low_unsigned + 16*high_signed",
+        "if low_unsigned >= 8 and low is reinterpreted as signed INT4, add 1 to high"
+      ],
+      "outputs": {
+        "low_unsigned": 11,
+        "high_signed": -2,
+        "exact_result": -21,
+        "naive_both_signed": -37,
+        "corrected_signed_low": -21
+      },
+      "assumptions": [
+        "A teaching decomposition; do not assume a particular paper uses this recoding."
+      ]
+    },
+    {
+      "id": "macro_issue_vs_latency",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "rows": 16,
+        "outputs": 16,
+        "bit_cycles": 8,
+        "frequency_Hz": 200000000.0,
+        "first_result_latency_cycles": 11,
+        "groups": 10
+      },
+      "equations": [
+        "OP_per_vector = 2*r_k*r_n",
+        "R = 2*r_k*r_n*f/II",
+        "C_batch = latency_first + (groups-1)*II"
+      ],
+      "outputs": {
+        "II_cycles": 8,
+        "full_vectors_per_second": 25000000.0,
+        "GOPS": 12.8,
+        "batch_cycles": 83,
+        "batch_latency_ns": 415.0
+      },
+      "assumptions": [
+        "One complete INT8 vector every eight clocks; a three-clock pipeline drain is assumed.",
+        "No weights, feeder, output, or repair stalls; one MAC is counted as two OP."
+      ]
+    },
+    {
+      "id": "macro_residency_and_ports",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "M": 8,
+        "K": 128,
+        "N": 32,
+        "input_bits": 8,
+        "weight_bits": 8,
+        "rows": 16,
+        "outputs": 16,
+        "bit_cycles": 8,
+        "write_bytes_per_cycle": 8
+      },
+      "equations": [
+        "tiles = ceil(K/r_k)*ceil(N/r_n)",
+        "C_compute = tiles*M*II",
+        "C_load = tiles*ceil(tile_weight_bytes/write_B_per_cycle)",
+        "C_overlap = load_per_tile + compute_per_tile + (tiles-1)*max(load_per_tile,compute_per_tile)"
+      ],
+      "outputs": {
+        "tiles": 16,
+        "tile_weight_bytes": 256,
+        "unique_weight_bytes": 4096,
+        "total_weight_load_cycles": 512,
+        "total_compute_cycles": 1024,
+        "serialized_cold_cycles": 1536,
+        "ideal_double_buffer_cycles": 1056,
+        "one_vector_per_tile_overlap_cycles": 520,
+        "minimum_vectors_to_hide_next_weight_tile": 4,
+        "input_ingress_bytes": 2048,
+        "partial_sum_state_bytes": 1024
+      },
+      "assumptions": [
+        "A single 16x16 macro handles one weight tile at a time; all dimensions divide exactly.",
+        "Double buffering means two physical weight slots or banks with independent access.",
+        "Input vectors and 32-bit partial sums can be supplied/consumed without blocking.",
+        "No pipeline start/drain or final conversion is included; these are lower-bound schedules."
+      ]
+    },
+    {
+      "id": "bitcell_capacity_is_not_parallelism",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "physical_bits": 131072,
+        "weight_bits": 8,
+        "active_rows": 32,
+        "active_columns": 16
+      },
+      "equations": [
+        "stored_weights = capacity_bits/weight_bits",
+        "selected_weights = active_rows*active_columns"
+      ],
+      "outputs": {
+        "stored_weights": 16384,
+        "selected_weights_per_bank": 512,
+        "total_capacity_bytes": 16384
+      },
+      "assumptions": [
+        "Generic capacity example only; ports and banking determine simultaneous active weights.",
+        "It is not valid to turn all stored bits into simultaneous MAC lanes."
+      ]
+    },
+    {
+      "id": "zero_row_and_dynamic_energy",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "element_zero_probabilities": [
+          0.5,
+          0.9375
+        ],
+        "group_size": 8,
+        "product_energy_fraction": 0.4,
+        "gated_product_fraction": 0.5
+      },
+      "equations": [
+        "P(all-zero row) = s^g for independent elements",
+        "E_new/E_old = 1 - product_energy_fraction*gated_product_fraction"
+      ],
+      "outputs": {
+        "all_zero_row_probabilities": [
+          0.00390625,
+          0.5967194738332182
+        ],
+        "energy_ratio": 0.8,
+        "same_latency_EE_gain": 1.25
+      },
+      "assumptions": [
+        "Independence and fixed non-product energy are explicit assumptions.",
+        "Clock gating lowers switching but does not automatically remove issue cycles."
+      ]
+    },
+    {
+      "id": "cache_service_necessary_condition",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "channels": 32,
+        "multiplier_capacity_per_cycle": 1,
+        "per_channel_miss_probabilities": [
+          0.01,
+          0.1
+        ]
+      },
+      "equations": [
+        "E[miss_requests_per_cycle] = channels*p",
+        "P(any miss) = 1-(1-p)^channels for independent channels"
+      ],
+      "outputs": {
+        "mean_requests": [
+          0.32,
+          3.2
+        ],
+        "any_miss_probabilities": [
+          0.2750196640421466,
+          0.9656631617970749
+        ]
+      },
+      "assumptions": [
+        "A necessary service-rate comparison, not a prediction of Pro-Cache-CIM measured stalls.",
+        "Burst correlation, sharing groups, preload horizon, and backpressure remain unspecified."
+      ]
+    },
+    {
+      "id": "metadata_and_units",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "weight_data_bits": 256,
+        "checksum_bits": 13,
+        "residue_bits": 12,
+        "block_elements": 32,
+        "mantissa_bits": 4,
+        "shared_exponent_bits": 8,
+        "hypothetical_EE_TOPS_per_W": 100
+      },
+      "equations": [
+        "metadata_fraction = (13+12)/256",
+        "block_bits = 32*4+8",
+        "pJ_per_OP = 1/EE; pJ_per_MAC = 2/EE when 1MAC=2OP"
+      ],
+      "outputs": {
+        "check_metadata_overhead_percent": 9.765625,
+        "shared_block_storage_bits": 136,
+        "shared_block_vs_8bit_saving_percent": 46.875,
+        "pJ_per_OP": 0.01,
+        "pJ_per_MAC": 0.02,
+        "fJ_per_MAC": 20
+      },
+      "assumptions": [
+        "Metadata numbers match the ETCIM storage example but no new silicon metric is inferred.",
+        "The 32-element format and EE=100 are teaching assumptions, not a paper's measured point.",
+        "Format storage savings do not establish numerical equivalence; alignment/rounding still matter."
+      ]
+    },
+    {
+      "id": "int4_exact_range",
+      "evidence_class": "self_defined_teaching_model",
+      "inputs": {
+        "signed_input_bits": 4,
+        "signed_weight_bits": 4,
+        "reduction_length": 4
+      },
+      "equations": [
+        "product extrema over all INT4 pairs",
+        "sum extrema are K times scalar extrema"
+      ],
+      "outputs": {
+        "product_min": -56,
+        "product_max": 64,
+        "four_term_min": -224,
+        "four_term_max": 256,
+        "minimum_signed_sum_bits": 10
+      },
+      "assumptions": [
+        "Inputs/weights independently span every signed INT4 value.",
+        "Exhaustive scalar enumeration supports the analytical sum bound, not a hardware verification claim."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img">
+<title>驻留与端口：复用收益有可检验的门槛</title><desc>教学模型：16×16权重tile，INT8，共256B；64bit写端口，8拍/输入向量。</desc>
+<rect width="900" height="440" fill="white"/>
+<text x="28" y="36" text-anchor="start" font-size="23" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">驻留与端口：复用收益有可检验的门槛</text>
+<text x="28" y="62" text-anchor="start" font-size="12" fill="#5e7379" font-family="SimSun, Noto Serif CJK SC, serif">教学模型：16×16权重tile，INT8，共256B；64bit写端口，8拍/输入向量。</text>
+<rect x="28" y="94" width="245" height="76" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="150.5" y="117.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">写下一套权重：32拍</text>
+<text x="150.5" y="137.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">每次完整计算：8拍</text>
+<text x="150.5" y="157.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">至少复用4个输入向量</text>
+<rect x="330" y="94" width="245" height="76" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="452.5" y="117.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">当前权重槽A：计算</text>
+<text x="452.5" y="137.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">下一权重槽B：独立写入</text>
+<text x="452.5" y="157.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">同地址冲突须定义语义</text>
+<rect x="632" y="94" width="235" height="76" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="749.5" y="117.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">复用8个向量：计算64拍</text>
+<text x="749.5" y="137.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">稳态可覆盖下一次32拍写</text>
+<text x="749.5" y="157.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">需要真实独立端口/槽</text>
+<line x1="273" y1="133" x2="330" y2="133" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="322.97933950487703" y1="129.16459569116637" x2="330" y2="133" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="322.97933950487703" y1="136.83540430883363" x2="330" y2="133" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="575" y1="133" x2="632" y2="133" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="624.979339504877" y1="129.16459569116637" x2="632" y2="133" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="624.979339504877" y1="136.83540430883363" x2="632" y2="133" stroke="#176d6a" stroke-width="1.5"/>
+<text x="30" y="220" text-anchor="start" font-size="17" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">16个tile，8向量/tile：计算1024拍，权重装载512拍。</text>
+<rect x="30" y="246" width="390" height="46" rx="7" fill="#f4efe7" stroke="#176d6a"/>
+<text x="225.0" y="274.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">不能重叠：冷启动共1536拍</text>
+<rect x="465" y="246" width="400" height="46" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="665.0" y="274.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">理想双槽：首次32 + 1024 = 1056拍</text>
+<text x="30" y="332" text-anchor="start" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">1056拍不含输入饥饿、PSUM端口、流水排空或舍入；它是明确假设下的调度下界。</text>
+<text x="30" y="365" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">吞吐目标越高，写端口、输入广播、局部布线与PSUM带宽越可能成为新的瓶颈。</text>
+<text x="30" y="398" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">提高内部burst write带宽只缩短宏内写入；上游没有及时送达权重时仍然会等待。</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img">
+<title>宏的边界：存储、乘积、归约和接口须一起看</title><desc>原创概念图；实线框为本专题宏级边界，不代表任何一篇论文的具体网表。</desc>
+<rect width="900" height="440" fill="white"/>
+<text x="28" y="36" text-anchor="start" font-size="23" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">宏的边界：存储、乘积、归约和接口须一起看</text>
+<text x="28" y="62" text-anchor="start" font-size="12" fill="#5e7379" font-family="SimSun, Noto Serif CJK SC, serif">原创概念图；实线框为本专题宏级边界，不代表任何一篇论文的具体网表。</text>
+<rect x="30" y="103" width="150" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="105.0" y="129.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">输入寄存 / feeder</text>
+<text x="105.0" y="149.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">符号、位片、scale</text>
+<rect x="225" y="103" width="190" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="320.0" y="129.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">SRAM阵列 + 局部计算</text>
+<text x="320.0" y="149.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">权重选择 / 部分积</text>
+<rect x="460" y="103" width="180" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="550.0" y="129.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">局部 / 全局归约</text>
+<text x="550.0" y="149.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">树、CSA或LUT</text>
+<rect x="685" y="103" width="180" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="775.0" y="129.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">移位累加 / 输出封装</text>
+<text x="775.0" y="149.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">PSUM、舍入、饱和</text>
+<line x1="180" y1="134" x2="225" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="217.97933950487703" y1="130.16459569116637" x2="225" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="217.97933950487703" y1="137.83540430883363" x2="225" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="415" y1="134" x2="460" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="452.97933950487703" y1="130.16459569116637" x2="460" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="452.97933950487703" y1="137.83540430883363" x2="460" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="640" y1="134" x2="685" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="677.979339504877" y1="130.16459569116637" x2="685" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="677.979339504877" y1="137.83540430883363" x2="685" y2="134" stroke="#176d6a" stroke-width="1.5"/>
+<rect x="225" y="218" width="190" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="320.0" y="244.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">独立写端口 / 分组写入</text>
+<text x="320.0" y="264.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">不能由读端口推定</text>
+<line x1="320" y1="218" x2="320" y2="165" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="316.16459569116637" y1="172.02066049512297" x2="320" y2="165" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="323.83540430883363" y1="172.02066049512297" x2="320" y2="165" stroke="#176d6a" stroke-width="1.5"/>
+<rect x="460" y="218" width="180" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="550.0" y="244.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">控制 / 预充 / 时钟</text>
+<text x="550.0" y="264.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">ECC、校验、metadata</text>
+<line x1="550" y1="218" x2="550" y2="165" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="546.1645956911664" y1="172.02066049512297" x2="550" y2="165" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="553.8354043088336" y1="172.02066049512297" x2="550" y2="165" stroke="#176d6a" stroke-width="1.5"/>
+<rect x="685" y="218" width="180" height="62" rx="7" fill="#eaf3ef" stroke="#176d6a"/>
+<text x="775.0" y="244.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">反馈或外部PSUM状态</text>
+<text x="775.0" y="264.0" text-anchor="middle" font-size="14" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">归属必须明确</text>
+<line x1="775" y1="165" x2="775" y2="218" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="778.8354043088336" y1="210.97933950487703" x2="775" y2="218" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="771.1645956911664" y1="210.97933950487703" x2="775" y2="218" stroke="#176d6a" stroke-width="1.5"/>
+<line x1="20" y1="306" x2="875" y2="306" stroke="#176d6a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="30" y="335" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">宏外：DRAM、NoC、CPU、SoftMax等系统功能；若某功能集成进宏，须在测量范围中明确。</text>
+<text x="30" y="366" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">容量描述可存多少权重；端口、选行和归约树决定每拍能用多少权重。两者不能互换。</text>
+<text x="30" y="397" text-anchor="start" font-size="15" fill="#1c2930" font-family="SimSun, Noto Serif CJK SC, serif">比较单位：同一算子 + 同一数值契约 + 同一电压/频率/活动 + 同一面积和功率边界。</text>
+</svg>
