@@ -1,0 +1,48 @@
+{
+  "as_of": "2026-12-10",
+  "report": "reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.md",
+  "source_components": [
+    {
+      "path": "reports/evolution/SRAM_DCIM_演进主线与判读方法.md",
+      "sha256": "0f982c36a7ebf0c584f0e100780c8e868aaee3f0530526edcfc9005ef324af63",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/evolution/SRAM_DCIM_早期起点与范围.md",
+      "sha256": "367d51723b0363164afe9d662ce5bfce5e5138e9d80584afb831ba7167e6451a",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/evolution/SRAM_DCIM_2020-2023_整数宏演进.md",
+      "sha256": "69cb4a8eed4e375fecaa73c1cecf53f23b6c15c297f711e1c6c86568b41bfb4b",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/evolution/SRAM_DCIM_2023-2026_分支与PPA.md",
+      "sha256": "de914a239f61c7a5a311ed68ee491224747f271421b942ad2fb65b504950f45f",
+      "sha256_scope": "utf8_lf"
+    },
+    {
+      "path": "reports/evolution/SRAM_DCIM_新增文献核对与研究结论.md",
+      "sha256": "e97a08e931a28ff0e330376a379978e9f7f2b5a267f46a35e9a2ef321f63f7a2",
+      "sha256_scope": "utf8_lf"
+    }
+  ],
+  "counts": {
+    "input_set_complete": true,
+    "errors": 0,
+    "warnings": 0,
+    "input_nodes": 41,
+    "verified_core_nodes": 34,
+    "boundary_or_unverified_nodes": 7,
+    "independently_recalculated_numeric_pairs": 126,
+    "csv_records": 203,
+    "unique_verified_primary_documents": 31,
+    "verified_design_family_keys": 31,
+    "prototype_count": null,
+    "prototype_count_note": "Mechanism nodes, document versions and simulated/preprint designs are not automatically distinct silicon chips."
+  },
+  "evidence_sha256": "08ce785befc07c0ff9c4afcbc0ef724fb6292b2a6288a057cb6c5a0fff2c1966",
+  "source_index_entries": 38,
+  "new_downloads_are_supplementary": true
+}

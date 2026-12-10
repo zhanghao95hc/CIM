@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-10T15:49:03.749220+00:00",
+  "input_set_complete": true,
+  "input_manifest": [
+    {
+      "path": "research/evolution/integer_2020_2023_milestones.json",
+      "sha256": "7ba31d53e936800df1e23c4076cee4b913786fb5ce77ec8dac5d683a3c446b12",
+      "node_count": 12
+    },
+    {
+      "path": "research/evolution/recent_milestones.json",
+      "sha256": "d231c20b75c17b2164157dedd722a66f713b04e93b0c1a4e8ecbf3e668dd829b",
+      "node_count": 18
+    },
+    {
+      "path": "research/evolution/early_origins_evidence.json",
+      "sha256": "65bea27386ade1709d97d0d8b66cfb93456d038cb8a63274f9f1000da2bc26fd",
+      "node_count": 9
+    },
+    {
+      "path": "research/evolution/frontier_milestones.json",
+      "sha256": "c4a8b826d8a446c54716e74a06817a021607f6c6d686f834f26dfd133ca2909c",
+      "node_count": 2
+    }
+  ],
+  "status": "pass",
+  "checks": {
+    "input_set_complete": true,
+    "errors": 0,
+    "warnings": 0,
+    "input_nodes": 41,
+    "verified_core_nodes": 34,
+    "boundary_or_unverified_nodes": 7,
+    "independently_recalculated_numeric_pairs": 126,
+    "csv_records": 203,
+    "unique_verified_primary_documents": 31,
+    "verified_design_family_keys": 31,
+    "prototype_count": null,
+    "prototype_count_note": "Mechanism nodes, document versions and simulated/preprint designs are not automatically distinct silicon chips."
+  },
+  "issues": [],
+  "validation_scope": [
+    "Local PDF header/pages/bytes/SHA against declared inputs",
+    "HTTP URL syntax and IEEE article ID when explicit; no network accessibility check",
+    "Publication/first-disclosure/online/issue consistency, not historical priority proof",
+    "Independent ratio/pct calculation; no recovery of absent raw numbers"
+  ],
+  "network_access_performed": false
+}

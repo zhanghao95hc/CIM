@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "blocking_issues": [],
+  "reviewed_figures": [
+    {
+      "name": "evolution_origins",
+      "png": "output/evolution/figures/evolution_origins.png",
+      "sha256": "68f1357cde74dc2546daa92e6db4ed4d27fd2e799e9e1c3c45ad319ec47a60c9",
+      "dimensions": [
+        2800,
+        1300
+      ],
+      "actually_viewed": true,
+      "notes": "实际查看最终PNG；正文、图例、箭头、边框、数值与单位清晰，无截断。"
+    },
+    {
+      "name": "evolution_branches",
+      "png": "output/evolution/figures/evolution_branches.png",
+      "sha256": "f23be972df5dcafa77b9b67db270422014519e04322b09f0cb020f8d346114dc",
+      "dimensions": [
+        2800,
+        1700
+      ],
+      "actually_viewed": true,
+      "notes": "实际查看最终PNG；正文、图例、箭头、边框、数值与单位清晰，无截断。"
+    },
+    {
+      "name": "evolution_ppa_scope",
+      "png": "output/evolution/figures/evolution_ppa_scope.png",
+      "sha256": "b1e54e9a7de1696a597bf673e1d683a13292f6403c628326f4b85ea7ebcae557",
+      "dimensions": [
+        2800,
+        1700
+      ],
+      "actually_viewed": true,
+      "notes": "实际查看最终PNG；正文、图例、箭头、边框、数值与单位清晰，无截断。"
+    }
+  ],
+  "rendered_vs_viewed": "3张最终PNG均实际查看；SVG XML解析通过，PDF各1页；不是由生成成功推断视觉通过。",
+  "checks": [
+    "图1阶段非线性时间比例、非唯一首创、2018模拟电压归约边界、2015/16证据层级",
+    "图2首报年与两份milestones匹配；13短标签；无6T/8T/12T必然替代链；缩短过长英文标签",
+    "图3逻辑/总体面积分母及归一化条长正确；功率mW、延迟ns、面积µm²正确；后布局非硅测和近似质量契约明示"
+  ]
+}

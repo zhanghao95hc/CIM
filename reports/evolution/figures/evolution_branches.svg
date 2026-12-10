@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850" role="img" aria-labelledby="title desc">
+<title id="title">2020–2026：四条问题分支并行演化</title>
+<desc id="desc">原创选点示意。年份为首次公开年，不表示6T/8T/12T必然替代，虚线不是逐篇直接继承。</desc>
+<rect x="0.000" y="0.000" width="1400.000" height="850.000" rx="0" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+<text x="42.000" y="52.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="35" font-weight="700" fill="#1c2d39">2020–2026：四条问题分支并行演化</text>
+<text x="42.000" y="89.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="400" fill="#526773">年份按首次公开证据定位；会议/期刊扩展不重复画成一次新发明。</text>
+<text x="42.000" y="124.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21" font-weight="400" fill="#526773">虚线仅指示同类问题随时间延伸；各点不是逐篇直接继承，也不是6T/8T/12T替代链。</text>
+<text x="326.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2020</text>
+<line x1="326.000" y1="196.000" x2="326.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<text x="486.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2021</text>
+<line x1="486.000" y1="196.000" x2="486.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<text x="646.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2022</text>
+<line x1="646.000" y1="196.000" x2="646.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<text x="806.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2023</text>
+<line x1="806.000" y1="196.000" x2="806.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<text x="966.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2024</text>
+<line x1="966.000" y1="196.000" x2="966.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<text x="1126.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2025</text>
+<line x1="1126.000" y1="196.000" x2="1126.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<text x="1286.000" y="177.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#1c2d39">2026</text>
+<line x1="1286.000" y1="196.000" x2="1286.000" y2="802.000" stroke="#dbe4e9" stroke-width="1"/>
+<rect x="30.000" y="212.000" width="1340.000" height="130.000" rx="10" fill="#eaf5f2" stroke="none" stroke-width="1.4"/>
+<line x1="326.000" y1="217.000" x2="326.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="486.000" y1="217.000" x2="486.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="646.000" y1="217.000" x2="646.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="806.000" y1="217.000" x2="806.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="966.000" y1="217.000" x2="966.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1126.000" y1="217.000" x2="1126.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1286.000" y1="217.000" x2="1286.000" y2="337.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<rect x="30.000" y="212.000" width="184.000" height="130.000" rx="10" fill="#ffffff" stroke="#147b79" stroke-width="1.4"/>
+<text x="122.000" y="271.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="24" font-weight="700" fill="#147b79">精确整数</text>
+<text x="122.000" y="307.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#147b79">与存储端口</text>
+<line x1="229.000" y1="277.000" x2="1360.000" y2="277.000" stroke="#147b79" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="1350.454" y1="282.466" x2="1360.000" y2="277.000" stroke="#147b79" stroke-width="2"/>
+<line x1="1350.454" y1="271.534" x2="1360.000" y2="277.000" stroke="#147b79" stroke-width="2"/>
+<rect x="411.000" y="237.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#147b79" stroke-width="1.7"/>
+<text x="486.000" y="266.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#147b79">6T + NOR</text>
+<text x="486.000" y="294.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">数字加法树</text>
+<rect x="571.000" y="237.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#147b79" stroke-width="1.7"/>
+<text x="646.000" y="266.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#147b79">1R1W 12T</text>
+<text x="646.000" y="294.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">读算端口分离</text>
+<rect x="731.000" y="237.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#147b79" stroke-width="1.7"/>
+<text x="806.000" y="266.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#147b79">D6CIM</text>
+<text x="806.000" y="294.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">静态HCA</text>
+<rect x="30.000" y="350.000" width="1340.000" height="130.000" rx="10" fill="#edf2fa" stroke="none" stroke-width="1.4"/>
+<line x1="326.000" y1="355.000" x2="326.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="486.000" y1="355.000" x2="486.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="646.000" y1="355.000" x2="646.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="806.000" y1="355.000" x2="806.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="966.000" y1="355.000" x2="966.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1126.000" y1="355.000" x2="1126.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1286.000" y1="355.000" x2="1286.000" y2="475.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<rect x="30.000" y="350.000" width="184.000" height="130.000" rx="10" fill="#ffffff" stroke="#3c64a4" stroke-width="1.4"/>
+<text x="122.000" y="409.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="24" font-weight="700" fill="#3c64a4">复用与状态</text>
+<text x="122.000" y="445.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#3c64a4">驻留与调度</text>
+<line x1="229.000" y1="415.000" x2="1360.000" y2="415.000" stroke="#3c64a4" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="1350.454" y1="420.466" x2="1360.000" y2="415.000" stroke="#3c64a4" stroke-width="2"/>
+<line x1="1350.454" y1="409.534" x2="1360.000" y2="415.000" stroke="#3c64a4" stroke-width="2"/>
+<rect x="891.000" y="375.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#3c64a4" stroke-width="1.7"/>
+<text x="966.000" y="404.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#3c64a4">S2D</text>
+<text x="966.000" y="432.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">列间DDP</text>
+<rect x="1051.000" y="375.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#3c64a4" stroke-width="1.7"/>
+<text x="1126.000" y="404.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#3c64a4">OS-CIM</text>
+<text x="1126.000" y="432.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">驻留 + DLS</text>
+<rect x="1211.000" y="375.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#3c64a4" stroke-width="1.7"/>
+<text x="1286.000" y="404.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#3c64a4">SNN / CNN</text>
+<text x="1286.000" y="432.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">时间步复用</text>
+<rect x="30.000" y="488.000" width="1340.000" height="130.000" rx="10" fill="#f3eef8" stroke="none" stroke-width="1.4"/>
+<line x1="326.000" y1="493.000" x2="326.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="486.000" y1="493.000" x2="486.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="646.000" y1="493.000" x2="646.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="806.000" y1="493.000" x2="806.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="966.000" y1="493.000" x2="966.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1126.000" y1="493.000" x2="1126.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1286.000" y1="493.000" x2="1286.000" y2="613.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<rect x="30.000" y="488.000" width="184.000" height="130.000" rx="10" fill="#ffffff" stroke="#79519b" stroke-width="1.4"/>
+<text x="122.000" y="547.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="24" font-weight="700" fill="#79519b">数值格式</text>
+<text x="122.000" y="583.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#79519b">与近似计算</text>
+<line x1="229.000" y1="553.000" x2="1360.000" y2="553.000" stroke="#79519b" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="1350.454" y1="558.466" x2="1360.000" y2="553.000" stroke="#79519b" stroke-width="2"/>
+<line x1="1350.454" y1="547.534" x2="1360.000" y2="553.000" stroke="#79519b" stroke-width="2"/>
+<rect x="731.000" y="513.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#79519b" stroke-width="1.7"/>
+<text x="806.000" y="542.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#79519b">DB6T / FCU</text>
+<text x="806.000" y="570.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">低位近似</text>
+<rect x="891.000" y="513.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#79519b" stroke-width="1.7"/>
+<text x="966.000" y="542.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#79519b">PD-CIM</text>
+<text x="966.000" y="570.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">regime优化</text>
+<rect x="1211.000" y="513.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#79519b" stroke-width="1.7"/>
+<text x="1286.000" y="542.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#79519b">MX / FP8</text>
+<text x="1286.000" y="570.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">尺度与位宽</text>
+<rect x="30.000" y="626.000" width="1340.000" height="184.000" rx="10" fill="#fbf2e7" stroke="none" stroke-width="1.4"/>
+<line x1="326.000" y1="631.000" x2="326.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="486.000" y1="631.000" x2="486.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="646.000" y1="631.000" x2="646.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="806.000" y1="631.000" x2="806.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="966.000" y1="631.000" x2="966.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1126.000" y1="631.000" x2="1126.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<line x1="1286.000" y1="631.000" x2="1286.000" y2="805.000" stroke="#d6e2e7" stroke-width="0.8"/>
+<rect x="30.000" y="626.000" width="184.000" height="184.000" rx="10" fill="#ffffff" stroke="#a56723" stroke-width="1.4"/>
+<text x="122.000" y="712.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="24" font-weight="700" fill="#a56723">低压可靠性</text>
+<text x="122.000" y="748.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#a56723">与编译</text>
+<line x1="229.000" y1="718.000" x2="1360.000" y2="718.000" stroke="#a56723" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="1350.454" y1="723.466" x2="1360.000" y2="718.000" stroke="#a56723" stroke-width="2"/>
+<line x1="1350.454" y1="712.534" x2="1360.000" y2="718.000" stroke="#a56723" stroke-width="2"/>
+<rect x="891.000" y="678.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#a56723" stroke-width="1.7"/>
+<text x="966.000" y="707.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#a56723">ETCIM</text>
+<text x="966.000" y="735.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">修复与校验</text>
+<rect x="1051.000" y="678.000" width="150.000" height="80.000" rx="8" fill="#ffffff" stroke="#a56723" stroke-width="1.7"/>
+<text x="1126.000" y="707.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#a56723">3nm编译器</text>
+<text x="1126.000" y="735.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">装载与时序</text>
+<rect x="1211.000" y="638.000" width="150.000" height="68.000" rx="8" fill="#ffffff" stroke="#a56723" stroke-width="1.7"/>
+<text x="1286.000" y="667.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#a56723">TCL</text>
+<text x="1286.000" y="695.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">相位与使能</text>
+<rect x="1211.000" y="730.000" width="150.000" height="68.000" rx="8" fill="#ffffff" stroke="#a56723" stroke-width="1.7"/>
+<text x="1286.000" y="759.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="700" fill="#a56723">2nm多MAC</text>
+<text x="1286.000" y="787.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21.5" font-weight="400" fill="#1c2d39">共享权重</text>
+<text x="42.000" y="839.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21" font-weight="400" fill="#526773">图示13个短标签，MX/FP8含两个并行工作；只选机制节点，不代表全部论文或独立样片数量。</text>
+</svg>

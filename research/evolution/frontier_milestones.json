@@ -1,0 +1,299 @@
+{
+  "scope": "2026公开新文献补充；不改原73条主库",
+  "as_of": "2026-12-10",
+  "milestones": [
+    {
+      "milestone_id": "frontier-2606.08430",
+      "id": "2606.08430v1",
+      "year": 2026,
+      "title": "编译集成与可配置浮点近似：局部面积收益如何折算成整体",
+      "branch": "编译/可配精度",
+      "in_core_lineage": true,
+      "source_pdf": "library/04_Evolution_Supplement/2026/2606.08430v1.pdf",
+      "file_sha256": "9264692a7fcefb6d405171edcf9f697b643af4b48c85904e7fb0bf58cfed9715",
+      "source_url": "https://arxiv.org/abs/2606.08430v1",
+      "publication": {
+        "type": "public_author_preprint",
+        "public_year": 2026,
+        "online_date": "2026-06-07",
+        "venue": "arXiv; author comments state ISEDA2026, not independently confirmed here"
+      },
+      "mechanisms": [
+        "尾数按高低段分解；保留高权AC、按条件计算交叉项、删低权BD并补偿；作为OpenACM可选算子。",
+        "SRAM组织固定，用同一FreePDK45/OpenROAD流程替换逻辑；该节点只解释局部与集成分母，不宣称全域IEEE754正确性或硅测。"
+      ],
+      "comparisons": [
+        {
+          "baseline": "Exact64×32",
+          "metric": "logic_area",
+          "before": 6268,
+          "after": 1945,
+          "unit": "um2",
+          "ratio": 0.3103063178047224,
+          "percentage": -68.96936821952777,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "logic only",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "AC4-4",
+          "target_design": "AC4-4"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "integration_area",
+          "before": 54910,
+          "after": 50587,
+          "unit": "um2",
+          "ratio": 0.9212711710071025,
+          "percentage": -7.8728828992897455,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "logic+SRAM TableII P&R",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "AC4-4",
+          "target_design": "AC4-4"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "integration_power",
+          "before": 2.32,
+          "after": 0.642,
+          "unit": "mW",
+          "ratio": 0.2767241379310345,
+          "percentage": -72.32758620689654,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "TableII integrated evaluation",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "AC4-4",
+          "target_design": "AC4-4"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "critical_path_delay",
+          "before": 5.24,
+          "after": 5.24,
+          "unit": "ns",
+          "ratio": 1.0,
+          "percentage": 0.0,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "SRAM access critical path",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "AC4-4",
+          "target_design": "AC4-4"
+        },
+        {
+          "baseline": "Exact FP32 inference",
+          "metric": "CIFAR10_ResNet18_Top1",
+          "before": 0.8715,
+          "after": 0.8715,
+          "unit": "fraction",
+          "ratio": 1.0,
+          "percentage": 0.0,
+          "ratio_definition": "after/before",
+          "conditions": "ResNet18/CIFAR10; replace inference multipliers; same dataset and printed table precision",
+          "scope": "model accuracy only",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p6/TableIV",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "AC4-4",
+          "percentage_points": 0.0,
+          "target_design": "AC4-4"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "logic_area",
+          "before": 6268,
+          "after": 1351,
+          "unit": "um2",
+          "ratio": 0.21553924696873006,
+          "percentage": -78.44607530312699,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "logic only",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "ACL5",
+          "target_design": "ACL5"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "integration_area",
+          "before": 54910,
+          "after": 49993,
+          "unit": "um2",
+          "ratio": 0.910453469313422,
+          "percentage": -8.954653068657803,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "logic+SRAM TableII P&R",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "ACL5",
+          "target_design": "ACL5"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "integration_power",
+          "before": 2.32,
+          "after": 0.416,
+          "unit": "mW",
+          "ratio": 0.1793103448275862,
+          "percentage": -82.06896551724138,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "TableII integrated evaluation",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "ACL5",
+          "target_design": "ACL5"
+        },
+        {
+          "baseline": "Exact64×32",
+          "metric": "critical_path_delay",
+          "before": 5.24,
+          "after": 5.24,
+          "unit": "ns",
+          "ratio": 1.0,
+          "percentage": 0.0,
+          "ratio_definition": "after/before",
+          "conditions": "OpenROAD/FreePDK45 post-layout; SRAM64×32; 100MHz; output load0.5pF; same SRAM48642um2",
+          "scope": "SRAM access critical path",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p5/TableII",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "ACL5",
+          "target_design": "ACL5"
+        },
+        {
+          "baseline": "Exact FP32 inference",
+          "metric": "CIFAR10_ResNet18_Top1",
+          "before": 0.8715,
+          "after": 0.8569,
+          "unit": "fraction",
+          "ratio": 0.9832472748135398,
+          "percentage": -1.6752725186460204,
+          "ratio_definition": "after/before",
+          "conditions": "ResNet18/CIFAR10; replace inference multipliers; same dataset and printed table precision",
+          "scope": "model accuracy only",
+          "evidence_kind": "post_layout_evaluation_not_silicon",
+          "source_locator": "PDF p6/TableIV",
+          "comparison_type": "内部对照，近似契约改变",
+          "note": "ACL5",
+          "percentage_points": -1.4600000000000057,
+          "target_design": "ACL5"
+        }
+      ],
+      "costs_and_limits": [
+        "近似改变数学函数；ACL5 Top1从87.15%降到85.69%，损失1.46个百分点。",
+        "5.24ns由SRAM访问主导，因此未证明速度提升；表列logic减少不能直接当总面积减少。",
+        "作者稿不是一颗新流片宏；arXiv评论的会议归属单列，不由文稿版式补写期刊录用。"
+      ],
+      "source_locators": [
+        "PDF p4 method; p5 TableII; p6 TableIV"
+      ],
+      "source_verification": {
+        "technical_text_pages_read": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "figure_pages_actually_viewed_by_root": [
+          5
+        ],
+        "independent_reviewer": "report_audit",
+        "independent_figure_pages_actually_viewed": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "milestone_id": "frontier-2610.37601-provisional",
+      "id": "2610.37601v1",
+      "year": 2026,
+      "title": "SLICE-CiM控制器与提前退出：保留检索节点，定量增益待核",
+      "branch": "控制/可配精度",
+      "in_core_lineage": false,
+      "source_pdf": "library/04_Evolution_Supplement/2026/2610.37601v1.pdf",
+      "file_sha256": "dbe4084603197b7bb94d0abdd57f9532e33fdc875b80a121a1f9c0d87a696dab",
+      "source_url": "https://arxiv.org/abs/2610.37601v1",
+      "publication": {
+        "type": "public_author_preprint",
+        "public_year": 2026,
+        "online_date": "2026-10-27",
+        "venue": "arXiv v1; IEEE template is not journal publication evidence"
+      },
+      "mechanisms": [
+        "位片门控、精度切换末拍flush/merge、阈值提前退出。"
+      ],
+      "comparisons": [],
+      "evidence_kind": "primary_preprint_with_unresolved_internal_numbers",
+      "unresolved_ppa_claims": [
+        {
+          "claim": "454.91/31.35=13.33",
+          "computed_ratio": 14.510685805422648,
+          "reported_ratio": 13.33,
+          "source_locator": "PDF p5 §V-C and Conclusion"
+        },
+        {
+          "claim": "90.58/31.35=2.65",
+          "computed_ratio": 2.889314194577352,
+          "reported_ratio": 2.65,
+          "source_locator": "PDF p5 §V-C"
+        },
+        {
+          "claim": "1769.760/19880=0.380%",
+          "computed_percent": 8.902213279678069,
+          "reported_percent": 0.38,
+          "source_locator": "PDF p4 §V-B"
+        },
+        {
+          "claim": "1982.131/22265.60=0.425%",
+          "computed_percent": 8.902212381431447,
+          "reported_percent": 0.425,
+          "source_locator": "PDF p4 §V-B"
+        }
+      ],
+      "costs_and_limits": [
+        "不进入已验证PPA增益主链；从8b/8b1.2V到2b/8b0.8V同时改精度和电压，不能归因于控制器单项优化。",
+        "本研究指出可复算的不一致，不推测原因或研究者意图。"
+      ],
+      "source_locators": [
+        "PDF p4 §V-B; p5 §V-C/TableIII/Conclusion"
+      ],
+      "source_verification": {
+        "technical_text_pages_read": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "figure_pages_actually_viewed_by_root": [
+          4
+        ],
+        "independent_reviewer": "report_audit",
+        "independent_figure_pages_actually_viewed": [
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

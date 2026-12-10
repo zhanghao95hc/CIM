@@ -1,0 +1,13 @@
+{
+  "pdf": "output/pdf/SRAM_DCIM_技术路线演进与PPA研究.pdf",
+  "tracked_pdf": "reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.pdf",
+  "bytes": 1398970,
+  "sha256": "c3755490601843631893e873fcdf4a101c8f8b601a409c18eb4e882d1a4b82ed",
+  "pages": 38,
+  "embedded_fonts": {
+    "MacroCN": "C:\\Windows\\Fonts\\simsun.ttc",
+    "MacroLatin": "C:\\Windows\\Fonts\\arial.ttf",
+    "MacroSymbols": "C:\\Windows\\Fonts\\seguisym.ttf"
+  },
+  "character_fallbacks": {}
+}

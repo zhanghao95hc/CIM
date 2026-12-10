@@ -1,0 +1,1591 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-10T15:49:03.749220+00:00",
+  "input_set_complete": true,
+  "input_manifest": [
+    {
+      "path": "research/evolution/integer_2020_2023_milestones.json",
+      "sha256": "7ba31d53e936800df1e23c4076cee4b913786fb5ce77ec8dac5d683a3c446b12",
+      "node_count": 12
+    },
+    {
+      "path": "research/evolution/recent_milestones.json",
+      "sha256": "d231c20b75c17b2164157dedd722a66f713b04e93b0c1a4e8ecbf3e668dd829b",
+      "node_count": 18
+    },
+    {
+      "path": "research/evolution/early_origins_evidence.json",
+      "sha256": "65bea27386ade1709d97d0d8b66cfb93456d038cb8a63274f9f1000da2bc26fd",
+      "node_count": 9
+    },
+    {
+      "path": "research/evolution/frontier_milestones.json",
+      "sha256": "c4a8b826d8a446c54716e74a06817a021607f6c6d686f834f26dfd133ca2909c",
+      "node_count": 2
+    }
+  ],
+  "scope": "All node primary/related PDFs and explicitly recorded HTTP references.",
+  "local_pdfs": [
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2020/07_非MAC与边界应用/2020_9062938_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E01_CIM_SPIN",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2020/07_非MAC与边界应用/2020_9062938_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983",
+      "pages": 3,
+      "bytes": 1453354
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E02_22NM_ADDER_TREE",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+      "pages": 3,
+      "bytes": 398093
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E04_DYNAMIC_LOGIC",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+      "pages": 3,
+      "bytes": 1395196
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E05_RECIM_BOOTH",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+      "pages": 3,
+      "bytes": 1793589
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E03_5NM_12T",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+      "pages": 3,
+      "bytes": 755384
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E08_4NM_OAI",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf"
+        },
+        {
+          "node": "E09_4NM_TIMING",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+      "pages": 3,
+      "bytes": 1156688
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-10454556",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+      "pages": 3,
+      "bytes": 505538
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11409250",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+      "pages": 3,
+      "bytes": 2687815
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11409034",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+      "pages": 3,
+      "bytes": 3010262
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11409207",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+      "pages": 3,
+      "bytes": 2320390
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E00_COLONNADE",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+      "pages": 13,
+      "bytes": 4013350
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-10477933",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+      "pages": 13,
+      "bytes": 3024066
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-10873364",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+      "pages": 14,
+      "bytes": 7252921
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11641834",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "pages": 14,
+      "bytes": 4340113
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11016687",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+      "pages": 14,
+      "bytes": 6499621
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11113258",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+      "pages": 15,
+      "bytes": 5785581
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11543489",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+      "pages": 13,
+      "bytes": 5915488
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11456066",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "pages": 14,
+      "bytes": 4214315
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11007640",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+      "pages": 14,
+      "bytes": 4214527
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11316899",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+      "pages": 11,
+      "bytes": 2497023
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E06_12NM_LUT",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf"
+        },
+        {
+          "node": "E07_12NM_TIMESTEAL",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+      "pages": 2,
+      "bytes": 4427801
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E10_D6CIM_STATIC_HCA",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf"
+        },
+        {
+          "node": "E11_D6CIM_BFA",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+      "pages": 4,
+      "bytes": 1140748
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-10684274",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+      "pages": 4,
+      "bytes": 5755516
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-10983358",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+      "pages": 3,
+      "bytes": 15106918
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11577503",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "pages": 3,
+      "bytes": 5748290
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11577409",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+      "pages": 3,
+      "bytes": 12001950
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "recent-11577204",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+      "pages": 3,
+      "bytes": 432402
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/04_Evolution_Supplement/2019/2019_8662419_author.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E2019_ComputeSRAM",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/04_Evolution_Supplement/2019/2019_8662419_author.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "0df3ad77b8a3bdee8c5af6474a83a9b5914b32adea37e0a930373019f1d5e09d"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "0df3ad77b8a3bdee8c5af6474a83a9b5914b32adea37e0a930373019f1d5e09d",
+      "pages": 3,
+      "bytes": 300335
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/04_Evolution_Supplement/2026/2606.08430v1.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "frontier-2606.08430",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/04_Evolution_Supplement/2026/2606.08430v1.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "9264692a7fcefb6d405171edcf9f697b643af4b48c85904e7fb0bf58cfed9715"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "9264692a7fcefb6d405171edcf9f697b643af4b48c85904e7fb0bf58cfed9715",
+      "pages": 6,
+      "bytes": 902261
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "library/04_Evolution_Supplement/2026/2610.37601v1.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "frontier-2610.37601-provisional",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "library/04_Evolution_Supplement/2026/2610.37601v1.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "dbe4084603197b7bb94d0abdd57f9532e33fdc875b80a121a1f9c0d87a696dab"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "dbe4084603197b7bb94d0abdd57f9532e33fdc875b80a121a1f9c0d87a696dab",
+      "pages": 5,
+      "bytes": 672468
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "research/evolution/sources/early/E1992_CRAM.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E1992_CRAM",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "research/evolution/sources/early/E1992_CRAM.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "117d8028e9443a9d9e5d5c8d410a67d40f84537d7797aabf2c0587b990c41fe6"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "117d8028e9443a9d9e5d5c8d410a67d40f84537d7797aabf2c0587b990c41fe6",
+      "pages": 4,
+      "bytes": 277683
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "research/evolution/sources/early/E1999_CRAM.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E1992_CRAM",
+          "record": "$.related_versions[0]",
+          "role": "related",
+          "declared_reference": "research/evolution/sources/early/E1999_CRAM.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "46976f6200e7f0594132e77c2c8f2c7463615332f3a13bcab5dc3e5605a8bfcd"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "46976f6200e7f0594132e77c2c8f2c7463615332f3a13bcab5dc3e5605a8bfcd",
+      "pages": 10,
+      "bytes": 135934
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "research/evolution/sources/early/E2014_ComputeMemory.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E2014_ComputeMemory_analog_boundary",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "research/evolution/sources/early/E2014_ComputeMemory.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "1de44840866afced2dfd9be079f2890079be3a32868775cf84b30f8eef39dcb3"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "1de44840866afced2dfd9be079f2890079be3a32868775cf84b30f8eef39dcb3",
+      "pages": 5,
+      "bytes": 313210
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "research/evolution/sources/early/E2017_ComputeCaches.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E2017_ComputeCaches",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "research/evolution/sources/early/E2017_ComputeCaches.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "00174cd557a1357d3fb1eabd8f866cc96414d66b91069baeb8e5e95da46ceecf"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "00174cd557a1357d3fb1eabd8f866cc96414d66b91069baeb8e5e95da46ceecf",
+      "pages": 12,
+      "bytes": 1342041
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "research/evolution/sources/early/E2017_XSRAM_v1.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E2017_XSRAM",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "research/evolution/sources/early/E2017_XSRAM_v1.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "29434c74de949c33983521737635b5403826f667c354fab28eebe556f83a28eb"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "29434c74de949c33983521737635b5403826f667c354fab28eebe556f83a28eb",
+      "pages": 10,
+      "bytes": 2278733
+    },
+    {
+      "source_type": "local_pdf",
+      "path": "research/evolution/sources/early/E2018_Khwa31_5_excerpt.pdf",
+      "exists": true,
+      "used_by": [
+        {
+          "node": "E2018_Khwa_binary_analog_boundary",
+          "record": "$",
+          "role": "primary",
+          "declared_reference": "research/evolution/sources/early/E2018_Khwa31_5_excerpt.pdf"
+        }
+      ],
+      "expected_sha256_values": [
+        "011eeb34e472b7749f472ba80c13c303dc21f873a841592536d5bdbf3e87291c"
+      ],
+      "verified": true,
+      "pdf_header_valid": true,
+      "sha256": "011eeb34e472b7749f472ba80c13c303dc21f873a841592536d5bdbf3e87291c",
+      "pages": 3,
+      "bytes": 769727
+    }
+  ],
+  "primary_web_sources": [
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://archive.vlsisymposium.org/15web/pdf/VLSI2015_Program_at_a_glance_v2.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2016_Configurable_SRAM_logic",
+          "field": "$.related_versions[0].url",
+          "role": "related_or_metadata_reference",
+          "original_reference": "https://archive.vlsisymposium.org/15web/pdf/VLSI2015_Program_at_a_glance_v2.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://arxiv.org/abs/1712.05096",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2017_XSRAM",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/abs/1712.05096"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://arxiv.org/abs/1805.03718",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2018_NeuralCache",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/abs/1805.03718"
+        },
+        {
+          "node": "E2018_NeuralCache",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/abs/1805.03718"
+        },
+        {
+          "node": "E2018_NeuralCache",
+          "field": "$.PPA[0].locator",
+          "role": "related_or_metadata_reference",
+          "original_reference": "https://arxiv.org/abs/1805.03718 Abstract"
+        },
+        {
+          "node": "E2018_NeuralCache",
+          "field": "$.absolute_metrics[0].locator",
+          "role": "related_or_metadata_reference",
+          "original_reference": "https://arxiv.org/abs/1805.03718 Abstract"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://arxiv.org/abs/2012.11890",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "bundle:early_origins_evidence.json",
+          "field": "metadata$.boundary_exclusions[0].url",
+          "role": "related_or_metadata_reference",
+          "original_reference": "https://arxiv.org/abs/2012.11890"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://arxiv.org/abs/2606.08430v1",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "frontier-2606.08430",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/abs/2606.08430v1"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://arxiv.org/abs/2610.37601v1",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "frontier-2610.37601-provisional",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/abs/2610.37601v1"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://arxiv.org/pdf/1712.05096v1",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2017_XSRAM",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/pdf/1712.05096v1"
+        },
+        {
+          "node": "E2017_XSRAM",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://arxiv.org/pdf/1712.05096v1"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2018/02/Jeloka-A-28nm-configurable-memory.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2016_Configurable_SRAM_logic",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2018/02/Jeloka-A-28nm-configurable-memory.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/04/14.2-A-Compute-SRAM-with-Bit-Serial-Integer_Floating-Point-Operations-for-Programmable-In-Memory-Vector-Acceleration.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2019_ComputeSRAM",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/04/14.2-A-Compute-SRAM-with-Bit-Serial-Integer_Floating-Point-Operations-for-Programmable-In-Memory-Vector-Acceleration.pdf"
+        },
+        {
+          "node": "E2019_ComputeSRAM",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/04/14.2-A-Compute-SRAM-with-Bit-Serial-Integer_Floating-Point-Operations-for-Programmable-In-Memory-Vector-Acceleration.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/10/Neural-Cache_-Bit-Serial-In-Cache-Acceleration-of-Deep-Neural-Networks.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2018_NeuralCache",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/10/Neural-Cache_-Bit-Serial-In-Cache-Acceleration-of-Deep-Neural-Networks.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://doi.org/10.1109/JSSC.2016.2515510",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2016_Configurable_SRAM_logic",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://doi.org/10.1109/JSSC.2016.2515510"
+        },
+        {
+          "node": "E2016_Configurable_SRAM_logic",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://doi.org/10.1109/JSSC.2016.2515510"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://experts.illinois.edu/en/publications/an-energy-efficient-vlsi-architecture-for-pattern-recognition-via/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2014_ComputeMemory_analog_boundary",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://experts.illinois.edu/en/publications/an-energy-efficient-vlsi-architecture-for-pattern-recognition-via/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10067555/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E08_4NM_OAI",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10067555/"
+        },
+        {
+          "node": "E09_4NM_TIMING",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10067555/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10268725/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E10_D6CIM_STATIC_HCA",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10268725/"
+        },
+        {
+          "node": "E11_D6CIM_BFA",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10268725/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10454556/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-10454556",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10454556/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10477933/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-10477933",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10477933/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10684274/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-10684274",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10684274/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10873364/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-10873364",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10873364/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/10983358/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-10983358",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/10983358/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11007640/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11007640",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11007640/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11016687/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11016687",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11016687/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11113258/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11113258",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11113258/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11316899/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11316899",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11316899/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11409034/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11409034",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11409034/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11409207/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11409207",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11409207/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11409250/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11409250",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11409250/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11456066/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11456066",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11456066/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11543489/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11543489",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11543489/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11577204/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11577204",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11577204/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11577409/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11577409",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11577409/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11577503/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11577503",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11577503/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/11641834/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "recent-11641834",
+          "field": "$.ieee_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/11641834/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/7920849/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2017_ComputeCaches",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/7920849/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/8310401/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2018_Khwa_binary_analog_boundary",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/8310401/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/8662419/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2019_ComputeSRAM",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/8662419/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9062938/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E01_CIM_SPIN",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9062938/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9365766/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E02_22NM_ADDER_TREE",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9365766/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9373949/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E00_COLONNADE",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9373949/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9731545/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E04_DYNAMIC_LOGIC",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9731545/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9731754/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E03_5NM_12T",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9731754/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9731762/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E05_RECIM_BOOTH",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9731762/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://ieeexplore.ieee.org/document/9830438/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E06_12NM_LUT",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9830438/"
+        },
+        {
+          "node": "E07_12NM_TIMESTEAL",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://ieeexplore.ieee.org/document/9830438/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2019_DualityCache",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/"
+        },
+        {
+          "node": "E2019_DualityCache",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://people.inf.ethz.ch/omutlu/pub/SIMDRAM_asplos21.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "bundle:early_origins_evidence.json",
+          "field": "metadata$.boundary_exclusions[0].later_version_url",
+          "role": "related_or_metadata_reference",
+          "original_reference": "https://people.inf.ethz.ch/omutlu/pub/SIMDRAM_asplos21.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://reconfigdeeplearning.wordpress.com/wp-content/uploads/2018/02/isscc2018-31_digest.pdf#page=15",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2018_Khwa_binary_analog_boundary",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://reconfigdeeplearning.wordpress.com/wp-content/uploads/2018/02/isscc2018-31_digest.pdf#page=15"
+        },
+        {
+          "node": "E2018_Khwa_binary_analog_boundary",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://reconfigdeeplearning.wordpress.com/wp-content/uploads/2018/02/isscc2018-31_digest.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://shanbhag.ece.illinois.edu/publications/Mingu-ICASSP2014.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2014_ComputeMemory_analog_boundary",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://shanbhag.ece.illinois.edu/publications/Mingu-ICASSP2014.pdf"
+        },
+        {
+          "node": "E2014_ComputeMemory_analog_boundary",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://shanbhag.ece.illinois.edu/publications/Mingu-ICASSP2014.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://www.cs.cmu.edu/~15740-f20/papers/hpca17-aga-computecache.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E2017_ComputeCaches",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://www.cs.cmu.edu/~15740-f20/papers/hpca17-aga-computecache.pdf"
+        },
+        {
+          "node": "E2017_ComputeCaches",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://www.cs.cmu.edu/~15740-f20/papers/hpca17-aga-computecache.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://www.eecg.toronto.edu/~stumm/Elliott-CICC92.html",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E1992_CRAM",
+          "field": "$.url",
+          "role": "primary_node_reference",
+          "original_reference": "https://www.eecg.toronto.edu/~stumm/Elliott-CICC92.html"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-CICC92.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E1992_CRAM",
+          "field": "$.fulltext_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-CICC92.pdf"
+        },
+        {
+          "node": "E1992_CRAM",
+          "field": "$.source_url",
+          "role": "primary_node_reference",
+          "original_reference": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-CICC92.pdf"
+        }
+      ]
+    },
+    {
+      "source_type": "primary_web_page_or_pdf_url",
+      "url": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-IEEEDTC99.pdf",
+      "syntax_valid": true,
+      "network_checked": false,
+      "used_by": [
+        {
+          "node": "E1992_CRAM",
+          "field": "$.related_versions[0].url",
+          "role": "related_or_metadata_reference",
+          "original_reference": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-IEEEDTC99.pdf"
+        }
+      ]
+    }
+  ],
+  "url_validation_note": "Syntax and identity only. Existing source notes carry any actual page/fulltext review; this script does not browse or download."
+}

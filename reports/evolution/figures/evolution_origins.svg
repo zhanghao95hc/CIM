@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650" role="img" aria-labelledby="title desc">
+<title id="title">SRAM数字计算的前史与AI宏：按机制看演进</title>
+<desc id="desc">原创概念图。阶段按机制排布，不是线性时间比例，也不声明唯一首创或论文直接继承。</desc>
+<rect x="0.000" y="0.000" width="1400.000" height="650.000" rx="0" fill="#ffffff" stroke="none" stroke-width="1.4"/>
+<text x="42.000" y="52.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="35" font-weight="700" fill="#1c2d39">SRAM数字计算的前史与AI宏：按机制看演进</text>
+<text x="42.000" y="89.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="22" font-weight="400" fill="#526773">阶段按机制排布，不按年份跨度等比例绘制；不声明唯一首创。</text>
+<rect x="40.000" y="178.000" width="242.000" height="220.000" rx="12" fill="#eef6f5" stroke="#147b79" stroke-width="1.4"/>
+<rect x="40.000" y="178.000" width="242.000" height="9.000" rx="3" fill="#147b79" stroke="none" stroke-width="1.4"/>
+<text x="161.000" y="229.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="30" font-weight="700" fill="#147b79">1992</text>
+<text x="161.000" y="278.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="26" font-weight="700" fill="#1c2d39">C-RAM</text>
+<text x="161.000" y="325.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#1c2d39">6T SRAM + 列旁PE</text>
+<text x="161.000" y="363.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#526773">位串行SIMD原型</text>
+<rect x="310.000" y="178.000" width="242.000" height="220.000" rx="12" fill="#eef6f5" stroke="#147b79" stroke-width="1.4"/>
+<rect x="310.000" y="178.000" width="242.000" height="9.000" rx="3" fill="#147b79" stroke="none" stroke-width="1.4"/>
+<text x="431.000" y="229.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="26" font-weight="700" fill="#147b79">2015 / 2016</text>
+<text x="431.000" y="278.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="26" font-weight="700" fill="#1c2d39">布尔逻辑</text>
+<text x="431.000" y="325.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#1c2d39">可重构CAM/SRAM</text>
+<text x="431.000" y="363.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#526773">Logic-in-Memory</text>
+<rect x="580.000" y="178.000" width="242.000" height="220.000" rx="12" fill="#eef6f5" stroke="#147b79" stroke-width="1.4"/>
+<rect x="580.000" y="178.000" width="242.000" height="9.000" rx="3" fill="#147b79" stroke="none" stroke-width="1.4"/>
+<text x="701.000" y="229.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="30" font-weight="700" fill="#147b79">2017</text>
+<text x="701.000" y="278.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="26" font-weight="700" fill="#1c2d39">缓存内计算</text>
+<text x="701.000" y="325.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#1c2d39">Compute Caches</text>
+<text x="701.000" y="363.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#526773">位逻辑与算术</text>
+<rect x="850.000" y="178.000" width="242.000" height="220.000" rx="12" fill="#eef6f5" stroke="#147b79" stroke-width="1.4"/>
+<rect x="850.000" y="178.000" width="242.000" height="9.000" rx="3" fill="#147b79" stroke="none" stroke-width="1.4"/>
+<text x="971.000" y="229.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="30" font-weight="700" fill="#147b79">2019</text>
+<text x="971.000" y="278.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="26" font-weight="700" fill="#1c2d39">Compute SRAM</text>
+<text x="971.000" y="325.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#1c2d39">整数 / FP微程序</text>
+<text x="971.000" y="363.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#526773">位串行与条件执行</text>
+<rect x="1120.000" y="178.000" width="242.000" height="220.000" rx="12" fill="#eef6f5" stroke="#147b79" stroke-width="1.4"/>
+<rect x="1120.000" y="178.000" width="242.000" height="9.000" rx="3" fill="#147b79" stroke="none" stroke-width="1.4"/>
+<text x="1241.000" y="229.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="30" font-weight="700" fill="#147b79">2020以后</text>
+<text x="1241.000" y="278.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="26" font-weight="700" fill="#1c2d39">专用AI宏</text>
+<text x="1241.000" y="325.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#1c2d39">多比特MAC</text>
+<text x="1241.000" y="363.000" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#526773">归约、精度与驻留</text>
+<line x1="286.000" y1="288.000" x2="304.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="294.454" y1="293.466" x2="304.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="294.454" y1="282.534" x2="304.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="556.000" y1="288.000" x2="574.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="564.454" y1="293.466" x2="574.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="564.454" y1="282.534" x2="574.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="826.000" y1="288.000" x2="844.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="834.454" y1="293.466" x2="844.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="834.454" y1="282.534" x2="844.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="1096.000" y1="288.000" x2="1114.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="1104.454" y1="293.466" x2="1114.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<line x1="1104.454" y1="282.534" x2="1114.000" y2="288.000" stroke="#147b79" stroke-width="2.5"/>
+<rect x="40.000" y="444.000" width="1322.000" height="72.000" rx="10" fill="#fbf3e8" stroke="#d6ba95" stroke-width="1.4"/>
+<text x="60.000" y="475.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="25" font-weight="700" fill="#a56723">边界支路：2018 Khwa采用模拟电压归约，不接入纯数字MAC直线。</text>
+<text x="60.000" y="503.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21" font-weight="400" fill="#a56723">目标数据与输出可为数字，不代表内部累加路径也属于全数字。</text>
+<line x1="44.000" y1="556.000" x2="102.000" y2="556.000" stroke="#147b79" stroke-width="2.3"/>
+<line x1="92.454" y1="561.466" x2="102.000" y2="556.000" stroke="#147b79" stroke-width="2.3"/>
+<line x1="92.454" y1="550.534" x2="102.000" y2="556.000" stroke="#147b79" stroke-width="2.3"/>
+<text x="118.000" y="563.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#526773">箭头表示本报告的时间/机制关联，不表示逐篇直接继承。</text>
+<text x="42.000" y="600.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="23" font-weight="400" fill="#1c2d39">至少1992年已有可核6T SRAM C-RAM原型；2020不是广义数字SRAM算术的起点。</text>
+<text x="42.000" y="633.000" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, SimSun, sans-serif" font-size="21" font-weight="400" fill="#526773">证据层级：2015/16以摘要及官方会议程序为限；其余节点的原稿与定位见正文。</text>
+</svg>

@@ -1,0 +1,1168 @@
+{
+  "as_of": "2026-12-10",
+  "scope": "SRAM数字存算1990年代至2019前史。9节点，含模拟/混合与metadata灰色边界；C-RAM1992/1999同族合并。严格原73主库不变。",
+  "earliest_claim_policy": "只能表述本次可核实的早期公开证据，不能由有限检索证明绝对首次。1999回顾表中的1989不能替代1989同期原始公开记录；PDF creation date、网站上传目录年份及检索抓取时间均不当作发表日期。",
+  "boundary_exclusions": [
+    {
+      "title": "SIMDRAM: A Framework for Bit-Serial SIMD Processing Using DRAM",
+      "date": "2020-12-22",
+      "date_type": "arxiv_preprint_v1",
+      "url": "https://arxiv.org/abs/2012.11890",
+      "later_version_url": "https://people.inf.ethz.ch/omutlu/pub/SIMDRAM_asplos21.pdf",
+      "evidence_level": "primary_author_abstract_only",
+      "reason": "标题、摘要与作者官方PDF明确DRAM，且在本次1990s–2019范围之后。可作位串行方法对照，不纳入SRAM起点或SRAM PPA统计，也不因SIMD名称相似混入NeuralCache。"
+    },
+    {
+      "title": "A Logic-in-Memory Computer",
+      "year": 1970,
+      "source_locator": "Elliott1999 PDF p9/Ref1",
+      "evidence_level": "bibliographic_pointer_in_primary_related_work_not_original_read",
+      "reason": "证明广义logic-in-memory有更早历史线索，但本轮没有核该原文器件/电路，不能从标题倒推1970 SRAM DCIM宏。"
+    }
+  ],
+  "PPA_comparison_policy": "先固定算子、精度、数据规模、面积/功耗边界、baseline和测量层级，再谈相对提升。原型、SPICE、architectural simulation、program摘要分别标明；没有同口径baseline即NR，不以跨年代TOPS相除，不把各篇system speedup或不同任务的最大值连乘。",
+  "local_acquisition_log": "research/evolution/sources/early/acquisition.json",
+  "download_failures_policy": "保留正常请求失败和后续成功恢复历史；root授权的Neural arXiv单次Windows TLS恢复尝试最终只取得不完整PDF，已停止，不算下载或阅读成功。没有机构代理、绕付费墙或隐蔽凭证。",
+  "summary": {
+    "timeline_nodes": 9,
+    "nodes_with_full_technical_PDF_review": 6,
+    "core_lineage_nodes": 3,
+    "verified_local_PDF_files_including_CRAM1999_support_and_Khwa_target_excerpt": 7,
+    "verified_local_PDF_pages": 47,
+    "unread_metadata_nodes": [
+      "E2016_Configurable_SRAM_logic",
+      "E2018_NeuralCache",
+      "E2019_DualityCache"
+    ],
+    "actual_fulltext_read_scope": "6个节点/7个PDF文件47页，其中Khwa只存目标3页摘录，C-RAM1999为同族补证；不把Neural不完整下载计入。"
+  },
+  "milestones": [
+    {
+      "id": "E1992_CRAM",
+      "year": 1992,
+      "date": "1992-05",
+      "date_type": "conference_month_verified_by_author_publication_record",
+      "title": "Computational RAM: A Memory-SIMD Hybrid and its Application to DSP",
+      "authors": [
+        "Duncan G. Elliott",
+        "W. Martin Snelgrove",
+        "Michael Stumm"
+      ],
+      "doi": "10.1109/CICC.1992.591879",
+      "ieee_id": "591879",
+      "url": "https://www.eecg.toronto.edu/~stumm/Elliott-CICC92.html",
+      "fulltext_url": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-CICC92.pdf",
+      "architecture": "列旁pitch-matched、受全局真值表控制的bit-serial PE；ALU为3输入8:1 MUX，X/Y及write-enable寄存器支持条件执行。1992工作原型为64 PE×128b、8Kbit 6T SRAM，动态逻辑ResultBus与静态锁存器，读-运算-写三相。另一支4Mbit DRAM设计尚在进行，必须分开。",
+      "why_in_scope_or_boundary": "属于SRAM数字近阵列/内存SIMD前史，证明2020不是广义SRAM数字PIM起点；不是现代bitcell附近多路并行INT8 MAC宏，也不是把DRAM规划指标当SRAM样片。",
+      "PPA": [
+        {
+          "metric": "read_operate_write_cycle",
+          "value": 114,
+          "unit": "ns",
+          "evidence_type": "fabricated_prototype_report",
+          "baseline": null,
+          "conditions": "1.2µm CMOS、8Kbit SRAM原型；64个column decoder中1个有错误，其他功能工作；无shift-register版本",
+          "locator": "PDF p2/Prototype"
+        },
+        {
+          "metric": "PE_fraction_of_total_area",
+          "value": 9,
+          "unit": "%",
+          "evidence_type": "prototype_layout_fraction",
+          "baseline": "total prototype chip area, not bare-SRAM area",
+          "conditions": "6T SRAM占主要面积；9%是PE占总面积比例，不是相对纯SRAM面积增加9%",
+          "locator": "PDF p3/Fig4–5及正文"
+        },
+        {
+          "metric": "32bit_add_rate",
+          "value": 13,
+          "unit": "billion additions/s",
+          "evidence_type": "projected_DRAM_system_excluded_from_SRAM_PPA",
+          "baseline": null,
+          "conditions": "32Mbyte、128K PE的DRAM设想系统；150ns周期、每一位full-add需2cycle；非8Kbit SRAM实测",
+          "locator": "PDF p4/High Density Design"
+        },
+        {
+          "metric": "signed_constant_MAC_rate",
+          "value": 8,
+          "unit": "billion operations/s",
+          "evidence_type": "projected_DRAM_system_excluded_from_SRAM_PPA",
+          "baseline": null,
+          "conditions": "同一DRAM设想，8bit乘常数/16bit累加；不是通用8×8乘加或现代TOPS/W",
+          "locator": "PDF p4"
+        }
+      ],
+      "evidence_level": "author_hosted_original_PDF_technical_fulltext_and_prototype_figures_read",
+      "full_text_read": true,
+      "reading_level": "实际阅读4页完整技术/结果正文；查看p3/Fig4–5原型与面积原图，正文与作者书目记录互证SRAM/DRAM及日期",
+      "locators": [
+        "p2/Fig3及Prototype",
+        "p3/Fig4–5/6T SRAM/PE9%",
+        "p3–4/High Density Design与预测吞吐"
+      ],
+      "firstclaimcaveat": "至少1992年已有可核实公开原始论文与6T SRAM工作原型。1999同族回顾Table1列C-RAM1989，但本次未取得1989同期原始公开论文，不能把1989直接标为已证公开首发。亦未穷尽此前SIMD、associative memory、logic-in-memory文献。",
+      "related_versions": [
+        {
+          "year": 1999,
+          "date": "1999-Q1",
+          "date_type": "journal_issue_quarter",
+          "title": "Computational RAM: Implementing Processors in Memory",
+          "authors": [
+            "Duncan G. Elliott",
+            "Michael Stumm",
+            "W. Martin Snelgrove",
+            "Christian Cojocaru",
+            "Robert McKenzie"
+          ],
+          "doi": "10.1109/54.748803",
+          "url": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-IEEEDTC99.pdf",
+          "path": "research/evolution/sources/early/E1999_CRAM.pdf",
+          "pages": 10,
+          "sha256": "46976f6200e7f0594132e77c2c8f2c7463615332f3a13bcab5dc3e5605a8bfcd",
+          "evidence": "完整技术正文p1–9已读，p4–5说明88T/147T两类PE、二者SRAM硅实现与DRAM物理设计区分；p5 corner-turning布局；p8–9/Table2为32MB/128K PE DRAM模拟对70MHz microSparc测量，不能当SRAM宏硅测。Table1的1989是事后历史表。",
+          "family_caveat": "同族技术解释与回顾，不算一项新的1999 SRAM MAC首创，也不把其DRAM模拟巨大speedup串入SRAM宏PPA曲线。"
+        }
+      ],
+      "path": "research/evolution/sources/early/E1992_CRAM.pdf",
+      "sha256": "117d8028e9443a9d9e5d5c8d410a67d40f84537d7797aabf2c0587b990c41fe6",
+      "pages": 4,
+      "bytes": 277683,
+      "downloaded_date": "2026-12-10",
+      "milestone_id": "E1992_CRAM",
+      "source_pdf": "research/evolution/sources/early/E1992_CRAM.pdf",
+      "file_sha256": "117d8028e9443a9d9e5d5c8d410a67d40f84537d7797aabf2c0587b990c41fe6",
+      "source_url": "https://www.eecg.toronto.edu/~stumm/Papers/Elliott-CICC92.pdf",
+      "mechanisms": [
+        "列旁pitch-matched、受全局真值表控制的bit-serial PE；ALU为3输入8:1 MUX，X/Y及write-enable寄存器支持条件执行。1992工作原型为64 PE×128b、8Kbit 6T SRAM，动态逻辑ResultBus与静态锁存器，读-运算-写三相。另一支4Mbit DRAM设计尚在进行，必须分开。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "read_operate_write_cycle",
+          "value": 114,
+          "unit": "ns",
+          "evidence_type": "fabricated_prototype_report",
+          "baseline": null,
+          "conditions": "1.2µm CMOS、8Kbit SRAM原型；64个column decoder中1个有错误，其他功能工作；无shift-register版本",
+          "locator": "PDF p2/Prototype"
+        },
+        {
+          "metric": "PE_fraction_of_total_area",
+          "value": 9,
+          "unit": "%",
+          "evidence_type": "prototype_layout_fraction",
+          "baseline": "total prototype chip area, not bare-SRAM area",
+          "conditions": "6T SRAM占主要面积；9%是PE占总面积比例，不是相对纯SRAM面积增加9%",
+          "locator": "PDF p3/Fig4–5及正文"
+        },
+        {
+          "metric": "32bit_add_rate",
+          "value": 13,
+          "unit": "billion additions/s",
+          "evidence_type": "projected_DRAM_system_excluded_from_SRAM_PPA",
+          "baseline": null,
+          "conditions": "32Mbyte、128K PE的DRAM设想系统；150ns周期、每一位full-add需2cycle；非8Kbit SRAM实测",
+          "locator": "PDF p4/High Density Design"
+        },
+        {
+          "metric": "signed_constant_MAC_rate",
+          "value": 8,
+          "unit": "billion operations/s",
+          "evidence_type": "projected_DRAM_system_excluded_from_SRAM_PPA",
+          "baseline": null,
+          "conditions": "同一DRAM设想，8bit乘常数/16bit累加；不是通用8×8乘加或现代TOPS/W",
+          "locator": "PDF p4"
+        }
+      ],
+      "source_locators": [
+        "p2/Fig3及Prototype",
+        "p3/Fig4–5/6T SRAM/PE9%",
+        "p3–4/High Density Design与预测吞吐"
+      ],
+      "evidence_kind": "author_hosted_original_PDF_technical_fulltext_and_prototype_figures_read",
+      "in_core_lineage": true,
+      "comparisons": []
+    },
+    {
+      "id": "E2014_ComputeMemory_analog_boundary",
+      "year": 2014,
+      "date": "2014-05-04",
+      "date_type": "conference_start_date_not_asserted_first_online_date",
+      "title": "An Energy-Efficient VLSI Architecture for Pattern Recognition via Deep Embedding of Computation in SRAM",
+      "authors": [
+        "Mingu Kang",
+        "Min-Sun Keel",
+        "Naresh R. Shanbhag",
+        "Sean Eilert",
+        "Ken Curewitz"
+      ],
+      "doi": "10.1109/ICASSP.2014.6855225",
+      "ieee_id": "6855225",
+      "url": "https://experts.illinois.edu/en/publications/an-energy-efficient-vlsi-architecture-for-pattern-recognition-via/",
+      "fulltext_url": "https://shanbhag.ece.illinois.edu/publications/Mingu-ICASSP2014.pdf",
+      "architecture": "6T SRAM逐列竖存多位数，按二进制权重给多条WL施加PWM脉冲；BL/BLB模拟电压表征数值，局部比较及开关电容电荷转移计算SAD，global comparator找最小值。",
+      "why_in_scope_or_boundary": "SRAM内计算的同期邻近路线，但明确是模拟SAD、非全数字乘加，排除于数字MAC PPA主线；有助防止仅因输入/存储为8b即误分为INT8 DCIM。",
+      "PPA": [
+        {
+          "metric": "estimated_energy_reduction",
+          "value": 63,
+          "unit": "%",
+          "evidence_type": "behavioral_system_and_circuit_energy_model",
+          "baseline": "standard 6T embedded SRAM readout plus external parallel digital SAD logic",
+          "conditions": "4 banks×512×256bit；256×256 8b Lena图、16×16 template，8b拆两个4b subranges；含非线性、Vth mismatch与比较器offset的检测概率评估。不是流片实测63%节能。",
+          "locator": "PDF p2/Fig2、p3/Eq3–8、p4/§3/Fig4–5"
+        }
+      ],
+      "evidence_level": "author_original_fulltext_and_analog_architecture_and_energy_figures_read",
+      "full_text_read": true,
+      "reading_level": "实际阅读5页完整技术/结果/参考；查看p4/Fig4–5原图，能量柱图明确Estimated；p2–3明确PWM及模拟SAD",
+      "locators": [
+        "p2/Fig2/§2.1–2.2",
+        "p3/§2.3/模拟比较和电荷求和",
+        "p4/§3.2/Fig5"
+      ],
+      "firstclaimcaveat": "作为模拟SRAM IMC边界对照，不申报数字SRAM MAC首创。机构元数据把首作者写成Kong，本文以原稿首页Kang为准；日期按官方会议2014-05-04至09核验。",
+      "path": "research/evolution/sources/early/E2014_ComputeMemory.pdf",
+      "sha256": "1de44840866afced2dfd9be079f2890079be3a32868775cf84b30f8eef39dcb3",
+      "pages": 5,
+      "bytes": 313210,
+      "downloaded_date": "2026-12-10",
+      "milestone_id": "E2014_ComputeMemory_analog_boundary",
+      "source_pdf": "research/evolution/sources/early/E2014_ComputeMemory.pdf",
+      "file_sha256": "1de44840866afced2dfd9be079f2890079be3a32868775cf84b30f8eef39dcb3",
+      "source_url": "https://shanbhag.ece.illinois.edu/publications/Mingu-ICASSP2014.pdf",
+      "mechanisms": [
+        "6T SRAM逐列竖存多位数，按二进制权重给多条WL施加PWM脉冲；BL/BLB模拟电压表征数值，局部比较及开关电容电荷转移计算SAD，global comparator找最小值。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "estimated_energy_reduction",
+          "value": 63,
+          "unit": "%",
+          "evidence_type": "behavioral_system_and_circuit_energy_model",
+          "baseline": "standard 6T embedded SRAM readout plus external parallel digital SAD logic",
+          "conditions": "4 banks×512×256bit；256×256 8b Lena图、16×16 template，8b拆两个4b subranges；含非线性、Vth mismatch与比较器offset的检测概率评估。不是流片实测63%节能。",
+          "locator": "PDF p2/Fig2、p3/Eq3–8、p4/§3/Fig4–5"
+        }
+      ],
+      "source_locators": [
+        "p2/Fig2/§2.1–2.2",
+        "p3/§2.3/模拟比较和电荷求和",
+        "p4/§3.2/Fig5"
+      ],
+      "evidence_kind": "author_original_fulltext_and_analog_architecture_and_energy_figures_read",
+      "in_core_lineage": false,
+      "comparisons": []
+    },
+    {
+      "id": "E2016_Configurable_SRAM_logic",
+      "year": 2016,
+      "date": "2016-02-08",
+      "date_type": "journal_first_online_date_from_primary_PDF_first_page_indexed_text",
+      "title": "A 28 nm Configurable Memory (TCAM/BCAM/SRAM) Using Push-Rule 6T Bit Cell Enabling Logic-in-Memory",
+      "authors": [
+        "Supreet Jeloka",
+        "Naveen Bharathwaj Akesh",
+        "Dennis Sylvester",
+        "David Blaauw"
+      ],
+      "doi": "10.1109/JSSC.2016.2515510",
+      "ieee_id": null,
+      "url": "https://doi.org/10.1109/JSSC.2016.2515510",
+      "fulltext_url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2018/02/Jeloka-A-28nm-configurable-memory.pdf",
+      "architecture": "标准push-rule 6T SRAM可重配置TCAM/BCAM，并在多行激活的共享位线上感测AND/NOR；是布尔逻辑/搜索，不是多位整数MAC。lower WL电压的稳定性和read disturb是关键代价。",
+      "why_in_scope_or_boundary": "数字布尔目标的SRAM位线计算关键先驱；本轮仅有作者PDF索引首页和2015官方会议program，完整JSSC正文/原图尚待取得，不冒充精读。",
+      "PPA": [
+        {
+          "metric": "array_area_reduction_factor",
+          "value": "2–5",
+          "unit": "×",
+          "evidence_type": "primary_author_PDF_abstract_claim",
+          "baseline": "specialized 10T/16T BCAM/TCAM arrays",
+          "conditions": "6T替代专用CAM bitcell的array比较，不是相对完整数字MAC面积减少2–5倍。完整版图/PPA条件尚待原图核对。",
+          "locator": "JSSC PDF indexed p1/Abstract"
+        },
+        {
+          "metric": "BCAM_search",
+          "value": {
+            "frequency_MHz": 370,
+            "energy_fJ_per_search_per_bit": 0.6
+          },
+          "evidence_type": "official_conference_program_abstract_not_full_paper",
+          "baseline": null,
+          "conditions": "2015 VLSI前版64×64=4kb BCAM、28nm FDSOI、1V；search/bit不是MAC/bit。该值不反写为本轮已读JSSC测试。",
+          "locator": "官方VLSI2015 Circuits Advance Program p22/session19-4"
+        }
+      ],
+      "evidence_level": "primary_abstract_and_official_program_only_full_PDF_not_yet_acquired",
+      "full_text_read": false,
+      "reading_level": "作者原稿公开索引首页、作者书目及官方会议program；直接作者PDF请求read timeout，未完整精读图表",
+      "locators": [
+        "author-hosted JSSC PDF indexed first page",
+        "https://archive.vlsisymposium.org/15web/pdf/VLSI2015_Circ_program_v3.pdf p22/session19-4",
+        "Compute Caches p3对该工作测量/稳定性作引用，仅作为关联导航"
+      ],
+      "related_versions": [
+        {
+          "year": 2015,
+          "date": "2015-06-19",
+          "date_type": "conference_presentation_date_official_program",
+          "title": "A Configurable TCAM/BCAM/SRAM Using 28nm Push-Rule 6T Bit Cell",
+          "doi": "10.1109/VLSIC.2015.7231285",
+          "url": "https://archive.vlsisymposium.org/15web/pdf/VLSI2015_Program_at_a_glance_v2.pdf",
+          "caveat": "官方program只确认此前CAM/SRAM公开节点及摘要；没有把JSSC2016新增逻辑细节全部倒推为2015已证。"
+        }
+      ],
+      "firstclaimcaveat": "至少2015/2016已有公开6T可重构CAM/SRAM及逻辑证据；不据此宣称全数字MAC的绝对首次。",
+      "milestone_id": "E2016_Configurable_SRAM_logic",
+      "source_pdf": null,
+      "file_sha256": null,
+      "source_url": "https://doi.org/10.1109/JSSC.2016.2515510",
+      "mechanisms": [
+        "标准push-rule 6T SRAM可重配置TCAM/BCAM，并在多行激活的共享位线上感测AND/NOR；是布尔逻辑/搜索，不是多位整数MAC。lower WL电压的稳定性和read disturb是关键代价。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "array_area_reduction_factor",
+          "value": "2–5",
+          "unit": "×",
+          "evidence_type": "primary_author_PDF_abstract_claim",
+          "baseline": "specialized 10T/16T BCAM/TCAM arrays",
+          "conditions": "6T替代专用CAM bitcell的array比较，不是相对完整数字MAC面积减少2–5倍。完整版图/PPA条件尚待原图核对。",
+          "locator": "JSSC PDF indexed p1/Abstract"
+        },
+        {
+          "metric": "BCAM_search",
+          "value": {
+            "frequency_MHz": 370,
+            "energy_fJ_per_search_per_bit": 0.6
+          },
+          "evidence_type": "official_conference_program_abstract_not_full_paper",
+          "baseline": null,
+          "conditions": "2015 VLSI前版64×64=4kb BCAM、28nm FDSOI、1V；search/bit不是MAC/bit。该值不反写为本轮已读JSSC测试。",
+          "locator": "官方VLSI2015 Circuits Advance Program p22/session19-4"
+        }
+      ],
+      "source_locators": [
+        "author-hosted JSSC PDF indexed first page",
+        "https://archive.vlsisymposium.org/15web/pdf/VLSI2015_Circ_program_v3.pdf p22/session19-4",
+        "Compute Caches p3对该工作测量/稳定性作引用，仅作为关联导航"
+      ],
+      "evidence_kind": "primary_metadata_or_abstract_only_full_PDF_not_read",
+      "in_core_lineage": false,
+      "comparisons": [],
+      "quantitative_lineage_eligibility": "仅灰色索引/摘要级数据；不进入经完整原文核验的PPA增益主链"
+    },
+    {
+      "id": "E2017_ComputeCaches",
+      "year": 2017,
+      "date": "2017-02-04",
+      "date_type": "conference_start_date_from_publisher_record",
+      "title": "Compute Caches",
+      "authors": [
+        "Shaizeen Aga",
+        "Supreet Jeloka",
+        "Arun Subramaniyan",
+        "Satish Narayanasamy",
+        "David Blaauw",
+        "Reetuparna Das"
+      ],
+      "doi": "10.1109/HPCA.2017.21",
+      "ieee_id": "7920849",
+      "url": "https://ieeexplore.ieee.org/document/7920849/",
+      "fulltext_url": "https://www.cs.cmu.edu/~15740-f20/papers/hpca17-aga-computecache.pdf",
+      "architecture": "将6T SRAM的双行位线AND/NOR及外围XOR、copy/search/compare/无进位clmul嵌入cache hierarchy；重组way/block-partition以满足operand locality，并扩展控制、一致性、LSQ和ECC处理。没有operand locality时回退controller旁逻辑。",
+      "why_in_scope_or_boundary": "重要SRAM布尔计算/架构先驱；clmul是AND加XOR归约的无进位多项式运算，不能当普通INT乘法MAC。整个CPU/cache架构是建模，不是又一块全系统流片。",
+      "PPA": [
+        {
+          "metric": "average_application_performance_gain",
+          "value": 1.9,
+          "unit": "×",
+          "evidence_type": "SniperSim_architecture_evaluation",
+          "baseline": "8-core SandyBridge-like 2.66GHz system with 32-byte SIMD units",
+          "conditions": "text/database/BMM/checkpoint等指定应用；cache数据局部性和软件改写条件，非macro peak TOPS",
+          "locator": "PDF p1–2/Abstract与p8/TableIV、p9–11/§VI"
+        },
+        {
+          "metric": "average_application_energy_reduction_factor",
+          "value": 2.4,
+          "unit": "×",
+          "evidence_type": "McPAT_plus_SPICE_model",
+          "baseline": "same conventional 32-byte SIMD system",
+          "conditions": "全应用汇总；p10四项非checkpoint应用另报2.7×，不混合平均集合。能耗减少2.4倍即约为原1/2.4，不是功耗固定下降2.4倍。",
+          "locator": "p1–2/p10/Fig9"
+        },
+        {
+          "metric": "4KB_microbenchmark_throughput_and_dynamic_energy",
+          "value": {
+            "throughput_gain": 54,
+            "dynamic_energy_reduction_factor": 9
+          },
+          "unit": "×",
+          "evidence_type": "modeled_microbenchmarks",
+          "baseline": "Base32, 32-byte SIMD loads/stores",
+          "conditions": "copy/compare/search/OR四核，4KB operands全在L3，perfect operand locality；不是任意任务或MAC提升",
+          "locator": "p9–10/§VI-D/Fig7–8"
+        },
+        {
+          "metric": "compute_subarray_area_overhead",
+          "value": 8,
+          "unit": "%",
+          "evidence_type": "circuit_model_estimate",
+          "baseline": "512×512bit SRAM subarray",
+          "conditions": "28nm SOI标准foundry6T SPICE；AND/OR/XOR每64B操作时延为单read的3×，其他2×，不能只报面积不报单次操作时延",
+          "locator": "p9/§VI-C"
+        }
+      ],
+      "evidence_level": "institution_hosted_primary_fulltext_technical_body_and_figures_read",
+      "full_text_read": true,
+      "reading_level": "实际阅读12页原稿的p1–11全部技术/评估正文；查看p3/Fig2/TableI和p10/Fig7–9原图；来源为CMU课程存档，PDF本身为IEEE PDFeXpress认证稿，非本轮IEEE会员下载",
+      "locators": [
+        "p3/Fig2/bit-line AND NOR与降低WL",
+        "p4/TableII/ISA/clmul",
+        "p8/TableIV/仿真平台",
+        "p9/VI-C/28nmSOI/8%",
+        "p10/Fig7–9/微核与应用分母"
+      ],
+      "firstclaimcaveat": "该文的创新层是计算cache系统化和数据布局，不据其标题或bitline sensing将其追认成首个多比特INT MAC宏。PDF creation date为2016-12，实际会议2017，二者不混用。",
+      "path": "research/evolution/sources/early/E2017_ComputeCaches.pdf",
+      "sha256": "00174cd557a1357d3fb1eabd8f866cc96414d66b91069baeb8e5e95da46ceecf",
+      "pages": 12,
+      "bytes": 1342041,
+      "downloaded_date": "2026-12-10",
+      "milestone_id": "E2017_ComputeCaches",
+      "source_pdf": "research/evolution/sources/early/E2017_ComputeCaches.pdf",
+      "file_sha256": "00174cd557a1357d3fb1eabd8f866cc96414d66b91069baeb8e5e95da46ceecf",
+      "source_url": "https://www.cs.cmu.edu/~15740-f20/papers/hpca17-aga-computecache.pdf",
+      "mechanisms": [
+        "将6T SRAM的双行位线AND/NOR及外围XOR、copy/search/compare/无进位clmul嵌入cache hierarchy；重组way/block-partition以满足operand locality，并扩展控制、一致性、LSQ和ECC处理。没有operand locality时回退controller旁逻辑。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "average_application_performance_gain",
+          "value": 1.9,
+          "unit": "×",
+          "evidence_type": "SniperSim_architecture_evaluation",
+          "baseline": "8-core SandyBridge-like 2.66GHz system with 32-byte SIMD units",
+          "conditions": "text/database/BMM/checkpoint等指定应用；cache数据局部性和软件改写条件，非macro peak TOPS",
+          "locator": "PDF p1–2/Abstract与p8/TableIV、p9–11/§VI"
+        },
+        {
+          "metric": "average_application_energy_reduction_factor",
+          "value": 2.4,
+          "unit": "×",
+          "evidence_type": "McPAT_plus_SPICE_model",
+          "baseline": "same conventional 32-byte SIMD system",
+          "conditions": "全应用汇总；p10四项非checkpoint应用另报2.7×，不混合平均集合。能耗减少2.4倍即约为原1/2.4，不是功耗固定下降2.4倍。",
+          "locator": "p1–2/p10/Fig9"
+        },
+        {
+          "metric": "4KB_microbenchmark_throughput_and_dynamic_energy",
+          "value": {
+            "throughput_gain": 54,
+            "dynamic_energy_reduction_factor": 9
+          },
+          "unit": "×",
+          "evidence_type": "modeled_microbenchmarks",
+          "baseline": "Base32, 32-byte SIMD loads/stores",
+          "conditions": "copy/compare/search/OR四核，4KB operands全在L3，perfect operand locality；不是任意任务或MAC提升",
+          "locator": "p9–10/§VI-D/Fig7–8"
+        },
+        {
+          "metric": "compute_subarray_area_overhead",
+          "value": 8,
+          "unit": "%",
+          "evidence_type": "circuit_model_estimate",
+          "baseline": "512×512bit SRAM subarray",
+          "conditions": "28nm SOI标准foundry6T SPICE；AND/OR/XOR每64B操作时延为单read的3×，其他2×，不能只报面积不报单次操作时延",
+          "locator": "p9/§VI-C"
+        }
+      ],
+      "source_locators": [
+        "p3/Fig2/bit-line AND NOR与降低WL",
+        "p4/TableII/ISA/clmul",
+        "p8/TableIV/仿真平台",
+        "p9/VI-C/28nmSOI/8%",
+        "p10/Fig7–9/微核与应用分母"
+      ],
+      "evidence_kind": "institution_hosted_primary_fulltext_technical_body_and_figures_read",
+      "in_core_lineage": true,
+      "comparisons": [
+        {
+          "metric": "average_application_performance_gain",
+          "reported_gain": 1.9,
+          "unit": "×",
+          "baseline": "8-core SandyBridge-like 2.66GHz system with 32-byte SIMD units",
+          "conditions": "text/database/BMM/checkpoint等指定应用；cache数据局部性和软件改写条件，非macro peak TOPS",
+          "evidence_type": "SniperSim_architecture_evaluation",
+          "source_locator": "PDF p1–2/Abstract与p8/TableIV、p9–11/§VI",
+          "paired_with_prior_milestone": false
+        },
+        {
+          "metric": "average_application_energy_reduction_factor",
+          "reported_gain": 2.4,
+          "unit": "×",
+          "baseline": "same conventional 32-byte SIMD system",
+          "conditions": "全应用汇总；p10四项非checkpoint应用另报2.7×，不混合平均集合。能耗减少2.4倍即约为原1/2.4，不是功耗固定下降2.4倍。",
+          "evidence_type": "McPAT_plus_SPICE_model",
+          "source_locator": "p1–2/p10/Fig9",
+          "paired_with_prior_milestone": false
+        },
+        {
+          "metric": "4KB_microbenchmark_throughput_and_dynamic_energy",
+          "reported_gain": {
+            "throughput_gain": 54,
+            "dynamic_energy_reduction_factor": 9
+          },
+          "unit": "×",
+          "baseline": "Base32, 32-byte SIMD loads/stores",
+          "conditions": "copy/compare/search/OR四核，4KB operands全在L3，perfect operand locality；不是任意任务或MAC提升",
+          "evidence_type": "modeled_microbenchmarks",
+          "source_locator": "p9–10/§VI-D/Fig7–8",
+          "paired_with_prior_milestone": false
+        },
+        {
+          "metric": "compute_subarray_area_overhead",
+          "reported_gain": 8,
+          "unit": "%",
+          "baseline": "512×512bit SRAM subarray",
+          "conditions": "28nm SOI标准foundry6T SPICE；AND/OR/XOR每64B操作时延为单read的3×，其他2×，不能只报面积不报单次操作时延",
+          "evidence_type": "circuit_model_estimate",
+          "source_locator": "p9/§VI-C",
+          "paired_with_prior_milestone": false
+        }
+      ]
+    },
+    {
+      "id": "E2017_XSRAM",
+      "year": 2017,
+      "date": "2017-12-14T05:28:41Z",
+      "date_type": "author_preprint_v1_first_public_submission",
+      "title": "X-SRAM: Enabling In-Memory Boolean Computations in CMOS Static Random Access Memories",
+      "authors": [
+        "Amogh Agrawal",
+        "Akhilesh Jaiswal",
+        "Kaushik Roy"
+      ],
+      "doi": "10.48550/arXiv.1712.05096",
+      "related_journal_doi": "10.1109/TCSI.2018.2848999",
+      "url": "https://arxiv.org/abs/1712.05096",
+      "fulltext_url": "https://arxiv.org/pdf/1712.05096v1",
+      "architecture": "隔离读/写的8T与8+T differential SRAM实现NAND/NOR/XOR/IMP，增加RCS把Boolean结果经write driver同周期写第三行；包含偏置反相器感测放电速率、分压方案和非对称SA。附录给6T顺序WL与copy。",
+      "why_in_scope_or_boundary": "SRAM布尔/原位写回先驱，非多比特MAC。布尔输出不能证明每种内部方案都纯full-rail数字：分压和放电速率感测有模拟裕量条件；应与多电平模拟点积及数字加树MAC分别标注。",
+      "PPA": [
+        {
+          "metric": "average_energy_per_bit_and_latency",
+          "value": {
+            "8T_skew_sensing": {
+              "latency_ns": 3,
+              "energy_fJ_per_bit": 17.25
+            },
+            "8T_voltage_divider": {
+              "latency_ns": 1,
+              "energy_fJ_per_bit": 11.22
+            },
+            "8plusT_differential": {
+              "latency_ns": 1,
+              "energy_fJ_per_bit": 29.67
+            },
+            "6T_appendix": {
+              "latency_ns": 3,
+              "energy_fJ_per_bit": 29.3
+            }
+          },
+          "evidence_type": "SPICE_Predictive_Technology_Model_and_Monte_Carlo_not_silicon",
+          "baseline": null,
+          "conditions": "已读2017 v1/TableI；45nm PTM、BL/BLB10fF、Vth sigma30mV。不同方案的操作/稳健性不同，不能将这些绝对值排名当相同MAC的PPA提升。表未给统一VDD与完整宏面积，记NR。",
+          "locator": "v1 p4/模拟条件、p7/TableI"
+        }
+      ],
+      "evidence_level": "author_preprint_v1_technical_fulltext_and_circuit_table_figures_read",
+      "full_text_read": true,
+      "reading_level": "实际阅读v1全部10页正文、附录及参考；查看p3/Fig3、p7/TableI/Fig8原图；未将v2/2018期刊数据冒充v1已读",
+      "locators": [
+        "v1 p3–5/Fig3–5/读口隔离与模拟感测",
+        "p5–6/Fig6/RCS",
+        "p7/TableI",
+        "p8–10/6T附录与copy"
+      ],
+      "related_versions": [
+        {
+          "year": 2018,
+          "date": "2018-06-18",
+          "date_type": "arxiv_v2_revision_date",
+          "authors": [
+            "Amogh Agrawal",
+            "Akhilesh Jaiswal",
+            "Chankyu Lee",
+            "Kaushik Roy"
+          ],
+          "doi": "10.1109/TCSI.2018.2848999",
+          "caveat": "arXiv现行摘要作者为4人；本次实际读的v1首页只有Agrawal/Jaiswal/Roy三人，版本作者表和PPA不可混写。"
+        }
+      ],
+      "firstclaimcaveat": "2017是v1公开预印本日期，2018是相关正式期刊年份；不把它表述为2017流片实测或通用数字MAC首创。",
+      "path": "research/evolution/sources/early/E2017_XSRAM_v1.pdf",
+      "sha256": "29434c74de949c33983521737635b5403826f667c354fab28eebe556f83a28eb",
+      "pages": 10,
+      "bytes": 2278733,
+      "downloaded_date": "2026-12-10",
+      "milestone_id": "E2017_XSRAM",
+      "source_pdf": "research/evolution/sources/early/E2017_XSRAM_v1.pdf",
+      "file_sha256": "29434c74de949c33983521737635b5403826f667c354fab28eebe556f83a28eb",
+      "source_url": "https://arxiv.org/pdf/1712.05096v1",
+      "mechanisms": [
+        "隔离读/写的8T与8+T differential SRAM实现NAND/NOR/XOR/IMP，增加RCS把Boolean结果经write driver同周期写第三行；包含偏置反相器感测放电速率、分压方案和非对称SA。附录给6T顺序WL与copy。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "average_energy_per_bit_and_latency",
+          "value": {
+            "8T_skew_sensing": {
+              "latency_ns": 3,
+              "energy_fJ_per_bit": 17.25
+            },
+            "8T_voltage_divider": {
+              "latency_ns": 1,
+              "energy_fJ_per_bit": 11.22
+            },
+            "8plusT_differential": {
+              "latency_ns": 1,
+              "energy_fJ_per_bit": 29.67
+            },
+            "6T_appendix": {
+              "latency_ns": 3,
+              "energy_fJ_per_bit": 29.3
+            }
+          },
+          "evidence_type": "SPICE_Predictive_Technology_Model_and_Monte_Carlo_not_silicon",
+          "baseline": null,
+          "conditions": "已读2017 v1/TableI；45nm PTM、BL/BLB10fF、Vth sigma30mV。不同方案的操作/稳健性不同，不能将这些绝对值排名当相同MAC的PPA提升。表未给统一VDD与完整宏面积，记NR。",
+          "locator": "v1 p4/模拟条件、p7/TableI"
+        }
+      ],
+      "source_locators": [
+        "v1 p3–5/Fig3–5/读口隔离与模拟感测",
+        "p5–6/Fig6/RCS",
+        "p7/TableI",
+        "p8–10/6T附录与copy"
+      ],
+      "evidence_kind": "author_preprint_v1_technical_fulltext_and_circuit_table_figures_read",
+      "in_core_lineage": false,
+      "comparisons": [],
+      "quantitative_lineage_eligibility": "Boolean SRAM circuit boundary: some sensing paths are voltage/timing analog; SPICE only, not a full digital MAC silicon milestone"
+    },
+    {
+      "id": "E2018_Khwa_binary_analog_boundary",
+      "year": 2018,
+      "date": "2018-02-14",
+      "date_type": "conference_presentation_date_time_verified_on_original_figures_17_00",
+      "title": "A 65nm 4Kb Algorithm-Dependent Computing-in-Memory SRAM Unit-Macro with 2.3ns and 55.8TOPS/W Fully Parallel Product-Sum Operation for Binary DNN Edge Processors",
+      "authors": [
+        "Win-San Khwa",
+        "Jia-Jing Chen",
+        "Jia-Fang Li",
+        "Xin Si",
+        "En-Yu Yang",
+        "Xiaoyu Sun",
+        "Rui Liu",
+        "Pai-Yu Chen",
+        "Qiang Li",
+        "Shimeng Yu",
+        "Meng-Fan Chang"
+      ],
+      "doi": "10.1109/ISSCC.2018.8310401",
+      "ieee_id": "8310401",
+      "url": "https://ieeexplore.ieee.org/document/8310401/",
+      "fulltext_url": "https://reconfigdeeplearning.wordpress.com/wp-content/uploads/2018/02/isscc2018-31_digest.pdf#page=15",
+      "path": "research/evolution/sources/early/E2018_Khwa31_5_excerpt.pdf",
+      "source_content_origin": "IEEE ISSCC2018原始论文31.5内容，公开第三方WordPress托管session合辑；非作者机构托管，不以托管者背书版权/作者身份。只保存目标源页15–17的3页摘录，未将17页合辑归档主库。",
+      "architecture": "split-WL DSC6T单元；VBL电压承载PS，voltage-divider读出；ADAC减电流，DIARG按激活WL数调VREF，CMI-VSA以auto-zero、电容耦合和再生比较作二值/胜者判定。数字输入输出不等于数字求和。",
+      "why_in_scope_or_boundary": "重要2018年SRAM二值AI宏硅测边界节点；PS归约为模拟电压/阈值感测，排除严格数字MAC主链，不能照2019比较表Digital一格推断无模拟。",
+      "PPA": [
+        {
+          "metric": "macro_winner_detection_latency",
+          "value": 2.3,
+          "unit": "ns",
+          "evidence_type": "silicon_measurement",
+          "baseline": null,
+          "conditions": "最后FC层MNIST winner detection@VDD1V；两FC层合计4.8ns。VWL条件正文0.8V可支持，Fig31.5.6 shmoo标2.3ns@VWL0.725V，保留区别。",
+          "locator": "源p15正文; 源p16/Fig31.5.6"
+        },
+        {
+          "metric": "one_layer_energy_and_efficiency",
+          "value": {
+            "energy_pJ": 73.4,
+            "efficiency_TOPS_per_W": 55.8
+          },
+          "evidence_type": "measured_energy_and_author_operation_count",
+          "baseline": null,
+          "conditions": "64×64=4Kb unit；Fig31.5.7脚注1 operation=1 multiply-count operation；若乘与count分开，作者给111.6TOPS/W。55.8工作点电压未在summary单独写明，NR，不从2.3ns正文借用。",
+          "locator": "源p17/Fig31.5.7 summary+footnote"
+        },
+        {
+          "metric": "current_reduction_percent",
+          "value": 61.4,
+          "unit": "%",
+          "evidence_type": "MNIST_simulation_not_measured_current_gain",
+          "baseline": "conventional6T SRAM",
+          "conditions": "ADAC+DSC6T，特定MNIST数据分布；不是全数字MAC能效增益。",
+          "locator": "源p15正文/源p16Fig31.5.3"
+        }
+      ],
+      "evidence_level": "original_paper_full_technical_body_and_Fig31_5_1_to_7_read_third_party_hosted_excerpt",
+      "full_text_read": true,
+      "reading_level": "通过web读取目标论文全部技术/测量正文；本地仅3页目标摘录，渲染并实际查看Fig31.5.1–7，核对summary与运算计数脚注。",
+      "locators": [
+        "原合辑源p15/印刷496/31.5完整技术与结果正文",
+        "原合辑源p16/印刷497/Fig31.5.1–6",
+        "原合辑源p17/continuation/Fig31.5.7及1multiply-count脚注"
+      ],
+      "firstclaimcaveat": "原文自称first binary-based CIM-SRAM，不将其改写为严格全数字多比特MAC首次；技术域以实际电路而非作者比较表粗标签判定。",
+      "caveats": [
+        "原始内容与第三方公开托管来源分别记录；摘录不是整本会议下载。",
+        "97.5%MNIST为simulated accuracy，73.4pJ为measured energy；不混合。"
+      ],
+      "sha256": "011eeb34e472b7749f472ba80c13c303dc21f873a841592536d5bdbf3e87291c",
+      "bytes": 769727,
+      "pages": 3,
+      "downloaded_date": "2026-12-10",
+      "milestone_id": "E2018_Khwa_binary_analog_boundary",
+      "source_pdf": "research/evolution/sources/early/E2018_Khwa31_5_excerpt.pdf",
+      "file_sha256": "011eeb34e472b7749f472ba80c13c303dc21f873a841592536d5bdbf3e87291c",
+      "source_url": "https://reconfigdeeplearning.wordpress.com/wp-content/uploads/2018/02/isscc2018-31_digest.pdf#page=15",
+      "mechanisms": [
+        "split-WL DSC6T单元；VBL电压承载PS，voltage-divider读出；ADAC减电流，DIARG按激活WL数调VREF，CMI-VSA以auto-zero、电容耦合和再生比较作二值/胜者判定。数字输入输出不等于数字求和。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "macro_winner_detection_latency",
+          "value": 2.3,
+          "unit": "ns",
+          "evidence_type": "silicon_measurement",
+          "baseline": null,
+          "conditions": "最后FC层MNIST winner detection@VDD1V；两FC层合计4.8ns。VWL条件正文0.8V可支持，Fig31.5.6 shmoo标2.3ns@VWL0.725V，保留区别。",
+          "locator": "源p15正文; 源p16/Fig31.5.6"
+        },
+        {
+          "metric": "one_layer_energy_and_efficiency",
+          "value": {
+            "energy_pJ": 73.4,
+            "efficiency_TOPS_per_W": 55.8
+          },
+          "evidence_type": "measured_energy_and_author_operation_count",
+          "baseline": null,
+          "conditions": "64×64=4Kb unit；Fig31.5.7脚注1 operation=1 multiply-count operation；若乘与count分开，作者给111.6TOPS/W。55.8工作点电压未在summary单独写明，NR，不从2.3ns正文借用。",
+          "locator": "源p17/Fig31.5.7 summary+footnote"
+        },
+        {
+          "metric": "current_reduction_percent",
+          "value": 61.4,
+          "unit": "%",
+          "evidence_type": "MNIST_simulation_not_measured_current_gain",
+          "baseline": "conventional6T SRAM",
+          "conditions": "ADAC+DSC6T，特定MNIST数据分布；不是全数字MAC能效增益。",
+          "locator": "源p15正文/源p16Fig31.5.3"
+        }
+      ],
+      "source_locators": [
+        "原合辑源p15/印刷496/31.5完整技术与结果正文",
+        "原合辑源p16/印刷497/Fig31.5.1–6",
+        "原合辑源p17/continuation/Fig31.5.7及1multiply-count脚注"
+      ],
+      "evidence_kind": "original_paper_full_technical_body_and_Fig31_5_1_to_7_read_third_party_hosted_excerpt",
+      "in_core_lineage": false,
+      "comparisons": []
+    },
+    {
+      "id": "E2018_NeuralCache",
+      "year": 2018,
+      "date": "2018-05-09T20:16:37Z",
+      "date_type": "author_arxiv_v1_first_public_submission_not_conference_date",
+      "title": "Neural Cache: Bit-Serial In-Cache Acceleration of Deep Neural Networks",
+      "authors": [
+        "Charles Eckert",
+        "Xiaowei Wang",
+        "Jingcheng Wang",
+        "Arun Subramaniyan",
+        "Ravi Iyer",
+        "Dennis Sylvester",
+        "David Blaauw",
+        "Reetuparna Das"
+      ],
+      "doi": "10.1109/ISCA.2018.00040",
+      "ieee_id": "8416842",
+      "url": "https://arxiv.org/abs/1805.03718",
+      "fulltext_url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/10/Neural-Cache_-Bit-Serial-In-Cache-Acceleration-of-Deep-Neural-Networks.pdf",
+      "architecture": "以转置数据布局和bit-serial逻辑/进位把SRAM cache从布尔运算扩展到NN算术；层映射、数据搬移与量化支持使conv/FC/pooling可在cache执行。",
+      "why_in_scope_or_boundary": "数字位串行算术/NN映射的重要2018节点；当前只核验作者预印本摘要和可索引原稿片段，未把后来的回顾文章或现行网站上传年当2018完整原文精读。",
+      "PPA": [
+        {
+          "metric": "author_preprint_reported_inference_results",
+          "value": {
+            "Inception_v3_latency_gain_vs_XeonE5": 18.3,
+            "latency_gain_vs_TitanXp": 7.7,
+            "throughput_gain_vs_CPU": 12.4,
+            "throughput_gain_vs_GPU": 2.2,
+            "power_reduction_vs_CPU_percent": 50,
+            "power_reduction_vs_GPU_percent": 53
+          },
+          "evidence_type": "primary_arxiv_abstract_only_methodology_pending",
+          "baseline": "Xeon E5 multicore CPU / Titan Xp GPU",
+          "conditions": "作者2018-05-09 v1摘要明确值；完整批量、软件、能耗边界及评估方法待PDF核对，不称SRAM宏硅测。功耗下降不是能量下降。",
+          "locator": "https://arxiv.org/abs/1805.03718 Abstract"
+        }
+      ],
+      "evidence_level": "primary_author_abstract_and_indexed_technical_excerpt_not_fulltext_review",
+      "full_text_read": false,
+      "reading_level": "公开作者arXiv摘要及原稿检索片段；作者站PDF和arXivPDF均一次正常请求超时；完整图表/方法等待root统一恢复",
+      "locators": [
+        "arXiv v1 submission history/abstract",
+        "author original PDF indexed p3/bitserial and transposed layout"
+      ],
+      "firstclaimcaveat": "不宣称2018全部位串行内存算术首创；1992 C-RAM已有数字位串行PE。同族2019 IEEE Micro与2023 retrospective为不同版本，特别不能把回顾PDF当2018 original。",
+      "milestone_id": "E2018_NeuralCache",
+      "source_pdf": null,
+      "file_sha256": null,
+      "source_url": "https://arxiv.org/abs/1805.03718",
+      "mechanisms": [
+        "以转置数据布局和bit-serial逻辑/进位把SRAM cache从布尔运算扩展到NN算术；层映射、数据搬移与量化支持使conv/FC/pooling可在cache执行。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "author_preprint_reported_inference_results",
+          "value": {
+            "Inception_v3_latency_gain_vs_XeonE5": 18.3,
+            "latency_gain_vs_TitanXp": 7.7,
+            "throughput_gain_vs_CPU": 12.4,
+            "throughput_gain_vs_GPU": 2.2,
+            "power_reduction_vs_CPU_percent": 50,
+            "power_reduction_vs_GPU_percent": 53
+          },
+          "evidence_type": "primary_arxiv_abstract_only_methodology_pending",
+          "baseline": "Xeon E5 multicore CPU / Titan Xp GPU",
+          "conditions": "作者2018-05-09 v1摘要明确值；完整批量、软件、能耗边界及评估方法待PDF核对，不称SRAM宏硅测。功耗下降不是能量下降。",
+          "locator": "https://arxiv.org/abs/1805.03718 Abstract"
+        }
+      ],
+      "source_locators": [
+        "arXiv v1 submission history/abstract",
+        "author original PDF indexed p3/bitserial and transposed layout"
+      ],
+      "evidence_kind": "primary_metadata_or_abstract_only_full_PDF_not_read",
+      "in_core_lineage": false,
+      "comparisons": [],
+      "quantitative_lineage_eligibility": "仅灰色索引/摘要级数据；不进入经完整原文核验的PPA增益主链"
+    },
+    {
+      "id": "E2019_ComputeSRAM",
+      "year": 2019,
+      "date": "2019-02-19",
+      "date_type": "conference_presentation_date_verified_on_Fig14_2_page_header",
+      "title": "A Compute SRAM with Bit-Serial Integer/Floating-Point Operations for Programmable In-Memory Vector Acceleration",
+      "authors": [
+        "Jingcheng Wang",
+        "Xiaowei Wang",
+        "Charles Eckert",
+        "Arun Subramaniyan",
+        "Reetuparna Das",
+        "David Blaauw",
+        "Dennis Sylvester"
+      ],
+      "doi": "10.1109/ISSCC.2019.8662419",
+      "ieee_id": "8662419",
+      "url": "https://ieeexplore.ieee.org/document/8662419/",
+      "fulltext_url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/04/14.2-A-Compute-SRAM-with-Bit-Serial-Integer_Floating-Point-Operations-for-Programmable-In-Memory-Vector-Acceleration.pdf",
+      "architecture": "8T transposable bitcell维持常规横WL/竖BL读写，另以横compute BL/竖compute WL进行位串行运算；列末near-memory小逻辑、carry latch和tag predication支持多比特整数与软件序列化浮点加减乘除。作者明确hybrid in-/near-memory，这里的hybrid是空间位置，不是模拟/数字混合MAC。",
+      "why_in_scope_or_boundary": "关键反例：2019已公开全摆幅数字位串行SRAM、多比特/浮点和硅测，故2020不能笼统称SRAM全数字算术起点；同时它不是一拍全宽的乘加阵列，也不把浮点microcode等同单次IEEE FMA。",
+      "PPA": [
+        {
+          "metric": "near_memory_logic_bank_area_overhead",
+          "value": 4.5,
+          "unit": "%",
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": "SRAM bank area",
+          "conditions": "列末carry/predication逻辑开销，不能当全系统额外面积仅4.5%",
+          "locator": "PDF p1; p2/Fig14.2.2 caption"
+        },
+        {
+          "metric": "8bit_silicon_add_and_multiply",
+          "value": {
+            "maximum_frequency_MHz": 475,
+            "add_GOPS": 122,
+            "multiply_GOPS": 9.4
+          },
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": null,
+          "conditions": "28nm、1.1V、8×16KB CRAM+ Cortex-M0、2048计算行；add与multiply分别计数，不将122写成MAC吞吐",
+          "locator": "PDF p1; p2/Fig14.2.3–4"
+        },
+        {
+          "metric": "8bit_best_energy_efficiency",
+          "value": {
+            "add_TOPS_per_W": 5.27,
+            "multiply_TOPS_per_W": 0.56
+          },
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": null,
+          "conditions": "0.6V114MHz；正文乘法0.56TOPS/W、Fig14.2.6表0.55TOPS/W，分别保留。最高吞吐1.1V475MHz是另一工作点。",
+          "locator": "PDF p1; p2/Fig14.2.4、14.2.6"
+        },
+        {
+          "metric": "task_speedup",
+          "value": {
+            "Cuda_convnet_first_convolution": 7.24,
+            "AlexNet_last_fully_connected": 35.1,
+            "FIR_512_by_32tap": 32.3,
+            "graph_192_by_192": 114
+          },
+          "unit": "×",
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": "same chip using CRAM only as memory, Cortex-M0 executes compute",
+          "conditions": "同芯片Cortex-M0仅使用CRAM为普通存储的基线。CONV并非AlexNet首层；其输入46.2%+输出45.0%+计算8.7%，GRAPH计算99%。保留作者报告倍数，不外推宏纯计算增益。",
+          "locator": "PDF p2/Fig14.2.5"
+        },
+        {
+          "metric": "32bit_floating_point_instruction_cost",
+          "value": {
+            "add_sub_cycles": 4978,
+            "add_sub_GFLOPS": 0.2,
+            "multiply_cycles": 679,
+            "multiply_GFLOPS": 1.43,
+            "divide_cycles": 697,
+            "divide_GFLOPS": 1.4
+          },
+          "evidence_type": "measured_performance_table",
+          "baseline": null,
+          "conditions": "8×16KB CRAM test chip@475MHz；浮点由带predication的整数指令序列实现，不是单cycle FP MAC/FMA；未给完整IEEE特殊值/舍入契约。",
+          "locator": "PDF p1; p2/Fig14.2.3"
+        },
+        {
+          "metric": "normalized_comparison_table",
+          "value": {
+            "performance_GOPS": 32.7,
+            "performance_density_GOPS_per_mm2": 27.3,
+            "table_die_area_mm2": 2.7,
+            "die_photo_summary_chip_dimensions_mm": [
+              1.5,
+              1.7
+            ]
+          },
+          "evidence_type": "author_normalized_comparison_not_raw_single_operator_peak",
+          "baseline": null,
+          "conditions": "Fig14.2.6脚注：全部性能归一化8b×8b Multiply and Add Operation；密度只使用SRAM area。Fig14.2.7写1.5×1.7mm²，与前表die2.7mm²不完全一致，不能擅自统一或用整芯片面积重算该密度。",
+          "locator": "PDF p2/Fig14.2.6 footnotes; p3/Fig14.2.7"
+        }
+      ],
+      "evidence_level": "author_hosted_original_PDF_full_technical_body_and_all_figures_read",
+      "full_text_read": true,
+      "reading_level": "实际阅读本轮取得的3页作者原稿全部技术/测量正文；渲染并查看PDF p2/Fig14.2.1–6与p3/Fig14.2.7原图；不是仅索引正文。",
+      "locators": [
+        "PDF p1/结构与逐位算术、FP重复整数指令实现",
+        "PDF p2/Fig14.2.1–2/8T转置与in-/near-memory、4.5%阵列开销",
+        "PDF p2/Fig14.2.3/整数和FP指令周期与吞吐",
+        "PDF p2/Fig14.2.4/21die及工作点",
+        "PDF p2/Fig14.2.5/4任务及I/O占比",
+        "PDF p2/Fig14.2.6/比较表及两条归一化脚注",
+        "PDF p3/Fig14.2.7/die和128KB容量"
+      ],
+      "firstclaimcaveat": "足以反驳把2020定义为广义数字SRAM多比特/浮点首次，但不证明本论文是全部领域绝对首次；2020 JSSC同族扩展不另算一次发明。",
+      "path": "library/04_Evolution_Supplement/2019/2019_8662419_author.pdf",
+      "pages": 3,
+      "bytes": 300335,
+      "sha256": "0df3ad77b8a3bdee8c5af6474a83a9b5914b32adea37e0a930373019f1d5e09d",
+      "downloaded_date": "2026-12-10",
+      "caveats": [
+        "hybrid in-/near-memory描述逻辑位置，不代表模拟/数字混合数值归约。",
+        "122GOPS是8b加法，9.4GOPS是8b乘法，不能改写为122GMAC/s。",
+        "正文0.56与比较表0.55TOPS/W以及两处die面积差异保留为源内差异。"
+      ],
+      "milestone_id": "E2019_ComputeSRAM",
+      "source_pdf": "library/04_Evolution_Supplement/2019/2019_8662419_author.pdf",
+      "file_sha256": "0df3ad77b8a3bdee8c5af6474a83a9b5914b32adea37e0a930373019f1d5e09d",
+      "source_url": "https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2019/04/14.2-A-Compute-SRAM-with-Bit-Serial-Integer_Floating-Point-Operations-for-Programmable-In-Memory-Vector-Acceleration.pdf",
+      "mechanisms": [
+        "8T transposable bitcell维持常规横WL/竖BL读写，另以横compute BL/竖compute WL进行位串行运算；列末near-memory小逻辑、carry latch和tag predication支持多比特整数与软件序列化浮点加减乘除。作者明确hybrid in-/near-memory，这里的hybrid是空间位置，不是模拟/数字混合MAC。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "near_memory_logic_bank_area_overhead",
+          "value": 4.5,
+          "unit": "%",
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": "SRAM bank area",
+          "conditions": "列末carry/predication逻辑开销，不能当全系统额外面积仅4.5%",
+          "locator": "PDF p1; p2/Fig14.2.2 caption"
+        },
+        {
+          "metric": "8bit_silicon_add_and_multiply",
+          "value": {
+            "maximum_frequency_MHz": 475,
+            "add_GOPS": 122,
+            "multiply_GOPS": 9.4
+          },
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": null,
+          "conditions": "28nm、1.1V、8×16KB CRAM+ Cortex-M0、2048计算行；add与multiply分别计数，不将122写成MAC吞吐",
+          "locator": "PDF p1; p2/Fig14.2.3–4"
+        },
+        {
+          "metric": "8bit_best_energy_efficiency",
+          "value": {
+            "add_TOPS_per_W": 5.27,
+            "multiply_TOPS_per_W": 0.56
+          },
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": null,
+          "conditions": "0.6V114MHz；正文乘法0.56TOPS/W、Fig14.2.6表0.55TOPS/W，分别保留。最高吞吐1.1V475MHz是另一工作点。",
+          "locator": "PDF p1; p2/Fig14.2.4、14.2.6"
+        },
+        {
+          "metric": "task_speedup",
+          "value": {
+            "Cuda_convnet_first_convolution": 7.24,
+            "AlexNet_last_fully_connected": 35.1,
+            "FIR_512_by_32tap": 32.3,
+            "graph_192_by_192": 114
+          },
+          "unit": "×",
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "baseline": "same chip using CRAM only as memory, Cortex-M0 executes compute",
+          "conditions": "同芯片Cortex-M0仅使用CRAM为普通存储的基线。CONV并非AlexNet首层；其输入46.2%+输出45.0%+计算8.7%，GRAPH计算99%。保留作者报告倍数，不外推宏纯计算增益。",
+          "locator": "PDF p2/Fig14.2.5"
+        },
+        {
+          "metric": "32bit_floating_point_instruction_cost",
+          "value": {
+            "add_sub_cycles": 4978,
+            "add_sub_GFLOPS": 0.2,
+            "multiply_cycles": 679,
+            "multiply_GFLOPS": 1.43,
+            "divide_cycles": 697,
+            "divide_GFLOPS": 1.4
+          },
+          "evidence_type": "measured_performance_table",
+          "baseline": null,
+          "conditions": "8×16KB CRAM test chip@475MHz；浮点由带predication的整数指令序列实现，不是单cycle FP MAC/FMA；未给完整IEEE特殊值/舍入契约。",
+          "locator": "PDF p1; p2/Fig14.2.3"
+        },
+        {
+          "metric": "normalized_comparison_table",
+          "value": {
+            "performance_GOPS": 32.7,
+            "performance_density_GOPS_per_mm2": 27.3,
+            "table_die_area_mm2": 2.7,
+            "die_photo_summary_chip_dimensions_mm": [
+              1.5,
+              1.7
+            ]
+          },
+          "evidence_type": "author_normalized_comparison_not_raw_single_operator_peak",
+          "baseline": null,
+          "conditions": "Fig14.2.6脚注：全部性能归一化8b×8b Multiply and Add Operation；密度只使用SRAM area。Fig14.2.7写1.5×1.7mm²，与前表die2.7mm²不完全一致，不能擅自统一或用整芯片面积重算该密度。",
+          "locator": "PDF p2/Fig14.2.6 footnotes; p3/Fig14.2.7"
+        }
+      ],
+      "source_locators": [
+        "PDF p1/结构与逐位算术、FP重复整数指令实现",
+        "PDF p2/Fig14.2.1–2/8T转置与in-/near-memory、4.5%阵列开销",
+        "PDF p2/Fig14.2.3/整数和FP指令周期与吞吐",
+        "PDF p2/Fig14.2.4/21die及工作点",
+        "PDF p2/Fig14.2.5/4任务及I/O占比",
+        "PDF p2/Fig14.2.6/比较表及两条归一化脚注",
+        "PDF p3/Fig14.2.7/die和128KB容量"
+      ],
+      "evidence_kind": "author_hosted_original_PDF_full_technical_body_and_all_figures_read",
+      "in_core_lineage": true,
+      "comparisons": [
+        {
+          "metric": "task_speedup",
+          "reported_gain": {
+            "Cuda_convnet_first_convolution": 7.24,
+            "AlexNet_last_fully_connected": 35.1,
+            "FIR_512_by_32tap": 32.3,
+            "graph_192_by_192": 114
+          },
+          "unit": "x",
+          "baseline": "same chip using CRAM only as memory, Cortex-M0 executes compute",
+          "conditions": "同芯片Cortex-M0仅使用CRAM为普通存储的基线。CONV并非AlexNet首层；其输入46.2%+输出45.0%+计算8.7%，GRAPH计算99%。保留作者报告倍数，不外推宏纯计算增益。",
+          "evidence_type": "fabricated_test_chip_report_and_original_figures_checked",
+          "source_locator": "PDF p2/Fig14.2.5",
+          "paired_with_prior_milestone": false
+        }
+      ]
+    },
+    {
+      "id": "E2019_DualityCache",
+      "year": 2019,
+      "date": "2019-06-22",
+      "date_type": "conference_start_and_publication_date_from_author_institution_record",
+      "title": "Duality Cache for Data Parallel Acceleration",
+      "authors": [
+        "Daichi Fujiki",
+        "Scott Mahlke",
+        "Reetuparna Das"
+      ],
+      "doi": "10.1145/3307650.3322257",
+      "url": "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/",
+      "architecture": "在SRAM cache上扩展位串行floating-point与超越函数，建立SIMT执行和接受CUDA程序的编译器；属于可编程in-cache architecture层，而非本文已验证的新MAC宏样片。",
+      "why_in_scope_or_boundary": "作为2019从算术原语向通用可编程stack扩展的节点；仅作者机构摘要核验，未取得全文，不用其摘要指标填宏级PPA空项。",
+      "PPA": [
+        {
+          "metric": "author_institution_reported_architecture_results",
+          "value": {
+            "GPU_benchmarks_performance_gain_vs_server_GPU": 3.6,
+            "OpenACC_benchmarks_gain_vs_server_GPU": 4.0,
+            "performance_gain_vs_CPU": 72.6,
+            "area_cost_percent": 3.5,
+            "energy_reduction_factor_vs_GPU": 5.8,
+            "energy_reduction_factor_vs_CPU": 21
+          },
+          "evidence_type": "primary_author_institution_abstract_only",
+          "baseline": "server-class GPU / CPU; exact model/configuration not reverified",
+          "conditions": "系统/benchmark结果；全文评估方法和面积分母待核，绝不当TFLOPS/W硅测或与NeuralCache数值相乘",
+          "locator": "作者机构记录Abstract"
+        }
+      ],
+      "evidence_level": "author_institution_abstract_metadata_only",
+      "full_text_read": false,
+      "reading_level": "作者Keio论文页及机构publication记录已读；ACM正常PDF请求403，未绕过访问控制、未读全文",
+      "locators": [
+        "https://dccl.ics.keio.ac.jp/en/publication/fujiki-2019-duality/",
+        "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/"
+      ],
+      "firstclaimcaveat": "作者实验室网页以January2019作粗日期，机构正式会议出版为2019-06-22；采用正式日期，不把网页默认January当更早首发。仅作为可编程性后续方向，不主张数字SRAM算术首次。",
+      "milestone_id": "E2019_DualityCache",
+      "source_pdf": null,
+      "file_sha256": null,
+      "source_url": "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/",
+      "mechanisms": [
+        "在SRAM cache上扩展位串行floating-point与超越函数，建立SIMT执行和接受CUDA程序的编译器；属于可编程in-cache architecture层，而非本文已验证的新MAC宏样片。"
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "author_institution_reported_architecture_results",
+          "value": {
+            "GPU_benchmarks_performance_gain_vs_server_GPU": 3.6,
+            "OpenACC_benchmarks_gain_vs_server_GPU": 4.0,
+            "performance_gain_vs_CPU": 72.6,
+            "area_cost_percent": 3.5,
+            "energy_reduction_factor_vs_GPU": 5.8,
+            "energy_reduction_factor_vs_CPU": 21
+          },
+          "evidence_type": "primary_author_institution_abstract_only",
+          "baseline": "server-class GPU / CPU; exact model/configuration not reverified",
+          "conditions": "系统/benchmark结果；全文评估方法和面积分母待核，绝不当TFLOPS/W硅测或与NeuralCache数值相乘",
+          "locator": "作者机构记录Abstract"
+        }
+      ],
+      "source_locators": [
+        "https://dccl.ics.keio.ac.jp/en/publication/fujiki-2019-duality/",
+        "https://keio.elsevierpure.com/en/publications/duality-cache-for-data-parallel-acceleration/"
+      ],
+      "evidence_kind": "primary_metadata_or_abstract_only_full_PDF_not_read",
+      "in_core_lineage": false,
+      "comparisons": [],
+      "quantitative_lineage_eligibility": "仅灰色索引/摘要级数据；不进入经完整原文核验的PPA增益主链"
+    }
+  ]
+}

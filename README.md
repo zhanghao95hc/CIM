@@ -1,11 +1,12 @@
 # SRAM Digital Compute-in-Memory 文献库
 
-以 **2020—2026 年 ISSCC 的 SRAM 数字存内计算（DCIM）论文**为主线，补充对应 JSSC 扩展版及关键 VLSI / CICC 论文。检索截止日期：2026-12-02。
+以 **2020—2026 年 ISSCC 的 SRAM 数字存内计算（DCIM）论文**为主线，补充对应 JSSC 扩展版及关键 VLSI / CICC 论文。主库检索截止日期：2026-12-02；独立技术演进专题补充早期及2026公开原文，更新至2026-12-10。
 
 当前正在进行全文下载、分类、逐篇分析和指标核对。检索记录不等于已取得全文；以文献台账中的下载状态和证据等级为准。
 
 ## 阅读入口
 
+- [SRAM数字存算一体技术路线演进与PPA研究](reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.md)：从可核1992年SRAM原型到2026年，逐节点解释机制、收益、代价与比较基线；附[38页PDF](reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.pdf)及[可复算PPA台账](research/evolution/ppa_comparisons.csv)。
 - [SRAM DCIM MACRO专项总结与详细分析](reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.md)：专门分析宏级位单元、整数/浮点通路、精度、复用/端口、时序与可靠性；附代表宏证据表和可复算教学模型。[PDF版](reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.pdf)。
 - [可检索分类目录](reports/分类目录.html)：按年份、分类和全文状态筛选。
 - [技术综述](reports/技术综述_2020-2026.md)：演进路线、关键取舍和可执行研究方向。
@@ -66,6 +67,30 @@
 | `scripts/` | 目录构建、文献校验和报告生成脚本 |
 
 原始 PDF、全文提取文本、浏览器下载文件和运行环境由 `.gitignore` 排除。Git 主要保存索引、分析、来源链接和可复现脚本。
+
+## 技术路线演进与PPA专题
+
+2026-12-10更新，独立合订38页。研究从本次原文可核的1992年6T-SRAM C-RAM原型出发，按首次公开时间追踪可编程算术、专用整数MAC、局部电路/时序优化、驻留与复用、浮点表示、低压保护及宏生成。34个已核实机制节点与7个边界或待核实节点分别列示；机制节点不等于独立论文或流片芯片数量。
+
+每一步说明瓶颈、具体改动、PPA结果与代价。统一台账含203条比较、绝对值或NR记录，其中126组前后数值独立复算。面积、功率、频率、吞吐、能效分别保留分母、工作条件、原文页图和证据属性；跨工艺及精度数据不拼接成总体提升倍数。
+
+- [合订源稿](reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.md)与[证据JSON](research/evolution/evolution_evidence.json)、[CSV](research/evolution/ppa_comparisons.csv)。
+- [原文来源清单](research/evolution/evolution_source_manifest.json)与[数值整合校验](research/evolution/evidence_validation.json)：原PDF路径、SHA、页数和逐项复算；来源URL格式检查不冒充所有链接在线可达检查。
+- [3张原创可编辑SVG](reports/evolution/figures/)：早期能力演进、并行分支和局部/整体PPA分母。
+- [报告校验](research/evolution/evolution_report_validation.json)与[PDF视觉复核](research/evolution/evolution_pdf_visual_review.json)：对应最终文件SHA及实际查看范围。
+
+新增历史原文及2026公开作者稿作为补充集合，不静默改写原73条主库。2015/2016等未取得全文的线索单列；2018模拟电压归约宏不接入纯数字MAC定量主线。2026 AFPM仅为后布局实现，SLICE预印本的算术不一致保留待核，不据此宣称已核PPA提升。原始论文及全文提取文本仍不提交Git。
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_evolution_figures.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_evolution_evidence.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/build_evolution_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/render_evolution_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/validate_evolution_report.py
+& .\.venv\Scripts\python.exe -X utf8 scripts/review_evolution_pdf.py --high-pages 1,2
+```
+
+PDF内容改变后需重新渲染并实际查看，更新同SHA视觉记录，再运行 `scripts/validate_evolution_report.py --require-review`。克隆仓库不含被忽略的原文PDF；需按来源清单恢复原文后才能完整复核原文哈希。
 
 ## SRAM DCIM MACRO专题
 

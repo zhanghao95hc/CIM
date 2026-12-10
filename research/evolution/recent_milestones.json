@@ -1,0 +1,3189 @@
+{
+  "scope": "2023–2026后期SRAM-DCIM及相邻latch-digital-CIM分支；18个设计节点，不是18次新流片或跨论文性能排行榜。",
+  "as_of": "2026-12-10",
+  "chronology_policy": "year为该设计族当前证据支持的首次技术公开年；正式卷期、online和会议先行ID分别保存。期刊扩展不重置首次节点年份。",
+  "comparison_policy": "before/after仅在标明的同条件/模型内计算；ratio统一after/before；百分数为有符号相对变化；因减少同工作量能量而提高EE时需取倒数。NR不是零。",
+  "milestones": [
+    {
+      "milestone_id": "recent-10477933",
+      "ieee_id": "10477933",
+      "year": 2023,
+      "title": "A 28-nm 64-kb 31.6-TFLOPS/W Digital-Domain Floating-Point-Computing-Unit and Double-Bit 6T-SRAM Computing-in-Memory Macro for Floating-Point CNNs",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "IEEE Journal of Solid-State Circuits",
+        "type": "journal",
+        "public_year": 2024,
+        "formal_issue_year": 2024,
+        "online_date": "2024-03-25",
+        "issue": "JSSC59(9), September2024",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+      "primaryfileSHA": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+      "file_sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+      "IEEEID": "10477933",
+      "fileSHA": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+      "ieee_url": "https://ieeexplore.ieee.org/document/10477933/",
+      "mechanisms": [
+        "用分裂字线构成double-bit 6T单元，奇偶位两路并读；高2b精确、低6b采用2×2近似LAMC，并以ShareFloat v2最大共享指数预对齐。",
+        "低位11×11从9近似成7减少局部逻辑；动态电荷共享与读写时序仍需验证。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "无DBcells/FCU",
+          "metric": "内部带宽需求",
+          "before": 1.23,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.8130081300813008,
+          "percentage": -18.699186991869922,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig12组合架构对照；图示×1.23为before/after",
+          "evidence_kind": "作者设计级评估/图示归一化",
+          "source_locator": "PDF p8 Fig12",
+          "scope": "宏内部带宽",
+          "comparison_type": "内部对照",
+          "note": "由图箭头复算下降18.70%；正文save23%使用不同表述，不能直接当下降23%。"
+        },
+        {
+          "baseline": "无DBcells/FCU",
+          "metric": "吞吐",
+          "before": 1,
+          "after": 2,
+          "unit": "normalized",
+          "ratio": 2.0,
+          "percentage": 100.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig12组合架构对照",
+          "evidence_kind": "作者设计级评估",
+          "source_locator": "PDF p8 Fig12",
+          "scope": "宏吞吐",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无DBcells/FCU",
+          "metric": "外围开销",
+          "before": 1.73,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.5780346820809249,
+          "percentage": -42.19653179190751,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig12；开销图未给绝对mm2",
+          "evidence_kind": "作者设计级评估/图示归一化",
+          "source_locator": "PDF p8 Fig12",
+          "scope": "外围开销",
+          "comparison_type": "内部对照",
+          "note": "图示before/after=1.73，直接下降42.20%，不是73%。"
+        },
+        {
+          "baseline": "精确HFMC",
+          "metric": "局部面积",
+          "before": 1.48,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.6756756756756757,
+          "percentage": -32.432432432432435,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig13 HFMC vs LAMC；数值契约改变",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p8 Fig13",
+          "scope": "局部乘法电路",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "精确HFMC",
+          "metric": "局部功率",
+          "before": 1.4,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.7142857142857143,
+          "percentage": -28.57142857142857,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig13；不是全宏功率",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p8 Fig13",
+          "scope": "局部乘法电路",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "无DBcells/FCU",
+        "metric": "内部带宽需求",
+        "before": 1.23,
+        "after": 1,
+        "unit": "normalized",
+        "ratio": 0.8130081300813008,
+        "percentage": -18.699186991869922,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "同Fig12组合架构对照；图示×1.23为before/after",
+        "evidence_kind": "作者设计级评估/图示归一化",
+        "source_locator": "PDF p8 Fig12",
+        "scope": "宏内部带宽",
+        "comparison_type": "内部对照",
+        "note": "由图箭头复算下降18.70%；正文save23%使用不同表述，不能直接当下降23%。"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "BF16能效",
+          "value": 31.6,
+          "unit": "TFLOPS/W",
+          "conditions": "0.6V；W零稀疏0%；A零稀疏50%；toggle30%；宏路径含近似；128feature预处理另为0.007mm2/0.66mW@100MHz模拟，不能默认为全已计入此峰值",
+          "source_locator": "PDF p7 SectionIV-C；p10–11 Fig20/TableII",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "吞吐×2同时改变存储读出和近似计算，不能全部归因于split-WL。",
+        "HFMC/LAMC面积/功率比较不保持精确算术，低位11×11结果已改变。",
+        "原文Fig12比值与正文save23%/73%的说法需并存；不得把相对倍数当直接下降百分比。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10067260",
+        "first_disclosure_year": 2023,
+        "primary_evidence_id": "10477933",
+        "version_note": "ISSCC2023 10067260首报；JSSC2024补充DBcells/FCU及任务、近似评估；不是2024新独立设计。"
+      },
+      "source_locators": [
+        "PDF p7 SectionIV-C；p10–11 Fig20/TableII",
+        "PDF p8 Fig12",
+        "PDF p8 Fig13"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          8
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\10477933-p8.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          2,
+          3
+        ],
+        "power": [
+          4
+        ],
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-10454556",
+      "ieee_id": "10454556",
+      "year": 2024,
+      "title": "34.4 A 3nm, 32.5TOPS/W, 55.0TOPS/mm 2 and 3.78Mb/mm 2 Fully-Digital Compute-in-Memory Macro Supporting INT12 × INT12 with a Parallel-MAC Architecture and Foundry 6T-SRAM Bit Cell",
+      "branch": "工艺/存储密度",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "public_year": 2024,
+        "formal_issue_year": 2024,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+      "primaryfileSHA": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+      "file_sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+      "IEEEID": "10454556",
+      "fileSHA": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+      "ieee_url": "https://ieeexplore.ieee.org/document/10454556/",
+      "mechanisms": [
+        "3nm foundry6T阵列与数字MAC分域供电；flying-BL/局部IO与两级parallel MAC，权重阵列读出和MAC可重叠。",
+        "并行输入减少串行位流的翻转活动，但网络toggle统计只是功率代理，不能当直接硅测省电率。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "serial MAC",
+          "metric": "AlexNet平均toggle",
+          "before": 27.8,
+          "after": 19.82,
+          "unit": "percent",
+          "ratio": 0.7129496402877697,
+          "percentage": -28.705035971223026,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ImageNet输入统计；同网络两种输入方式",
+          "evidence_kind": "输入活动统计/代理量",
+          "source_locator": "PDF p2 Fig34.4.3",
+          "scope": "输入活动，不是PPA",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无row switch",
+          "metric": "能效（访问频率扫描）",
+          "before": 32.5,
+          "after": 22.9,
+          "unit": "TOPS/W",
+          "ratio": 0.7046153846153845,
+          "percentage": -29.538461538461547,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.55V、25%toggle、W1=50%；after每4cycle换行",
+          "evidence_kind": "芯片实测工作负载扫描",
+          "source_locator": "PDF p3 Fig34.4.7",
+          "scope": "宏；含阵列访问频率变化",
+          "comparison_type": "内部对照",
+          "note": "这是相反方向的负载成本，不是新电路收益；正文另写22.5，图表22.9。"
+        },
+        {
+          "baseline": "未提供在同工艺/同格式下分别撤销dual-rail、flying-BL、parallel MAC的完整PPA消融",
+          "metric": "PPA直接增益",
+          "before": null,
+          "after": null,
+          "unit": null,
+          "ratio": null,
+          "percentage": null,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "未提供在同工艺/同格式下分别撤销dual-rail、flying-BL、parallel MAC的完整PPA消融",
+          "evidence_kind": "NR",
+          "source_locator": "PDF p2 Figs34.4.1–6",
+          "scope": "未分离或未报告同条件对照",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "serial MAC",
+        "metric": "AlexNet平均toggle",
+        "before": 27.8,
+        "after": 19.82,
+        "unit": "percent",
+        "ratio": 0.7129496402877697,
+        "percentage": -28.705035971223026,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "ImageNet输入统计；同网络两种输入方式",
+        "evidence_kind": "输入活动统计/代理量",
+        "source_locator": "PDF p2 Fig34.4.3",
+        "scope": "输入活动，不是PPA",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "原生INT12能效",
+          "value": 32.5,
+          "unit": "TOPS/W",
+          "conditions": "0.55V、25%toggle、W1=50%、无row switch",
+          "source_locator": "PDF p3 Fig34.4.7",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "原生INT12密度",
+          "value": 55.0,
+          "unit": "TOPS/mm2",
+          "conditions": "0.9V；与0.55V能效点不同",
+          "source_locator": "PDF p3 Fig34.4.7",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "macro面积",
+          "value": 0.0157,
+          "unit": "mm2",
+          "conditions": "60.75Kib/72in4out18weightsets",
+          "source_locator": "PDF p3 Fig34.4.7",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "INT4归一化484/293不是原生INT12性能，也不是优化倍数。",
+        "固定VDDM所得0.36V95% VMIN不等于SRAM与MAC两域都可在0.36V运行。",
+        "同条件单项面积/功率/延迟/吞吐提升NR，不能由跨4nm/3nm表反推缩放收益。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10454556",
+        "first_disclosure_year": 2024,
+        "primary_evidence_id": "10454556",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p2 Fig34.4.3",
+        "PDF p2 Figs34.4.1–6",
+        "PDF p3 Fig34.4.7"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          2,
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\10454556-p2.png",
+          "tmp\\pdfs\\recent_evolution\\10454556-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          1
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-10684274",
+      "ieee_id": "10684274",
+      "year": 2024,
+      "title": "S2D-CIM: SRAM-Based Systolic Digital Compute-in-Memory Framework With Domino Data Path Supporting Flexible Vector Operation and 2-D Weight Update",
+      "branch": "复用数据流",
+      "publication": {
+        "venue": "IEEE Solid-State Circuits Letters",
+        "type": "journal",
+        "public_year": 2024,
+        "formal_issue_year": 2024,
+        "online_date": "2024-09-19",
+        "issue": "SSCL7, 2024",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+      "primaryfileSHA": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+      "file_sha256": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+      "IEEEID": "10684274",
+      "fileSHA": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+      "ieee_url": "https://ieeexplore.ieee.org/document/10684274/",
+      "mechanisms": [
+        "DDP内TSPC寄存与SSCU按数据到达逐级开时钟；BC广播和SY不同向量逐列传送共存。",
+        "复用DDP作二维权重更新；分离INCK/COMCK调节传播与归约时序。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "同宏BC模式，4有效输出",
+          "metric": "能效",
+          "before": 6.1,
+          "after": 9.08,
+          "unit": "TOPS/W",
+          "ratio": 1.4885245901639346,
+          "percentage": 48.85245901639345,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.6V、8b×8b→21b、toggle12.5%、W零50%；Fig6 CaseII",
+          "evidence_kind": "芯片实测同宏模式对照",
+          "source_locator": "PDF p3 Fig6a CaseII",
+          "scope": "同任务形状/活动的宏能效",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同宏BC模式，1有效输出",
+          "metric": "能效",
+          "before": 1.525,
+          "after": 8.783,
+          "unit": "TOPS/W",
+          "ratio": 5.759344262295082,
+          "percentage": 475.93442622950823,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.6V、相同位宽/活动；Fig6 CaseIV VVM",
+          "evidence_kind": "芯片实测同宏模式对照",
+          "source_locator": "PDF p3 Fig6a CaseIV",
+          "scope": "低输出利用率任务",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "所引同容量foundry SRAM写口",
+          "metric": "宏内写带宽",
+          "before": 83.2,
+          "after": 1187,
+          "unit": "Gb/s",
+          "ratio": 14.266826923076923,
+          "percentage": 1326.6826923076924,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "新宏32×32byte/6.9ns@0.8V；reference为文献/规格比较，不是同芯片消融",
+          "evidence_kind": "原文引用基准+新宏实测",
+          "source_locator": "PDF p4 Fig8/SectionIV",
+          "scope": "宏内块写口",
+          "comparison_type": "跨论文观察"
+        },
+        {
+          "baseline": "同宏满利用率BC",
+          "metric": "能效（模式成本）",
+          "before": 24.4,
+          "after": 9.19,
+          "unit": "TOPS/W",
+          "ratio": 0.37663934426229506,
+          "percentage": -62.3360655737705,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.6V、全输出利用；SY有额外寄存传输",
+          "evidence_kind": "芯片实测工作形状扫描",
+          "source_locator": "PDF p3 Fig6c",
+          "scope": "满利用率宏",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "同宏BC模式，4有效输出",
+        "metric": "能效",
+        "before": 6.1,
+        "after": 9.08,
+        "unit": "TOPS/W",
+        "ratio": 1.4885245901639346,
+        "percentage": 48.85245901639345,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "0.6V、8b×8b→21b、toggle12.5%、W零50%；Fig6 CaseII",
+        "evidence_kind": "芯片实测同宏模式对照",
+        "source_locator": "PDF p3 Fig6a CaseII",
+        "scope": "同任务形状/活动的宏能效",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "容量",
+          "value": 131072,
+          "unit": "bit",
+          "conditions": "22nm128Kib，logic-rule6T；不是最高密foundry6T",
+          "source_locator": "PDF p3 Fig7",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "面积",
+          "value": 0.127,
+          "unit": "mm2",
+          "conditions": "整宏",
+          "source_locator": "PDF p3 Fig7",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "SY不是所有形状都省电；满载BC能效反而较高。",
+        "14.27×是宏内写带宽的引用比较，不是DRAM装载/换模型速度提升。",
+        "TSPC保持时间有限，异步脉冲仍受PVT/最小脉宽/复位约束。",
+        "effective EE 1.67×与结论1.43×矛盾，且按仅一个有效输出归一化，不作为同条件因果收益。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10529046",
+        "first_disclosure_year": 2024,
+        "primary_evidence_id": "10684274",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p3 Fig6a CaseII",
+        "PDF p3 Fig6a CaseIV",
+        "PDF p3 Fig6c",
+        "PDF p3 Fig7",
+        "PDF p4 Fig8/SectionIV"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\10684274-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          0,
+          1,
+          3
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": [
+          2
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-10873364",
+      "ieee_id": "10873364",
+      "year": 2024,
+      "title": "An Energy-Efficient POSIT Compute-in-Memory Macro for High-Accuracy AI Applications",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "JSSC",
+        "type": "journal",
+        "public_year": 2025,
+        "formal_issue_year": 2025,
+        "online_date": "2025-02-05",
+        "issue": "JSSC60(8), August2025",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+      "primaryfileSHA": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+      "file_sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+      "IEEEID": "10873364",
+      "fileSHA": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+      "ieee_url": "https://ieeexplore.ieee.org/document/10873364/",
+      "mechanisms": [
+        "PD-CIM的BRPU利用regime连续码，shift-OR替代部分decode-add-encode；CPCS预计算关键位并存于空闲单元。",
+        "CASU对无重叠位使用OR替代加法，并按位权对齐后循环错开位串行调度以增加可替换机会；这一步在其数值条件下保持结果。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "传统regime decode-add-encode",
+          "metric": "局部面积",
+          "before": 1,
+          "after": 0.322,
+          "unit": "normalized",
+          "ratio": 0.322,
+          "percentage": -67.8,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "shift-OR BRPU局部比较",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p4 Fig5",
+          "scope": "regime处理器",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上regime基线",
+          "metric": "局部功率",
+          "before": 1,
+          "after": 0.204,
+          "unit": "normalized",
+          "ratio": 0.204,
+          "percentage": -79.60000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同一regime处理功能",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p4 Fig5",
+          "scope": "regime处理器",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "分离的4b detector",
+          "metric": "detector面积",
+          "before": 1,
+          "after": 0.716,
+          "unit": "normalized",
+          "ratio": 0.716,
+          "percentage": -28.400000000000002,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "合并实现；400MHz条件见正文",
+          "evidence_kind": "电路模拟",
+          "source_locator": "PDF p5 Fig6",
+          "scope": "局部检测逻辑",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上分离detector",
+          "metric": "detector功率",
+          "before": 1,
+          "after": 0.742,
+          "unit": "normalized",
+          "ratio": 0.742,
+          "percentage": -25.8,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同上",
+          "evidence_kind": "电路模拟",
+          "source_locator": "PDF p5 Fig6",
+          "scope": "局部检测逻辑",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无cyclical alternating schedule",
+          "metric": "归约能量",
+          "before": 1,
+          "after": 0.689,
+          "unit": "normalized",
+          "ratio": 0.689,
+          "percentage": -31.100000000000005,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同POSIT数据上的CASU scheduling对照；无重叠比例增加36.4%的原文表达不当作pp",
+          "evidence_kind": "作者电路/调度评估",
+          "source_locator": "PDF p9 SectionVI-A/Fig12",
+          "scope": "CASU归约",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "常规adder",
+          "metric": "局部功率",
+          "before": 174.38,
+          "after": 29.75,
+          "unit": "nW",
+          "ratio": 0.17060442711320106,
+          "percentage": -82.9395572886799,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "16b@400MHz0.9V；无重叠数据可由OR等价替换",
+          "evidence_kind": "电路模拟",
+          "source_locator": "PDF p4 Fig3",
+          "scope": "局部OR代替ADD",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "传统regime decode-add-encode",
+        "metric": "局部面积",
+        "before": 1,
+        "after": 0.322,
+        "unit": "normalized",
+        "ratio": 0.322,
+        "percentage": -67.8,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "shift-OR BRPU局部比较",
+        "evidence_kind": "局部电路评估",
+        "source_locator": "PDF p4 Fig5",
+        "scope": "regime处理器",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "POSIT8宏能效",
+          "value": 83.23,
+          "unit": "TOPS/W",
+          "conditions": "POSIT(8,1)，0.65V260MHz50%A零",
+          "source_locator": "PDF p9 Fig14",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "codec面积占比",
+          "value": 16.28,
+          "unit": "percent",
+          "conditions": "整处理器breakdown分母",
+          "source_locator": "PDF p9 Fig15",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "准确算术分支不等于FP32任务结果：POSIT转换/位宽/舍入仍有数值差异。",
+        "OR必须满足对应位无双1且先正确对齐；不是任意加法可替代。",
+        "同格式需固定es；(8,1)与后续(8,2)不能仅凭8bit视为同契约。",
+        "Fig5局部area/power−67.8%/−79.6%不能当全宏收益；codec有实际开销。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10454567",
+        "first_disclosure_year": 2024,
+        "primary_evidence_id": "10873364",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p4 Fig3",
+        "PDF p4 Fig5",
+        "PDF p5 Fig6",
+        "PDF p9 Fig14",
+        "PDF p9 Fig15",
+        "PDF p9 SectionVI-A/Fig12"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          4,
+          9
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\10873364-p4.png",
+          "tmp\\pdfs\\recent_evolution\\10873364-p9.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          0,
+          2
+        ],
+        "power": [
+          1,
+          3,
+          5
+        ],
+        "energy": [
+          4
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11007640",
+      "ieee_id": "11007640",
+      "year": 2024,
+      "title": "ETCIM: Error-Tolerant Digital CIM Processor With Redundancy-Free Hard Error Repair and Run-Time Soft Error Correction",
+      "branch": "可靠性",
+      "publication": {
+        "venue": "IEEE Journal of Solid-State Circuits",
+        "type": "journal",
+        "public_year": 2025,
+        "formal_issue_year": 2026,
+        "online_date": "2025-05-20",
+        "issue": "JSSC61(2), February2026",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+      "primaryfileSHA": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+      "file_sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+      "IEEEID": "11007640",
+      "fileSHA": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11007640/",
+      "mechanisms": [
+        "FACI整行权重翻转结合输入取负和+1补偿绕开硬错误，不增加冗余数据列；input feeder在线选择避免两份输入常驻。",
+        "BW-ECC用块和及mod3 residue检查MAC；PCEC在计算中缩小疑似错误行集合，必要时停机回读/重载。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "传统每读出行有冗余列及detour逻辑的修复",
+          "metric": "修复逻辑功率",
+          "before": 7.23,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.1383125864453665,
+          "percentage": -86.16874135546335,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "16行MAC并行度；Fig8基线，不是整个处理器功率",
+          "evidence_kind": "修复模块评估，16并行度为实物配置",
+          "source_locator": "PDF p6 Fig8",
+          "scope": "hard-error修复逻辑",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上修复基线",
+          "metric": "修复逻辑面积",
+          "before": 12.87,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.07770007770007771,
+          "percentage": -92.22999222999223,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "16行MAC并行度",
+          "evidence_kind": "修复模块评估",
+          "source_locator": "PDF p6 Fig8",
+          "scope": "hard-error修复逻辑",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "BW-ECC但无PCEC、检错后逐行回读定位",
+          "metric": "总延迟",
+          "before": 1,
+          "after": 0.6138,
+          "unit": "normalized",
+          "ratio": 0.6138,
+          "percentage": -38.62,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ResNet50INT8，SER=1E-5，16行并行；不是无ECC基线",
+          "evidence_kind": "参数/错误注入评估",
+          "source_locator": "PDF p9 Fig15",
+          "scope": "计算+错误定位延迟",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同一BW-ECC无PCEC基线",
+          "metric": "总延迟",
+          "before": 1,
+          "after": 0.032,
+          "unit": "normalized",
+          "ratio": 0.032,
+          "percentage": -96.8,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同上但128行并行；芯片仅实现16行，128为模拟",
+          "evidence_kind": "架构参数模拟",
+          "source_locator": "PDF p9 Fig15",
+          "scope": "128并行度扩展",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "剔除三项容错功能的普通digitalCIM基线",
+          "metric": "macro能效（保护代价）",
+          "before": 31.1,
+          "after": 27.3,
+          "unit": "TOPS/W",
+          "ratio": 0.8778135048231511,
+          "percentage": -12.218649517684888,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.65V150MHzINT8；非同芯片ECC on/off孤立开关",
+          "evidence_kind": "原文基线评估与保护设计测量",
+          "source_locator": "PDF p9 Fig16/SectionVII-A",
+          "scope": "宏，不含system外层",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "传统每读出行有冗余列及detour逻辑的修复",
+        "metric": "修复逻辑功率",
+        "before": 7.23,
+        "after": 1,
+        "unit": "normalized",
+        "ratio": 0.1383125864453665,
+        "percentage": -86.16874135546335,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "16行MAC并行度；Fig8基线，不是整个处理器功率",
+        "evidence_kind": "修复模块评估，16并行度为实物配置",
+        "source_locator": "PDF p6 Fig8",
+        "scope": "hard-error修复逻辑",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "保护后系统能效",
+          "value": 19.5,
+          "unit": "TOPS/W",
+          "conditions": "0.65V150MHzINT8；宏为27.3",
+          "source_locator": "PDF p9 Fig16",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "PCEC面积占比",
+          "value": 1.4,
+          "unit": "percent",
+          "conditions": "Fig19全处理器面积分母",
+          "source_locator": "PDF p10 Fig19",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "不能将模拟SER改善79.8×/3138.6×称天然辐射实测SER。",
+        "PCEC依赖输入集合可观测性；零输入/重复mask、共同模式故障、检测器自身故障不能因有ECC而自动排除。",
+        "修复局部省面积与全芯片额外检查开销不同分母。",
+        "保护增加宏能量约13.92%/OP（由31.1/27.3复算），其收益是恢复正确任务，不是无条件能效提升。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10631443",
+        "first_disclosure_year": 2024,
+        "primary_evidence_id": "11007640",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p10 Fig19",
+        "PDF p6 Fig8",
+        "PDF p9 Fig15",
+        "PDF p9 Fig16",
+        "PDF p9 Fig16/SectionVII-A"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          6,
+          9
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11007640-p6.png",
+          "tmp\\pdfs\\recent_evolution\\11007640-p9.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          1
+        ],
+        "power": [
+          0
+        ],
+        "energy": [
+          4
+        ],
+        "latency": [
+          2,
+          3
+        ],
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11543489",
+      "ieee_id": "11543489",
+      "year": 2024,
+      "title": "STAR-SRAM: 16-bit Floating-Point SRAM-Based Digital Computing-in-Memory Macro in a 28 nm",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "IEEE Journal of Solid-State Circuits",
+        "type": "journal",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": "2026-06-02",
+        "issue": "JSSC61(9), September2026",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+      "primaryfileSHA": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+      "file_sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+      "IEEEID": "11543489",
+      "fileSHA": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11543489/",
+      "mechanisms": [
+        "对称预乘法对齐把所需位移在输入和权重之间分配，截去10/64个低价值部分积；row-WL、column-clock、data三级门控减少无用翻转。",
+        "可配置归约长度支持depthwise映射，用控制与输入时间共享改善位单元利用率。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "精确乘法+累加前对齐",
+          "metric": "算术硬件面积",
+          "before": 2184,
+          "after": 1647,
+          "unit": "um2",
+          "ratio": 0.7541208791208791,
+          "percentage": -24.587912087912088,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig9同一评估；Gaussian输入/权重，RMSE从0.06%变1.32%",
+          "evidence_kind": "作者算术硬件评估",
+          "source_locator": "PDF p6 Fig9",
+          "scope": "算术硬件，非整宏",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "所有门控关闭",
+          "metric": "功率",
+          "before": 1.26,
+          "after": 0.618,
+          "unit": "mW",
+          "ratio": 0.49047619047619045,
+          "percentage": -50.95238095238095,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.9V，Gaussian输入/权重各50%零稀疏；三门控全开",
+          "evidence_kind": "SPICE模拟消融",
+          "source_locator": "PDF p7 Fig11",
+          "scope": "同宏门控电路",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "所有门控关闭",
+          "metric": "面积",
+          "before": 1,
+          "after": 1.04,
+          "unit": "normalized",
+          "ratio": 1.04,
+          "percentage": 4.0000000000000036,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "加入row-WL/clock/data gating",
+          "evidence_kind": "估计面积消融",
+          "source_locator": "PDF p5–7 SectionIII-D/Fig11",
+          "scope": "宏面积",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "精确乘法+累加前对齐",
+        "metric": "算术硬件面积",
+        "before": 2184,
+        "after": 1647,
+        "unit": "um2",
+        "ratio": 0.7541208791208791,
+        "percentage": -24.587912087912088,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "Fig9同一评估；Gaussian输入/权重，RMSE从0.06%变1.32%",
+        "evidence_kind": "作者算术硬件评估",
+        "source_locator": "PDF p6 Fig9",
+        "scope": "算术硬件，非整宏",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "BF16峰值能效",
+          "value": 43.06,
+          "unit": "TFLOPS/W",
+          "conditions": "0.6V、90%A零、50%W零；与1.2V密度不同点",
+          "source_locator": "PDF p8–9 Figs13–14",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "Fig9直接复算面积减少24.59%，作者四舍五入为25%；误差同时增长，非精度不变优化。",
+        "门控功率减50.95%不自动等于端到端任务能量减50.95%。",
+        "本轮采用Fig13尺寸对应约0.04mm2；正文0.049与表/尺寸有差异，不用于跨论文倍数。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10529048",
+        "first_disclosure_year": 2024,
+        "primary_evidence_id": "11543489",
+        "version_note": "CICC2024首报，JSSC2026增加对齐、近似、门控和depthwise分析；以原设计族计一个节点。"
+      },
+      "source_locators": [
+        "PDF p5–7 SectionIII-D/Fig11",
+        "PDF p6 Fig9",
+        "PDF p7 Fig11",
+        "PDF p8–9 Figs13–14"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          5,
+          7,
+          6
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11543489-p5.png",
+          "tmp\\pdfs\\recent_evolution\\11543489-p7.png",
+          "tmp\\pdfs\\recent_evolution\\11543489-p6.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          0,
+          2
+        ],
+        "power": [
+          1
+        ],
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-10983358",
+      "ieee_id": "10983358",
+      "year": 2025,
+      "title": "Pro-Cache-CIM: A 28nm 69.4TOPS/W Product-Cache-based Digital-Compute-in-Memory Macro Leveraging Data Locality Pattern in Vision AI Tasks",
+      "branch": "复用数据流",
+      "publication": {
+        "venue": "2025 IEEE Custom Integrated Circuits Conference (CICC)",
+        "type": "conference",
+        "public_year": 2025,
+        "formal_issue_year": 2025,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+      "primaryfileSHA": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+      "file_sha256": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+      "IEEEID": "10983358",
+      "fileSHA": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+      "ieee_url": "https://ieeexplore.ieee.org/document/10983358/",
+      "mechanisms": [
+        "缓存固定权重×近期激活的乘积；每4输入共享single-cycle Booth16乘法器，18行乘积cache包含16行直接映射和2行冲突缓冲。",
+        "PRE3提前两周期preload/pre-lookup/pre-update，利用已知数据流安排未来miss，避免共享乘法器引发全局stall。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "相同product-cache无PRE3",
+          "metric": "吞吐（延迟倒数）",
+          "before": 1,
+          "after": 1.9,
+          "unit": "normalized",
+          "ratio": 1.9,
+          "percentage": 89.99999999999999,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ResNet50/ImageNet，Fig4推理延迟和miss模拟；不是两颗芯片实测",
+          "evidence_kind": "工作负载模拟消融",
+          "source_locator": "PDF p2 Fig4",
+          "scope": "cache调度，固定workload",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "16输出实物",
+          "metric": "面积",
+          "before": 0.169,
+          "after": 0.571,
+          "unit": "mm2",
+          "ratio": 3.3786982248520703,
+          "percentage": 237.86982248520704,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "64输出after明确Estimated；不是同资源或已流片扩展",
+          "evidence_kind": "实物面积→扩展估计",
+          "source_locator": "PDF p3 Summary/Fig5",
+          "scope": "宏扩展模型",
+          "comparison_type": "谱系"
+        },
+        {
+          "baseline": "16输出实物",
+          "metric": "平均能效",
+          "before": 39.9,
+          "after": 59.5,
+          "unit": "TOPS/W",
+          "ratio": 1.4912280701754386,
+          "percentage": 49.122807017543856,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ResNet50/ImageNet，VDDMAIN=.8V/VDDAT=.53V；64输出为Estimated",
+          "evidence_kind": "实测→扩展估计",
+          "source_locator": "PDF p3 Summary/Fig5",
+          "scope": "宏；controller摊销",
+          "comparison_type": "谱系"
+        }
+      ],
+      "comparison": {
+        "baseline": "相同product-cache无PRE3",
+        "metric": "吞吐（延迟倒数）",
+        "before": 1,
+        "after": 1.9,
+        "unit": "normalized",
+        "ratio": 1.9,
+        "percentage": 89.99999999999999,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "ResNet50/ImageNet，Fig4推理延迟和miss模拟；不是两颗芯片实测",
+        "evidence_kind": "工作负载模拟消融",
+        "source_locator": "PDF p2 Fig4",
+        "scope": "cache调度，固定workload",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "实物平均能效",
+          "value": 39.9,
+          "unit": "TOPS/W",
+          "conditions": "16输出，ResNet50/ImageNet；VDDMAIN=.8V/VDDAT=.53V",
+          "source_locator": "PDF p3 Summary",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "实物layer50峰值",
+          "value": 69.4,
+          "unit": "TOPS/W",
+          "conditions": "同供电，特定最优层",
+          "source_locator": "PDF p2 Fig6",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "69.4最优层与39.9全模型平均不能交换；131.7是64输出估计，不是新硅测。",
+        "144Kib乘积cache+22Kib W-LUT不等于166Kib原始权重容量。",
+        "权重更新需失效/重算；冷miss、冲突、预热和弱局部性可能抵消收益。",
+        "全宏单项功率/energy/latency独立绝对对照NR，不能从headline补推。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10983358",
+        "first_disclosure_year": 2025,
+        "primary_evidence_id": "10983358",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p2 Fig4",
+        "PDF p2 Fig6",
+        "PDF p3 Summary",
+        "PDF p3 Summary/Fig5"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          2
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\10983358-p2.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          1
+        ],
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          2
+        ],
+        "latency": [
+          0
+        ],
+        "throughput": [
+          0
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-11016687",
+      "ieee_id": "11016687",
+      "year": 2025,
+      "title": "A 22-nm 109.3-to-249.5-TFLOPS/W Outlier-Aware Floating-Point SRAM Compute-in-Memory Macro for Large Language Models",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "IEEE Journal of Solid-State Circuits",
+        "type": "journal",
+        "public_year": 2025,
+        "formal_issue_year": 2026,
+        "online_date": "2025-05-28",
+        "issue": "JSSC61(2), February2026",
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+      "primaryfileSHA": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+      "file_sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+      "IEEEID": "11016687",
+      "fileSHA": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11016687/",
+      "mechanisms": [
+        "ONAQ以INT4普通值和BF16异常值混存：一个BF16占4个INT4槽并伴3个victim值置零及6b/32值索引，硬件FIC-LUT复用INT/FP路径。",
+        "XOR-SEP共享指数逻辑；DOWE调整权重表示并补偿点积，动态范围预充门控减少读出/后级翻转。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "无LUT基线",
+          "metric": "局部MAC能量",
+          "before": 4.76,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.21008403361344538,
+          "percentage": -78.99159663865547,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.8V130MHz，同Fig7局部MAC功能",
+          "evidence_kind": "局部电路消融评估",
+          "source_locator": "PDF p6 Fig7/SectionIII-A",
+          "scope": "MAC单元",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "原baseline",
+          "metric": "macro面积",
+          "before": 1,
+          "after": 0.93,
+          "unit": "normalized",
+          "ratio": 0.93,
+          "percentage": -6.999999999999995,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "FIC-LUT集成相对baseline",
+          "evidence_kind": "作者宏电路评估",
+          "source_locator": "PDF p6 SectionIII-A",
+          "scope": "宏面积",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "mixed-precision Radix4 Booth CIM",
+          "metric": "能效",
+          "before": 1,
+          "after": 2.25,
+          "unit": "normalized",
+          "ratio": 2.25,
+          "percentage": 125.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "OPT benchmark；仅加入FIC-LUT；累积基线保持相同",
+          "evidence_kind": "作者技术分解评估，未独立流片所有消融",
+          "source_locator": "PDF p11 Fig20",
+          "scope": "OA-CIM benchmark",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同一mixed-precision Radix4基线",
+          "metric": "能效",
+          "before": 1,
+          "after": 3.08,
+          "unit": "normalized",
+          "ratio": 3.08,
+          "percentage": 208.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "累积FIC-LUT+XOR-SEP；不是相对2.25再×3.08",
+          "evidence_kind": "作者技术分解评估",
+          "source_locator": "PDF p11 Fig20",
+          "scope": "OA-CIM benchmark",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同一mixed-precision Radix4基线",
+          "metric": "能效",
+          "before": 1,
+          "after": 3.85,
+          "unit": "normalized",
+          "ratio": 3.85,
+          "percentage": 285.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "累积FIC-LUT+XOR-SEP+DOWE&gate",
+          "evidence_kind": "作者技术分解评估",
+          "source_locator": "PDF p11 Fig20",
+          "scope": "OA-CIM benchmark",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "无LUT基线",
+        "metric": "局部MAC能量",
+        "before": 4.76,
+        "after": 1,
+        "unit": "normalized",
+        "ratio": 0.21008403361344538,
+        "percentage": -78.99159663865547,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "0.8V130MHz，同Fig7局部MAC功能",
+        "evidence_kind": "局部电路消融评估",
+        "source_locator": "PDF p6 Fig7/SectionIII-A",
+        "scope": "MAC单元",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "混合Outlier峰值能效",
+          "value": 249.5,
+          "unit": "TFLOPS/W",
+          "conditions": "0.6V55MHz90%A零；1OP为BF16或INT4一次乘法/加法",
+          "source_locator": "PDF p10–11 Figs17–18/TableII",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "Outlier混合OP不是每项BF16；victim pruning改变权重，不能与全BF16无损MAC等价。",
+        "512原BF16bit/(128INT4bit+6metadata)=3.82×为表示压缩；相对纯INT4存储反而+4.6875%。",
+        "累计2.25/3.08/3.85倍不得再相乘；最终能量/OP相对baseline为1/3.85。",
+        "完整模型DDR、预量化、转码及索引代价不能由宏峰值推断。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11016687",
+        "first_disclosure_year": 2025,
+        "primary_evidence_id": "11016687",
+        "version_note": "2025-05-28已online；正式2026卷期不能把首次技术公开推迟到2026。"
+      },
+      "source_locators": [
+        "PDF p10–11 Figs17–18/TableII",
+        "PDF p11 Fig20",
+        "PDF p6 Fig7/SectionIII-A",
+        "PDF p6 SectionIII-A"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          6,
+          11
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11016687-p6.png",
+          "tmp\\pdfs\\recent_evolution\\11016687-p11.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          1
+        ],
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11113258",
+      "ieee_id": "11113258",
+      "year": 2025,
+      "title": "A 28-nm 88.3-TFLOPS/W POSIT-Approximate-Calculation-Based Digital Computing-in-Memory Macro Incorporating Final-Cycle Fusion and Joint Skipping",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "IEEE Journal of Solid-State Circuits",
+        "type": "journal",
+        "public_year": 2025,
+        "formal_issue_year": 2026,
+        "online_date": "2025-08-05",
+        "issue": "JSSC61(4), April2026",
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+      "primaryfileSHA": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+      "file_sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+      "IEEEID": "11113258",
+      "fileSHA": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11113258/",
+      "mechanisms": [
+        "Radix8+final-cycle fusion减少POSIT尾数计算末周期；MACC把同宏多行归一到共同周期数，round-down可少算部分尾数。",
+        "AMAS利用真实尾数位分布决定Ci，并与MACC的Ca联合控制最终周期；不是只检测全零元素。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "MACC round-up",
+          "metric": "吞吐/速度",
+          "before": 1,
+          "after": 1.89,
+          "unit": "normalized",
+          "ratio": 1.89,
+          "percentage": 88.99999999999999,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ResNet18ImageNet，POSIT(16,2)；MAPE0.13%→3.24%",
+          "evidence_kind": "任务数值/周期评估",
+          "source_locator": "PDF p8 Fig14a",
+          "scope": "近似MACC策略",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "MACC round-up",
+          "metric": "吞吐/速度",
+          "before": 1,
+          "after": 1.57,
+          "unit": "normalized",
+          "ratio": 1.57,
+          "percentage": 57.00000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ViT-BImageNet，POSIT(16,2)；MAPE0.07%→3.14%",
+          "evidence_kind": "任务数值/周期评估",
+          "source_locator": "PDF p8 Fig14b",
+          "scope": "近似MACC策略",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "已有近似计算加速、无AMAS",
+          "metric": "吞吐/速度",
+          "before": 1,
+          "after": 1.41,
+          "unit": "normalized",
+          "ratio": 1.41,
+          "percentage": 40.99999999999999,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ResNet18，同数值控制后再加尾数sparse-skip",
+          "evidence_kind": "任务周期评估",
+          "source_locator": "PDF p9 Fig16",
+          "scope": "AMAS增量",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上，无AMAS",
+          "metric": "吞吐/速度",
+          "before": 1,
+          "after": 1.34,
+          "unit": "normalized",
+          "ratio": 1.34,
+          "percentage": 34.00000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ViT-B，同数值控制后",
+          "evidence_kind": "任务周期评估",
+          "source_locator": "PDF p9 Fig16",
+          "scope": "AMAS增量",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无MACC/AMAS",
+          "metric": "面积",
+          "before": 1,
+          "after": 1.0278,
+          "unit": "normalized",
+          "ratio": 1.0278,
+          "percentage": 2.7800000000000047,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "macro范围；额外逻辑",
+          "evidence_kind": "电路开销评估",
+          "source_locator": "PDF p9 Fig16",
+          "scope": "宏",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无MACC/AMAS",
+          "metric": "功率",
+          "before": 1,
+          "after": 1.0362,
+          "unit": "normalized",
+          "ratio": 1.0362,
+          "percentage": 3.620000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig16/正文p9为3.62%；p8为3.79%有冲突",
+          "evidence_kind": "电路开销评估",
+          "source_locator": "PDF p9 Fig16",
+          "scope": "宏",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "MACC round-up",
+        "metric": "吞吐/速度",
+        "before": 1,
+        "after": 1.89,
+        "unit": "normalized",
+        "ratio": 1.89,
+        "percentage": 88.99999999999999,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "ResNet18ImageNet，POSIT(16,2)；MAPE0.13%→3.24%",
+        "evidence_kind": "任务数值/周期评估",
+        "source_locator": "PDF p8 Fig14a",
+        "scope": "近似MACC策略",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "POSIT8宏峰值能效",
+          "value": 88.3,
+          "unit": "TFLOPS/W",
+          "conditions": "0.55V70MHz；dense元素，仍利用尾数位稀疏；POSIT(8,2)",
+          "source_locator": "PDF p10–12 Figs17/20",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "3.24%是图中最终MAPE，不写成增加3.24个百分点或任务准确率下降3.24%。",
+        "min策略可更快但MAPE6.85%/6.02%；不是无精度代价性能进步。",
+        "额外power3.62/3.79%原文矛盾保留，不静默合并。",
+        "与精确PD-CIM es和输入稀疏/质量约束不同，88.3/83.23不是同条件技术提升。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11113258",
+        "first_disclosure_year": 2025,
+        "primary_evidence_id": "11113258",
+        "version_note": "2025-08-05已online；formal2026。精确PD-CIM是研究分支参照，不自动当同芯片消融基线。"
+      },
+      "source_locators": [
+        "PDF p10–12 Figs17/20",
+        "PDF p8 Fig14a",
+        "PDF p8 Fig14b",
+        "PDF p9 Fig16"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          8,
+          9
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11113258-p8.png",
+          "tmp\\pdfs\\recent_evolution\\11113258-p9.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          4
+        ],
+        "power": [
+          5
+        ],
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-11316899",
+      "ieee_id": "11316899",
+      "year": 2025,
+      "title": "A 3 nm FinFET 125 TOPS/W-29 TFLOPS/W, 90 TOPS/mm 2 -17 TFLOPS/mm 2 SRAM-Based INT8, and FP16 Digital-CIM Compiler With Support for Multi-Weight Update/Cycle",
+      "branch": "工艺/存储密度",
+      "publication": {
+        "venue": "JSSC",
+        "type": "journal",
+        "public_year": 2025,
+        "formal_issue_year": 2026,
+        "online_date": "2025-12-29",
+        "issue": "JSSC61(4), April2026",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+      "primaryfileSHA": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+      "file_sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+      "IEEEID": "11316899",
+      "fileSHA": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11316899/",
+      "mechanisms": [
+        "3nm LV12T leaf-cell compiler按输入/输出/驻留行数拼接；INT8与FP16宏并列，不是同资源免费切换。",
+        "2weight-row/cycle提高写吞吐；SUM-inverted FA仅反相SUM、保留正carry以减少carry扇出和glitch。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "传统1weight-row/cycle",
+          "metric": "权重装载周期",
+          "before": 64,
+          "after": 32,
+          "unit": "cycle",
+          "ratio": 0.5,
+          "percentage": -50.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "64输入一套权重；2行/周期；由Fig11/正文可直接计数",
+          "evidence_kind": "结构推导，非芯片额外实验",
+          "source_locator": "PDF p5 Fig11",
+          "scope": "单套权重装载",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "polarity-inverted FA",
+          "metric": "局部功率",
+          "before": 94,
+          "after": 86,
+          "unit": "percent_of_positive_adder",
+          "ratio": 0.9148936170212766,
+          "percentage": -8.510638297872342,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig13同一比较，positive baseline=100",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p6 Fig13",
+          "scope": "FA/adder比较",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "polarity-inverted FA",
+          "metric": "局部性能",
+          "before": 87.7,
+          "after": 93.6,
+          "unit": "percent_of_positive_adder",
+          "ratio": 1.0672748004561003,
+          "percentage": 6.727480045610035,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig13；performance比值不是延迟百分比",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p6 Fig13",
+          "scope": "FA/adder比较",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "1row/cycle配置",
+          "metric": "面积",
+          "before": 1,
+          "after": 1.05,
+          "unit": "normalized",
+          "ratio": 1.05,
+          "percentage": 5.000000000000004,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "8row/cycle方案，主要额外DFF；不能套用到2row/cycle",
+          "evidence_kind": "宏配置估计",
+          "source_locator": "PDF p6 SectionIII-C",
+          "scope": "宏面积",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "传统1weight-row/cycle",
+        "metric": "权重装载周期",
+        "before": 64,
+        "after": 32,
+        "unit": "cycle",
+        "ratio": 0.5,
+        "percentage": -50.0,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "64输入一套权重；2行/周期；由Fig11/正文可直接计数",
+        "evidence_kind": "结构推导，非芯片额外实验",
+        "source_locator": "PDF p5 Fig11",
+        "scope": "单套权重装载",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "INT8能效",
+          "value": 124.6,
+          "unit": "TOPS/W",
+          "conditions": "0.5V10%inputtoggle,W1=50%,无RSW；专用INT8宏",
+          "source_locator": "PDF p6 Fig15",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "FP16能效",
+          "value": 28.6,
+          "unit": "TFLOPS/W",
+          "conditions": "0.5V10%inputtoggle,W1=50%,无RSW；FP16宏",
+          "source_locator": "PDF p6 Fig15",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "INT8/FP16面积",
+          "value": [
+            0.01749,
+            0.04274
+          ],
+          "unit": "mm2",
+          "conditions": "最大64in8out18row配置；容量72/153Kib",
+          "source_locator": "PDF p6 Fig15",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "图12Llama2-7B token/s是写带宽模型，非LLM端到端硅测；8row的98.56GB/s超过举例LPDDR5的51.2GB/s。",
+        "Fig13相对polarity-inverted功率减少8.51%，性能增加6.73%；相对positive baseline则功率−14%、性能−6.4%。",
+        "不能用同是3nm的INT12/INT8峰值相除声称compiler自身提升；格式/单元/活动/容量均变。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11074897",
+        "first_disclosure_year": 2025,
+        "primary_evidence_id": "11316899",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p5 Fig11",
+        "PDF p6 Fig13",
+        "PDF p6 Fig15",
+        "PDF p6 SectionIII-C"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          5,
+          6
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11316899-p5.png",
+          "tmp\\pdfs\\recent_evolution\\11316899-p6.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          3
+        ],
+        "power": [
+          1
+        ],
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": [
+          0
+        ],
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11456066",
+      "ieee_id": "11456066",
+      "year": 2025,
+      "title": "OS-CIM: A 28-nm Output-Stationary SRAM Compute-in-Memory Macro Featuring Dynamic Look-Ahead Zero Weight Skipping and Runtime Partial Sum Quantization",
+      "branch": "复用数据流",
+      "publication": {
+        "venue": "IEEE Journal of Solid-State Circuits",
+        "type": "journal",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": "2026-03-25",
+        "issue": "JSSC61(8), August2026",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+      "primaryfileSHA": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "file_sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "IEEEID": "11456066",
+      "fileSHA": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11456066/",
+      "mechanisms": [
+        "8T output-stationary单元本地保持PSUM，DLS每组以bitmask和前瞻指针选择非零权重，并动态移出所有组均已消费的输入列。",
+        "RPQ检测PSUM溢出后共同调整指数/尾数窗口，选择8/12/16b累加；以精度与存储/时序交换。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "WS-DCIM示例matmul",
+          "metric": "延迟",
+          "before": 16,
+          "after": 8,
+          "unit": "cycle",
+          "ratio": 0.5,
+          "percentage": -50.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "50%权重稀疏、dense A；Fig6/8教学映射示例，不是完整网络硅测2×",
+          "evidence_kind": "作者逐周期机制示例",
+          "source_locator": "PDF p6 Fig8b",
+          "scope": "示例matmul",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无dynamic-shift的OS-DLS",
+          "metric": "吞吐/利用率",
+          "before": 2.5,
+          "after": 5.0,
+          "unit": "normalized_to_WS",
+          "ratio": 2.0,
+          "percentage": 100.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ViT-Base90%unstructured稀疏；Fig8c同参数分析",
+          "evidence_kind": "映射/工作负载评估",
+          "source_locator": "PDF p6 Fig8c",
+          "scope": "宏调度，假定供数连续",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "24b PSUM",
+          "metric": "吞吐",
+          "before": 1,
+          "after": 1.5,
+          "unit": "normalized",
+          "ratio": 1.5,
+          "percentage": 50.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ResNet34，16b RPQ；accuracy73.29→72.83%；model evaluation",
+          "evidence_kind": "cycle-accurate/模型评估",
+          "source_locator": "PDF p8 Fig11",
+          "scope": "RPQ模型与宏映射",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "24b PSUM",
+          "metric": "吞吐",
+          "before": 1,
+          "after": 1.59,
+          "unit": "normalized",
+          "ratio": 1.59,
+          "percentage": 59.00000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "ViT-Small，12bQKV+16b其他层；79.98→78.77%accuracy",
+          "evidence_kind": "cycle-accurate/模型评估",
+          "source_locator": "PDF p8 Fig11",
+          "scope": "混合PSUM精度",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "WS-DCIM示例matmul",
+        "metric": "延迟",
+        "before": 16,
+        "after": 8,
+        "unit": "cycle",
+        "ratio": 0.5,
+        "percentage": -50.0,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "50%权重稀疏、dense A；Fig6/8教学映射示例，不是完整网络硅测2×",
+        "evidence_kind": "作者逐周期机制示例",
+        "source_locator": "PDF p6 Fig8b",
+        "scope": "示例matmul",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "DLS+RPQ面积占比",
+          "value": 16.5,
+          "unit": "percent",
+          "conditions": "整宏面积分母",
+          "source_locator": "PDF p10 Fig14",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "DLS+RPQ功率占比",
+          "value": 15.1,
+          "unit": "percent",
+          "conditions": "整宏功率分母，excludes A&W buffer",
+          "source_locator": "PDF p10 Fig14",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "峰值能效",
+          "value": 137.2,
+          "unit": "TOPS/W",
+          "conditions": "0.45V2:16稀疏权重/INT8/denseA，ViT-Base；排除A&W buffer",
+          "source_locator": "PDF p10 Fig14",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "8-kb为阵列容量，不写8KB；输入/权重buffer各8kb，PSUM16kb；不同系统模型另有32KB/128KB，分母不可互换。",
+        "Fig15固定峰值算力、连续IO假设下1.3–3.6×latency改善是mapping评估。",
+        "把所有ViT层压12b会导致明显精度跌落；RPQ不是无损整数累加。",
+        "输出驻留削减PSUM移动，但组间失衡、供数和PSUM溢出仍限制收益。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "10982878",
+        "first_disclosure_year": 2025,
+        "primary_evidence_id": "11456066",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p10 Fig14",
+        "PDF p6 Fig8b",
+        "PDF p6 Fig8c",
+        "PDF p8 Fig11"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          6,
+          10,
+          8
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11456066-p6.png",
+          "tmp\\pdfs\\recent_evolution\\11456066-p10.png",
+          "tmp\\pdfs\\recent_evolution\\11456066-p8.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": [
+          0
+        ],
+        "throughput": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-11409034",
+      "ieee_id": "11409034",
+      "year": 2026,
+      "title": "30.1 A 28nm 127.54TFLOPS/W MXFP6 and 117.42TFLOPS/W MXFP8 Compute-in-Memory Macro with Adaptive-Preserved-Bit-Width and Serial-Dual-Bit-Sliding Schemes",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+      "primaryfileSHA": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+      "file_sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+      "IEEEID": "11409034",
+      "fileSHA": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11409034/",
+      "mechanisms": [
+        "MXFP6/8共享scale，serial-dual-bit-sliding融合乘积对齐并以C2MOS动态移位存储降低面积与翻转。",
+        "分层PBW分配先按层、再按组调整保留位宽；少保留位缩短实际计算周期，但质量依工作负载。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "bit-sliding+standard register",
+          "metric": "MAC面积",
+          "before": 1.37,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.7299270072992701,
+          "percentage": -27.00729927007299,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "所有方案64MAC，fixedPBW15b；C2MOS只改同类sliding实现",
+          "evidence_kind": "电路模拟",
+          "source_locator": "PDF p3 Fig30.1.5左上",
+          "scope": "FP-MAC局部",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上standard-register",
+          "metric": "MAC能量",
+          "before": 1.33,
+          "after": 1,
+          "unit": "normalized",
+          "ratio": 0.7518796992481203,
+          "percentage": -24.812030075187973,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同64MAC/PBW15b",
+          "evidence_kind": "电路模拟",
+          "source_locator": "PDF p3 Fig30.1.5左上",
+          "scope": "FP-MAC局部",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "global fixed PBW19b",
+          "metric": "平均保留位宽",
+          "before": 19,
+          "after": 13.43,
+          "unit": "bit",
+          "ratio": 0.7068421052631578,
+          "percentage": -29.315789473684216,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "LLaMA3.1 8B@Wikitext2；两级PBW分配，PPL8.8670→8.8720",
+          "evidence_kind": "算法/数值模拟",
+          "source_locator": "PDF p3 Fig30.1.4",
+          "scope": "保留位宽，不是直接PPA",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "global fixed PBW19b",
+          "metric": "吞吐",
+          "before": 1,
+          "after": 1.43,
+          "unit": "normalized",
+          "ratio": 1.43,
+          "percentage": 42.99999999999999,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig30.1.5，two-stage allocation；不能套用PBW3b峰值",
+          "evidence_kind": "算法/架构模拟",
+          "source_locator": "PDF p3 Fig30.1.5右上",
+          "scope": "特定LLM PBW策略",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "bit-sliding+standard register",
+        "metric": "MAC面积",
+        "before": 1.37,
+        "after": 1,
+        "unit": "normalized",
+        "ratio": 0.7299270072992701,
+        "percentage": -27.00729927007299,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "所有方案64MAC，fixedPBW15b；C2MOS只改同类sliding实现",
+        "evidence_kind": "电路模拟",
+        "source_locator": "PDF p3 Fig30.1.5左上",
+        "scope": "FP-MAC局部",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "MXFP8峰值能效",
+          "value": 117.42,
+          "unit": "TFLOPS/W",
+          "conditions": "0.55V，PBW3b、inputtoggle20%、W零50%",
+          "source_locator": "PDF p3 Figs30.1.6–7",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "MXFP6峰值能效",
+          "value": 127.54,
+          "unit": "TFLOPS/W",
+          "conditions": "同上PBW3b；不是LLM全层PBW13.43b点",
+          "source_locator": "PDF p3 Figs30.1.6–7",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "C2MOS动态节点保持/相位约束仍需满足。",
+        "PBW19→13.43减少29.32%保留位，不等于能量也下降29.32%。",
+        "PPL8.8670是同MXFP基线；FP软件8.7254是另一数值基线，不能择优交换。",
+        "峰值PBW3b不能用LLaMA两级策略的任务质量替它背书。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11409034",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11409034",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p3 Fig30.1.4",
+        "PDF p3 Fig30.1.5右上",
+        "PDF p3 Fig30.1.5左上",
+        "PDF p3 Figs30.1.6–7"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11409034-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          0
+        ],
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          1
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": [
+          3
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-11409207",
+      "ieee_id": "11409207",
+      "year": 2026,
+      "title": "30.9 A 147TOPS/W, 250TOPS/mm 2 , Fully Synthesizable, Digital Compute-in-Memory Accelerator Supporting INT8×INT8 with Zero-Point Quantization in Intel 18A Technology",
+      "branch": "工艺/存储密度",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+      "primaryfileSHA": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+      "file_sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+      "IEEEID": "11409207",
+      "fileSHA": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11409207/",
+      "mechanisms": [
+        "Intel18A interruptible12T多bit标准单元latch存权重Booth selects；8b权重写入时预编码为12b，减少每次激活端编码。",
+        "zero-point点积展开为8×8主乘法与三个补偿项，权重相关和/常量可在写入时预计算。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "activation-encoded实现",
+          "metric": "compute功率",
+          "before": 1,
+          "after": 0.72,
+          "unit": "normalized",
+          "ratio": 0.72,
+          "percentage": -28.000000000000004,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "weight-encoded方案对照；原文未给独立硅测ablation标签",
+          "evidence_kind": "作者设计对照",
+          "source_locator": "PDF p1技术正文/图30.9.2",
+          "scope": "compute电路",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "activation-encoded实现",
+          "metric": "面积",
+          "before": 1,
+          "after": 1.07,
+          "unit": "normalized",
+          "ratio": 1.07,
+          "percentage": 7.000000000000006,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "weight-encoded增加预编码存储",
+          "evidence_kind": "作者设计对照",
+          "source_locator": "PDF p1技术正文/图30.9.2",
+          "scope": "实现面积",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "single-bit latch",
+          "metric": "weight-storage面积",
+          "before": 1,
+          "after": 0.8,
+          "unit": "normalized",
+          "ratio": 0.8,
+          "percentage": -19.999999999999996,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "使用high/medium-density多bit latch",
+          "evidence_kind": "作者物理实现对照",
+          "source_locator": "PDF p3 Fig30.9.4",
+          "scope": "仅权重存储面积",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "zero-point局部增益正文开头power20%/area17%与后文power17%/area21%不一致，未选择其中一组作为唯一因果值",
+          "metric": "PPA直接增益",
+          "before": null,
+          "after": null,
+          "unit": null,
+          "ratio": null,
+          "percentage": null,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "zero-point局部增益正文开头power20%/area17%与后文power17%/area21%不一致，未选择其中一组作为唯一因果值",
+          "evidence_kind": "NR",
+          "source_locator": "PDF p1/3 Fig30.9.3",
+          "scope": "未分离或未报告同条件对照",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "activation-encoded实现",
+        "metric": "compute功率",
+        "before": 1,
+        "after": 0.72,
+        "unit": "normalized",
+        "ratio": 0.72,
+        "percentage": -28.000000000000004,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "weight-encoded方案对照；原文未给独立硅测ablation标签",
+        "evidence_kind": "作者设计对照",
+        "source_locator": "PDF p1技术正文/图30.9.2",
+        "scope": "compute电路",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "INT8能效",
+          "value": 147,
+          "unit": "TOPS/W",
+          "conditions": "0.4V25C，A toggle25%/W1=50%；充分复用下",
+          "source_locator": "PDF p3 Fig30.9.5",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "INT8峰值能效",
+          "value": 254,
+          "unit": "TOPS/W",
+          "conditions": "0.4V25C，A toggle10%/W1=50%；与147不同活动条件",
+          "source_locator": "PDF p3 Fig30.9.5",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "density",
+          "value": 250,
+          "unit": "TOPS/mm2",
+          "conditions": "1.1V2.62GHz；面积.0856mm2；不同于0.4VEE点",
+          "source_locator": "PDF p3 Figs30.9.5–7",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "latch不是foundry6T；全部保留在SRAM-DCIM演进背景但需标存储实现变化。",
+        "32cycles装一套32列权重，双缓冲只在复用计算覆盖装载时隐藏写入。",
+        "四级pipeline吞吐不等于单任务1cycle latency；zero-point补偿仍需算入。",
+        "headline对3nm改进含工艺、精度、阵列形状和数值契约变化，不能作为preencoding单项收益。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11409207",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11409207",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p1/3 Fig30.9.3",
+        "PDF p1技术正文/图30.9.2",
+        "PDF p3 Fig30.9.4",
+        "PDF p3 Fig30.9.5",
+        "PDF p3 Figs30.9.5–7"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          3,
+          2
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11409207-p3.png",
+          "tmp\\pdfs\\recent_evolution\\11409207-p2.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          1,
+          2
+        ],
+        "power": [
+          0
+        ],
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11409250",
+      "ieee_id": "11409250",
+      "year": 2026,
+      "title": "A 16nm, 1Mb, 1-to-8b-Configurable 444.21TOPS/W Fully Digital SRAM Compute-in-Memory Macro for Hybrid SNN-CNN Edge Computing",
+      "branch": "复用数据流",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+      "primaryfileSHA": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+      "file_sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+      "IEEEID": "11409250",
+      "fileSHA": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11409250/",
+      "mechanisms": [
+        "SNN/CNN共享数字乘法/shiftadd归约；SNN1b spike直接归约，CNN多bit先shiftadd，DM-MPDB支持IF/LIF/IQIF。",
+        "PS-WR-ODM在时间步块内重用权重，折中权重重载次数与PSUM驻留；神经元递推仍保持时间依赖。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "所引D-SNN+CNN分离硬件架构",
+          "metric": "面积",
+          "before": 1,
+          "after": 0.67,
+          "unit": "normalized",
+          "ratio": 0.67,
+          "percentage": -32.99999999999999,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "SNN+CNNmode，50%bit-wiseinput sparsity，Fig5脚注1/2",
+          "evidence_kind": "架构模拟消融",
+          "source_locator": "PDF p3 Fig30.8.5",
+          "scope": "共享宏架构",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上分离硬件架构",
+          "metric": "能效",
+          "before": 1,
+          "after": 2.31,
+          "unit": "normalized",
+          "ratio": 2.31,
+          "percentage": 131.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同脚注；不是两模式峰值相除",
+          "evidence_kind": "架构模拟消融",
+          "source_locator": "PDF p3 Fig30.8.5",
+          "scope": "共享宏架构",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同硬件weight-reuse-first映射",
+          "metric": "复合FoM1",
+          "before": 1,
+          "after": 1.22,
+          "unit": "normalized",
+          "ratio": 1.22,
+          "percentage": 21.999999999999996,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "2048inputneurons，128timesteps；FoM1=EE/(area*latency)",
+          "evidence_kind": "映射模拟",
+          "source_locator": "PDF p3 Fig30.8.5",
+          "scope": "复合FoM，非单项PPA",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "所引D-SNN+CNN分离硬件架构",
+        "metric": "面积",
+        "before": 1,
+        "after": 0.67,
+        "unit": "normalized",
+        "ratio": 0.67,
+        "percentage": -32.99999999999999,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "SNN+CNNmode，50%bit-wiseinput sparsity，Fig5脚注1/2",
+        "evidence_kind": "架构模拟消融",
+        "source_locator": "PDF p3 Fig30.8.5",
+        "scope": "共享宏架构",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "SNN1b×8b能效",
+          "value": 444.21,
+          "unit": "TOPS/W",
+          "conditions": "表averageperformance行：0.6V90%A零；64in128out14boutput",
+          "source_locator": "PDF p3 Fig30.8.7",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "CNN8b×8b能效",
+          "value": 62.84,
+          "unit": "TOPS/W",
+          "conditions": "同averageperformance行，64in16out22boutput；算术/通道不同",
+          "source_locator": "PDF p3 Fig30.8.7",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "CNN8b×8b Tmac",
+          "value": 1.3,
+          "unit": "ns",
+          "conditions": "0.8V；0.6V为3.1ns",
+          "source_locator": "PDF p3 Fig30.8.6",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "444.21/62.84是不同模式/格式/输出并行数，不能称共享电路提升7.07×。",
+        "Fig5组合FoM2=5.48×含accuracy、EE、area、latency，不是吞吐或能效5.48×。",
+        "更多时间步复用同时增加PSUM/膜状态存储；任意调换spike顺序会改变IF/LIF/IQIF行为。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11409250",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11409250",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p3 Fig30.8.5",
+        "PDF p3 Fig30.8.6",
+        "PDF p3 Fig30.8.7"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11409250-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          0
+        ],
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          1
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11577204",
+      "ieee_id": "11577204",
+      "year": 2026,
+      "title": "A 2nm 234.4 TOPS/W and 511.9 TOPS/mm2 Digital Computing-in-Memory Compiler with Multiple MAC Units per Weight and Multiple Data Format Support",
+      "branch": "工艺/存储密度",
+      "publication": {
+        "venue": "VLSI",
+        "type": "conference",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+      "primaryfileSHA": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+      "file_sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+      "IEEEID": "11577204",
+      "fileSHA": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11577204/",
+      "mechanisms": [
+        "2nm compiler-A每权重一MAC，B共享权重读出但接两路独立输入/输出；INT4拆两半，INT16结合两MAC，格式决定有效并行度。",
+        "12T latch leaf按输入、输出、行数拼接；减少重复读出能量的收益随权重切换频率而变化。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "Compiler-A oneMAC/weight",
+          "metric": "能效（MAC-only）",
+          "before": 95.6,
+          "after": 88.8,
+          "unit": "TOPS/W",
+          "ratio": 0.9288702928870293,
+          "percentage": -7.1129707112970735,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.5V，INT8×INT8，64in8out18rows；Compiler-B",
+          "evidence_kind": "芯片实测内部实现对照",
+          "source_locator": "PDF p2 Fig5",
+          "scope": "宏MAC-only",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "Compiler-A oneMAC/weight",
+          "metric": "能效（RSW每cycle）",
+          "before": 46.3,
+          "after": 47.3,
+          "unit": "TOPS/W",
+          "ratio": 1.0215982721382288,
+          "percentage": 2.1598272138228847,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同上但每cycle换weightrow；Compiler-B",
+          "evidence_kind": "芯片实测内部实现对照",
+          "source_locator": "PDF p2 Fig5",
+          "scope": "宏含换行访问",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "Compiler-A oneMAC/weight",
+          "metric": "density",
+          "before": 36.6,
+          "after": 44.6,
+          "unit": "TOPS/mm2",
+          "ratio": 1.2185792349726776,
+          "percentage": 21.857923497267763,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "0.5V，64in8out18rows，INT8；B面积/存储/并行资源亦变",
+          "evidence_kind": "芯片实测内部实现对照",
+          "source_locator": "PDF p2 Fig5",
+          "scope": "macro资源折中",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "A MAC-only",
+          "metric": "energy/OP",
+          "before": 1,
+          "after": 1.0765765765765765,
+          "unit": "normalized",
+          "ratio": 1.0765765765765765,
+          "percentage": 7.657657657657646,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "由同点EE倒数复算",
+          "evidence_kind": "实测数据推导",
+          "source_locator": "PDF p2 Fig5",
+          "scope": "每OP能量",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "A RSW/cycle",
+          "metric": "energy/OP",
+          "before": 1,
+          "after": 0.9788583509513742,
+          "unit": "normalized",
+          "ratio": 0.9788583509513742,
+          "percentage": -2.114164904862581,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "由同点EE倒数复算",
+          "evidence_kind": "实测数据推导",
+          "source_locator": "PDF p2 Fig5",
+          "scope": "每OP能量",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "Compiler-A oneMAC/weight",
+        "metric": "能效（MAC-only）",
+        "before": 95.6,
+        "after": 88.8,
+        "unit": "TOPS/W",
+        "ratio": 0.9288702928870293,
+        "percentage": -7.1129707112970735,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "0.5V，INT8×INT8，64in8out18rows；Compiler-B",
+        "evidence_kind": "芯片实测内部实现对照",
+        "source_locator": "PDF p2 Fig5",
+        "scope": "宏MAC-only",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "Compiler-B INT4密度",
+          "value": 511.9,
+          "unit": "TOPS/mm2",
+          "conditions": "1.2V−40C；与0.5V234.4EE不同点",
+          "source_locator": "PDF p3 Figs8/10",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "Compiler-B INT4能效",
+          "value": 234.4,
+          "unit": "TOPS/W",
+          "conditions": "0.5V18weightsets，wide分布",
+          "source_locator": "PDF p3 Figs9–10",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "B不是所有指标都优于A；MAC-only EE下降7.11%，每cycle换权重时EE才提升2.16%。",
+        "同形状density+21.86%不等于工艺缩放纯收益，B增加计算硬件且容量面积亦改变。",
+        "wide/narrow distribution88.8/145.6属于输入活动扫描，不能当技术提升。",
+        "VMIN95%@−40C<.38V；低于.3V未测，不外推低压功能。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11577204",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11577204",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p2 Fig5",
+        "PDF p3 Figs8/10",
+        "PDF p3 Figs9–10"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          2,
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11577204-p2.png",
+          "tmp\\pdfs\\recent_evolution\\11577204-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": [
+          2
+        ]
+      }
+    },
+    {
+      "milestone_id": "recent-11577409",
+      "ieee_id": "11577409",
+      "year": 2026,
+      "title": "A 28nm 44.15TFLOPS/W and 1.57TFLOPS/mm2 Joint-Alignment Floating-Point CIM Macro with ISO26262 ASIL-D Safety Level for Autonomous Driving",
+      "branch": "可靠性",
+      "publication": {
+        "venue": "VLSI",
+        "type": "conference",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+      "primaryfileSHA": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+      "file_sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+      "IEEEID": "11577409",
+      "fileSHA": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11577409/",
+      "mechanisms": [
+        "指数-尾数leading-one联合对齐减少无效位扩展；首级6T XNOR fulladder复用乘积XOR子项，后级10T full-swing adder。",
+        "权重按residue code编码，最终CodeMAC检查并利用有限residual LUT纠正；统一覆盖存储和计算错误。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "28T first-level FA",
+          "metric": "首级FA面积开销",
+          "before": 1,
+          "after": 0.2865,
+          "unit": "normalized",
+          "ratio": 0.2865,
+          "percentage": -71.35000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig7 hybrid6T/10T实现，按首级FA开销分母",
+          "evidence_kind": "局部电路评估",
+          "source_locator": "PDF p3 Fig7",
+          "scope": "首级FA开销",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "分离SECDED ECC+TMR保护",
+          "metric": "保护逻辑面积",
+          "before": 1,
+          "after": 0.5156,
+          "unit": "normalized",
+          "ratio": 0.5156,
+          "percentage": -48.440000000000005,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同作者声称的ISO26262目标等级；BF16/ImageNet评估",
+          "evidence_kind": "作者保护电路评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "保护逻辑，非整macro",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上分离保护基线",
+          "metric": "保护逻辑功率",
+          "before": 1,
+          "after": 0.3991,
+          "unit": "normalized",
+          "ratio": 0.3991,
+          "percentage": -60.089999999999996,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig9原图与正文60.09%，非60.07%",
+          "evidence_kind": "作者保护电路评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "保护逻辑",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上分离保护基线",
+          "metric": "decoder延迟",
+          "before": 1,
+          "after": 0.7571,
+          "unit": "normalized",
+          "ratio": 0.7571,
+          "percentage": -24.29,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "UASD实现，快速常数乘/模运算",
+          "evidence_kind": "作者保护电路评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "SDC decoder",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无SDC保护",
+          "metric": "平均SDC率",
+          "before": 14.44,
+          "after": 0.5,
+          "unit": "percent",
+          "ratio": 0.03462603878116344,
+          "percentage": -96.53739612188366,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig9四任务geomean；BF16ImageNet；具体注错模型",
+          "evidence_kind": "错误注入/模型评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "残余SDC，非自然现场失效率",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无SDC保护",
+          "metric": "宏保护面积成本",
+          "before": 1,
+          "after": 1.0841,
+          "unit": "normalized",
+          "ratio": 1.0841,
+          "percentage": 8.410000000000007,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig9脚注：CIM logic forweight，不含SDC部分为基线",
+          "evidence_kind": "作者breakdown评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "macro logic",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无SDC保护",
+          "metric": "宏保护功率成本",
+          "before": 1,
+          "after": 1.0815,
+          "unit": "normalized",
+          "ratio": 1.0815,
+          "percentage": 8.149999999999991,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同上",
+          "evidence_kind": "作者breakdown评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "macro logic",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "28T first-level FA",
+        "metric": "首级FA面积开销",
+        "before": 1,
+        "after": 0.2865,
+        "unit": "normalized",
+        "ratio": 0.2865,
+        "percentage": -71.35000000000001,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "Fig7 hybrid6T/10T实现，按首级FA开销分母",
+        "evidence_kind": "局部电路评估",
+        "source_locator": "PDF p3 Fig7",
+        "scope": "首级FA开销",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "BF16macro能效",
+          "value": 44.15,
+          "unit": "TFLOPS/W",
+          "conditions": "0.62V150MHz；含protection；dense；1MAC=2OP",
+          "source_locator": "PDF p3 Fig10",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "BF16system能效",
+          "value": 32.15,
+          "unit": "TFLOPS/W",
+          "conditions": "同最高EE点，宏/系统分母不同",
+          "source_locator": "PDF p3 Fig10",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "保护逻辑省48.44%面积/60.09%功率不能当整宏省同样比例。",
+        "0.50%为平均SDC，任务最高.65%；不是零错误保证，更非产品ASIL-D认证。",
+        "residue可观测性受错误模型、code modulus、LUT范围、共同模式与checker完整性约束。",
+        "ISO标准标题表述保留为作者评估目标；不据此推断全产品认证或量产资格。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11577409",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11577409",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p3 Fig10",
+        "PDF p3 Fig7",
+        "PDF p3 Fig9"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11577409-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          0,
+          1,
+          5
+        ],
+        "power": [
+          2,
+          6
+        ],
+        "energy": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "latency": [
+          3
+        ],
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11577503",
+      "ieee_id": "11577503",
+      "year": 2026,
+      "title": "A 40nm 24.85-to-80.59 TFLOPS/W FP8 Computing-in-Memory Macro with Outlier-Aware Hierarchical-Alignment for Edge Transformers",
+      "branch": "浮点/近似/压缩",
+      "publication": {
+        "venue": "VLSI",
+        "type": "conference",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": null,
+        "issue": null,
+        "version_role": "本节点原始公开原文"
+      },
+      "source_pdf": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+      "primaryfileSHA": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "file_sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "IEEEID": "11577503",
+      "fileSHA": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11577503/",
+      "mechanisms": [
+        "HDEA以Emax和Emid=Emax−2分组对齐，保存普通值分辨率，以flag重建组间位权；不是任意两个独立指数结果直接相加。",
+        "SMSPA的sign-magnitude串行align与bit-serialMAC匹配，消除符号周期/气泡；SSAT以局部shift-concat和符号反转减少signedadder位宽。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "parallel align+serial MAC（2补码输入）",
+          "metric": "延迟",
+          "before": 5,
+          "after": 4,
+          "unit": "cycle",
+          "ratio": 0.8,
+          "percentage": -19.999999999999996,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同FP8串行路径；含符号cycle的基线",
+          "evidence_kind": "电路/时序设计比较",
+          "source_locator": "PDF p2 Figs5–6",
+          "scope": "SMSPA流水",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上parallel-align baseline",
+          "metric": "面积",
+          "before": 1,
+          "after": 0.589,
+          "unit": "normalized",
+          "ratio": 0.589,
+          "percentage": -41.1,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "SMSPA局部比较",
+          "evidence_kind": "作者电路评估",
+          "source_locator": "PDF p2 Fig6",
+          "scope": "align/MAC局部",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上parallel-align baseline",
+          "metric": "能量",
+          "before": 1,
+          "after": 0.659,
+          "unit": "normalized",
+          "ratio": 0.659,
+          "percentage": -34.099999999999994,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig6",
+          "evidence_kind": "作者电路评估",
+          "source_locator": "PDF p2 Fig6",
+          "scope": "align/MAC局部",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "barrelshifter+signedaddertree",
+          "metric": "面积",
+          "before": 1,
+          "after": 0.741,
+          "unit": "normalized",
+          "ratio": 0.741,
+          "percentage": -25.900000000000002,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "SSAT对照",
+          "evidence_kind": "作者电路评估",
+          "source_locator": "PDF p3 Fig8",
+          "scope": "归约树",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上signedaddertree",
+          "metric": "能量",
+          "before": 1,
+          "after": 0.818,
+          "unit": "normalized",
+          "ratio": 0.818,
+          "percentage": -18.200000000000006,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "SSAT对照",
+          "evidence_kind": "作者电路评估",
+          "source_locator": "PDF p3 Fig8",
+          "scope": "归约树",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无SMSPA/SSAT",
+          "metric": "能效",
+          "before": 1,
+          "after": 1.5,
+          "unit": "normalized",
+          "ratio": 1.5,
+          "percentage": 50.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig9累计breakdown；不是局部节能率相加",
+          "evidence_kind": "技术分解评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "组合实现",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "无SMSPA/SSAT",
+          "metric": "面积效率",
+          "before": 1,
+          "after": 1.71,
+          "unit": "normalized",
+          "ratio": 1.71,
+          "percentage": 71.0,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig9坐标为AE；正文顺序有反向表达，采用图坐标",
+          "evidence_kind": "技术分解评估",
+          "source_locator": "PDF p3 Fig9",
+          "scope": "组合实现",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "parallel align+serial MAC（2补码输入）",
+        "metric": "延迟",
+        "before": 5,
+        "after": 4,
+        "unit": "cycle",
+        "ratio": 0.8,
+        "percentage": -19.999999999999996,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "同FP8串行路径；含符号cycle的基线",
+        "evidence_kind": "电路/时序设计比较",
+        "source_locator": "PDF p2 Figs5–6",
+        "scope": "SMSPA流水",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "FP8能效",
+          "value": 24.85,
+          "unit": "TFLOPS/W",
+          "conditions": "50%A零、50%toggle",
+          "source_locator": "PDF p3 Fig10",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "FP8能效",
+          "value": 80.59,
+          "unit": "TFLOPS/W",
+          "conditions": "80%A零、10%toggle；不可视为同负载工艺收益",
+          "source_locator": "PDF p3 Fig10",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "Moonshine WER postalign4.55/prealign23.07/HDEA4.79；HDEA接近而非等同postalign。",
+        "SSAT局部面积/能量下降不能直接相乘得整宏累计收益；Fig9以总实现分解为准。",
+        "1.28mm2为测试die，macro图内尺寸0.38×1.18mm不能混作同一AE分母。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11577503",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11577503",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p2 Fig6",
+        "PDF p2 Figs5–6",
+        "PDF p3 Fig10",
+        "PDF p3 Fig8",
+        "PDF p3 Fig9"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          2,
+          3
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11577503-p2.png",
+          "tmp\\pdfs\\recent_evolution\\11577503-p3.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          1,
+          3,
+          6
+        ],
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          2,
+          4,
+          5
+        ],
+        "latency": [
+          0
+        ],
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    },
+    {
+      "milestone_id": "recent-11641834",
+      "ieee_id": "11641834",
+      "year": 2026,
+      "title": "A 28-nm Sign-Bit-Embedded Bit-Parallel SRAM Compute-in-Memory Macro With Stage-Wise-Enabled Transition-Counting-Lines and Accumulators for Edge-AI Devices",
+      "branch": "精确整数/时序",
+      "publication": {
+        "venue": "JSSC",
+        "type": "journal",
+        "public_year": 2026,
+        "formal_issue_year": 2026,
+        "online_date": "2026-08-05",
+        "issue": "JSSC61(11), November2026",
+        "version_role": "后续期刊原文"
+      },
+      "source_pdf": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+      "primaryfileSHA": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "file_sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "IEEEID": "11641834",
+      "fileSHA": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "ieee_url": "https://ieeexplore.ieee.org/document/11641834/",
+      "mechanisms": [
+        "按位权把64个部分积压到15条TCL，以数字边沿计数重建各列和；signbus嵌入符号扩展，无ADC。",
+        "两级使能在CNT稳定后才把翻转送到combineadder与in-blocktree，减少glitch；多级使能会延长CLK。"
+      ],
+      "comparison_type": "内部对照",
+      "comparisons": [
+        {
+          "baseline": "相同TCL无adder-enable",
+          "metric": "能效",
+          "before": 1,
+          "after": 1.42,
+          "unit": "normalized",
+          "ratio": 1.42,
+          "percentage": 41.99999999999999,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig18 postlayout，two-stageenable",
+          "evidence_kind": "后版图模拟",
+          "source_locator": "PDF p9 Fig18",
+          "scope": "TCL归约实现",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "相同TCL无adder-enable",
+          "metric": "面积效率",
+          "before": 1,
+          "after": 0.94,
+          "unit": "normalized",
+          "ratio": 0.94,
+          "percentage": -6.000000000000005,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "同Fig18；AE下降，不直接写area+6%精确等式",
+          "evidence_kind": "后版图模拟",
+          "source_locator": "PDF p9 Fig18",
+          "scope": "TCL归约实现",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "unsigned TCL无bus无enable",
+          "metric": "组合能效",
+          "before": 1,
+          "after": 1.35,
+          "unit": "normalized",
+          "ratio": 1.35,
+          "percentage": 35.00000000000001,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "加入signedbus与two-stageenable，功能增为signed",
+          "evidence_kind": "后版图模拟",
+          "source_locator": "PDF p9 Fig19",
+          "scope": "signed扩展+门控",
+          "comparison_type": "内部对照"
+        },
+        {
+          "baseline": "同上unsigned基线",
+          "metric": "组合面积",
+          "before": 1,
+          "after": 1.09,
+          "unit": "normalized",
+          "ratio": 1.09,
+          "percentage": 9.000000000000007,
+          "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+          "conditions": "Fig19/正文约9%成本，非精确(1.03*1.06)值",
+          "evidence_kind": "后版图模拟",
+          "source_locator": "PDF p9 Fig19",
+          "scope": "signed扩展+门控",
+          "comparison_type": "内部对照"
+        }
+      ],
+      "comparison": {
+        "baseline": "相同TCL无adder-enable",
+        "metric": "能效",
+        "before": 1,
+        "after": 1.42,
+        "unit": "normalized",
+        "ratio": 1.42,
+        "percentage": 41.99999999999999,
+        "ratio_definition": "after/before; percentage=(after/before-1)*100，正负只表示变化方向",
+        "conditions": "Fig18 postlayout，two-stageenable",
+        "evidence_kind": "后版图模拟",
+        "source_locator": "PDF p9 Fig18",
+        "scope": "TCL归约实现",
+        "comparison_type": "内部对照"
+      },
+      "absolute_metrics": [
+        {
+          "metric": "INT8峰值能效",
+          "value": 106.85,
+          "unit": "TOPS/W",
+          "conditions": "0.55V90%A零、10%toggle、50%W零",
+          "source_locator": "PDF p11 Figs23–26",
+          "evidence_kind": "芯片实测"
+        },
+        {
+          "metric": "BF16峰值能效",
+          "value": 77.68,
+          "unit": "TFLOPS/W",
+          "conditions": "同活动；预对齐BF16不保证全浮点精确",
+          "source_locator": "PDF p11 Figs23–26",
+          "evidence_kind": "芯片实测"
+        }
+      ],
+      "costs_and_limits": [
+        "EE×1.42对应每OP能量下降29.58%，不是能量下降42%。",
+        "整数lossless仍要求最坏MMU传播小于相位间隔；signed路径tgen+14tpass+辅助延迟。",
+        "10000样本MonteCarlo是模拟，不是10000芯片。",
+        "signedbus自身约5%EE损失，净EE1.35需区别于单独enable1.42。"
+      ],
+      "lineage": {
+        "first_disclosure_id": "11409281",
+        "first_disclosure_year": 2026,
+        "primary_evidence_id": "11641834",
+        "version_note": "同一节点的性能数字按该原文条件，不与其他节点拼点。"
+      },
+      "source_locators": [
+        "PDF p11 Figs23–26",
+        "PDF p9 Fig18",
+        "PDF p9 Fig19"
+      ],
+      "source_verification": {
+        "sha256_rechecked": true,
+        "original_figure_pages_actually_viewed": [
+          9
+        ],
+        "image_paths": [
+          "tmp\\pdfs\\recent_evolution\\11641834-p9.png"
+        ],
+        "render_dpi": 180,
+        "scope": "本轮再核关键技术/消融/测量原图；全文文字依据当前正式PDF及此前真实全文阅读记录；未重测芯片或复现RTL。"
+      },
+      "ppa_coverage": {
+        "area": [
+          1,
+          3
+        ],
+        "power": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "energy": [
+          0,
+          2
+        ],
+        "latency": "NR：该节点没有已核实、可单独归因的同条件数值",
+        "throughput": "NR：该节点没有已核实、可单独归因的同条件数值"
+      }
+    }
+  ],
+  "latest_2026_date_audit": [
+    {
+      "ieee_id": "11641834",
+      "source_pdf": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+      "file_sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+      "source_locator": "PDF p1 header/Received-Date of publication/current version paragraph",
+      "online_date": "2026-08-05",
+      "current_version_date": "2026-10-28",
+      "formal_issue": "JSSC61(11), November2026",
+      "evidence_kind": "本地正式IEEE PDF正文日期核验",
+      "scope": "日期/证据属性审核；MTDiff非本18宏节点，不借用系统headline补宏路线。"
+    },
+    {
+      "ieee_id": "11655557",
+      "source_pdf": "library/02_JSSC/2026/03_系统与应用加速/2026_11655557_ieee.pdf",
+      "file_sha256": "93894266d71d458fa0b30c5bc2e28be6ac561086815b2562834ebe8fbaeeabf9",
+      "source_locator": "PDF p1 header/Received-Date of publication/current version paragraph",
+      "online_date": "2026-08-14",
+      "current_version_date": "2026-10-28",
+      "formal_issue": "JSSC61(11), November2026",
+      "evidence_kind": "本地正式IEEE PDF正文日期核验",
+      "scope": "日期/证据属性审核；MTDiff非本18宏节点，不借用系统headline补宏路线。"
+    }
+  ],
+  "visual_review": {
+    "rendered_pages": 31,
+    "actually_viewed_pages": 31,
+    "manifest": "tmp/pdfs/recent_evolution/render_manifest.json",
+    "note": "31张关键原图页面均实际查看；不声称重新逐字校勘18篇每页，也不把此前全报告视觉记录当本轮原文图证据。"
+  }
+}

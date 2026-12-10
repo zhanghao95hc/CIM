@@ -1,0 +1,1365 @@
+{
+  "generated_at_utc": "2026-12-10T15:49:58.350671+00:00",
+  "status": "passed",
+  "issues": [],
+  "pending": [],
+  "checks": {
+    "source_components": [
+      {
+        "path": "reports/evolution/SRAM_DCIM_演进主线与判读方法.md",
+        "sha256": "0f982c36a7ebf0c584f0e100780c8e868aaee3f0530526edcfc9005ef324af63",
+        "sha256_scope": "utf8_lf"
+      },
+      {
+        "path": "reports/evolution/SRAM_DCIM_早期起点与范围.md",
+        "sha256": "367d51723b0363164afe9d662ce5bfce5e5138e9d80584afb831ba7167e6451a",
+        "sha256_scope": "utf8_lf"
+      },
+      {
+        "path": "reports/evolution/SRAM_DCIM_2020-2023_整数宏演进.md",
+        "sha256": "69cb4a8eed4e375fecaa73c1cecf53f23b6c15c297f711e1c6c86568b41bfb4b",
+        "sha256_scope": "utf8_lf"
+      },
+      {
+        "path": "reports/evolution/SRAM_DCIM_2023-2026_分支与PPA.md",
+        "sha256": "de914a239f61c7a5a311ed68ee491224747f271421b942ad2fb65b504950f45f",
+        "sha256_scope": "utf8_lf"
+      },
+      {
+        "path": "reports/evolution/SRAM_DCIM_新增文献核对与研究结论.md",
+        "sha256": "e97a08e931a28ff0e330376a379978e9f7f2b5a267f46a35e9a2ef321f63f7a2",
+        "sha256_scope": "utf8_lf"
+      }
+    ],
+    "source_pdfs": [
+      {
+        "path": "library/01_ISSCC/2020/07_非MAC与边界应用/2020_9062938_ieee.pdf",
+        "sha256": "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983",
+        "pages": 3,
+        "bytes": 1453354
+      },
+      {
+        "path": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+        "sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+        "pages": 3,
+        "bytes": 398093
+      },
+      {
+        "path": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+        "sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+        "pages": 3,
+        "bytes": 1395196
+      },
+      {
+        "path": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf",
+        "sha256": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+        "pages": 3,
+        "bytes": 1793589
+      },
+      {
+        "path": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+        "sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+        "pages": 3,
+        "bytes": 755384
+      },
+      {
+        "path": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+        "sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+        "pages": 3,
+        "bytes": 1156688
+      },
+      {
+        "path": "library/01_ISSCC/2024/06_先进工艺与可综合设计/2024_10454556_ieee.pdf",
+        "sha256": "29122fe6c9ff6293ae3d73211483973e84d8461d3aab929e67eb3c2cb8d668d2",
+        "pages": 3,
+        "bytes": 505538
+      },
+      {
+        "path": "library/01_ISSCC/2026/01A_精确整数计算/2026_11409250_ieee.pdf",
+        "sha256": "db93e8935d25d12abf7ebbcfd971c0ce8e88e6c9f9fbe05cbe5d2bdb69d23ec3",
+        "pages": 3,
+        "bytes": 2687815
+      },
+      {
+        "path": "library/01_ISSCC/2026/02_浮点与新数值格式/2026_11409034_ieee.pdf",
+        "sha256": "148a59a5fca7e3d7ebca28ac7ee87aa6e6a23ce2519ffcdec6536da7f08dca05",
+        "pages": 3,
+        "bytes": 3010262
+      },
+      {
+        "path": "library/01_ISSCC/2026/06_先进工艺与可综合设计/2026_11409207_ieee.pdf",
+        "sha256": "af5687cf1d6332b0e3eca30ded1b90de98f02c0950b38e3a6f4d71f01c868280",
+        "pages": 3,
+        "bytes": 2320390
+      },
+      {
+        "path": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+        "sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+        "pages": 13,
+        "bytes": 4013350
+      },
+      {
+        "path": "library/02_JSSC/2024/02_浮点与新数值格式/2024_10477933_ieee.pdf",
+        "sha256": "10e9dcd676c0d2dd8ccffdc007ff05e50ab8c9c7e6c886ddb522f9e7a65a0ff0",
+        "pages": 13,
+        "bytes": 3024066
+      },
+      {
+        "path": "library/02_JSSC/2025/02_浮点与新数值格式/2025_10873364_ieee.pdf",
+        "sha256": "1bd21c05a85c3f02f05d669643a23998940606735d5e2f1f2cdaee596cdce44f",
+        "pages": 14,
+        "bytes": 7252921
+      },
+      {
+        "path": "library/02_JSSC/2026/01A_精确整数计算/2026_11641834_ieee.pdf",
+        "sha256": "3c8ab4a3fa9d2ac93df4c7969fae30fa69f7cc76eade9d276412aab5ac52f077",
+        "pages": 14,
+        "bytes": 4340113
+      },
+      {
+        "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11016687_ieee.pdf",
+        "sha256": "ca9e584aa528d6c3d7eb740ff955cc3c69d20edbe6dc3110857f42affd5f2a84",
+        "pages": 14,
+        "bytes": 6499621
+      },
+      {
+        "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11113258_ieee.pdf",
+        "sha256": "d61c68d919a35f3313a22a66b403fe3d6ddd9de624d53d7bf675b6798d0c7af9",
+        "pages": 15,
+        "bytes": 5785581
+      },
+      {
+        "path": "library/02_JSSC/2026/02_浮点与新数值格式/2026_11543489_ieee.pdf",
+        "sha256": "49417d63be6ea2dedcb282e31fad3cb798e04f73e5f8858e5a08bbbf5665619d",
+        "pages": 13,
+        "bytes": 5915488
+      },
+      {
+        "path": "library/02_JSSC/2026/04_数据流与存储复用/2026_11456066_ieee.pdf",
+        "sha256": "d414508273d251d02813683383682a8e299e7433817ef46f0362c72daa7f9013",
+        "pages": 14,
+        "bytes": 4214315
+      },
+      {
+        "path": "library/02_JSSC/2026/05_可靠性与容错/2026_11007640_ieee.pdf",
+        "sha256": "06f953ffa68dc2f47160ec947a9cb3d0e3c9826418fca9e4471349239c862cb5",
+        "pages": 14,
+        "bytes": 4214527
+      },
+      {
+        "path": "library/02_JSSC/2026/06_先进工艺与可综合设计/2026_11316899_ieee.pdf",
+        "sha256": "0ee1e0fcf5ef14a4197c1fef0a33b1148d55a17864c46180064eeda0c3894344",
+        "pages": 11,
+        "bytes": 2497023
+      },
+      {
+        "path": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+        "sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+        "pages": 2,
+        "bytes": 4427801
+      },
+      {
+        "path": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+        "sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+        "pages": 4,
+        "bytes": 1140748
+      },
+      {
+        "path": "library/03_其他会议期刊/2024/04_数据流与存储复用/2024_10684274_ieee.pdf",
+        "sha256": "ccab088e520ffbd601c7200636ddf9304ffa66c54665358af9bd8815216974c4",
+        "pages": 4,
+        "bytes": 5755516
+      },
+      {
+        "path": "library/03_其他会议期刊/2025/04_数据流与存储复用/2025_10983358_ieee.pdf",
+        "sha256": "1179b82ab80638eb1516bbe14b5a90c8b6c20f5dcf01540d859892bd95094d74",
+        "pages": 3,
+        "bytes": 15106918
+      },
+      {
+        "path": "library/03_其他会议期刊/2026/02_浮点与新数值格式/2026_11577503_ieee.pdf",
+        "sha256": "d742d3bac2afc7d950fd6e38926ec56a07f27b789545b4ede9e1441b5462147c",
+        "pages": 3,
+        "bytes": 5748290
+      },
+      {
+        "path": "library/03_其他会议期刊/2026/05_可靠性与容错/2026_11577409_ieee.pdf",
+        "sha256": "a92711970df1b663b2b03aa4d1e77bcf68d9bfdf54638f5b56a283c18160421c",
+        "pages": 3,
+        "bytes": 12001950
+      },
+      {
+        "path": "library/03_其他会议期刊/2026/06_先进工艺与可综合设计/2026_11577204_ieee.pdf",
+        "sha256": "ae5bc3d5a2e4f32da83def38585ca306e38e7817bb6f1e87180d84a57c240923",
+        "pages": 3,
+        "bytes": 432402
+      },
+      {
+        "path": "library/04_Evolution_Supplement/2019/2019_8662419_author.pdf",
+        "sha256": "0df3ad77b8a3bdee8c5af6474a83a9b5914b32adea37e0a930373019f1d5e09d",
+        "pages": 3,
+        "bytes": 300335
+      },
+      {
+        "path": "library/04_Evolution_Supplement/2026/2606.08430v1.pdf",
+        "sha256": "9264692a7fcefb6d405171edcf9f697b643af4b48c85904e7fb0bf58cfed9715",
+        "pages": 6,
+        "bytes": 902261
+      },
+      {
+        "path": "library/04_Evolution_Supplement/2026/2610.37601v1.pdf",
+        "sha256": "dbe4084603197b7bb94d0abdd57f9532e33fdc875b80a121a1f9c0d87a696dab",
+        "pages": 5,
+        "bytes": 672468
+      },
+      {
+        "path": "research/evolution/sources/early/E1992_CRAM.pdf",
+        "sha256": "117d8028e9443a9d9e5d5c8d410a67d40f84537d7797aabf2c0587b990c41fe6",
+        "pages": 4,
+        "bytes": 277683
+      },
+      {
+        "path": "research/evolution/sources/early/E1999_CRAM.pdf",
+        "sha256": "46976f6200e7f0594132e77c2c8f2c7463615332f3a13bcab5dc3e5605a8bfcd",
+        "pages": 10,
+        "bytes": 135934
+      },
+      {
+        "path": "research/evolution/sources/early/E2014_ComputeMemory.pdf",
+        "sha256": "1de44840866afced2dfd9be079f2890079be3a32868775cf84b30f8eef39dcb3",
+        "pages": 5,
+        "bytes": 313210
+      },
+      {
+        "path": "research/evolution/sources/early/E2017_ComputeCaches.pdf",
+        "sha256": "00174cd557a1357d3fb1eabd8f866cc96414d66b91069baeb8e5e95da46ceecf",
+        "pages": 12,
+        "bytes": 1342041
+      },
+      {
+        "path": "research/evolution/sources/early/E2017_XSRAM_v1.pdf",
+        "sha256": "29434c74de949c33983521737635b5403826f667c354fab28eebe556f83a28eb",
+        "pages": 10,
+        "bytes": 2278733
+      },
+      {
+        "path": "research/evolution/sources/early/E2018_Khwa31_5_excerpt.pdf",
+        "sha256": "011eeb34e472b7749f472ba80c13c303dc21f873a841592536d5bdbf3e87291c",
+        "pages": 3,
+        "bytes": 769727
+      }
+    ],
+    "source_pdf_count": 36,
+    "primary_web_source_count": 50,
+    "independent_numeric_pair_count": 126,
+    "recalculated_pairs": [
+      {
+        "node": "E01_CIM_SPIN",
+        "source_record": "comparisons[0]",
+        "ratio": 0.091,
+        "pct": -90.9
+      },
+      {
+        "node": "E01_CIM_SPIN",
+        "source_record": "comparisons[1]",
+        "ratio": 0.25,
+        "pct": -75.0
+      },
+      {
+        "node": "E02_22NM_ADDER_TREE",
+        "source_record": "comparisons[0]",
+        "ratio": 1.3,
+        "pct": 30.000000000000004
+      },
+      {
+        "node": "E02_22NM_ADDER_TREE",
+        "source_record": "comparisons[1]",
+        "ratio": 0.7692307692307692,
+        "pct": -23.076923076923084
+      },
+      {
+        "node": "E03_5NM_12T",
+        "source_record": "comparisons[0]",
+        "ratio": 0.875,
+        "pct": -12.5
+      },
+      {
+        "node": "E03_5NM_12T",
+        "source_record": "comparisons[1]",
+        "ratio": 0.85,
+        "pct": -15.000000000000002
+      },
+      {
+        "node": "E03_5NM_12T",
+        "source_record": "comparisons[2]",
+        "ratio": 0.3333333333333333,
+        "pct": -66.66666666666667
+      },
+      {
+        "node": "E04_DYNAMIC_LOGIC",
+        "source_record": "comparisons[0]",
+        "ratio": 0.05714285714285714,
+        "pct": -94.28571428571428
+      },
+      {
+        "node": "E04_DYNAMIC_LOGIC",
+        "source_record": "comparisons[1]",
+        "ratio": 3.4444444444444446,
+        "pct": 244.44444444444446
+      },
+      {
+        "node": "E05_RECIM_BOOTH",
+        "source_record": "comparisons[0]",
+        "ratio": 2.0,
+        "pct": 100.0
+      },
+      {
+        "node": "E05_RECIM_BOOTH",
+        "source_record": "comparisons[1]",
+        "ratio": 0.5434782608695652,
+        "pct": -45.652173913043484
+      },
+      {
+        "node": "E05_RECIM_BOOTH",
+        "source_record": "comparisons[2]",
+        "ratio": 1.064,
+        "pct": 6.400000000000006
+      },
+      {
+        "node": "E05_RECIM_BOOTH",
+        "source_record": "comparisons[3]",
+        "ratio": 1.0306,
+        "pct": 3.059999999999996
+      },
+      {
+        "node": "E06_12NM_LUT",
+        "source_record": "comparisons[0]",
+        "ratio": 0.79,
+        "pct": -20.999999999999996
+      },
+      {
+        "node": "E06_12NM_LUT",
+        "source_record": "comparisons[1]",
+        "ratio": 0.84,
+        "pct": -16.000000000000004
+      },
+      {
+        "node": "E06_12NM_LUT",
+        "source_record": "comparisons[2]",
+        "ratio": 1.07,
+        "pct": 7.000000000000006
+      },
+      {
+        "node": "E06_12NM_LUT",
+        "source_record": "comparisons[3]",
+        "ratio": 1.07,
+        "pct": 7.000000000000006
+      },
+      {
+        "node": "E06_12NM_LUT",
+        "source_record": "comparisons[4]",
+        "ratio": 1.19,
+        "pct": 18.999999999999993
+      },
+      {
+        "node": "E06_12NM_LUT",
+        "source_record": "comparisons[5]",
+        "ratio": 0.907,
+        "pct": -9.299999999999997
+      },
+      {
+        "node": "E07_12NM_TIMESTEAL",
+        "source_record": "comparisons[0]",
+        "ratio": 2.3333333333333335,
+        "pct": 133.33333333333334
+      },
+      {
+        "node": "E07_12NM_TIMESTEAL",
+        "source_record": "comparisons[1]",
+        "ratio": 0.7894736842105263,
+        "pct": -21.052631578947366
+      },
+      {
+        "node": "recent-10477933",
+        "source_record": "comparisons[0]",
+        "ratio": 0.8130081300813008,
+        "pct": -18.699186991869922
+      },
+      {
+        "node": "recent-10477933",
+        "source_record": "comparisons[1]",
+        "ratio": 2.0,
+        "pct": 100.0
+      },
+      {
+        "node": "recent-10477933",
+        "source_record": "comparisons[2]",
+        "ratio": 0.5780346820809249,
+        "pct": -42.19653179190751
+      },
+      {
+        "node": "recent-10477933",
+        "source_record": "comparisons[3]",
+        "ratio": 0.6756756756756757,
+        "pct": -32.432432432432435
+      },
+      {
+        "node": "recent-10477933",
+        "source_record": "comparisons[4]",
+        "ratio": 0.7142857142857143,
+        "pct": -28.57142857142857
+      },
+      {
+        "node": "E08_4NM_OAI",
+        "source_record": "comparisons[0]",
+        "ratio": 0.89,
+        "pct": -10.999999999999998
+      },
+      {
+        "node": "E08_4NM_OAI",
+        "source_record": "comparisons[1]",
+        "ratio": 0.8571428571428571,
+        "pct": -14.28571428571429
+      },
+      {
+        "node": "E08_4NM_OAI",
+        "source_record": "comparisons[2]",
+        "ratio": 0.6666666666666666,
+        "pct": -33.333333333333336
+      },
+      {
+        "node": "E09_4NM_TIMING",
+        "source_record": "comparisons[0]",
+        "ratio": 0.614,
+        "pct": -38.6
+      },
+      {
+        "node": "E09_4NM_TIMING",
+        "source_record": "comparisons[1]",
+        "ratio": 1.0955882352941175,
+        "pct": 9.558823529411754
+      },
+      {
+        "node": "E09_4NM_TIMING",
+        "source_record": "comparisons[2]",
+        "ratio": 0.9127516778523491,
+        "pct": -8.724832214765089
+      },
+      {
+        "node": "E09_4NM_TIMING",
+        "source_record": "comparisons[3]",
+        "ratio": 0.9954720739291051,
+        "pct": -0.45279260708949165
+      },
+      {
+        "node": "E09_4NM_TIMING",
+        "source_record": "comparisons[4]",
+        "ratio": 1.0087127946068681,
+        "pct": 0.8712794606868135
+      },
+      {
+        "node": "E09_4NM_TIMING",
+        "source_record": "comparisons[5]",
+        "ratio": 1.3070175438596492,
+        "pct": 30.701754385964918
+      },
+      {
+        "node": "E10_D6CIM_STATIC_HCA",
+        "source_record": "comparisons[0]",
+        "ratio": 0.85,
+        "pct": -15.000000000000002
+      },
+      {
+        "node": "E10_D6CIM_STATIC_HCA",
+        "source_record": "comparisons[1]",
+        "ratio": 0.48,
+        "pct": -52.0
+      },
+      {
+        "node": "E11_D6CIM_BFA",
+        "source_record": "comparisons[0]",
+        "ratio": 0.125,
+        "pct": -87.5
+      },
+      {
+        "node": "E11_D6CIM_BFA",
+        "source_record": "comparisons[1]",
+        "ratio": 0.2222222222222222,
+        "pct": -77.77777777777779
+      },
+      {
+        "node": "E11_D6CIM_BFA",
+        "source_record": "comparisons[2]",
+        "ratio": 0.4444444444444444,
+        "pct": -55.55555555555556
+      },
+      {
+        "node": "E11_D6CIM_BFA",
+        "source_record": "comparisons[3]",
+        "ratio": 1.0,
+        "pct": 0.0
+      },
+      {
+        "node": "recent-10454556",
+        "source_record": "comparisons[0]",
+        "ratio": 0.7129496402877697,
+        "pct": -28.705035971223026
+      },
+      {
+        "node": "recent-10454556",
+        "source_record": "comparisons[1]",
+        "ratio": 0.7046153846153845,
+        "pct": -29.538461538461547
+      },
+      {
+        "node": "recent-10684274",
+        "source_record": "comparisons[0]",
+        "ratio": 1.4885245901639346,
+        "pct": 48.85245901639345
+      },
+      {
+        "node": "recent-10684274",
+        "source_record": "comparisons[1]",
+        "ratio": 5.759344262295082,
+        "pct": 475.93442622950823
+      },
+      {
+        "node": "recent-10684274",
+        "source_record": "comparisons[2]",
+        "ratio": 14.266826923076923,
+        "pct": 1326.6826923076924
+      },
+      {
+        "node": "recent-10684274",
+        "source_record": "comparisons[3]",
+        "ratio": 0.37663934426229506,
+        "pct": -62.3360655737705
+      },
+      {
+        "node": "recent-10873364",
+        "source_record": "comparisons[0]",
+        "ratio": 0.322,
+        "pct": -67.8
+      },
+      {
+        "node": "recent-10873364",
+        "source_record": "comparisons[1]",
+        "ratio": 0.204,
+        "pct": -79.60000000000001
+      },
+      {
+        "node": "recent-10873364",
+        "source_record": "comparisons[2]",
+        "ratio": 0.716,
+        "pct": -28.400000000000002
+      },
+      {
+        "node": "recent-10873364",
+        "source_record": "comparisons[3]",
+        "ratio": 0.742,
+        "pct": -25.8
+      },
+      {
+        "node": "recent-10873364",
+        "source_record": "comparisons[4]",
+        "ratio": 0.689,
+        "pct": -31.100000000000005
+      },
+      {
+        "node": "recent-10873364",
+        "source_record": "comparisons[5]",
+        "ratio": 0.17060442711320106,
+        "pct": -82.9395572886799
+      },
+      {
+        "node": "recent-11007640",
+        "source_record": "comparisons[0]",
+        "ratio": 0.1383125864453665,
+        "pct": -86.16874135546335
+      },
+      {
+        "node": "recent-11007640",
+        "source_record": "comparisons[1]",
+        "ratio": 0.07770007770007771,
+        "pct": -92.22999222999223
+      },
+      {
+        "node": "recent-11007640",
+        "source_record": "comparisons[2]",
+        "ratio": 0.6138,
+        "pct": -38.62
+      },
+      {
+        "node": "recent-11007640",
+        "source_record": "comparisons[3]",
+        "ratio": 0.032,
+        "pct": -96.8
+      },
+      {
+        "node": "recent-11007640",
+        "source_record": "comparisons[4]",
+        "ratio": 0.8778135048231511,
+        "pct": -12.218649517684888
+      },
+      {
+        "node": "recent-11543489",
+        "source_record": "comparisons[0]",
+        "ratio": 0.7541208791208791,
+        "pct": -24.587912087912088
+      },
+      {
+        "node": "recent-11543489",
+        "source_record": "comparisons[1]",
+        "ratio": 0.49047619047619045,
+        "pct": -50.95238095238095
+      },
+      {
+        "node": "recent-11543489",
+        "source_record": "comparisons[2]",
+        "ratio": 1.04,
+        "pct": 4.0000000000000036
+      },
+      {
+        "node": "recent-10983358",
+        "source_record": "comparisons[0]",
+        "ratio": 1.9,
+        "pct": 89.99999999999999
+      },
+      {
+        "node": "recent-10983358",
+        "source_record": "comparisons[1]",
+        "ratio": 3.3786982248520703,
+        "pct": 237.86982248520704
+      },
+      {
+        "node": "recent-10983358",
+        "source_record": "comparisons[2]",
+        "ratio": 1.4912280701754386,
+        "pct": 49.122807017543856
+      },
+      {
+        "node": "recent-11016687",
+        "source_record": "comparisons[0]",
+        "ratio": 0.21008403361344538,
+        "pct": -78.99159663865547
+      },
+      {
+        "node": "recent-11016687",
+        "source_record": "comparisons[1]",
+        "ratio": 0.93,
+        "pct": -6.999999999999995
+      },
+      {
+        "node": "recent-11016687",
+        "source_record": "comparisons[2]",
+        "ratio": 2.25,
+        "pct": 125.0
+      },
+      {
+        "node": "recent-11016687",
+        "source_record": "comparisons[3]",
+        "ratio": 3.08,
+        "pct": 208.0
+      },
+      {
+        "node": "recent-11016687",
+        "source_record": "comparisons[4]",
+        "ratio": 3.85,
+        "pct": 285.0
+      },
+      {
+        "node": "recent-11113258",
+        "source_record": "comparisons[0]",
+        "ratio": 1.89,
+        "pct": 88.99999999999999
+      },
+      {
+        "node": "recent-11113258",
+        "source_record": "comparisons[1]",
+        "ratio": 1.57,
+        "pct": 57.00000000000001
+      },
+      {
+        "node": "recent-11113258",
+        "source_record": "comparisons[2]",
+        "ratio": 1.41,
+        "pct": 40.99999999999999
+      },
+      {
+        "node": "recent-11113258",
+        "source_record": "comparisons[3]",
+        "ratio": 1.34,
+        "pct": 34.00000000000001
+      },
+      {
+        "node": "recent-11113258",
+        "source_record": "comparisons[4]",
+        "ratio": 1.0278,
+        "pct": 2.7800000000000047
+      },
+      {
+        "node": "recent-11113258",
+        "source_record": "comparisons[5]",
+        "ratio": 1.0362,
+        "pct": 3.620000000000001
+      },
+      {
+        "node": "recent-11316899",
+        "source_record": "comparisons[0]",
+        "ratio": 0.5,
+        "pct": -50.0
+      },
+      {
+        "node": "recent-11316899",
+        "source_record": "comparisons[1]",
+        "ratio": 0.9148936170212766,
+        "pct": -8.510638297872342
+      },
+      {
+        "node": "recent-11316899",
+        "source_record": "comparisons[2]",
+        "ratio": 1.0672748004561003,
+        "pct": 6.727480045610035
+      },
+      {
+        "node": "recent-11316899",
+        "source_record": "comparisons[3]",
+        "ratio": 1.05,
+        "pct": 5.000000000000004
+      },
+      {
+        "node": "recent-11456066",
+        "source_record": "comparisons[0]",
+        "ratio": 0.5,
+        "pct": -50.0
+      },
+      {
+        "node": "recent-11456066",
+        "source_record": "comparisons[1]",
+        "ratio": 2.0,
+        "pct": 100.0
+      },
+      {
+        "node": "recent-11456066",
+        "source_record": "comparisons[2]",
+        "ratio": 1.5,
+        "pct": 50.0
+      },
+      {
+        "node": "recent-11456066",
+        "source_record": "comparisons[3]",
+        "ratio": 1.59,
+        "pct": 59.00000000000001
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[0]",
+        "ratio": 0.3103063178047224,
+        "pct": -68.96936821952777
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[1]",
+        "ratio": 0.9212711710071025,
+        "pct": -7.8728828992897455
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[2]",
+        "ratio": 0.2767241379310345,
+        "pct": -72.32758620689654
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[3]",
+        "ratio": 1.0,
+        "pct": 0.0
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[4]",
+        "ratio": 1.0,
+        "pct": 0.0
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[5]",
+        "ratio": 0.21553924696873006,
+        "pct": -78.44607530312699
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[6]",
+        "ratio": 0.910453469313422,
+        "pct": -8.954653068657803
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[7]",
+        "ratio": 0.1793103448275862,
+        "pct": -82.06896551724138
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[8]",
+        "ratio": 1.0,
+        "pct": 0.0
+      },
+      {
+        "node": "frontier-2606.08430",
+        "source_record": "comparisons[9]",
+        "ratio": 0.9832472748135398,
+        "pct": -1.6752725186460204
+      },
+      {
+        "node": "recent-11409034",
+        "source_record": "comparisons[0]",
+        "ratio": 0.7299270072992701,
+        "pct": -27.00729927007299
+      },
+      {
+        "node": "recent-11409034",
+        "source_record": "comparisons[1]",
+        "ratio": 0.7518796992481203,
+        "pct": -24.812030075187973
+      },
+      {
+        "node": "recent-11409034",
+        "source_record": "comparisons[2]",
+        "ratio": 0.7068421052631578,
+        "pct": -29.315789473684216
+      },
+      {
+        "node": "recent-11409034",
+        "source_record": "comparisons[3]",
+        "ratio": 1.43,
+        "pct": 42.99999999999999
+      },
+      {
+        "node": "recent-11409207",
+        "source_record": "comparisons[0]",
+        "ratio": 0.72,
+        "pct": -28.000000000000004
+      },
+      {
+        "node": "recent-11409207",
+        "source_record": "comparisons[1]",
+        "ratio": 1.07,
+        "pct": 7.000000000000006
+      },
+      {
+        "node": "recent-11409207",
+        "source_record": "comparisons[2]",
+        "ratio": 0.8,
+        "pct": -19.999999999999996
+      },
+      {
+        "node": "recent-11409250",
+        "source_record": "comparisons[0]",
+        "ratio": 0.67,
+        "pct": -32.99999999999999
+      },
+      {
+        "node": "recent-11409250",
+        "source_record": "comparisons[1]",
+        "ratio": 2.31,
+        "pct": 131.0
+      },
+      {
+        "node": "recent-11409250",
+        "source_record": "comparisons[2]",
+        "ratio": 1.22,
+        "pct": 21.999999999999996
+      },
+      {
+        "node": "recent-11577204",
+        "source_record": "comparisons[0]",
+        "ratio": 0.9288702928870293,
+        "pct": -7.1129707112970735
+      },
+      {
+        "node": "recent-11577204",
+        "source_record": "comparisons[1]",
+        "ratio": 1.0215982721382288,
+        "pct": 2.1598272138228847
+      },
+      {
+        "node": "recent-11577204",
+        "source_record": "comparisons[2]",
+        "ratio": 1.2185792349726776,
+        "pct": 21.857923497267763
+      },
+      {
+        "node": "recent-11577204",
+        "source_record": "comparisons[3]",
+        "ratio": 1.0765765765765765,
+        "pct": 7.657657657657646
+      },
+      {
+        "node": "recent-11577204",
+        "source_record": "comparisons[4]",
+        "ratio": 0.9788583509513742,
+        "pct": -2.114164904862581
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[0]",
+        "ratio": 0.2865,
+        "pct": -71.35000000000001
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[1]",
+        "ratio": 0.5156,
+        "pct": -48.440000000000005
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[2]",
+        "ratio": 0.3991,
+        "pct": -60.089999999999996
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[3]",
+        "ratio": 0.7571,
+        "pct": -24.29
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[4]",
+        "ratio": 0.03462603878116344,
+        "pct": -96.53739612188366
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[5]",
+        "ratio": 1.0841,
+        "pct": 8.410000000000007
+      },
+      {
+        "node": "recent-11577409",
+        "source_record": "comparisons[6]",
+        "ratio": 1.0815,
+        "pct": 8.149999999999991
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[0]",
+        "ratio": 0.8,
+        "pct": -19.999999999999996
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[1]",
+        "ratio": 0.589,
+        "pct": -41.1
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[2]",
+        "ratio": 0.659,
+        "pct": -34.099999999999994
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[3]",
+        "ratio": 0.741,
+        "pct": -25.900000000000002
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[4]",
+        "ratio": 0.818,
+        "pct": -18.200000000000006
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[5]",
+        "ratio": 1.5,
+        "pct": 50.0
+      },
+      {
+        "node": "recent-11577503",
+        "source_record": "comparisons[6]",
+        "ratio": 1.71,
+        "pct": 71.0
+      },
+      {
+        "node": "recent-11641834",
+        "source_record": "comparisons[0]",
+        "ratio": 1.42,
+        "pct": 41.99999999999999
+      },
+      {
+        "node": "recent-11641834",
+        "source_record": "comparisons[1]",
+        "ratio": 0.94,
+        "pct": -6.000000000000005
+      },
+      {
+        "node": "recent-11641834",
+        "source_record": "comparisons[2]",
+        "ratio": 1.35,
+        "pct": 35.00000000000001
+      },
+      {
+        "node": "recent-11641834",
+        "source_record": "comparisons[3]",
+        "ratio": 1.09,
+        "pct": 9.000000000000007
+      }
+    ],
+    "csv_records": 203,
+    "markdown_canonical_sha256": "e102c46e92f1a3153001c6aebbea4ca76dfe277c8447b08caef4a87bfaa7a5ea",
+    "markdown_local_links": 8,
+    "original_figures": 3,
+    "pdf_sha256": "c3755490601843631893e873fcdf4a101c8f8b601a409c18eb4e882d1a4b82ed",
+    "pdf_pages": 38,
+    "pdf_bytes": 1398970,
+    "nonempty_pages": [
+      {
+        "page": 1,
+        "body_characters": 328,
+        "has_image": false
+      },
+      {
+        "page": 2,
+        "body_characters": 345,
+        "has_image": false
+      },
+      {
+        "page": 3,
+        "body_characters": 298,
+        "has_image": false
+      },
+      {
+        "page": 4,
+        "body_characters": 935,
+        "has_image": true
+      },
+      {
+        "page": 5,
+        "body_characters": 938,
+        "has_image": true
+      },
+      {
+        "page": 6,
+        "body_characters": 1232,
+        "has_image": false
+      },
+      {
+        "page": 7,
+        "body_characters": 1328,
+        "has_image": false
+      },
+      {
+        "page": 8,
+        "body_characters": 641,
+        "has_image": true
+      },
+      {
+        "page": 9,
+        "body_characters": 1001,
+        "has_image": false
+      },
+      {
+        "page": 10,
+        "body_characters": 1564,
+        "has_image": false
+      },
+      {
+        "page": 11,
+        "body_characters": 1949,
+        "has_image": false
+      },
+      {
+        "page": 12,
+        "body_characters": 1895,
+        "has_image": false
+      },
+      {
+        "page": 13,
+        "body_characters": 703,
+        "has_image": false
+      },
+      {
+        "page": 14,
+        "body_characters": 1214,
+        "has_image": false
+      },
+      {
+        "page": 15,
+        "body_characters": 1281,
+        "has_image": false
+      },
+      {
+        "page": 16,
+        "body_characters": 1680,
+        "has_image": false
+      },
+      {
+        "page": 17,
+        "body_characters": 1776,
+        "has_image": false
+      },
+      {
+        "page": 18,
+        "body_characters": 1684,
+        "has_image": false
+      },
+      {
+        "page": 19,
+        "body_characters": 1632,
+        "has_image": false
+      },
+      {
+        "page": 20,
+        "body_characters": 1538,
+        "has_image": false
+      },
+      {
+        "page": 21,
+        "body_characters": 1644,
+        "has_image": false
+      },
+      {
+        "page": 22,
+        "body_characters": 164,
+        "has_image": false
+      },
+      {
+        "page": 23,
+        "body_characters": 1182,
+        "has_image": false
+      },
+      {
+        "page": 24,
+        "body_characters": 1943,
+        "has_image": false
+      },
+      {
+        "page": 25,
+        "body_characters": 1985,
+        "has_image": false
+      },
+      {
+        "page": 26,
+        "body_characters": 1990,
+        "has_image": false
+      },
+      {
+        "page": 27,
+        "body_characters": 1813,
+        "has_image": false
+      },
+      {
+        "page": 28,
+        "body_characters": 1904,
+        "has_image": false
+      },
+      {
+        "page": 29,
+        "body_characters": 1931,
+        "has_image": false
+      },
+      {
+        "page": 30,
+        "body_characters": 905,
+        "has_image": false
+      },
+      {
+        "page": 31,
+        "body_characters": 953,
+        "has_image": false
+      },
+      {
+        "page": 32,
+        "body_characters": 1250,
+        "has_image": false
+      },
+      {
+        "page": 33,
+        "body_characters": 1609,
+        "has_image": false
+      },
+      {
+        "page": 34,
+        "body_characters": 1708,
+        "has_image": false
+      },
+      {
+        "page": 35,
+        "body_characters": 1466,
+        "has_image": false
+      },
+      {
+        "page": 36,
+        "body_characters": 1980,
+        "has_image": false
+      },
+      {
+        "page": 37,
+        "body_characters": 2281,
+        "has_image": false
+      },
+      {
+        "page": 38,
+        "body_characters": 816,
+        "has_image": false
+      }
+    ],
+    "used_embedded_fonts": [
+      {
+        "base_font": "/AAAAAA+SimSun-0",
+        "subtype": "/TrueType",
+        "embedded": true
+      },
+      {
+        "base_font": "/AAAAAB+SimSun-0",
+        "subtype": "/TrueType",
+        "embedded": true
+      },
+      {
+        "base_font": "/AAAAAC+SimSun-0",
+        "subtype": "/TrueType",
+        "embedded": true
+      },
+      {
+        "base_font": "/AAAAAD+SimSun-0",
+        "subtype": "/TrueType",
+        "embedded": true
+      }
+    ],
+    "unused_font_resources": 1,
+    "contents_pages": [
+      2
+    ],
+    "contents_links": [
+      {
+        "page": 2,
+        "target_page": 3
+      },
+      {
+        "page": 2,
+        "target_page": 3
+      },
+      {
+        "page": 2,
+        "target_page": 4
+      },
+      {
+        "page": 2,
+        "target_page": 4
+      },
+      {
+        "page": 2,
+        "target_page": 9
+      },
+      {
+        "page": 2,
+        "target_page": 9
+      },
+      {
+        "page": 2,
+        "target_page": 14
+      },
+      {
+        "page": 2,
+        "target_page": 14
+      },
+      {
+        "page": 2,
+        "target_page": 23
+      },
+      {
+        "page": 2,
+        "target_page": 23
+      },
+      {
+        "page": 2,
+        "target_page": 31
+      },
+      {
+        "page": 2,
+        "target_page": 31
+      },
+      {
+        "page": 2,
+        "target_page": 33
+      },
+      {
+        "page": 2,
+        "target_page": 33
+      },
+      {
+        "page": 2,
+        "target_page": 36
+      },
+      {
+        "page": 2,
+        "target_page": 36
+      }
+    ],
+    "chapter_destinations": [
+      {
+        "title": "阅读说明",
+        "page": 3,
+        "toc_links": 2
+      },
+      {
+        "title": "第1章　演进主线、起点与PPA判读方法",
+        "page": 4,
+        "toc_links": 2
+      },
+      {
+        "title": "第2章　SRAM 数字存算的早期起点与范围：1992—2019 年的可核实证据",
+        "page": 9,
+        "toc_links": 2
+      },
+      {
+        "title": "第3章　SRAM DCIM 2020–2023：从数字点积到读写、时序与开关活动协同优化",
+        "page": 14,
+        "toc_links": 2
+      },
+      {
+        "title": "第4章　SRAM DCIM在2023–2026年的分支演进与PPA证据",
+        "page": 23,
+        "toc_links": 2
+      },
+      {
+        "title": "第5章　2026年补充证据与技术演进结论",
+        "page": 31,
+        "toc_links": 2
+      },
+      {
+        "title": "附录A　按时间检索的机制与PPA索引",
+        "page": 33,
+        "toc_links": 2
+      },
+      {
+        "title": "附录B　原始来源与版本索引",
+        "page": 36,
+        "toc_links": 2
+      }
+    ],
+    "tracked_pdf_matches": true,
+    "manual_visual_review": {
+      "status": "passed",
+      "record": "research/evolution/evolution_pdf_visual_review.json",
+      "required": true,
+      "reasons": [],
+      "claim": "Only checks the external review record; this validator never claims to have viewed rendered pages."
+    }
+  },
+  "validated_metadata_sha256": {
+    "research/evolution/evolution_evidence.json": "08ce785befc07c0ff9c4afcbc0ef724fb6292b2a6288a057cb6c5a0fff2c1966",
+    "research/evolution/evolution_source_manifest.json": "4efae9e2cf24cfc1064ac4270d9d8679e6774f348af7f69eadde8ed172c55b1a",
+    "research/evolution/evidence_validation.json": "075b0c4e4eebcb77bdf836232350d06c3c8fc798c0eb20f7438f2d65658bb423",
+    "research/evolution/evolution_report_build.json": "4cf26fd4cf4eab191397c79d1a589d2c81c12f7f5d45fddffa87b51887b180e4",
+    "research/evolution/evolution_figures_visual_review.json": "0d165ec590a8570b71bcae885e6f3941d1117b588ce633d0d6f2f7c89549eceb",
+    "research/evolution/evolution_pdf_build.json": "a8c08d0afc4ccddcf86e495a93bbc1a9875126aa93f9893778bf80293a7dfc08",
+    "research/evolution/evolution_pdf_visual_review.json": "a3d66013096703907b77ec51b6771fc50621f2f13351a6ed0be0a898c006b89e"
+  },
+  "scope": "Offline structural and provenance checks. No visual review, browsing, chip remeasurement or RTL replication performed."
+}

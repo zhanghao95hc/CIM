@@ -1,0 +1,26 @@
+[
+  {
+    "id": "2610.37601",
+    "version": "v1",
+    "path": "library/04_Evolution_Supplement/2026/2610.37601v1.pdf",
+    "source_url": "https://arxiv.org/pdf/2610.37601v1",
+    "checked_date": "2026-12-10",
+    "pages": 5,
+    "bytes": 672468,
+    "sha256": "dbe4084603197b7bb94d0abdd57f9532e33fdc875b80a121a1f9c0d87a696dab",
+    "status": "verified_public_pdf",
+    "evidence_kind": "public_author_preprint"
+  },
+  {
+    "id": "2606.08430",
+    "version": "v1",
+    "path": "library/04_Evolution_Supplement/2026/2606.08430v1.pdf",
+    "source_url": "https://arxiv.org/pdf/2606.08430v1",
+    "checked_date": "2026-12-10",
+    "pages": 6,
+    "bytes": 902261,
+    "sha256": "9264692a7fcefb6d405171edcf9f697b643af4b48c85904e7fb0bf58cfed9715",
+    "status": "verified_public_pdf",
+    "evidence_kind": "public_author_preprint"
+  }
+]

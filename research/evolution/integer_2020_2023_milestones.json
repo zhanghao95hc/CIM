@@ -1,0 +1,2539 @@
+{
+  "schema_version": "1.0",
+  "scope": "2020–2023integerSRAMDCIMevolutionwith2019Colonnadeantecedent;nonMACCIMSpinexplicitlyseparate",
+  "chronology_policy": "year means mechanism first public year supported by the local primary bibliography; publication.year is the directly inspected version year. Multiple mechanisms of one chip are distinct nodes but never distinct prototype counts.",
+  "counting": {
+    "milestones": 12,
+    "unique_primary_papers": 9,
+    "unique_primary_pdf_pages": 37
+  },
+  "comparison_policy": [
+    "All ratios are after/before; signs of percentage are metric dependent. Normalized values do not invent absolute watts or areas.",
+    "internal=samepapercomparison; same_family=versionrelation; cross_paper=descriptiveonly. Primary evidence_kind states measured, simulation, STA, architectural count or model.",
+    "PPAfields area/energy/power/latency/throughput each explicit; unavailable causal comparisons are NR. Absolute metrics are separate.",
+    "Processnode/precision/activity/outputwidth/macro-or-systemboundary changes prohibit interpreting cross-paper ratios as a mechanism-only gain."
+  ],
+  "milestones": [
+    {
+      "milestone_id": "E00_COLONNADE",
+      "ieee_id": "9373949",
+      "year": 2019,
+      "sort_order": 0,
+      "name": "列内数字位串行与稀疏流水线：以2021 JSSC版本复核2019前史",
+      "publication": {
+        "venue": "JSSC",
+        "type": "journal",
+        "year": 2021,
+        "public_year": 2019,
+        "first_publication": "ESSCIRC September 2019, established by this primary PDF reference[35]; JSSC first online 2021-03-09",
+        "version_role": "2021 JSSC extension used as primary evidence; 2019 conference antecedent not counted as a new 2021 invention",
+        "doi": "10.1109/jssc.2021.3061508"
+      },
+      "source_pdf": "library/02_JSSC/2021/01A_精确整数计算/2021_9373949_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9373949/",
+      "primaryfileSHA": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+      "file_sha256": "31795d9b866588c0a7272f2d6e4b111fcb156dbca3cbb9210b04efde5728e975",
+      "source_pages": 13,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "多位并行乘法器面积随精度快速增长；模拟CIM的列转换精度与位宽重构受限。",
+      "mechanisms": [
+        "6T SRAM+XNOR+FA+两个2:1 MUX构成规则数字计算位单元；Type-A乘积+累加、Type-B只累加和扩位。",
+        "输入LSB先行位串行，权重按纵向Type-A位单元数重构1–16位；输出需要额外Type-B位置。",
+        "在128列计算链中配置1/2/4/8/16寄存器列，缩短组合链并提高稳态吞吐；寄存器增加时能效下降，单次点积延迟并不单调下降。"
+      ],
+      "changed_physical_quantities": [
+        "并行乘法硬件数量",
+        "组合链长度",
+        "寄存器时钟负载",
+        "有效输出通道数"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "未报告可分离的同条件基线",
+        "metric": "area",
+        "before": null,
+        "after": null,
+        "ratio": null,
+        "percentage": null,
+        "unit": null,
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "原文有架构讨论，无同工艺等吞吐位并行宏的实测面积消融。",
+        "evidence_kind": "not_reported",
+        "source_locator": "PDF p5 Fig6–7; p8 Fig13–15",
+        "scope": "macro",
+        "comparison_type": "internal",
+        "status": "NR",
+        "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+      },
+      "comparisons": [
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "原文有架构讨论，无同工艺等吞吐位并行宏的实测面积消融。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p5 Fig6–7; p8 Fig13–15",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 publication date 2021-03-09; p5 Fig7; p8 Fig13–15/TableII; p9 Fig16–17/TableIII; p12 reference[35]",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 publication date 2021-03-09; p5 Fig7; p8 Fig13–15/TableII; p9 Fig16–17/TableIII; p12 reference[35]",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 publication date 2021-03-09; p5 Fig7; p8 Fig13–15/TableII; p9 Fig16–17/TableIII; p12 reference[35]",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 publication date 2021-03-09; p5 Fig7; p8 Fig13–15/TableII; p9 Fig16–17/TableIII; p12 reference[35]",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "energy_efficiency",
+          "value": 117.3,
+          "unit": "TOPS/W",
+          "conditions": "measured, 0.6V, room temperature, 16 pipeline stages, weight/input=1b/1b",
+          "locator": "PDF p9 Fig16(a)"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 2.06,
+          "unit": "TOPS/W",
+          "conditions": "same measured series, weight/input=16b/16b; precision changed, not causal PPA improvement",
+          "locator": "PDF p9 Fig16(a)"
+        },
+        {
+          "metric": "core_area",
+          "value": 0.2272,
+          "unit": "mm2",
+          "conditions": "65nm 128x128 physical compute-bitcells, 16Kib; die=1mm2",
+          "locator": "PDF p9 TableIII/Fig17"
+        },
+        {
+          "metric": "throughput",
+          "value": 567,
+          "unit": "GOPS",
+          "conditions": "SIMULATED 65nm TT 0.8V 50C, 1b/1b, 16 register columns; not measured throughput from Fig16",
+          "locator": "PDF p8 TableII"
+        }
+      ],
+      "costs_and_limits": [
+        "每个存储位附带FA/XNOR/MUX，计算位单元10.53um2，不能按裸6T密度估计。",
+        "高权重位宽占用更多Type-A和扩位位置：128物理行内并行输出为floor(128/(weight_bits+7))。",
+        "Fig17面积/功耗分解是仿真且不含post accumulator；不得直接替代实测能效分母。",
+        "流水线扫描曲线仅仿真；未从图估读伪精确改进倍数。"
+      ],
+      "lineage": [
+        "JSSC2021 p12 reference[35]明确同族ESSCIRC2019先行；本次直接核对的是2021扩展文，未声称逐图重读2019会议版。",
+        "9365766将位串行/数字累加改为大规模平行加法树，是结构演进观察，不是Colonnade同芯片消融。"
+      ],
+      "source_locators": [
+        "PDF p1 publication date 2021-03-09; p5 Fig7; p8 Fig13–15/TableII; p9 Fig16–17/TableIII; p12 reference[35]"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/round3_colonnade/page-05.png",
+        "tmp/pdfs/round3_colonnade/page-08.png",
+        "tmp/pdfs/round3_colonnade/page-09.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E01_CIM_SPIN",
+      "ieee_id": "9062938",
+      "year": 2020,
+      "sort_order": 1,
+      "name": "CIM-Spin：取消迭代内常规SRAM读改写的非MAC分支",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2020,
+        "public_year": 2020,
+        "first_publication": "2020",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc19947.2020.9062938"
+      },
+      "source_pdf": "library/01_ISSCC/2020/07_非MAC与边界应用/2020_9062938_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9062938/",
+      "primaryfileSHA": "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983",
+      "file_sha256": "9c5d9997338c12df0d397b77646a8443b404a50849ce6cf92a46881aa7b94983",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "退火迭代中反复读取spin和系数、外部运算、写回spin，数据访问功耗大且状态更新分步执行。",
+      "mechanisms": [
+        "系数保留在SRAM，邻居spin存于寄存器并直接送XNOR和串联全加器；用局部场符号更新状态。",
+        "RH/RV随机位控制翻转，随迭代降低随机1比例；读spin/读系数/运算/写spin四步改为融合更新一步。"
+      ],
+      "changed_physical_quantities": [
+        "常规SRAM读写活动",
+        "spin状态更新控制步数",
+        "局部算术逻辑数量"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "文中构建的non-CIM spin路径：SRAM读spin/系数+运算+写回",
+        "metric": "power",
+        "before": 1,
+        "after": 0.091,
+        "ratio": 0.091,
+        "percentage": -90.9,
+        "unit": "normalized power",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "Fig31.2.6(b): measured comparison, 65nm, 100MHz, 1.1V, 36b coefficient SRAM; equal clock does not mean equal useful update cadence",
+        "evidence_kind": "same_paper_measured_path_comparison",
+        "source_locator": "PDF p2 Fig31.2.6(b)",
+        "scope": "spin update path",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": "原文报告-90.9%；before/after为归一化，不是原始uW条形读数。"
+      },
+      "comparisons": [
+        {
+          "baseline": "文中构建的non-CIM spin路径：SRAM读spin/系数+运算+写回",
+          "metric": "power",
+          "before": 1,
+          "after": 0.091,
+          "ratio": 0.091,
+          "percentage": -90.9,
+          "unit": "normalized power",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "Fig31.2.6(b): measured comparison, 65nm, 100MHz, 1.1V, 36b coefficient SRAM; equal clock does not mean equal useful update cadence",
+          "evidence_kind": "same_paper_measured_path_comparison",
+          "source_locator": "PDF p2 Fig31.2.6(b)",
+          "scope": "spin update path",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": "原文报告-90.9%；before/after为归一化，不是原始uW条形读数。"
+        },
+        {
+          "baseline": "conventional non-CIM logical update flow",
+          "metric": "control_steps",
+          "before": 4,
+          "after": 1,
+          "ratio": 0.25,
+          "percentage": -75.0,
+          "unit": "steps per spin update",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "架构步骤计数；不是完整求解时延对照",
+          "evidence_kind": "same_paper_architectural_count",
+          "source_locator": "PDF p2 Fig31.2.1/6(b)",
+          "scope": "spin update path",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig31.2.1–6, especially 31.2.6 footnotes B/C",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig31.2.1–6, especially 31.2.6 footnotes B/C",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig31.2.1–6, especially 31.2.6 footnotes B/C",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig31.2.1–6, especially 31.2.6 footnotes B/C",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "energy",
+          "value": 2.85,
+          "unit": "fJ/spin/update",
+          "conditions": "measured 0.6V 64MHz; not MAC OP, not time-to-solution",
+          "locator": "PDF p2 Fig31.2.6(a), footnote B"
+        },
+        {
+          "metric": "power",
+          "value": 0.18,
+          "unit": "uW/spin",
+          "conditions": "same 0.6V 64MHz footnote B; different from -90.9% comparison point",
+          "locator": "PDF p2 Fig31.2.6(a)"
+        },
+        {
+          "metric": "update_time",
+          "value": 10,
+          "unit": "ns",
+          "conditions": "1 cycle at100MHz, not the 64MHz minimum energy point",
+          "locator": "PDF p2 Fig31.2.6(a), footnote C"
+        }
+      ],
+      "costs_and_limits": [
+        "这是Ising局部状态更新，不是DNN整数MAC宏；fJ/spin不能进入TOPS/W排名。",
+        "480spin、King图8邻域，系数一次性编程和最后24cycle读出仍存在；“无SRAM读写”仅指迭代更新路径。",
+        "示例收敛轨迹不能替代成功率/TTS分布；四步变一步不能推导求解时间必降4倍。"
+      ],
+      "lineage": [
+        "展示数字CIM消除状态搬移的早期分支；与后续DNN MAC并行演进，不能按同精度串成单一性能榜。"
+      ],
+      "source_locators": [
+        "PDF p1 technical text; p2 Fig31.2.1–6, especially 31.2.6 footnotes B/C"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/final_early_9062938/view-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E02_22NM_ADDER_TREE",
+      "ieee_id": "9365766",
+      "year": 2021,
+      "sort_order": 2,
+      "name": "22nm 6T+NOR并行加法树与混合14T/28T全加器",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2021,
+        "public_year": 2021,
+        "first_publication": "2021",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc42613.2021.9365766"
+      },
+      "source_pdf": "library/01_ISSCC/2021/01A_精确整数计算/2021_9365766_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9365766/",
+      "primaryfileSHA": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+      "file_sha256": "971a429d38566dc9489b9a66149534b840630a1e933f58bec18439e3fecd2629",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "精确多位点积需要大量开关和加法器；前几级加法树的活动和电容主导能量。",
+      "mechanisms": [
+        "6T存权+4T NOR位乘，256输入并行、输入MSB先行位串行，64输出列共享输入驱动。",
+        "加法树交错14T传输型与28T全加器，减少大量前级算术电容而保留恢复能力。",
+        "高位列有符号、低位列无符号，4/8/12/16b权重融合；只在activation=0的位置并行写权重。"
+      ],
+      "changed_physical_quantities": [
+        "加法树开关电容",
+        "位宽融合输出通道数",
+        "激活为0可用的写时隙"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "same-paper all-28T FA adder-tree",
+        "metric": "energy_efficiency",
+        "before": 1,
+        "after": 1.3,
+        "ratio": 1.3,
+        "percentage": 30.000000000000004,
+        "unit": "normalized TOPS/W",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "simulation; interleaving28T/14T versus only28T, source does not publish separate per-FA matched absolute numbers",
+        "evidence_kind": "same_paper_simulation_ablation",
+        "source_locator": "PDF p1 paragraph on Fig16.4.3; p2 Fig16.4.3",
+        "scope": "CIM arithmetic tree",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "same-paper all-28T FA adder-tree",
+          "metric": "energy_efficiency",
+          "before": 1,
+          "after": 1.3,
+          "ratio": 1.3,
+          "percentage": 30.000000000000004,
+          "unit": "normalized TOPS/W",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "simulation; interleaving28T/14T versus only28T, source does not publish separate per-FA matched absolute numbers",
+          "evidence_kind": "same_paper_simulation_ablation",
+          "source_locator": "PDF p1 paragraph on Fig16.4.3; p2 Fig16.4.3",
+          "scope": "CIM arithmetic tree",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "same-paper all-28T FA adder-tree",
+          "metric": "energy",
+          "before": 1,
+          "after": 0.7692307692307692,
+          "ratio": 0.7692307692307692,
+          "percentage": -23.076923076923084,
+          "unit": "normalized energy/OP",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "derived inverse of reported EE ratio for equal OP work and boundary; not a separate energy measurement",
+          "evidence_kind": "derived_from_same_paper_simulation",
+          "source_locator": "PDF p1 paragraph on Fig16.4.3",
+          "scope": "same compared computation",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": "EE+30% corresponds to energy/OP -23.08%, not -30%."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig16.4.1–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig16.4.1–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig16.4.1–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 technical text; p2 Fig16.4.1–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "energy_efficiency",
+          "value": 89,
+          "unit": "TOPS/W",
+          "conditions": "measured22nm 0.72V25C, input toggle18%, weight bit1=50%, 4b/4b",
+          "locator": "PDF p1; p2 Fig16.4.5–6"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 52,
+          "unit": "TOPS/W",
+          "conditions": "same chip0.72V, toggle50%; workload activity change, not a new technique",
+          "locator": "PDF p1"
+        },
+        {
+          "metric": "throughput",
+          "value": 3.3,
+          "unit": "TOPS",
+          "conditions": "256x64, 4b/4b,0.72V25C",
+          "locator": "PDF p1; p2 Fig16.4.5–6"
+        },
+        {
+          "metric": "area",
+          "value": 0.202,
+          "unit": "mm2",
+          "conditions": "64Kib22nm macro",
+          "locator": "PDF p2 Fig16.4.6"
+        }
+      ],
+      "costs_and_limits": [
+        "6T+4T NOR的10T/计算位置不是10T存储位单元。",
+        "4b输入用4计算cycle、5cycle输出延迟；位串行延迟与稳态吞吐不同。",
+        "8b/8b表中的24.7TOPS/W和917GOPS带星号估算。",
+        "原文5nm评估2.8x EE/19x密度不是第二枚硅测，也不能归给14T FA一项。"
+      ],
+      "lineage": [
+        "9731754与9830438引用本工作，但分别改端口、布局或输入时空组织；跨工艺数字不可当单机制因果。"
+      ],
+      "source_locators": [
+        "PDF p1 technical text; p2 Fig16.4.1–6"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/final_early_9365766/view-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E03_5NM_12T",
+      "ieee_id": "9731754",
+      "year": 2022,
+      "sort_order": 3,
+      "name": "5nm 12T独立端口、极性反转全加器及阵列逻辑共版图",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2022,
+        "public_year": 2022,
+        "first_publication": "2022",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc42614.2022.9731754"
+      },
+      "source_pdf": "library/01_ISSCC/2022/06_先进工艺与可综合设计/2022_9731754_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9731754/",
+      "primaryfileSHA": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+      "file_sha256": "18aa6538e384149846cff41ccf2fcb08b46486fbf6c3d0d35943c439d0cd36ae",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "精确数字宏的面积不只来自存储，传统SRAM/标准单元的边界、读出层级和时分写权重均产生开销。",
+      "mechanisms": [
+        "独立CLKR读/MAC和CLKW写的1R1W12T：允许异地址MAC与写并发；CMOS读端口不依赖周期预充电。",
+        "读出复用加法树；交错WWL/共享RWL缓解树形布线拥塞，标准单元规则下定制连续版图。",
+        "引入反极性FA并沿链传播极性，减少恢复反相器和局部开销。"
+      ],
+      "changed_physical_quantities": [
+        "FA面积",
+        "总MAC切换功耗",
+        "逻辑/阵列边界空白",
+        "读写可重叠时隙"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "standard-cell-library FA used in the same macro design comparison",
+        "metric": "area",
+        "before": 1,
+        "after": 0.875,
+        "ratio": 0.875,
+        "percentage": -12.5,
+        "unit": "normalized FA area",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "reported FA-cell area reduction12.5%; not whole macro area",
+        "evidence_kind": "same_paper_circuit_design_comparison",
+        "source_locator": "PDF p1 paragraph Fig11.6.3; p2 Fig11.6.3",
+        "scope": "FA cell",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "standard-cell-library FA used in the same macro design comparison",
+          "metric": "area",
+          "before": 1,
+          "after": 0.875,
+          "ratio": 0.875,
+          "percentage": -12.5,
+          "unit": "normalized FA area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "reported FA-cell area reduction12.5%; not whole macro area",
+          "evidence_kind": "same_paper_circuit_design_comparison",
+          "source_locator": "PDF p1 paragraph Fig11.6.3; p2 Fig11.6.3",
+          "scope": "FA cell",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "macro MAC circuit using standard-cell-library FA",
+          "metric": "power",
+          "before": 1,
+          "after": 0.85,
+          "ratio": 0.85,
+          "percentage": -15.000000000000002,
+          "unit": "normalized MAC power",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "reported total MAC power reduction15%; not whole chip power",
+          "evidence_kind": "same_paper_circuit_design_comparison",
+          "source_locator": "PDF p1 paragraph Fig11.6.3",
+          "scope": "total MAC circuitry",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "similar architecture implemented RTL->synthesis->APR",
+          "metric": "macro_area",
+          "before": 1,
+          "after": 0.3333333333333333,
+          "ratio": 0.3333333333333333,
+          "percentage": -66.66666666666667,
+          "unit": "normalized macro area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "source reports3x smaller macro; no separately published baseline dimensions/PVT; not process-scaling gain",
+          "evidence_kind": "same_paper_implementation_flow_comparison",
+          "source_locator": "PDF p1 paragraph Fig11.6.7",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": "Normalized1->1/3; paired baseline is an alternative implementation, not a second measured chip."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 Fig11.6.3/4/7 discussion; p2 Fig11.6.2–6; p3 Fig11.6.7",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 Fig11.6.3/4/7 discussion; p2 Fig11.6.2–6; p3 Fig11.6.7",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 Fig11.6.3/4/7 discussion; p2 Fig11.6.2–6; p3 Fig11.6.7",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "area",
+          "value": 0.0133,
+          "unit": "mm2",
+          "conditions": "5nm64Kib macro109x122um2",
+          "locator": "PDF p1; p3 Fig11.6.7"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 253.5,
+          "unit": "TOPS/W",
+          "conditions": "4b/4b,0.5V,input bit1=10%,weight bit1=50%; not toggle rate",
+          "locator": "PDF p2 Fig11.6.5; p3 summary"
+        },
+        {
+          "metric": "compute_density",
+          "value": 221.2,
+          "unit": "TOPS/mm2",
+          "conditions": "4b/4b,0.9V; different from peak EE point",
+          "locator": "PDF p2 Fig11.6.5; p3 summary"
+        },
+        {
+          "metric": "frequency",
+          "value": 1.44,
+          "unit": "GHz",
+          "conditions": "measured0.9V;0.5V=0.36GHz",
+          "locator": "PDF p2 Fig11.6.5"
+        }
+      ],
+      "costs_and_limits": [
+        "并发必须不同地址；没有规定同地址读写语义，不能外推。",
+        "12T不是通用foundry6T compiler；按标准单元规则画版图不等于全RTL可综合。",
+        "4b计算4cycle、输出5cycle；8b融合含宏外加法，表中8b值带估算星号。",
+        "同页DCIM/ACIM>1.3x能效和>1.4x密度是5nm设计benchmark，ADC截断/增益误差也不同，非等精度硅测消融。"
+      ],
+      "lineage": [
+        "9365766的activation=0写机会扩展为真正独立端口的异地址并发。",
+        "10067555以双8T+OAI取代双12T+NOR减少局部存储乘法开销，仍须分开新工艺与新拓扑。"
+      ],
+      "source_locators": [
+        "PDF p1 Fig11.6.3/4/7 discussion; p2 Fig11.6.2–6; p3 Fig11.6.7"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/round2_9731754/page_2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E04_DYNAMIC_LOGIC",
+      "ieee_id": "9731545",
+      "year": 2022,
+      "sort_order": 4,
+      "name": "动态逻辑DCC：以时间约束换取共享算术和6T密度",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2022,
+        "public_year": 2022,
+        "first_publication": "2022",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc42614.2022.9731545"
+      },
+      "source_pdf": "library/01_ISSCC/2022/01A_精确整数计算/2022_9731545_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9731545/",
+      "primaryfileSHA": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+      "file_sha256": "c00e7f0f0deaa4fbfa859d031d68c273ab59222ec60fa9045f20792ec25aedd1",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "一位一静态门的大规模精确计算会挤占SRAM面积；模拟ADC又有面积与分辨率开销；3x3卷积映射可能浪费32槽位。",
+      "mechanisms": [
+        "32compartment中每16bitcells共享4T RLPU，动态DCC预充高并按输入/权重条件放电，再用DFF数字锁存。",
+        "INP/INN和输出极性配置AND/OR/XOR，后级shift-and-add保留整数结果而非多位ADC量化。",
+        "后求和可选Σ4/Σ9/Σ32；Σ9模式用3组9+额外Σ4占31/32槽。"
+      ],
+      "changed_physical_quantities": [
+        "共享读出面积",
+        "每次需维护的动态节点电荷",
+        "映射可用乘积槽数",
+        "允许最长评估时间"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "selected SAR ADC reference[2] readout in source diagram",
+        "metric": "readout_area",
+        "before": 1,
+        "after": 0.05714285714285714,
+        "ratio": 0.05714285714285714,
+        "percentage": -94.28571428571428,
+        "unit": "normalized readout area",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "DCC+DFF versus chosen SAR ADC; readout-only and not necessarily identical conversion semantics/accuracy",
+        "evidence_kind": "same_paper_cross_architecture_component_comparison",
+        "source_locator": "PDF p2 Fig11.7.3",
+        "scope": "readout component",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": "17.5x smaller means normalized area0.05714, not whole macro17.5x smaller."
+      },
+      "comparisons": [
+        {
+          "baseline": "selected SAR ADC reference[2] readout in source diagram",
+          "metric": "readout_area",
+          "before": 1,
+          "after": 0.05714285714285714,
+          "ratio": 0.05714285714285714,
+          "percentage": -94.28571428571428,
+          "unit": "normalized readout area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "DCC+DFF versus chosen SAR ADC; readout-only and not necessarily identical conversion semantics/accuracy",
+          "evidence_kind": "same_paper_cross_architecture_component_comparison",
+          "source_locator": "PDF p2 Fig11.7.3",
+          "scope": "readout component",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": "17.5x smaller means normalized area0.05714, not whole macro17.5x smaller."
+        },
+        {
+          "baseline": "conventional mapping using one9-element group per32 VHP slots",
+          "metric": "mapping_utilization",
+          "before": 0.28125,
+          "after": 0.96875,
+          "ratio": 3.4444444444444446,
+          "percentage": 244.44444444444446,
+          "unit": "fraction of32 slots",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "3x3 kernels,threeΣ9 plus oneΣ4; arithmetic slot utilization, not measured whole-model speedup",
+          "evidence_kind": "same_paper_architectural_count",
+          "source_locator": "PDF p2 Fig11.7.4",
+          "scope": "post-sum mapping",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 text; p2 Fig11.7.2–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 text; p2 Fig11.7.2–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 text; p2 Fig11.7.2–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 text; p2 Fig11.7.2–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 text; p2 Fig11.7.2–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "area",
+          "value": 0.03,
+          "unit": "mm2",
+          "conditions": "28nm32Kibmacro",
+          "locator": "PDF p2 Fig11.7.6"
+        },
+        {
+          "metric": "weight_density",
+          "value": 1067,
+          "unit": "Kib/mm2",
+          "conditions": "native28nm, approximately1.041Mib/mm2",
+          "locator": "PDF p2 Fig11.7.6"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 27.38,
+          "unit": "TOPS/W",
+          "conditions": "8b/8b average,0.8V333MHz25C,ResNet34/MobileNet CONV/FC, data reload not included",
+          "locator": "PDF p2 Fig11.7.5 footnote"
+        }
+      ],
+      "costs_and_limits": [
+        "无高keeper的动态节点会泄漏；文中要求compute time<600ns，不能无限慢钟/暂停评估。",
+        "tC错误率图测量到1e4输入即停止，不能当全PVT所有位永久可靠证明。",
+        "DCC0.5%是功耗分解份额，不是相对ADC节能99.5%。",
+        "Σ9并行度31/9=3.444只代表这个映射；带宽、周期和后求和可能继续限制系统吞吐。"
+      ],
+      "lineage": [
+        "10268725同在28nm追求高密度，但改为无预充低摆幅静态双WL；属于跨论文结构替代，不是本芯片升级。"
+      ],
+      "source_locators": [
+        "PDF p1 text; p2 Fig11.7.2–6"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/round3_dynamic/page-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E05_RECIM_BOOTH",
+      "ieee_id": "9731762",
+      "year": 2022,
+      "sort_order": 5,
+      "name": "ReCIM radix-4 BM2：用编码/补偿换取较少的位串行轮数",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2022,
+        "public_year": 2022,
+        "first_publication": "2022",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc42614.2022.9731762"
+      },
+      "source_pdf": "library/01_ISSCC/2022/03_系统与应用加速/2022_9731762_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9731762/",
+      "primaryfileSHA": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+      "file_sha256": "30984cad1f12d47d16e89c2500c9f8f7bde6fe9985fcd2bc64dc689132d8aef3",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "普通输入bit-serial每周期只消费1bit，即便乘积是0也需执行相同轮数；高精度输入周期数增大。",
+      "mechanisms": [
+        "radix-4重叠三位编码成NEG/TWO/ZERO，每周期消费约2inputbits，选择0、+W、-W、+2W、-2W。",
+        "存储后4T XOR进行逐位取反，两个开关选择移位，ZERO在子阵列加法侧清零。",
+        "负W和负2W在编码侧累计+1/+2二补码补偿，送入12b子阵列加法器；符号扩展和精度融合另处理。"
+      ],
+      "changed_physical_quantities": [
+        "位串行计算轮数",
+        "逐位乘法与加法的激活次数",
+        "编码/重编码的面积和功耗"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "authors conventional bit-serial CIM rebuild similar to ISSCC2021-16.4",
+        "metric": "throughput",
+        "before": 1,
+        "after": 2,
+        "ratio": 2.0,
+        "percentage": 100.0,
+        "unit": "normalized processing rate",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "signedINT8 and signedINT16; modeled/evaluated28nm1.0V220MHz, not raw22nm-versus28nm peak comparison",
+        "evidence_kind": "same_paper_matched_design_comparison",
+        "source_locator": "PDF p2 Fig15.5.4 chart/footnote",
+        "scope": "BM2 CIM arithmetic",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "authors conventional bit-serial CIM rebuild similar to ISSCC2021-16.4",
+          "metric": "throughput",
+          "before": 1,
+          "after": 2,
+          "ratio": 2.0,
+          "percentage": 100.0,
+          "unit": "normalized processing rate",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "signedINT8 and signedINT16; modeled/evaluated28nm1.0V220MHz, not raw22nm-versus28nm peak comparison",
+          "evidence_kind": "same_paper_matched_design_comparison",
+          "source_locator": "PDF p2 Fig15.5.4 chart/footnote",
+          "scope": "BM2 CIM arithmetic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "same matched bit-serial baseline",
+          "metric": "energy",
+          "before": 1,
+          "after": 0.5434782608695652,
+          "ratio": 0.5434782608695652,
+          "percentage": -45.652173913043484,
+          "unit": "normalized energy per same work",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "signedINT8/16; source energy-saving ratio1.84x inverted; not power-45.65%",
+          "evidence_kind": "derived_from_same_paper_matched_design_comparison",
+          "source_locator": "PDF p2 Fig15.5.4",
+          "scope": "BM2 CIM arithmetic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "conventional partial-product logic before in-memory recoding",
+          "metric": "area",
+          "before": 1,
+          "after": 1.064,
+          "ratio": 1.064,
+          "percentage": 6.400000000000006,
+          "unit": "normalized area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "reported6.40% partial-product recoding overhead; scope is the compared customized digital CIM logic, not total system",
+          "evidence_kind": "same_paper_design_overhead",
+          "source_locator": "PDF p1 BM2 text",
+          "scope": "CIM recoding logic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "conventional partial-product logic before recoding",
+          "metric": "power",
+          "before": 1,
+          "after": 1.0306,
+          "ratio": 1.0306,
+          "percentage": 3.059999999999996,
+          "unit": "normalized power",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "reported3.06% recoding overhead; distinct from total energy per completed dot product",
+          "evidence_kind": "same_paper_design_overhead",
+          "source_locator": "PDF p1 BM2 text",
+          "scope": "CIM recoding logic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 BM2 paragraph; p2 Fig15.5.4–6; p3 summary; same-family9968289 for macro/system crosscheck",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "energy_efficiency",
+          "value": 57.8,
+          "unit": "TOPS/W",
+          "conditions": "INT8 macro peak,0.65V95MHz; separate from36.5system",
+          "locator": "PDF p3 Fig15.5.7 energy-efficiency rows, footnotes2/3"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 36.5,
+          "unit": "TOPS/W",
+          "conditions": "INT8 system-level peak inclonchipcomponents,offchip memory excluded,0.65V95MHz",
+          "locator": "PDF p2 Fig15.5.6 footnotes4/5; p3 Fig15.5.7 footnotes2/3"
+        }
+      ],
+      "costs_and_limits": [
+        "unsignedINT8 speed1.60x/energy saving1.47x;不能把signed的2x推广给所有精度。",
+        "编码端需要前后bit和符号边界处理；流水线填充/无符号最高组降低理想2x。",
+        "MAC精确不等于预对齐FP路径逐IEEE754FMA精确；这里的因果比较只针对BM2整数/尾数算术。",
+        "系统能效不能被macro峰值替代；整体ReCIM改善还含预对齐与FP/INT硬件复用。"
+      ],
+      "lineage": [
+        "2022ISSCC先行ReCIM与9968289 JSSC2023 ReDCIM同族，不计为两次独立硅突破；期刊补充应用/训练评估。",
+        "后续LUT型预计算和Booth都改变乘积生成，但前者付预计算存储/更新成本，后者付在线编码补偿成本。"
+      ],
+      "source_locators": [
+        "PDF p1 BM2 paragraph; p2 Fig15.5.4–6; p3 Fig15.5.7 summary and footnotes"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/final_early_9731762/view-2.png",
+        "tmp/pdfs/final_early_9731762/view-3.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E06_12NM_LUT",
+      "ieee_id": "9830438",
+      "year": 2022,
+      "sort_order": 6,
+      "name": "12nm LUT与多输入位并行：提前算一次，避免反复切换",
+      "publication": {
+        "venue": "VLSI Technology and Circuits",
+        "type": "conference",
+        "year": 2022,
+        "public_year": 2022,
+        "first_publication": "2022",
+        "version_role": "original conference paper",
+        "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438"
+      },
+      "source_pdf": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9830438/",
+      "primaryfileSHA": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+      "file_sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+      "source_pages": 2,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "乘法器和第一级5b加法器占较高动态功耗；缩成64输入后，位串行时域寄存器的相对开销变大。",
+      "mechanisms": [
+        "固定相邻权重WA/WB后预计算WA+WB，由input二位选择0、WA、WB、WA+WB，替代每周期乘法和首级相加。",
+        "并行处理多个input位并复制后级加法树，预加法仍跨这些input位共享，摊薄预计算硬件和时域寄存器。",
+        "4x4基本单元通过输入/权重复制支持8x4或4x8重构，配置利用率与输出通道数一起变化。"
+      ],
+      "changed_physical_quantities": [
+        "首级加法活动因子",
+        "预计算共享次数",
+        "并行树数量",
+        "移位累加寄存器与时钟开销"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "original multiplier+5b first-adder MAC structure",
+        "metric": "power",
+        "before": 1,
+        "after": 0.79,
+        "ratio": 0.79,
+        "percentage": -20.999999999999996,
+        "unit": "normalized design power",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "same-paper Fig1 design power breakdown with LUT replacement; no paired silicon power ablation",
+        "evidence_kind": "same_paper_design_power_comparison",
+        "source_locator": "PDF p2 Fig1–2",
+        "scope": "modeled MAC datapath",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "original multiplier+5b first-adder MAC structure",
+          "metric": "power",
+          "before": 1,
+          "after": 0.79,
+          "ratio": 0.79,
+          "percentage": -20.999999999999996,
+          "unit": "normalized design power",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "same-paper Fig1 design power breakdown with LUT replacement; no paired silicon power ablation",
+          "evidence_kind": "same_paper_design_power_comparison",
+          "source_locator": "PDF p2 Fig1–2",
+          "scope": "modeled MAC datapath",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "4b-input macro without LUT (POR)",
+          "metric": "area",
+          "before": 1,
+          "after": 0.84,
+          "ratio": 0.84,
+          "percentage": -16.000000000000004,
+          "unit": "normalized estimated macro area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "4b concurrent input design, macro size estimation; not a measured area reduction between two chips",
+          "evidence_kind": "same_paper_area_estimation",
+          "source_locator": "PDF p2 Fig3",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "1b-input macro without LUT (POR)",
+          "metric": "area",
+          "before": 1,
+          "after": 1.07,
+          "ratio": 1.07,
+          "percentage": 7.000000000000006,
+          "unit": "normalized estimated macro area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "1b-input special case; LUT overhead not sufficiently shared",
+          "evidence_kind": "same_paper_area_estimation",
+          "source_locator": "PDF p2 Fig3",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "1bx256-input reference architecture",
+          "metric": "energy_efficiency",
+          "before": 1,
+          "after": 1.07,
+          "ratio": 1.07,
+          "percentage": 7.000000000000006,
+          "unit": "normalized TOPS/W",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "4bx64-input alternative, topology/data-parallelism both changed; same-paper architectural study",
+          "evidence_kind": "same_paper_architectural_design_comparison",
+          "source_locator": "PDF p2 Fig4 table",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "1bx256-input reference architecture",
+          "metric": "throughput",
+          "before": 1,
+          "after": 1.19,
+          "ratio": 1.19,
+          "percentage": 18.999999999999993,
+          "unit": "normalized TOPS",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "4bx64-input alternative; not LUT-only causal gain",
+          "evidence_kind": "same_paper_architectural_design_comparison",
+          "source_locator": "PDF p2 Fig4 table",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "1bx256-input reference architecture",
+          "metric": "macro_area",
+          "before": 1,
+          "after": 0.907,
+          "ratio": 0.907,
+          "percentage": -9.299999999999997,
+          "unit": "normalized macro area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "4bx64-input alternative; different parallel organization",
+          "evidence_kind": "same_paper_architectural_design_comparison",
+          "source_locator": "PDF p2 Fig4 table",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 Key Design Features A–C; p2 Fig1–5/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 Key Design Features A–C; p2 Fig1–5/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "energy_efficiency",
+          "value": 121,
+          "unit": "TOPS/W",
+          "conditions": "measured12nm4b/4b,0.72V; text labels weight sparsity50%,input sparsity10% without operational definition",
+          "locator": "PDF p1 measurements;p2 Fig12"
+        },
+        {
+          "metric": "throughput",
+          "value": 1.343,
+          "unit": "TOPS",
+          "conditions": "measured4b/4b,0.72V",
+          "locator": "PDF p2 Fig12"
+        },
+        {
+          "metric": "compute_density",
+          "value": 41.6,
+          "unit": "TOPS/mm2",
+          "conditions": "4b/4b measured point; macro0.0323mm2",
+          "locator": "PDF p1 conclusion;p2 Fig12"
+        }
+      ],
+      "costs_and_limits": [
+        "LUT不是免费：WA/WB变化时必须重算并保持预计算结果一致；权重更新频度决定收益摊销。",
+        "多输入位并行复制后级树，不能声称相同硬件4倍吞吐；4b共享下省16%，1b却增7%。",
+        "8b/8b的30.3TOPS/W、336GOPS在Fig12带星号估算。",
+        "正文输入稀疏度不能自动等同bit1比例或toggle；宏内复制不证明片外搬移同时减少。"
+      ],
+      "lineage": [
+        "从9365766“串行重复首级切换”转向跨input位共享预加法。",
+        "后续LUT型LLM宏可能共用代数思想，但LUT内容、精度、存储位置及重编程时机需重新核对，不能由本篇代填。"
+      ],
+      "source_locators": [
+        "PDF p1 Key Design Features A–C; p2 Fig1–5/12"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/round3_12nm/page-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E07_12NM_TIMESTEAL",
+      "ieee_id": "9830438",
+      "year": 2022,
+      "sort_order": 7,
+      "name": "同一12nm宏的时序分支：刻意增大最短路以允许time-stealing",
+      "publication": {
+        "venue": "VLSI Technology and Circuits",
+        "type": "conference",
+        "year": 2022,
+        "public_year": 2022,
+        "first_publication": "2022",
+        "version_role": "original conference paper",
+        "doi": "10.1109/vlsitechnologyandcir46769.2022.9830438"
+      },
+      "source_pdf": "library/03_其他会议期刊/2022/01A_精确整数计算/2022_9830438_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/9830438/",
+      "primaryfileSHA": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+      "file_sha256": "8ec2685df0e33c03ba7f2fa750b6aac8c27086e8d30f9fa24ef010f199ab0446",
+      "source_pages": 2,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "加法树最长组合路径限制时钟；若短路径太短，推迟锁存采样会被下一拍数据覆盖。",
+      "mechanisms": [
+        "把最短路径HA替换为FA，把最短延迟从图示0.3ns提高到0.7ns，最长示例仍1.8ns。",
+        "利用前一拍长路与当前拍短路之间窗口锁存；锁存时钟也由FA延迟，跟踪加法树PVT而非独立buffer。"
+      ],
+      "changed_physical_quantities": [
+        "最短路径保持裕量",
+        "透明锁存借时窗口",
+        "数据路径与时钟路径PVT失配"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "HA shortest-path schematic example",
+        "metric": "minimum_path_delay",
+        "before": 0.3,
+        "after": 0.7,
+        "ratio": 2.3333333333333335,
+        "percentage": 133.33333333333334,
+        "unit": "ns",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "Fig6 timing illustration; intentionally longer short path, not a speed degradation claim",
+        "evidence_kind": "same_paper_timing_diagram",
+        "source_locator": "PDF p2 Fig6",
+        "scope": "adder-tree shortest path",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "HA shortest-path schematic example",
+          "metric": "minimum_path_delay",
+          "before": 0.3,
+          "after": 0.7,
+          "ratio": 2.3333333333333335,
+          "percentage": 133.33333333333334,
+          "unit": "ns",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "Fig6 timing illustration; intentionally longer short path, not a speed degradation claim",
+          "evidence_kind": "same_paper_timing_diagram",
+          "source_locator": "PDF p2 Fig6",
+          "scope": "adder-tree shortest path",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "Fig6 original Tmin=0.3ns,Tmax=1.8ns",
+          "metric": "clock_period_constraint_model",
+          "before": 1.7100000000000002,
+          "after": 1.35,
+          "ratio": 0.7894736842105263,
+          "percentage": -21.052631578947366,
+          "unit": "ns",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "derived from printed Tcy>=1.1*Tmax-0.9*Tmin; same schematic only; excludes other setup/clock constraints and is not silicon Fmax gain",
+          "evidence_kind": "illustrative_timing_diagram_derived",
+          "source_locator": "PDF p2 Fig6 equation",
+          "scope": "illustrative latch timing",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 featureD; p2 Fig6–8/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 featureD; p2 Fig6–8/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 featureD; p2 Fig6–8/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 featureD; p2 Fig6–8/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 featureD; p2 Fig6–8/12",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "clock_period",
+          "value": 1.25,
+          "unit": "ns",
+          "conditions": "overall chip table; no otherwise-identical chip without time-stealing",
+          "locator": "PDF p2 Fig12"
+        }
+      ],
+      "costs_and_limits": [
+        "必须验证hold、锁存窗口、时钟偏斜和PVT跟踪；不能只有maxdelay。",
+        "原文没有独立硅测的time-stealing开/关速度提升，latency/throughput收益NR；图示1.71->1.35ns只是约束算例。",
+        "与E06为同一芯片，不另计一个独立宏样片。"
+      ],
+      "lineage": [
+        "与4nm10067555的两级流水线都处理时序，但一个借透明锁存窗口，一个重新分割长线/门延迟，不能相加为总加速。"
+      ],
+      "source_locators": [
+        "PDF p1 featureD; p2 Fig6–8/12"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/round3_12nm/page-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E08_4NM_OAI",
+      "ieee_id": "10067555",
+      "year": 2023,
+      "sort_order": 8,
+      "name": "4nm双8T+OAI合并读选择和乘法",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2023,
+        "public_year": 2023,
+        "first_publication": "2023",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc42615.2023.10067555"
+      },
+      "source_pdf": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/10067555/",
+      "primaryfileSHA": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+      "file_sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "双行ping-pong为并发更新保留两套权重；双12T读端口再加独立NOR造成器件和纵向信号轨道开销。",
+      "mechanisms": [
+        "两8T latch型位单元负责存储/写行选择；共享OAI把读行选择与input乘法合并，RWLDRV预先融合输入与CIMA。",
+        "局部28T变24T，纵向9条信号变6条；三倍单元高度为更宽加法树提供横向布线空间。",
+        "3个4b LMAC组成8/12b权重：A低位无符号、C高位有符号、B按精度切换；8b时关闭C。"
+      ],
+      "changed_physical_quantities": [
+        "局部存储/乘法器件数",
+        "纵向布线轨道",
+        "位宽可关断的加法树数量"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "two12T bitcells+NOR2",
+        "metric": "area",
+        "before": 1,
+        "after": 0.89,
+        "ratio": 0.89,
+        "percentage": -10.999999999999998,
+        "unit": "normalized local layout area",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "source combined storage+bitwise multiplier area reduction11%; not macro-wide area",
+        "evidence_kind": "same_paper_local_layout_comparison",
+        "source_locator": "PDF p1; p2 Fig7.4.1",
+        "scope": "two-row storage+multiplier",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "two12T bitcells+NOR2",
+          "metric": "area",
+          "before": 1,
+          "after": 0.89,
+          "ratio": 0.89,
+          "percentage": -10.999999999999998,
+          "unit": "normalized local layout area",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "source combined storage+bitwise multiplier area reduction11%; not macro-wide area",
+          "evidence_kind": "same_paper_local_layout_comparison",
+          "source_locator": "PDF p1; p2 Fig7.4.1",
+          "scope": "two-row storage+multiplier",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "two12T+NOR reference local site",
+          "metric": "transistor_count",
+          "before": 28,
+          "after": 24,
+          "ratio": 0.8571428571428571,
+          "percentage": -14.28571428571429,
+          "unit": "transistors",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "two stored bits plus shared compute; count reduction14.2857%, not physical area11%",
+          "evidence_kind": "same_paper_device_count",
+          "source_locator": "PDF p2 Fig7.4.1",
+          "scope": "two-row storage+multiplier",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "two12T+NOR reference vertical routing",
+          "metric": "routing_tracks",
+          "before": 9,
+          "after": 6,
+          "ratio": 0.6666666666666666,
+          "percentage": -33.333333333333336,
+          "unit": "signals",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "vertical signal count only; no claimed macroarea reduction33.3%",
+          "evidence_kind": "same_paper_routing_count",
+          "source_locator": "PDF p2 Fig7.4.1",
+          "scope": "local vertical routing",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 cell discussion; p2 Fig7.4.1–2/4–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 cell discussion; p2 Fig7.4.1–2/4–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 cell discussion; p2 Fig7.4.1–2/4–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 cell discussion; p2 Fig7.4.1–2/4–6",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "local_area",
+          "value": 0.161,
+          "unit": "um2",
+          "conditions": "two8T bitcells+OAI,4nm",
+          "locator": "PDF p2 Fig7.4.4"
+        },
+        {
+          "metric": "area",
+          "value": 0.0172,
+          "unit": "mm2",
+          "conditions": "whole54Kibmacro,144inputs16outputs",
+          "locator": "PDF p1; p3 Fig7.4.7"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 42.4,
+          "unit": "TOPS/W",
+          "conditions": "W12b/X12b,0.5V,Xbit1=12.5%,Wbit1=50%; overallmacro,not OAI-only",
+          "locator": "PDF p2 Fig7.4.5–6"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 87.4,
+          "unit": "TOPS/W",
+          "conditions": "W8b/X8b,0.5V; precision changed, not same-work mechanism gain",
+          "locator": "PDF p2 Fig7.4.6"
+        }
+      ],
+      "costs_and_limits": [
+        "8T latch topology不能与foundry8T decoupled SRAM泛指同一单元。",
+        "144in x16out与5nm64inx64out不等形，位宽也4b变8/12b；不能把peak相除当4nm工艺或OAI贡献。",
+        "0.32V是-40C95%yield的最低工作电压测量，不等于所有角/任务高频运行点。",
+        "正文某处42.2与Fig5/6的42.4不一致；此处按图表42.4并显式保留差异。"
+      ],
+      "lineage": [
+        "直接引用5nm9731754，但这是同厂路线的电路重构加工艺迁移，未给出可隔离的工艺-only硅对照。",
+        "2024INT12 10454556后续改foundry6T等单元路线；更小节点不意味着沿用本OAI拓扑。"
+      ],
+      "source_locators": [
+        "PDF p1 cell discussion; p2 Fig7.4.1–2/4–6"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/macro_integer_10067555/page-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E09_4NM_TIMING",
+      "ieee_id": "10067555",
+      "year": 2023,
+      "sort_order": 9,
+      "name": "同一4nm宏：混合Vt、分级流水线与利用符号扩展的CLA",
+      "publication": {
+        "venue": "ISSCC",
+        "type": "conference",
+        "year": 2023,
+        "public_year": 2023,
+        "first_publication": "2023",
+        "version_role": "original conference paper",
+        "doi": "10.1109/isscc42615.2023.10067555"
+      },
+      "source_pdf": "library/01_ISSCC/2023/01A_精确整数计算/2023_10067555_ieee.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/10067555/",
+      "primaryfileSHA": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+      "file_sha256": "75a90c5f3615ebd89cfd492bdbb304e45de20c0ae653953631c7f9a5c62c0a5d",
+      "source_pages": 3,
+      "source_version": "archived_ieee_pdf",
+      "bottleneck": "早级大量器件决定泄漏，而后级长进位链限制时钟；低压门慢与高压长线慢使平均分级并不平衡。",
+      "mechanisms": [
+        "阵列/早级局部树用HVT，半全局/全局加法器及累加器用LVT。",
+        "第1级含较少门级和长连线，第2级含较多LVT门级和短连线，跨0.5/0.9V均衡临界路。",
+        "36b累加器只给20bPSUM扩16个相同符号位，利用重复符号简化高16b CLA generate/propagate。"
+      ],
+      "changed_physical_quantities": [
+        "泄漏电流",
+        "两级criticalpath平衡",
+        "符号扩展区进位逻辑深度"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "all-low-Vt MAC array",
+        "metric": "leakage_power",
+        "before": 1,
+        "after": 0.614,
+        "ratio": 0.614,
+        "percentage": -38.6,
+        "unit": "normalized leakage",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "mixedVt analysis; MACarrayleakage-38.6%, not total dynamic+leakage power",
+        "evidence_kind": "same_paper_device_design_comparison",
+        "source_locator": "PDF p1; p2 Fig7.4.3",
+        "scope": "MAC array leakage",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "all-low-Vt MAC array",
+          "metric": "leakage_power",
+          "before": 1,
+          "after": 0.614,
+          "ratio": 0.614,
+          "percentage": -38.6,
+          "unit": "normalized leakage",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "mixedVt analysis; MACarrayleakage-38.6%, not total dynamic+leakage power",
+          "evidence_kind": "same_paper_device_design_comparison",
+          "source_locator": "PDF p1; p2 Fig7.4.3",
+          "scope": "MAC array leakage",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "conventional36bCLA final accumulator macro",
+          "metric": "frequency",
+          "before": 1.36,
+          "after": 1.49,
+          "ratio": 1.0955882352941175,
+          "percentage": 9.558823529411754,
+          "unit": "GHz",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "device-levelSTA,SSG0.9V-40C; same-paper alternatives,not separate silicon Fmax",
+          "evidence_kind": "same_paper_STA_ablation",
+          "source_locator": "PDF p2 Fig7.4.4 table",
+          "scope": "macro limiting clock",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "conventional36bCLA final accumulator macro",
+          "metric": "clock_period",
+          "before": 0.7352941176470588,
+          "after": 0.6711409395973155,
+          "ratio": 0.9127516778523491,
+          "percentage": -8.724832214765089,
+          "unit": "ns",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "derived inverse ofroundedSTAfmax; period-8.72%, not delay-9.6%",
+          "evidence_kind": "derived_from_same_paper_STA",
+          "source_locator": "PDF p2 Fig7.4.4 table",
+          "scope": "STAperiod",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "macro withconventionalCLA",
+          "metric": "area",
+          "before": 17270.6,
+          "after": 17192.4,
+          "ratio": 0.9954720739291051,
+          "percentage": -0.45279260708949165,
+          "unit": "um2",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "same-table macroarea, proposedvsConvCLA; -0.4528%",
+          "evidence_kind": "same_paper_implementation_area_ablation",
+          "source_locator": "PDF p2 Fig7.4.4 table",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "macro withRCA",
+          "metric": "macro_area_vs_RCA",
+          "before": 17043.9,
+          "after": 17192.4,
+          "ratio": 1.0087127946068681,
+          "percentage": 0.8712794606868135,
+          "unit": "um2",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "same-table macroarea, +0.8713%~reported0.9%; different baselinefromConvCLA",
+          "evidence_kind": "same_paper_implementation_area_ablation",
+          "source_locator": "PDF p2 Fig7.4.4 table",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "macro withRCA",
+          "metric": "frequency_vs_RCA",
+          "before": 1.14,
+          "after": 1.49,
+          "ratio": 1.3070175438596492,
+          "percentage": 30.701754385964918,
+          "unit": "GHz",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "roundedSTAentries; derived30.70%; printedtable130.1% may useunroundedvalues",
+          "evidence_kind": "derived_from_same_paper_STA",
+          "source_locator": "PDF p2 Fig7.4.4 table",
+          "scope": "macro limiting clock",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 mixedVt/pipeline/signedCLA paragraphs; p2 Fig7.4.3–4",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 mixedVt/pipeline/signedCLA paragraphs; p2 Fig7.4.3–4",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 mixedVt/pipeline/signedCLA paragraphs; p2 Fig7.4.3–4",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1 mixedVt/pipeline/signedCLA paragraphs; p2 Fig7.4.3–4",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "frequency",
+          "value": 0.41,
+          "unit": "GHz",
+          "conditions": "STA SSG-40C0.5V slowstage;not independent unpipelinedsilicon comparison",
+          "locator": "PDF p2 Fig7.4.3"
+        },
+        {
+          "metric": "frequency",
+          "value": 1.49,
+          "unit": "GHz",
+          "conditions": "STA SSG-40C0.9V; stage1=1.52GHz,stage2=1.49GHz",
+          "locator": "PDF p2 Fig7.4.3"
+        }
+      ],
+      "costs_and_limits": [
+        "寄存器和时钟树有能量/面积代价；本文没有独立拆出仅加流水线的实测吞吐增益。",
+        "fmax增加不等于点积输出延迟按同百分比下降；多个bitcycle与pipeline填充仍在。",
+        "38.6%不能写总功耗-38.6%；1.49/1.36不能写delay-9.6%。",
+        "E08/E09同一个4nm样片；各局部比例不可乘成总PPA。"
+      ],
+      "lineage": [
+        "22nm通过减少早级开关，4nm增加Vt分区和物理时序切分；同一“加法树”已经从逻辑数量问题转为门与互连共同限制。"
+      ],
+      "source_locators": [
+        "PDF p1 mixedVt/pipeline/signedCLA paragraphs; p2 Fig7.4.3–4"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/macro_integer_10067555/page-2.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E10_D6CIM_STATIC_HCA",
+      "ieee_id": "10268725",
+      "year": 2023,
+      "sort_order": 10,
+      "name": "D6CIM静态双WL与混合压缩器树：兼顾6T密度和精确多位累加",
+      "publication": {
+        "venue": "ESSCIRC",
+        "type": "conference",
+        "year": 2023,
+        "public_year": 2023,
+        "first_publication": "2023",
+        "version_role": "original conference paper",
+        "doi": "10.1109/esscirc59616.2023.10268725"
+      },
+      "source_pdf": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/10268725/",
+      "primaryfileSHA": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+      "file_sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+      "source_pages": 4,
+      "source_version": "public_repository_copy_of_conference_paper",
+      "bottleneck": "时间复用算术可以省面积，却不必然减少每次VMM的充放电；完整多输入加法树仍占大量晶体管。",
+      "mechanisms": [
+        "每16个6T cell形成短LBL/LBLb，交叉WL1/WL2单端同时访问两个cell；无动态预充，LBL高值受Vth限制以降低摆幅。",
+        "偏置NOR的HVT/LVT器件提高低摆幅容限；MC检查readupset margin与Tmul而非只看标称电路。",
+        "8个15:4压缩器后接较窄加法树，第16个乘积的8个bit借各RCA/BFAcarry-in注入；再用TG FA/HA及反极性单元减少恢复开销。"
+      ],
+      "changed_physical_quantities": [
+        "LBL摆幅和预充活动",
+        "算术晶体管数",
+        "中间位宽",
+        "读取扰动和噪声裕量"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "conventionaladder-tree-onlyusingCMOSFAs",
+        "metric": "transistor_count",
+        "before": 1,
+        "after": 0.85,
+        "ratio": 0.85,
+        "percentage": -15.000000000000002,
+        "unit": "normalized transistorcount",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "HCA withCMOSFA alone reported-15%; arithmeticblock,notmacrolayout",
+        "evidence_kind": "same_paper_circuit_count_ablation",
+        "source_locator": "PDF p2 Fig3(b)",
+        "scope": "HCA arithmetic",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "conventionaladder-tree-onlyusingCMOSFAs",
+          "metric": "transistor_count",
+          "before": 1,
+          "after": 0.85,
+          "ratio": 0.85,
+          "percentage": -15.000000000000002,
+          "unit": "normalized transistorcount",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "HCA withCMOSFA alone reported-15%; arithmeticblock,notmacrolayout",
+          "evidence_kind": "same_paper_circuit_count_ablation",
+          "source_locator": "PDF p2 Fig3(b)",
+          "scope": "HCA arithmetic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "conventionaladder-tree-onlyusingCMOSFAs",
+          "metric": "transistor_count_combined",
+          "before": 1,
+          "after": 0.48,
+          "ratio": 0.48,
+          "percentage": -52.0,
+          "unit": "normalized transistorcount",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "HCA+TGFA reportedtotal-52%; 15% and43% are successive rounded labels,do notsum",
+          "evidence_kind": "same_paper_circuit_count_ablation",
+          "source_locator": "PDF p2 Fig3(b) caption",
+          "scope": "HCA arithmetic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "StaticdualWLaccessenergyreductionisqualitative inthispaper; no numericmatchedenergyplot.",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p2 Fig2 andsectionII.B",
+          "scope": "staticreadaccess",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1–2 Fig1–3; p3 Fig6–8; p4TableI/Fig9–11",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1–2 Fig1–3; p3 Fig6–8; p4TableI/Fig9–11",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1–2 Fig1–3; p3 Fig6–8; p4TableI/Fig9–11",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1–2 Fig1–3; p3 Fig6–8; p4TableI/Fig9–11",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "area",
+          "value": 0.0159,
+          "unit": "mm2",
+          "conditions": "28nm16Kibmacro,6Tcell0.379um2;arithmetic45.8%,bitcells41.6%",
+          "locator": "PDF p3text;p4Fig9"
+        },
+        {
+          "metric": "energy_efficiency",
+          "value": 60.4,
+          "unit": "TOPS/W",
+          "conditions": "measured0.6V,input sparsity10%,8bVMM; compute_density0.12sameV",
+          "locator": "PDF p4Fig10(b,c)"
+        },
+        {
+          "metric": "compute_density",
+          "value": 1.46,
+          "unit": "TOPS/mm2",
+          "conditions": "measured1.1V;EE22.4sameV;not60.4peakpoint",
+          "locator": "PDF p4Fig10/TableI"
+        },
+        {
+          "metric": "weight_density",
+          "value": 1005,
+          "unit": "Kib/mm2",
+          "conditions": "native28nm16Kib/.0159mm2",
+          "locator": "PDF p4TableI"
+        }
+      ],
+      "costs_and_limits": [
+        "无预充的单端读仍接触6T存储节点，读扰动需验证；12sigma裕量是分布模型外推，不是实测12sigma样本。",
+        "TG串联会恶化slew，需要恢复与反极性FA/HA/MUX/DFF的系统配合，不能只按最少T画电路。",
+        "52%是局部算术晶体管数降低，不是宏面积或能量降低52%。",
+        "机构公开副本有原IEEE会议版式和DOI；不把其2024下载水印当论文公开年。"
+      ],
+      "lineage": [
+        "与9731545同28nm密度路线比较，TableI的8.6xcomputedensity/2.2xEE是跨芯片且各取不同工作点，不是staticWL/HCA各自因果贡献。",
+        "不同于10477933DB6T近似LAMC，本D6CIM声称全精度固定点输出。"
+      ],
+      "source_locators": [
+        "PDF p1–2 Fig1–3; p3 Fig6–8; p4TableI/Fig9–11"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/evolution_d6cim/page-2.png",
+        "tmp/pdfs/evolution_d6cim/page-3.png",
+        "tmp/pdfs/evolution_d6cim/page-4.png"
+      ],
+      "full_text_read": true
+    },
+    {
+      "milestone_id": "E11_D6CIM_BFA",
+      "ieee_id": "10268725",
+      "year": 2023,
+      "sort_order": 11,
+      "name": "同一D6CIM的bit-first与双向位序：不减少VMM周期，也可降低活动",
+      "publication": {
+        "venue": "ESSCIRC",
+        "type": "conference",
+        "year": 2023,
+        "public_year": 2023,
+        "first_publication": "2023",
+        "version_role": "original conference paper",
+        "doi": "10.1109/esscirc59616.2023.10268725"
+      },
+      "source_pdf": "library/03_其他会议期刊/2023/01A_精确整数计算/2023_10268725_repository.pdf",
+      "source_url": "https://ieeexplore.ieee.org/document/10268725/",
+      "primaryfileSHA": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+      "file_sha256": "bbb72fb65095bfeee511c7ef5ca4f12c8a427a6718347695c0a462f1f4358e9e",
+      "source_pages": 4,
+      "source_version": "public_repository_copy_of_conference_paper",
+      "bottleneck": "先跨输入组再跨位平面会每cycle重新切WL/LBL；可变1–8bit输入还需多规格移位器和MUX。",
+      "mechanisms": [
+        "先固定一组16inputs/weights连续消费该组全部inputbits，再换下一组；WL/LBL不必每cycle换权重。",
+        "相邻输入组交替LSB->MSB与MSB->LSB，使用1bleft/1brightshifter和4:1MUX替代多规格移位网络。",
+        "HCA输出进入BFA23bRCA和30b内部寄存器，完整128x16的8bVMM仍64cycles，输出23b。"
+      ],
+      "changed_physical_quantities": [
+        "WL/LBL切换次数",
+        "移位器规格数",
+        "MUX输入数",
+        "输入数据呈现顺序"
+      ],
+      "comparison_type": "internal",
+      "comparison": {
+        "baseline": "input-firstschedule,8inputbits and8weightgroups",
+        "metric": "WL_LBL_switching_activity",
+        "before": 1,
+        "after": 0.125,
+        "ratio": 0.125,
+        "percentage": -87.5,
+        "unit": "normalized switchingactivity",
+        "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+        "conditions": "source approximately8xlower for8b,nottotal energy8xlower",
+        "evidence_kind": "same_paper_scheduling_count",
+        "source_locator": "PDF p3Fig5(a,b)andtext",
+        "scope": "WL/LBL",
+        "comparison_type": "internal",
+        "status": "reported_or_derived",
+        "note": ""
+      },
+      "comparisons": [
+        {
+          "baseline": "input-firstschedule,8inputbits and8weightgroups",
+          "metric": "WL_LBL_switching_activity",
+          "before": 1,
+          "after": 0.125,
+          "ratio": 0.125,
+          "percentage": -87.5,
+          "unit": "normalized switchingactivity",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "source approximately8xlower for8b,nottotal energy8xlower",
+          "evidence_kind": "same_paper_scheduling_count",
+          "source_locator": "PDF p3Fig5(a,b)andtext",
+          "scope": "WL/LBL",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "unidirectionalvariable1–8binputshifternetwork",
+          "metric": "shifter_count",
+          "before": 9,
+          "after": 2,
+          "ratio": 0.2222222222222222,
+          "percentage": -77.77777777777779,
+          "unit": "shifters",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "source nine shifters versus1bleft+1bright; not area-77.8% because individualshiftersdiffer",
+          "evidence_kind": "same_paper_architectural_count",
+          "source_locator": "PDF p3sectionII.D",
+          "scope": "BFAshifterlogic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "unidirectionalvariableinputMUX",
+          "metric": "mux_fanin",
+          "before": 9,
+          "after": 4,
+          "ratio": 0.4444444444444444,
+          "percentage": -55.55555555555556,
+          "unit": "MUXinputs",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "fanin9:1->4:1; notgatecountnorwholeblockarea",
+          "evidence_kind": "same_paper_architectural_count",
+          "source_locator": "PDF p3sectionII.D",
+          "scope": "BFAshifterlogic",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "input-first8bVMMschedule",
+          "metric": "VMM_cycles",
+          "before": 64,
+          "after": 64,
+          "ratio": 1.0,
+          "percentage": 0.0,
+          "unit": "cycles",
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "Fig5same64cyclewindow; orderchanges,notnumberofMACbits",
+          "evidence_kind": "same_paper_scheduling_count",
+          "source_locator": "PDF p3Fig5",
+          "scope": "128x16VMM",
+          "comparison_type": "internal",
+          "status": "reported_or_derived",
+          "note": ""
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "area",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1Fig1;p2–3sectionII.D;p3Fig4–5",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "energy",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1Fig1;p2–3sectionII.D;p3Fig4–5",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "power",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1Fig1;p2–3sectionII.D;p3Fig4–5",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "latency",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1Fig1;p2–3sectionII.D;p3Fig4–5",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        },
+        {
+          "baseline": "未报告可分离的同条件基线",
+          "metric": "throughput",
+          "before": null,
+          "after": null,
+          "ratio": null,
+          "percentage": null,
+          "unit": null,
+          "ratio_definition": "after / before; percentage=(after/before-1)*100; negative means reduction",
+          "conditions": "本机制未给出该项独立、同工况的前后对照；不得由其他分母收益代替。",
+          "evidence_kind": "not_reported",
+          "source_locator": "PDF p1Fig1;p2–3sectionII.D;p3Fig4–5",
+          "scope": "macro",
+          "comparison_type": "internal",
+          "status": "NR",
+          "note": "NR does not mean zero improvement; absolute operating points, if available, are in absolute_metrics."
+        }
+      ],
+      "absolute_metrics": [
+        {
+          "metric": "output_width",
+          "value": 23,
+          "unit": "bits",
+          "conditions": "8bweights,8binputs,128terms;physical128x128bitarray=128x16weights",
+          "locator": "PDF p1Fig1;p2firstparagraph"
+        }
+      ],
+      "costs_and_limits": [
+        "~8x仅WL/LBL活动，不包括inputlines、压缩器、寄存器、时钟和漏电。",
+        "输入必须按规定分组/双向位序可供给，接口预处理与缓存代价不能自动省略。",
+        "保持64cycle并不代表latency完全不变：Fmax、控制/装载另受电路影响；独立实测BFA开关对照NR。",
+        "与E10同一芯片，60.4TOPS/W不得对两个节点重复当成两份实验。"
+      ],
+      "lineage": [
+        "这是把时间复用由“少硬件”推进到“少无效切换”的调度演进；与后来系统层weight/inputreuse有联系，但这里是阵列内WL/LBL活动。"
+      ],
+      "source_locators": [
+        "PDF p1Fig1;p2–3sectionII.D;p3Fig4–5"
+      ],
+      "visual_pages_inspected": [
+        "tmp/pdfs/evolution_d6cim/page-3.png"
+      ],
+      "full_text_read": true
+    }
+  ]
+}
