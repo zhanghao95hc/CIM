@@ -22,7 +22,16 @@
 /research/public_companion_links.json
 /research/tu_primary_publications.json
 /tmp/
-/output/
+/output/*
+!/output/video/
+/output/video/*
+!/output/video/SRAM_DCIM_技术演进公开课.mp4
+!/output/video/SRAM_DCIM_技术演进公开课.srt
+!/output/video/章节与讲义.md
+!/output/video/chapters.json
+!/output/video/分章视频/
+/output/video/分章视频/*
+!/output/video/分章视频/*.mp4
 /outputs/
 *.png
 *.jpg

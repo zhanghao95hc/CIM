@@ -10,3 +10,5 @@
 /reports/evolution/figures/*.svg text eol=lf
 .gitignore text eol=lf
 *.pdf binary
+/output/video/**/*.mp4 binary
+/output/video/*.srt text eol=lf
