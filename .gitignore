@@ -23,6 +23,9 @@
 /research/tu_primary_publications.json
 /tmp/
 /output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/SRAM_DCIM_技术演进一页图.pdf
 !/output/video/
 /output/video/*
 !/output/video/SRAM_DCIM_技术演进公开课.mp4

@@ -6,6 +6,14 @@
 
 ## 阅读入口
 
+**SRAM DCIM 技术演进图谱（1992 至 2026 年）**
+
+- [A3 横版一页图](output/pdf/SRAM_DCIM_技术演进一页图.pdf)把 34 个技术节点和五条分支放在同一张时间轴上，适合快速浏览或打印。
+- [离线交互路线图](reports/evolution/atlas/SRAM_DCIM_交互路线图.html)可按技术分支、年份和指标筛选，切换五组对照条件并导出 CSV。在 GitHub 上请下载 HTML 后用浏览器打开。跳转原报告页码需保留项目目录结构。
+- [20 页可编辑演示文稿](reports/evolution/atlas/SRAM_DCIM_演进与PPA.pptx)用图表讲解收益与成本，讲者备注中有论文链接和原报告页码。[生成与核对说明](scripts/atlas/README.md)
+
+**完整研究与课程**
+
 - [SRAM DCIM 技术演进公开课](video/README.md)共 8 章，约 27 分钟，配有普通话旁白和中文字幕。[完整视频](output/video/SRAM_DCIM_技术演进公开课.mp4) · [分章视频](output/video/分章视频/) · [时间索引与讲义](output/video/章节与讲义.md) · [字幕](output/video/SRAM_DCIM_技术演进公开课.srt)
 - [SRAM数字存算一体技术路线演进与PPA研究](reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.md)：从可核1992年SRAM原型到2026年，逐节点解释机制、收益、代价与比较基线；附[38页PDF](reports/evolution/SRAM_DCIM_技术路线演进与PPA研究.pdf)及[可复算PPA台账](research/evolution/ppa_comparisons.csv)。
 - [SRAM DCIM MACRO专项总结与详细分析](reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.md)：专门分析宏级位单元、整数/浮点通路、精度、复用/端口、时序与可靠性；附代表宏证据表和可复算教学模型。[PDF版](reports/macro/SRAM_DCIM_MACRO_技术总结与详细分析.pdf)。
