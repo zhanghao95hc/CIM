@@ -14,7 +14,7 @@
 <section id="map">
 <div class="dark"><div class="wrap">
 <div class="intro"><div><div class="eyebrow">1992 — 2026</div><h1>SRAM 数字存算一体技术演进</h1></div>
-<div class="summary">31 份主文献，34 个技术节点<br>选择节点，查看优化原理、实测或估算依据</div></div>
+<div class="summary">31 份主文献，34 个技术节点<br>选择技术，播放算例或逐步对比两种方案</div></div>
 <div id="early"></div>
 <div id="network"></div>
 <div class="guide"><span>横向按首次公开年份排列。同色线连接同类问题，线长不代表时间间隔或技术继承。</span><button id="reset">显示全部分支</button></div>
@@ -54,8 +54,10 @@
 <dialog id="diagramZoom" aria-labelledby="diagramName">
   <div class="zoomTitle"><strong id="diagramName"></strong><form method="dialog"><button type="submit">关闭 ×</button></form></div>
   <div class="zoomTabs"><button data-side="0"></button><button data-side="1"></button></div>
+  <div id="zoomPlayer"></div>
   <div class="zoomTools"><span>左右滑动查看全图</span><button type="button" id="fitDiagram" aria-controls="largeDiagram">适应宽度</button></div>
   <div id="largeDiagram" tabindex="0"></div>
+  <div id="zoomTrace" class="traceReadout" hidden></div>
   <p id="diagramCaption" aria-live="polite"></p>
 </dialog>
 <script id="data" type="application/json">/*ATLAS_DATA*/</script><script>/*APP*/</script>

@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv, json, math, hashlib
 from diagrams import DIAGRAMS
+from playback import build_traces
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "reports/evolution/atlas"
@@ -81,7 +82,12 @@ def main():
     assert all('track' in n for n in nodes[:34])
     payload=dump(dict(nodes=nodes,rows=records,tracks=tracks))
     (TMP/'data.json').write_text(payload,encoding='utf8')
-    app = read(HERE/'reader.js').replace('/*DIAGRAMS*/', read(HERE/'diagrams.js'))
+    # Traces belong to the interactive reader only. Keep the native slides' input stable.
+    traces = build_traces()
+    for n in nodes[:34]:
+        n["replay"] = traces[n["id"]]
+    payload = dump(dict(nodes=nodes,rows=records,tracks=tracks))
+    app = read(HERE/'reader.js').replace('/*DIAGRAMS*/', read(HERE/'diagrams.js') + '\n' + read(HERE/'playback.js'))
     html=read(HERE/'reader.html').replace('/*ATLAS_DATA*/',payload).replace('/*STYLE*/',read(HERE/'style.css')).replace('/*APP*/',app)
     (OUT/'SRAM_DCIM_交互路线图.html').write_text(html,encoding='utf8',newline='\n')
     print("34 stops, 7 context entries, 203 records, 126 recalculated comparisons")

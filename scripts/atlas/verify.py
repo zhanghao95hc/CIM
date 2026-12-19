@@ -19,6 +19,40 @@ assert len({n["diagram"]["headline"] for n in nodes}) == 34
 assert "function comparisonView(" in html and "/*DIAGRAMS*/" not in html
 
 
+def check_replays():
+    """Check the shipped offline snapshots, including two different finish times."""
+    assert "const replay=" in html and "requestAnimationFrame(animate)" in html
+    examples = {n["id"]: n["replay"] for n in nodes}
+    assert len(examples) == 34 and sum(t["count"] for t in examples.values()) == 110
+    for n in nodes:
+        trace = n["replay"]
+        assert trace["unit"] in ("拍", "步") and trace["sample"]
+        assert len(trace["sides"]) == 2 and trace["count"] == max(map(len,trace["sides"]))
+        for side, diagram in zip(trace["sides"], n["diagram"]["panels"]):
+            seen = set()
+            for i, frame in enumerate(side):
+                active = set(frame["active"])
+                assert frame["value"] and frame["note"] and active
+                assert active <= set(range(len(diagram["nodes"])))
+                seen.update(active)
+                assert seen == set(frame["seen"]) and set(map(int,frame["labels"])) <= seen
+                for wire in frame["wires"]:
+                    a,b = diagram["edges"][wire]
+                    assert a in seen and b in active
+                if diagram["kind"] == "时序":
+                    cols = len({b["x"] for b in diagram["nodes"]})
+                    assert all(k % cols == i+1 for k in active)
+    serial, booth = examples["E05_RECIM_BOOTH"]["sides"]
+    assert [f["labels"]["8"] for f in serial] == ["累加/3", "累加/9", "累加/21", "累加/21"]
+    assert [f["labels"]["4"] for f in booth] == ["累加/−3", "累加/21"]
+    assert [len(s) for s in examples["recent-11456066"]["sides"]] == [4,2]
+    assert all("(7, 7)" in s[-1]["value"] for s in examples["recent-11456066"]["sides"])
+    print("PASS: 34 offline animations and 110 synchronized stops")
+
+
+check_replays()
+
+
 def check_figure(slide, n, visible):
     """Check labels, geometry and attached arrow endpoints against the embedded HTML data."""
     g = n["diagram"]

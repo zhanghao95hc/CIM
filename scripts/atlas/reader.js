@@ -15,6 +15,7 @@ const bars=(s,cap=Math.max(...s.map(z=>z[1])))=>`<div class="bars">${s.map(([key
 /*DIAGRAMS*/
 let current=17,route=-1,tab='map',caseNo=0,point=0;
 function show(key){
+  replay.pause();
   tab=key;
   document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==key);
   document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tab===key));
@@ -34,6 +35,7 @@ T.forEach(([name,color,list],i)=>{
   }
 });
 function choose(k,scroll=false){
+  replay.pause();
   current=k;
   const n=N[k],r=R[n.pick];
   if(n.track!==route)route=-1;
@@ -72,6 +74,7 @@ function choose(k,scroll=false){
     <div class="actions trailing"><div><button data-top>回到路线图 ↑</button></div><div>${ix>0?'<button data-step="-1">上一个</button>':''}${ix+1<path.length?'<button data-step="1">下一个　'+esc(N[path[ix+1]].name)+' →</button>':''}</div></div>
   </article>`;
   $('picker').value=k;$('picker').onchange=e=>choose(+e.target.value,true);
+  replay.mount(n);
   $('details').querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>enlargeDiagram(n,+b.dataset.zoom));
   $('details').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>choose(path[ix+Number(b.dataset.step)],true));
   if(scroll){
