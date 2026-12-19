@@ -1,6 +1,7 @@
 """Build the offline reader and the shared slide dataset with Python 3.10+."""
 from pathlib import Path
 import csv, json, math, hashlib
+from diagrams import DIAGRAMS
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "reports/evolution/atlas"
@@ -40,6 +41,7 @@ def main():
     assert len(core)==len(source['milestones'])==34
     boundary = ['模拟电压域的 SAD 计算','可重构 SRAM，未核全文','布尔感测的边界案例','位线电压承担求和','Neural Cache，未核全文','Duality Cache，未核全文','SLICE 预印本，算术口径待核']
     lessons=lessons_by_id()
+    assert set(lessons) == set(DIAGRAMS), "One comparison per lesson"
     pairs={}
     for line in read(HERE / 'comparisons.txt').splitlines():
         uid,base,variant,context=line.split('|')
@@ -55,7 +57,7 @@ def main():
             uid,name,kpi,page,main_id,why,h,how,cost=core[i]
             assert uid==key and (main_id=='-' or int(main_id) in n['rows'])
             n.update(name=name,kpi=kpi,page=int(page),pick=-1 if main_id=='-' else int(main_id),kind=why,h=h,how=how,cost=cost,
-                     lesson=lessons.pop(uid))
+                     lesson=lessons.pop(uid), diagram=DIAGRAMS[uid])
             if n['pick']>=0:
                 n['comparison']=pairs.pop(uid)
         else:
@@ -79,7 +81,8 @@ def main():
     assert all('track' in n for n in nodes[:34])
     payload=dump(dict(nodes=nodes,rows=records,tracks=tracks))
     (TMP/'data.json').write_text(payload,encoding='utf8')
-    html=read(HERE/'reader.html').replace('/*ATLAS_DATA*/',payload).replace('/*STYLE*/',read(HERE/'style.css')).replace('/*APP*/',read(HERE/'reader.js'))
+    app = read(HERE/'reader.js').replace('/*DIAGRAMS*/', read(HERE/'diagrams.js'))
+    html=read(HERE/'reader.html').replace('/*ATLAS_DATA*/',payload).replace('/*STYLE*/',read(HERE/'style.css')).replace('/*APP*/',app)
     (OUT/'SRAM_DCIM_交互路线图.html').write_text(html,encoding='utf8',newline='\n')
     print("34 stops, 7 context entries, 203 records, 126 recalculated comparisons")
 if __name__=='__main__':

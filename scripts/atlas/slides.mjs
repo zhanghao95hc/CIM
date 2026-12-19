@@ -92,7 +92,7 @@ const s=page(0,'从列旁运算到整宏优化，瓶颈怎样变化？','PPA 指
 table(s,[['年份','主要问题','代表性改变','页码'],['1992 至 2020','数据能否留在存储附近？','列旁处理、位串行、状态驻留','4 至 5'],['2021 至 2023','宽点积怎样减少翻转和等待？','混合加法树、编码、独立读写','6 至 10'],['2023 至 2026','有限的输入能否用满计算列？','位优先、脉动传输、动态调度','11 至 14'],['2023 至 2026','对齐和累加要保留多少位？','共享指数、可变位宽、异常值处理','15 至 17'],['2024 至 2026','保护与集成怎样改变总成本？','结果校验、时序门控、面积分解','18 至 20']],[220,400,412,136],{sz:15,h:405});
 }
 {
-const s=page(0,'五条技术分支沿时间轴并行发展','按首次公开年份排列。放映时点击技术名称，查看工作原理和算例。早期探索见下一页','第 14 至 35 页',[],'2021 年前的探索在下一页展开。留白表示本报告未在该处选取节点，不能据此断言当年没有相关工作。');
+const s=page(0,'五条技术分支沿时间轴并行发展','放映时点击技术名称查看原理和算例，再翻一页看前后对照图。早期探索见下一页','第 14 至 35 页',[],'2021 年前的探索在下一页展开。留白表示本报告未在该处选取节点，不能据此断言当年没有相关工作。');
 const name=mapName={5:'混合加法树',6:'12T 读写',7:'动态读出',8:'Booth',9:'查表',10:'锁存借时',11:'DB6T',12:'双 8T',13:'混合阈值',14:'混合压缩器',15:'位优先',16:'双电源',17:'S2D-CIM',18:'精确 POSIT',19:'ETCIM',20:'STAR',21:'乘积缓存',22:'OA-CIM',23:'近似 POSIT',24:'多行装载',25:'OS-CIM',26:'OpenACM',27:'MXFP',28:'写侧编码',29:'双模型复用',30:'双 MAC',31:'余数校验',32:'FP8 双指数',33:'TCL 门控'};
 const years=[2021,2022,2023,2024,2025,2026];
 table(s,[['分支',...years.map(String)],...T.slice(1).map(([a,,l])=>[a,...years.map(y=>l.filter(i=>i!==null&&N[i].year===y).map(i=>name[i]).join('\n'))])],[175,160,164,164,164,164,177],{h:432,sz:14,shade:true});
@@ -187,7 +187,7 @@ const links={3:{},4:{}};
 const reference=p.layouts.add('技术原理与算例');
 reference.setParentLayoutId(master.id);
 const hot=(name,type,index,pos,sty)=>defineLayoutSlot(reference,{name,type,index,position:pos,style:sty,bodySubtitle:type==='subtitle'||name.startsWith('Explanation')});
-const topic=hot('Section','body',3,box(56,22,930,30),style(13,teal,true));
+const topic=hot('Section','body',3,box(56,22,745,30),style(13,teal,true));
 const headline=hot('Title','title',0,box(54,55,1174,64),style(30,ink,true));
 const prompt=hot('Subtitle','subtitle',1,box(56,124,1168,62),style(16.5,grey));
 const sourceLine=hot('Source','body',2,box(56,661,1150,38),{...style(10.5,grey),italic:true});
@@ -196,14 +196,46 @@ const stepSlots=[0,1,2].map(j=>{
   return [hot('Step '+j,'body',4+2*j,box(56,y,651,34),style(17,teal,true)),
           hot('Explanation '+j,'body',5+2*j,box(56,y+41,650,104),{...style(15.5,ink),verticalAlignment:'top'})];
 });
+const drawing=p.layouts.add('前后对照图');
+drawing.setParentLayoutId(master.id);
+const labelSlot=(name,type,index,position,style)=>defineLayoutSlot(drawing,{name,type,index,position,style});
+const figureSection=labelSlot('Section','body',3,box(56,22,745,30),style(13,teal,true));
+const figureTitle=labelSlot('Title','title',0,box(54,55,1174,64),style(29,ink,true));
+const figureSource=labelSlot('Source','body',2,box(56,661,1090,38),{...style(10.5,grey),italic:true});
+function navigation(s,no,back,caption,isFigure){
+ const label=isFigure?'返回原理与算例':'查看前后对照图';
+ links[no]={[label]:no+(isFigure?-1:1),[caption]:back};
+ text(s,'Companion',label,box(815,20,205,34),13,teal,true,'right');
+ text(s,'Back',caption,box(1030,20,194,34),13,teal,true,'right');
+}
+function panel(s,d,j){
+ const x=j?674:56, accent=j?teal:'#934A0A', tag=j?'对照 B':'对照 A';
+ text(s,tag+' heading',(j?'B    ':'A    ')+d.title,box(x,136,550,48),18,accent,true);
+ const bars=d.nodes.map(({x:dx,y,w,h,lines,role,colors:[fill,border,fg]},k)=>{
+   const shape=s.shapes.add({name:tag+' · '+k+' · '+lines[0],geometry:'rect',
+     position:box(x+dx,202+y,w,h),fill,line:{style:'solid',width:role==='label'?0:1.3,fill:border}});
+   shape.text=lines.join('\n');
+   shape.text.style={...style(14,fg,!['idle','plain'].includes(role),'center'),wrap:'none'};
+   return shape;
+ });
+ // A shared trunk at a split or merge is deliberate. Joined connectors only run
+ // in the white channel between successive columns, never over a block label.
+ for(const [a,b] of d.edges){
+   const aligned=d.nodes[a].y+d.nodes[a].h/2===d.nodes[b].y+d.nodes[b].h/2;
+   s.shapes.connect(bars[a],bars[b],{kind:aligned?'straight':'elbow3',fromSide:'right',toSide:'left',
+     line:{style:'solid',fill:j?'#177D70':'#976337',width:2.4},tail:{type:'triangle',width:'med',length:'med'}});
+ }
+ const caption=text(s,tag+' explanation',d.caption,box(x,497,550,76),15,ink);
+ caption.text.verticalAlignment='top';
+}
 for(const [i,n] of N.slice(0,34).entries()){
  const slide=p.slides.add({layoutId:reference.id}),d=n.lesson;
  slide.background.fill=paper;
  const back=i<5?4:3,caption=i<5?'返回早期探索':'返回技术路线';
- links[back][i<5?n.name:mapName[i]]=21+i;
- links[21+i]={[caption]:back};
+ const no=21+i*2;
+ links[back][i<5?n.name:mapName[i]]=no;
+ navigation(slide,no,back,caption,false);
  fillLayoutSlot(slide,topic,n.year+'    /    '+n.name+'    /    '+T[n.track][0]);
- text(slide,'Back',caption,box(999,20,225,34),13,teal,true,'right');
  fillLayoutSlot(slide,headline,check(n.h));
  fillLayoutSlot(slide,prompt,check(d.question.replace(/。$/,'')));
  fillLayoutSlot(slide,sourceLine,'来源　'+refs+'，第 '+n.page+' 页。'+n.kind+'。'+(d.caption.startsWith('教学')?'教学示例用于解释机制，未计入论文的测量数据。':'原始对照条件与文献链接见备注。'));
@@ -216,8 +248,17 @@ for(const [i,n] of N.slice(0,34).entries()){
  const read=text(slide,'How it works',d.reading,box(744,516,480,137),15,grey);
  read.text.verticalAlignment='top';
  notes(slide,[i],'第 '+n.page+' 页',[n.how,n.cost]);
+ const figure=p.slides.add({layoutId:drawing.id}),g=n.diagram;
+ figure.background.fill=paper;
+ fillLayoutSlot(figure,figureSection,n.year+'    /    '+n.name+'    /    '+g.kind+'对照');
+ fillLayoutSlot(figure,figureTitle,check(g.headline));
+ navigation(figure,no+1,back,caption,true);
+ g.panels.forEach((d,j)=>panel(figure,d,j));
+ text(figure,'Comparison reading',g.takeaway,box(56,578,1168,71),16,teal,true);
+ fillLayoutSlot(figure,figureSource,'来源　'+refs+'，第 '+n.page+' 页。教学示意图简化了实现细节，定量对照条件见备注。');
+ notes(figure,[i],'第 '+n.page+' 页',[g.takeaway,n.how,n.cost,...(n.comparison?[n.comparison.context]:[])]);
 }
-if(p.slides.items.length!==54||Object.keys(links[3]).length!==29||Object.keys(links[4]).length!==5)throw Error('Check lesson links');
+if(p.slides.items.length!==88||Object.keys(links[3]).length!==29||Object.keys(links[4]).length!==5)throw Error('Check lesson links');
 await fs.writeFile(path.join(dir,'links.json'),JSON.stringify(links));
 const draft=path.join(dir,'candidate.pptx'), output=path.join(root,'reports/evolution/atlas','SRAM_DCIM_演进与PPA.pptx');
 await (await PresentationFile.exportPptx(p)).save(path.join(dir,'raw.pptx'));

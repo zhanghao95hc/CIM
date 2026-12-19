@@ -12,6 +12,7 @@ const source=n=>/^https?:\/\//.test(n.url)?`<a href="${esc(n.url)}" target="_bla
 const opt=(v,name)=>`<option value="${v}">${esc(name)}</option>`;
 const pdf=n=>`<a href="../SRAM_DCIM_技术路线演进与PPA研究.pdf#page=${n.page}" target="_blank">报告第 ${n.page} 页 ↗</a>`;
 const bars=(s,cap=Math.max(...s.map(z=>z[1])))=>`<div class="bars">${s.map(([key,v])=>`<div class="bar"><span>${esc(key)}</span><div><i style="width:${v*100/cap}%"></i></div><strong>${num(v)}</strong></div>`).join('')}</div>`;
+/*DIAGRAMS*/
 let current=17,route=-1,tab='map',caseNo=0,point=0;
 function show(key){
   tab=key;
@@ -48,6 +49,7 @@ function choose(k,scroll=false){
     <div class="tag">${esc(T[n.track][0])}　/　${esc(n.kind)}</div>
     <h2>${esc(n.h)}</h2>
     <p class="question">${esc(n.lesson.question)}</p>
+    ${comparisonView(n)}
     <div class="explain">
       <div class="steps">
         <ol>${n.lesson.steps.map(([head,body])=>`<li><h3>${esc(head)}</h3><p>${esc(body)}</p></li>`).join('')}</ol>
@@ -70,6 +72,7 @@ function choose(k,scroll=false){
     <div class="actions trailing"><div><button data-top>回到路线图 ↑</button></div><div>${ix>0?'<button data-step="-1">上一个</button>':''}${ix+1<path.length?'<button data-step="1">下一个　'+esc(N[path[ix+1]].name)+' →</button>':''}</div></div>
   </article>`;
   $('picker').value=k;$('picker').onchange=e=>choose(+e.target.value,true);
+  $('details').querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>enlargeDiagram(n,+b.dataset.zoom));
   $('details').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>choose(path[ix+Number(b.dataset.step)],true));
   if(scroll){
     $('details').scrollIntoView({block:'start'});

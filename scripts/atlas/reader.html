@@ -51,5 +51,12 @@
 <div id="results"></div><details id="edges"><summary>7 项边界或待核记录为什么单列？</summary><div></div></details>
 </section>
 </main><footer><div class="wrap">《SRAM DCIM 技术路线演进与 PPA 研究》　数据截至 2026 年 12 月 10 日<span>论文原文链接需联网，部分来源需订阅。报告页码链接使用项目内的 PDF。</span></div></footer>
+<dialog id="diagramZoom" aria-labelledby="diagramName">
+  <div class="zoomTitle"><strong id="diagramName"></strong><form method="dialog"><button type="submit">关闭 ×</button></form></div>
+  <div class="zoomTabs"><button data-side="0"></button><button data-side="1"></button></div>
+  <div class="zoomTools"><span>左右滑动查看全图</span><button type="button" id="fitDiagram" aria-controls="largeDiagram">适应宽度</button></div>
+  <div id="largeDiagram" tabindex="0"></div>
+  <p id="diagramCaption" aria-live="polite"></p>
+</dialog>
 <script id="data" type="application/json">/*ATLAS_DATA*/</script><script>/*APP*/</script>
 </body></html>

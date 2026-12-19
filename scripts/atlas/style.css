@@ -54,6 +54,55 @@
 .lesson .question{font-size:16px;margin:8px 0 18px}
 .trailing button{font-size:12px}
 }
+.comparison{background:#fff;border:1px solid #d2dfe6;border-radius:10px;padding:20px clamp(16px,2vw,30px) 17px;margin-bottom:32px}
+.compareTitle,.diagramHeader,.zoomTitle,.zoomTabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.compareTitle{border-bottom:1px solid #dfe8ed;padding-bottom:13px;margin-bottom:16px}
+.compareTitle h3{margin:0;font-size:20px;line-height:1.55}
+.compareTitle small{font-size:14px;color:#556c7d;white-space:nowrap}
+.comparePair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,72px);position:relative}
+.comparePair:before{content:"";position:absolute;left:50%;width:1px;height:100%;background:#dfe8ed}
+.diagramSide{min-width:0}
+.diagramSide button{display:block;width:100%;cursor:zoom-in}
+.diagramSide button:hover{filter:none}
+.diagramHeader{text-align:left;margin-bottom:11px;color:#944708;font-size:18px}
+.diagramHeader span{color:#476578;white-space:nowrap;font-size:14px}
+.diagramSide button:hover .diagramHeader span{text-decoration:underline;text-underline-offset:4px}
+.diagramSide:last-child .diagramHeader{color:#006e60}
+.networkView{display:block;width:100%;max-width:640px;margin:0 auto;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.diagramSide p,#diagramCaption{margin:13px 0 0;color:#30485a;line-height:1.75}
+.diagramNote{border-top:1px solid #dce8ef;color:#056b5d;font-weight:600;margin:16px 0 0;padding-top:14px}
+#diagramZoom{width:min(96vw,980px);max-height:94dvh;max-width:none;color:#14293b;border:0;padding:22px clamp(16px,3vw,42px);border-radius:12px}
+#diagramZoom::backdrop{background:#092031bd}
+body:has(#diagramZoom[open]){overflow:hidden}
+.zoomTitle{font-size:19px}
+.zoomTitle button{font-size:16px;white-space:nowrap}
+.zoomTabs{justify-content:start;margin:14px 0 22px;gap:6px;flex-wrap:wrap}
+.zoomTabs button{padding:6px 12px;border:1px solid #c9d8df;border-radius:5px}
+.zoomTabs button[aria-pressed=true]{background:#984b11;border-color:#984b11;color:#fff}
+.zoomTabs button:last-child[aria-pressed=true]{background:#007668;border-color:#007668}
+#largeDiagram{overflow-x:auto;padding:0 0 4px}
+#largeDiagram .networkView{min-width:544px;max-width:none}
+#largeDiagram.fit .networkView{min-width:0}
+.zoomTools{display:none}
+@media(max-width:610px){
+  .zoomTools{display:flex;justify-content:space-between;font-size:14px;color:#486377;margin:0 0 10px}
+  .zoomTools button{color:#00675b;font-weight:bold}
+  .zoomTabs{margin-bottom:10px}
+}
+@media(max-width:990px){
+  .comparePair{grid-template-columns:1fr;gap:15px}
+  .comparePair:before{display:none}
+  .diagramSide+.diagramSide{border-top:1px solid #dce8ef;padding-top:15px}
+}
+@media(max-width:640px){
+  .comparison{padding:14px 10px;margin-left:-6px;margin-right:-6px}
+  .compareTitle{display:block;margin-bottom:10px;padding-bottom:8px}
+  .compareTitle h3{font-size:17px}
+  .diagramHeader,.zoomTitle{font-size:16px}
+  .diagramSide p,.diagramNote,.zoomTabs button{font-size:14px}
+  #diagramZoom{padding:14px}
+  .zoomTabs button{width:100%;text-align:left}
+}
 #poster{display:none}
 @page{size:A3 landscape;margin:0}
 @media print{

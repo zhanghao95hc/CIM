@@ -22,9 +22,9 @@ def annotate(f,data):
             # line breaking on the lesson text so punctuation stays with its clause.
             xml=re.sub(r'<a:rPr(?=[ />])(?![^>]*\blang=)', '<a:rPr lang="zh-CN"',xml)
             xml=re.sub(r'<a:pPr(?=[ />])(?![^>]*(?:eaLnBrk|hangingPunct)=)',
-                       '<a:pPr eaLnBrk="1" hangingPunct="1"',xml)
+                       '<a:pPr eaLnBrk="1" hangingPunct="0"',xml)
             xml=re.sub(r'(<a:p(?: [^>]*)?>)<a:r><a:t>',
-                       r'\1<a:pPr eaLnBrk="1" hangingPunct="1"/><a:r><a:rPr lang="zh-CN"/><a:t>',xml)
+                       r'\1<a:pPr eaLnBrk="1" hangingPunct="0"/><a:r><a:rPr lang="zh-CN"/><a:t>',xml)
         for i,(label,dest) in enumerate(links[part[2]].items()):
             rel='atlasJump'+str(i)
             if part[1]:
