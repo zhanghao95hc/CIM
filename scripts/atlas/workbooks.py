@@ -1,4 +1,4 @@
-"""Add source notes outside the chart ranges in Artifact Tool's embedded workbooks."""
+"""Set Chinese line breaks, add slide links and annotate chart workbooks."""
 from xml.sax.saxutils import escape
 from zipfile import ZipFile, ZIP_DEFLATED
 from pathlib import Path
@@ -13,6 +13,29 @@ def edit(buf,fn):
 def inline(coord,text):
     return f'<x:c r="{coord}" t="inlineStr"><x:is><x:t>{escape(text)}</x:t></x:is></x:c>'
 def annotate(f,data):
+    # PowerPoint's internal hyperlinks require both a run action and a slide relationship.
+    part=re.fullmatch(r'ppt/slides/(_rels/)?slide(\d+)\.xml(?:\.rels)?', f)
+    if part and part[2] in links:
+        xml=data.decode('utf8')
+        if not part[1] and int(part[2]) >= 21:
+            # The generated body runs inherit an English locale. Set East Asian
+            # line breaking on the lesson text so punctuation stays with its clause.
+            xml=re.sub(r'<a:rPr(?=[ />])(?![^>]*\blang=)', '<a:rPr lang="zh-CN"',xml)
+            xml=re.sub(r'<a:pPr(?=[ />])(?![^>]*(?:eaLnBrk|hangingPunct)=)',
+                       '<a:pPr eaLnBrk="1" hangingPunct="1"',xml)
+            xml=re.sub(r'(<a:p(?: [^>]*)?>)<a:r><a:t>',
+                       r'\1<a:pPr eaLnBrk="1" hangingPunct="1"/><a:r><a:rPr lang="zh-CN"/><a:t>',xml)
+        for i,(label,dest) in enumerate(links[part[2]].items()):
+            rel='atlasJump'+str(i)
+            if part[1]:
+                add=f'<Relationship Type="{office}/slide" Target="slide{dest}.xml" Id="{rel}"/>'
+                xml=xml.replace('</Relationships>',add+'</Relationships>')
+            else:
+                target='</a:rPr><a:t>'+escape(label)+'</a:t>'
+                assert xml.count(target)==1, (f,label,xml.count(target))
+                action=f'<a:hlinkClick xmlns:r="{office}" r:id="{rel}" action="ppaction://hlinksldjump"/>'
+                xml=xml.replace(target,action+target)
+        return xml.encode()
     m=re.search(r'/embeddings/package(\d*)\.xlsx$',f)
     if not m:
         return data
@@ -29,5 +52,7 @@ def annotate(f,data):
         return s.encode()
     return edit(data,change)
 folder=Path(sys.argv[1])
+office='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+links=json.loads((folder/'links.json').read_text(encoding='utf8'))
 notes=list(json.loads((folder/'sources.json').read_text(encoding='utf8')).values())
 (folder/'candidate.pptx').write_bytes(edit((folder/'raw.pptx').read_bytes(),annotate))

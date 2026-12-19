@@ -4,9 +4,12 @@ foreach ($key in 'RUNTIME_NODE','RUNTIME_NODE_MODULES','RUNTIME_PYTHON','SKILL_D
     if (-not (Test-Path -LiteralPath ([Environment]::GetEnvironmentVariable($key)))) {throw "Set $key"}
 }
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
-$work=Join-Path $root "tmp/atlas"
+$runtime=Split-Path (Split-Path (Split-Path (Split-Path $env:RUNTIME_NODE_MODULES))) -Leaf
+$work=Join-Path $root ("tmp/atlas-"+$runtime)
+New-Item -ItemType Directory -Force -Path $work | Out-Null
 & $env:RUNTIME_PYTHON -X utf8 "$PSScriptRoot/build.py"
 if ($LASTEXITCODE) {throw 'Data check failed'}
+Copy-Item -LiteralPath "$root/tmp/atlas/data.json" -Destination "$work/data.json"
 if (-not (Test-Path -LiteralPath "$work/node_modules")) {
     New-Item -ItemType Junction -Path "$work/node_modules" -Target $env:RUNTIME_NODE_MODULES | Out-Null
 }

@@ -9,8 +9,8 @@
 **SRAM DCIM 技术演进图谱（1992 至 2026 年）**
 
 - [A3 横版一页图](output/pdf/SRAM_DCIM_技术演进一页图.pdf)把 34 个技术节点和五条分支放在同一张时间轴上，适合快速浏览或打印。
-- [离线交互路线图](reports/evolution/atlas/SRAM_DCIM_交互路线图.html)可按技术分支、年份和指标筛选，切换五组对照条件并导出 CSV。在 GitHub 上请下载 HTML 后用浏览器打开。跳转原报告页码需保留项目目录结构。
-- [20 页可编辑演示文稿](reports/evolution/atlas/SRAM_DCIM_演进与PPA.pptx)用图表讲解收益与成本，讲者备注中有论文链接和原报告页码。[生成与核对说明](scripts/atlas/README.md)
+- [离线交互路线图](reports/evolution/atlas/SRAM_DCIM_交互路线图.html)可逐步查看每项技术的电路机制、算例和取舍，按技术分支、年份和指标筛选，切换五组对照条件并导出 CSV。在 GitHub 上请下载 HTML 后用浏览器打开。跳转原报告页码需保留项目目录结构。
+- [54 页可编辑演示文稿](reports/evolution/atlas/SRAM_DCIM_演进与PPA.pptx)保留 20 页技术路线与定量对比。放映时点击第 3、4 页的技术名称，可跳转至对应的原理与算例页。[生成与核对说明](scripts/atlas/README.md)
 
 **完整研究与课程**
 

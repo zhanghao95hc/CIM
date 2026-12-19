@@ -13,6 +13,7 @@ const font=resolvePresentationFont({fontFamily:'Microsoft YaHei'}), fontPolicy={
 const p=Presentation.create({slideSize:{width:1280,height:720}});
 const ink='#102C40',teal='#00796C',grey='#465E71',paper='#FFFFFF';
 const charts=[],tables=[],chartSources={},used=new Set();
+let mapName;
 const box=(left,top,width,height)=>({left,top,width,height});
 const style=(pt,color=ink,bold=false,alignment='left')=>({fontSize:pt+'pt',typeface:font,color,bold,alignment,wrap:'square',autoFit:'none',verticalAlignment:'middle',insets:{left:0,right:0,top:0,bottom:0}});
 const check=t=>{if(/[。.]$/.test(t))throw Error('Heading: '+t);return t};
@@ -91,13 +92,13 @@ const s=page(0,'从列旁运算到整宏优化，瓶颈怎样变化？','PPA 指
 table(s,[['年份','主要问题','代表性改变','页码'],['1992 至 2020','数据能否留在存储附近？','列旁处理、位串行、状态驻留','4 至 5'],['2021 至 2023','宽点积怎样减少翻转和等待？','混合加法树、编码、独立读写','6 至 10'],['2023 至 2026','有限的输入能否用满计算列？','位优先、脉动传输、动态调度','11 至 14'],['2023 至 2026','对齐和累加要保留多少位？','共享指数、可变位宽、异常值处理','15 至 17'],['2024 至 2026','保护与集成怎样改变总成本？','结果校验、时序门控、面积分解','18 至 20']],[220,400,412,136],{sz:15,h:405});
 }
 {
-const s=page(0,'五条技术分支沿时间轴并行发展','按技术首次公开年份排列。同一年内，不同设计分别优化算术、存储和调度等环节','第 14 至 35 页',[],'2021 年前的探索在下一页展开。留白表示本报告未在该处选取节点，不能据此断言当年没有相关工作。');
-const name={5:'混合加法树',6:'12T 读写',7:'动态读出',8:'Booth',9:'查表',10:'锁存借时',11:'DB6T',12:'双 8T',13:'混合阈值',14:'混合压缩器',15:'位优先',16:'双电源',17:'S2D-CIM',18:'精确 POSIT',19:'ETCIM',20:'STAR',21:'乘积缓存',22:'OA-CIM',23:'近似 POSIT',24:'多行装载',25:'OS-CIM',26:'OpenACM',27:'MXFP',28:'写侧编码',29:'双模型复用',30:'双 MAC',31:'余数校验',32:'FP8 双指数',33:'TCL 门控'};
+const s=page(0,'五条技术分支沿时间轴并行发展','按首次公开年份排列。放映时点击技术名称，查看工作原理和算例。早期探索见下一页','第 14 至 35 页',[],'2021 年前的探索在下一页展开。留白表示本报告未在该处选取节点，不能据此断言当年没有相关工作。');
+const name=mapName={5:'混合加法树',6:'12T 读写',7:'动态读出',8:'Booth',9:'查表',10:'锁存借时',11:'DB6T',12:'双 8T',13:'混合阈值',14:'混合压缩器',15:'位优先',16:'双电源',17:'S2D-CIM',18:'精确 POSIT',19:'ETCIM',20:'STAR',21:'乘积缓存',22:'OA-CIM',23:'近似 POSIT',24:'多行装载',25:'OS-CIM',26:'OpenACM',27:'MXFP',28:'写侧编码',29:'双模型复用',30:'双 MAC',31:'余数校验',32:'FP8 双指数',33:'TCL 门控'};
 const years=[2021,2022,2023,2024,2025,2026];
 table(s,[['分支',...years.map(String)],...T.slice(1).map(([a,,l])=>[a,...years.map(y=>l.filter(i=>i!==null&&N[i].year===y).map(i=>name[i]).join('\n'))])],[175,160,164,164,164,164,177],{h:432,sz:14,shade:true});
 }
 {
-const s=page(1,'早期设计先把数据留在存储附近','1992 年的样片已经把处理单元放到 SRAM 列旁，后来研究把布尔逻辑扩展到多位算术','第 9 至 16 页',[0,1,2,3,4],'这里的起点是现有资料能回溯的实物原型。列旁处理、可编程算术和专用状态更新代表不同目标。');
+const s=page(1,'早期设计先把数据留在存储附近','1992 年的样片已经把处理单元放到 SRAM 列旁。放映时点击设计名称可查看工作原理和算例','第 9 至 16 页',[0,1,2,3,4],'这里的起点是现有资料能回溯的实物原型。列旁处理、可编程算术和专用状态更新代表不同目标。');
 table(s,[['路线年','设计','数据如何留在本地','代表结果与条件'],['1992','C-RAM','64 个处理单元各接 128 位','原型读算写周期 114 ns'],['2017','Compute Caches','复用缓存中的位线逻辑','所选应用模拟平均加速 1.9 倍'],['2019','Colonnade','在列内做位乘和累加','权重精度可选 1 至 16 位'],['2019','Compute SRAM','进位和条件标签就地保存','FP32 加减需 4,978 周期'],['2020','CIM-Spin','系数留在阵列，状态就地更新','四步合为一步，路径功率降 90.9%']],[120,246,374,428],{h:370,sz:15});
 bottom(s,'这些数据分属应用、指令和更新路径，不能合成一条乘加能效曲线。');
 }
@@ -181,6 +182,43 @@ table(s,[['观测到的问题','优先考察的技术','验证收益所需的对
 bottom(s,'局部节省能否转化为整宏收益，取决于该模块原来的占比，以及优化后哪个环节限制速度。');
 }
 if(used.size!==34||p.slides.items.length!==20)throw Error('Missing milestone or slide');
+// Native slide links keep the year matrix and the early-history table usable as an index.
+const links={3:{},4:{}};
+const reference=p.layouts.add('技术原理与算例');
+reference.setParentLayoutId(master.id);
+const hot=(name,type,index,pos,sty)=>defineLayoutSlot(reference,{name,type,index,position:pos,style:sty,bodySubtitle:type==='subtitle'||name.startsWith('Explanation')});
+const topic=hot('Section','body',3,box(56,22,930,30),style(13,teal,true));
+const headline=hot('Title','title',0,box(54,55,1174,64),style(30,ink,true));
+const prompt=hot('Subtitle','subtitle',1,box(56,124,1168,62),style(16.5,grey));
+const sourceLine=hot('Source','body',2,box(56,661,1150,38),{...style(10.5,grey),italic:true});
+const stepSlots=[0,1,2].map(j=>{
+  const y=192+j*153;
+  return [hot('Step '+j,'body',4+2*j,box(56,y,651,34),style(17,teal,true)),
+          hot('Explanation '+j,'body',5+2*j,box(56,y+41,650,104),{...style(15.5,ink),verticalAlignment:'top'})];
+});
+for(const [i,n] of N.slice(0,34).entries()){
+ const slide=p.slides.add({layoutId:reference.id}),d=n.lesson;
+ slide.background.fill=paper;
+ const back=i<5?4:3,caption=i<5?'返回早期探索':'返回技术路线';
+ links[back][i<5?n.name:mapName[i]]=21+i;
+ links[21+i]={[caption]:back};
+ fillLayoutSlot(slide,topic,n.year+'    /    '+n.name+'    /    '+T[n.track][0]);
+ text(slide,'Back',caption,box(999,20,225,34),13,teal,true,'right');
+ fillLayoutSlot(slide,headline,check(n.h));
+ fillLayoutSlot(slide,prompt,check(d.question.replace(/。$/,'')));
+ fillLayoutSlot(slide,sourceLine,'来源　'+refs+'，第 '+n.page+' 页。'+n.kind+'。'+(d.caption.startsWith('教学')?'教学示例用于解释机制，未计入论文的测量数据。':'原始对照条件与文献链接见备注。'));
+ d.steps.forEach(([title,detail],j)=>{
+  fillLayoutSlot(slide,stepSlots[j][0],'0'+(j+1)+'    '+title);
+  fillLayoutSlot(slide,stepSlots[j][1],detail);
+ });
+ text(slide,'Panel heading',check(d.caption),box(744,191,480,40),16,ink,true);
+ table(slide,d.table,[166,160,154],{x:744,y:243,h:251,sz:13.5});
+ const read=text(slide,'How it works',d.reading,box(744,516,480,137),15,grey);
+ read.text.verticalAlignment='top';
+ notes(slide,[i],'第 '+n.page+' 页',[n.how,n.cost]);
+}
+if(p.slides.items.length!==54||Object.keys(links[3]).length!==29||Object.keys(links[4]).length!==5)throw Error('Check lesson links');
+await fs.writeFile(path.join(dir,'links.json'),JSON.stringify(links));
 const draft=path.join(dir,'candidate.pptx'), output=path.join(root,'reports/evolution/atlas','SRAM_DCIM_演进与PPA.pptx');
 await (await PresentationFile.exportPptx(p)).save(path.join(dir,'raw.pptx'));
 await fs.writeFile(path.join(dir,'sources.json'),JSON.stringify(chartSources));

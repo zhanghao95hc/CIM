@@ -9,6 +9,19 @@ SRC = ROOT / "research/evolution"
 read = lambda path: path.read_text(encoding="utf-8-sig")
 def dump(x):
     return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+def lessons_by_id():
+    """Key lessons by source ID so a changed node order cannot mislabel an example."""
+    lessons = {}
+    for block in read(HERE / 'lessons.txt').strip().split('\n\n'):
+        key, question, *lines = block.splitlines()
+        assert key.startswith('# ') and len(lines)==9, key
+        uid=key[2:]
+        steps=[s.split('|') for s in lines[:3]]
+        table=[s.split('|') for s in lines[4:8]]
+        assert uid not in lessons and all(len(s)==2 and all(s) for s in steps), uid
+        assert all(len(row)==3 and all(row) for row in table), uid
+        lessons[uid]=dict(question=question,steps=steps,caption=lines[3],table=table,reading=lines[-1])
+    return lessons
 def main():
     OUT.mkdir(exist_ok=True)
     TMP.mkdir(exist_ok=True, parents=True)
@@ -26,6 +39,12 @@ def main():
     core = [s.split('|') for s in read(HERE / 'nodes.txt').splitlines() if s and not s.startswith('#')]
     assert len(core)==len(source['milestones'])==34
     boundary = ['模拟电压域的 SAD 计算','可重构 SRAM，未核全文','布尔感测的边界案例','位线电压承担求和','Neural Cache，未核全文','Duality Cache，未核全文','SLICE 预印本，算术口径待核']
+    lessons=lessons_by_id()
+    pairs={}
+    for line in read(HERE / 'comparisons.txt').splitlines():
+        uid,base,variant,context=line.split('|')
+        assert uid not in pairs
+        pairs[uid]=dict(base=base,variant=variant,context=context)
     nodes=[]
     for i,t in enumerate(source['milestones']+source['boundary_and_unverified']):
         a=t['_integration']
@@ -35,11 +54,14 @@ def main():
         if i < len(core):
             uid,name,kpi,page,main_id,why,h,how,cost=core[i]
             assert uid==key and (main_id=='-' or int(main_id) in n['rows'])
-            n.update(name=name,kpi=kpi,page=int(page),pick=-1 if main_id=='-' else int(main_id),kind=why,h=h,how=how,cost=cost)
+            n.update(name=name,kpi=kpi,page=int(page),pick=-1 if main_id=='-' else int(main_id),kind=why,h=h,how=how,cost=cost,
+                     lesson=lessons.pop(uid))
+            if n['pick']>=0:
+                n['comparison']=pairs.pop(uid)
         else:
             n.update(name=boundary[i-34])
         nodes.append(n)
-    assert len(nodes)==41 and sum(len(n['rows']) for n in nodes)==203
+    assert not lessons and not pairs and len(nodes)==41 and sum(len(n['rows']) for n in nodes)==203
     # The 11 positions allow same-year work to sit side by side.
     tracks=[
         ['早期探索','#B8CBDE',list(range(5))],

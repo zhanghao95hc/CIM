@@ -42,14 +42,38 @@ function choose(k,scroll=false){
   document.querySelectorAll('.stop').forEach(b=>{b.classList.toggle('on',+b.dataset.stop===k);b.setAttribute('aria-pressed',+b.dataset.stop===k)});
   $('reset').textContent=route<0?'选择分支名可聚焦':'显示全部分支';
   $('reset').disabled=route<0;
-  const chart=r?`<h3>${label(r)}（${unit(r)}）</h3><div class="big">${percent(r.pct)}</div>${bars([['基线',r.before],['对照',r.after]])}<p>基线为${esc(r.baseline)}。${esc(r.conditions)}</p><div class="meta">原文定位　${esc(r.source_locator)}</div>`:`<div class="tag">${n.kind}</div><div class="big">${n.kpi}</div>${k===2?bars([['1 位权重',16],['16 位权重',5]])+'<p>同为 128 个位置，数值表示并行输出路数。</p>':''}<p>原文未提供可分离的同条件优化前后值。保留原型数据、应用模型或结构推导。</p>`;
+  const chart=r?`<h3>${label(r)}（${unit(r)}）</h3><div class="big">${percent(r.pct)}</div>${bars([[n.comparison.base,r.before],[n.comparison.variant,r.after]])}<p>${esc(n.comparison.context)}</p><div class="meta">原文定位　${esc(r.source_locator)}</div><details><summary>查看台账原始口径</summary><p class="meta">${esc(r.baseline)}<br>${esc(r.conditions)}</p></details>`:`<div class="tag">${n.kind}</div><div class="big">${n.kpi}</div>${k===2?bars([['1 位权重',16],['16 位权重',5]])+'<p>同为 128 个位置，数值表示并行输出路数。</p>':''}<p>原文未提供可分离的同条件优化前后值。保留原型数据、应用模型或结构推导。</p>`;
   $('details').innerHTML=`<div class="actions"><div><select aria-label="选择技术节点" id="picker">${path.map(j=>opt(j,N[j].year+'　'+N[j].name)).join('')}</select><span class="meta">${ix+1} / ${path.length}</span></div><div><button data-step="-1" ${ix===0?'disabled':''}>上一个</button><button data-step="1" ${ix===path.length-1?'disabled':''}>下一个</button><button data-top>回到路线图 ↑</button></div></div>
-  <div class="split"><div><div class="tag">${T[n.track][0]}　/　${n.kind}</div><h2>${n.h}</h2><p class="lead">${n.how}</p><p class="warn">${n.cost}</p><div class="sources">${pdf(n)}${source(n)}<button class="link" data-record="${k}">查看 ${n.rows.length} 条记录</button>${cases.some(x=>x.k===k)?`<button class="link" data-case="${cases.findIndex(x=>x.k===k)}">切换工况</button>`:''}</div></div><div class="figure">${chart}</div></div>`;
+  <article class="lesson">
+    <div class="tag">${esc(T[n.track][0])}　/　${esc(n.kind)}</div>
+    <h2>${esc(n.h)}</h2>
+    <p class="question">${esc(n.lesson.question)}</p>
+    <div class="explain">
+      <div class="steps">
+        <ol>${n.lesson.steps.map(([head,body])=>`<li><h3>${esc(head)}</h3><p>${esc(body)}</p></li>`).join('')}</ol>
+      </div>
+      <figure class="example">
+        <figcaption>${esc(n.lesson.caption)}</figcaption>
+        <table><thead><tr>${n.lesson.table[0].map(col=>`<th scope="col">${esc(col)}</th>`).join('')}</tr></thead>
+        <tbody>${n.lesson.table.slice(1).map(row=>`<tr><th scope="row">${esc(row[0])}</th><td>${esc(row[1])}</td><td>${esc(row[2])}</td></tr>`).join('')}</tbody></table>
+        <p>${esc(n.lesson.reading)}</p>
+      </figure>
+    </div>
+    <div class="evidence">
+      <div><h3>${n.pick<0?'原型与适用范围':'收益与限制'}</h3>
+        <p>${esc(n.how)}</p>
+        <p class="warn">${esc(n.cost)}</p>
+        <div class="sources">${pdf(n)}${source(n)}<button class="link" data-record="${k}">查看 ${n.rows.length} 条记录</button>${cases.some(x=>x.k===k)?`<button class="link" data-case="${cases.findIndex(x=>x.k===k)}">切换工况</button>`:''}</div>
+      </div>
+      <div class="figure">${chart}</div>
+    </div>
+    <div class="actions trailing"><div><button data-top>回到路线图 ↑</button></div><div>${ix>0?'<button data-step="-1">上一个</button>':''}${ix+1<path.length?'<button data-step="1">下一个　'+esc(N[path[ix+1]].name)+' →</button>':''}</div></div>
+  </article>`;
   $('picker').value=k;$('picker').onchange=e=>choose(+e.target.value,true);
   $('details').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>choose(path[ix+Number(b.dataset.step)],true));
   if(scroll){
-    const box=$('details').getBoundingClientRect();
-    if(box.bottom>innerHeight||box.top<0)$('details').scrollIntoView({block:box.height>innerHeight?'start':'end'});
+    $('details').scrollIntoView({block:'start'});
+    $('picker').focus({preventScroll:true});
   }
 }
 const cases=[
@@ -82,7 +106,7 @@ function ledger(){
   const found=R.map((r,j)=>{
     const i=idOf[j],n=N[i];
     if((lane&&lane!==String(n.track??'edge'))||(year&&year!=n.year)||(metric&&metric!==group(r))||(type&&type!==dtype(r)))return '';
-    if(query&&![n.id,n.name,n.title,n.url,n.h,n.how,label(r),...Object.values(r)].join(' ').toLowerCase().includes(query))return '';
+    if(query&&![n.id,n.name,n.title,n.url,n.h,n.how,JSON.stringify(n.lesson),JSON.stringify(n.comparison),label(r),...Object.values(r)].join(' ').toLowerCase().includes(query))return '';
     matches.push(j);
     let val= r.before?num(r.before)+' → '+num(r.after):esc(r.value||'NR');
     return `<details class="rec"><summary><b>${n.year}　${n.name}</b><span>${label(r)}</span><span class="val">${val} <small>${unit(r)}</small></span><em>${r.pct!=null?percent(r.pct):r.value?'原文数值':'未独立报告'}</em></summary><div class="more"><b>${esc(n.title)}</b><p>${esc(r.metric)}　${val} ${esc(r.unit)}</p><p><b>基线　</b>${esc(r.baseline||'无独立前后对照')}</p><p><b>范围　</b>${esc(r.scope||'见原文')}　${esc(r.evidencekind)}</p><p><b>条件　</b>${esc(r.conditions)}</p><p><b>定位　</b>${esc(r.source_locator)}</p><div class="sources">${i<34?`<button class="link" data-goto="${i}">查看节点</button>`+pdf(n):'边界或待核'}${source(n)}</div></div></details>`;
